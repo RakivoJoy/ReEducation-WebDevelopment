@@ -75,7 +75,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-18](#web-18) | Render a collection repeatedly | 10 | 9 | 8 | 720 | Done |
 | [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Done |
 | [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Done |
-| [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Done |
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Blocked |
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
@@ -486,10 +486,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] For xyz show No courses found in a persistent status region and remove stale cards. Keep focus in the search field.
-- [ ] Explain why the status node stays present. Distinguish DOM evidence from actual speech output.
+- [x] For xyz show No courses found in a persistent status region and remove stale cards. Keep focus in the search field.
+- [x] Explain why the status node stays present. Distinguish DOM evidence from actual speech output.
 
-**Completion** — Pending.
+**Completion** — 03f3893. Empty message and focus verified. Speech output untested.
 
 ### WEB-22
 
