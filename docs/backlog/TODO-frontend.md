@@ -82,7 +82,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Done |
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Done |
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Done |
-| [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Done |
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Blocked |
@@ -607,10 +607,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Render CourseList with stable IDs. Rerender with a subset and reordered items. Assert headings in displayed order.
-- [ ] Explain keys versus ordinary props. Review the ID choice separately because visible text alone cannot prove key stability.
+- [x] Render CourseList with stable IDs. Rerender with a subset and reordered items. Assert headings in displayed order.
+- [x] Explain keys versus ordinary props. Review the ID choice separately because visible text alone cannot prove key stability.
 
-**Completion** — Pending.
+**Completion** — ID keys reviewed. Reordered subset passed.
 
 ### WEB-28
 
