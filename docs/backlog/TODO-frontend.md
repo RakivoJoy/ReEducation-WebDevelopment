@@ -99,7 +99,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
-| [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Ready |
+| [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | In progress |
 | [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Done |
 | [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Done |
 | [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | Done |
@@ -829,7 +829,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Demonstrate that bad indentation fails formatting and an unused variable fails linting independently. Restore the examples, run both root verification modes and confirm a second formatting pass produces no changes.
 - [ ] Document editor setup, commands and troubleshooting for learners in the getting-started guide. Update README verification, build DocFX and record results.
 
-**Completion** — Approved for implementation.
+**Completion** — ESLint passed. Initial format check flagged 28 files. Whitespace and unused variable probes failed independently.
 
 ### WEB-39
 
