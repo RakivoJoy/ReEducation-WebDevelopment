@@ -55,7 +55,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [WEB-01](#web-01) | Check the existing clone and tools | 10 | 9 | 9 | 810 | Done |
 | [WEB-02](#web-02) | Separate practice from submissions | 10 | 9 | 8 | 720 | Done |
-| [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Blocked |
+| [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Done |
 | [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-04](#web-04) | Discover practice in verification | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-05](#web-05) | Record the catalogue and author copy | 9 | 9 | 9 | 729 | Blocked |
@@ -144,10 +144,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] For new learners update AGENTS.md, README, docs/index.md and the getting-started and EALC guides. Replace the single apps/course-list progression and late testing advice. Distinguish initial setup from an existing clone.
-- [ ] Require Red–Green–Refactor from static markup onward. Explain how an approved final quiz defers learner predictions. Align both overview diagrams with all eight steps and verify navigation.
+- [x] For new learners update AGENTS.md, README, docs/index.md and the getting-started and EALC guides. Replace the single apps/course-list progression and late testing advice. Distinguish initial setup from an existing clone.
+- [x] Require Red–Green–Refactor from static markup onward. Explain how an approved final quiz defers learner predictions. Align both overview diagrams with all eight steps and verify navigation.
 
-**Completion** — Pending.
+**Completion** — 6a90113 and e3b8828. DocFX passed without warnings.
 
 ### WEB-03
 
