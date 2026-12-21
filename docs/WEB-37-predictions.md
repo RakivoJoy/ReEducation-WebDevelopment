@@ -40,8 +40,28 @@ The answers below preserve the learner's original wording.
 
 > The filtering would be run each time a letter changed. SHould be okay for small collections < 1000.
 
+## 5. JavaScript Basic and event listeners
+
+**Question** — What happens on page load and when you type if you replace these two lines
+
+```js
+search.addEventListener('input', filterCourses)
+filterCourses()
+```
+
+with this single line?
+
+```js
+search.addEventListener('input', filterCourses())
+```
+
+**Prediction**
+
+> The change would be more dynamic. you are passing a event that will listen, instead of only calling it once afterwaRDS.
+
 ## Review notes
 
 - The heading test looks for a level-one heading in the body. The tab title cannot satisfy it.
 - The browser can display the search input before loading any scripts. When served over HTTP, the module imports the full collection from `courses.js`. Each edit filters that original array. Expect React, then CSS, then all three courses.
 - React displays React and Redux when the parent supplies the new list. The query stays in component state. In plain JavaScript the code receiving the new data must run the filter and update the displayed list again. A parent listener is one possible design.
+- **Question 5.** The original registers the function for future edits and calls it once on load. The replacement calls it immediately and passes its return value (`undefined`), so no listener is registered. In jsdom, both versions showed React with `re` prefilled. After changing the query to `css` and then clearing it, the original showed CSS and then all three courses. The replacement kept showing React.

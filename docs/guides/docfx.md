@@ -54,9 +54,9 @@ The build replaces the generated `dist/pages` directory. Keep source files elsew
 
 ## Maintain the site
 
-1. Put new guides under `docs/guides/` and register each page in `docs/guides/toc.yml`. Use `docs/toc.yml` for top navigation and `docs/index.md` for the landing page.
+1. Put new guides under `docs/guides/` and register each page in `docs/guides/toc.yml`. Use `docs/toc.yml` for top navigation.
 2. Link to source Markdown with relative paths. The content list in `docfx.json` includes the README, working agreement and ICE template so their links resolve. Review that list before publishing. Backlogs are excluded by default.
-3. Keep the README and home page diagrams in sync. Check headings and incoming links after a rename. If a guide is missing, check both the content patterns and the navigation entry.
+3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The Pages build adds **Live examples** to the generated homepage when examples are enabled.
 4. Rebuild and record the result in the documentation ticket. Edit the sources only. The generated `docs/_site/` directory is ignored by Git.
 
 ## Add an image to a guide
