@@ -1,8 +1,8 @@
 import { test, expect } from 'vitest'
-import { courses } from './courses'
-import { courses as original } from '../02-javascript/courses.js'
-import { cases } from '../tests/cases.js'
-import { matches } from './search'
+import { courses } from '../courses'
+import { courses as original } from '../../02-javascript/courses.js'
+import { cases } from '../../tests/cases.js'
+import { matches } from '../search'
 
 test('typed course data matches the original with unique IDs', () => {
   expect(courses).toEqual(original)
