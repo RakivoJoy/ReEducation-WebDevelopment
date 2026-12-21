@@ -70,7 +70,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Done |
 | [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Done |
 | [WEB-15](#web-15) | Normalize the search term | 9 | 9 | 9 | 729 | Done |
-| [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Blocked |
+| [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Done |
 | [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-18](#web-18) | Render a collection repeatedly | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Blocked |
@@ -401,10 +401,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Test title-only substring matching for re, CSS, c, xyz and blank. Preserve order and source data. Use a description-only negative case.
-- [ ] Comment on eager evaluation and why every edit starts from the full collection.
+- [x] Test title-only substring matching for re, CSS, c, xyz and blank. Preserve order and source data. Use a description-only negative case.
+- [x] Comment on eager evaluation and why every edit starts from the full collection.
 
-**Completion** — Pending.
+**Completion** — 1fbb93e. Nine cases passed with source equality checked.
 
 ### WEB-17
 
