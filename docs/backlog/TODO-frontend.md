@@ -865,9 +865,9 @@ After the predictions, use the first failing test and the React rerender test as
 
 | Comparison | Prediction | Actual results and evidence | Feedback |
 | --- | --- | --- | --- |
-| A · Static vs JavaScript | Pending | Pending | Pending |
-| B · JavaScript vs React | Pending | Pending | Pending |
+| A · Static vs JavaScript | The heading test fails. Unsure about filtering. | Pending manual comparison | Explain why opening the file differs from running the development server. |
+| B · JavaScript vs React | Redux appears without a reload. JavaScript may need a parent listener. | Pending manual comparison | Start with React fundamentals. |
 
 **Developer decision** — Pending.
 
-**Completion** — Pending developer predictions, both comparisons, feedback and explicit acceptance. Local checks passed independently.
+**Completion** — [Questions, predictions and review notes](../WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. Recheck over HTTP. Both manual comparisons and explicit acceptance remain pending.
