@@ -10,6 +10,6 @@ test('only outer whitespace is removed', () => {
 
 test.each(cases)('title search for "%s"', (query, expected) => {
   const before = structuredClone(courses)
-  expect(matches(courses, query).map(course => course.title)).toEqual(expected)
+  expect(matches(courses, query).map((course) => course.title)).toEqual(expected)
   expect(courses).toEqual(before)
 })
