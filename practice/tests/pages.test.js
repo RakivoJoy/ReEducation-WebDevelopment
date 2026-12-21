@@ -31,6 +31,9 @@ test('rebuilding replaces public routes and their links, including the last one'
   }
   await assemble(docs, temp, { practice: { '01-html-css': true, '03-react': false } })
   expect(home()).not.toContain('03-react')
+  const launcher = readFileSync(join(site, 'practice', 'index.html'), 'utf8')
+  expect(launcher).toContain('href="./01-html-css/"')
+  expect(launcher).not.toContain('03-react')
   expect(existsSync(join(site, 'practice', '03-react'))).toBe(false)
   expect(home()).toContain('01-html-css')
   await assemble(docs, temp, {})

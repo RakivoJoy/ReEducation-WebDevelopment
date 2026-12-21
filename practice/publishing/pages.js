@@ -35,11 +35,30 @@ export async function assemble(docs, workspace, config) {
   cpSync(docs, site, { recursive: true })
   if (!names.length) return
   if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
-  const links = []
+  const practice = join(site, 'practice')
   for (const name of names) {
-    await buildPage(name, join(site, 'practice', name))
-    links.push(`<li><a href="practice/${name}/">${titles[name]}</a></li>`)
+    await buildPage(name, join(practice, name))
   }
-  const section = `<h2 id="live-examples">Live examples</h2><ul>${links.join('')}</ul>`
+  const list = (base) =>
+    names.map((name) => `<li><a href="${base}/${name}/">${titles[name]}</a></li>`).join('')
+  copyFileSync(join(import.meta.dirname, '..', 'styles.css'), join(practice, 'styles.css'))
+  writeFileSync(
+    join(practice, 'index.html'),
+    `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live examples | Frontend coursework</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body><main>
+  <a href="../">Frontend coursework</a>
+  <h1>Live examples</h1>
+  <nav aria-label="Course catalogues"><ul>${list('.')}</ul></nav>
+</main></body>
+</html>`,
+  )
+  const section = `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
   writeFileSync(join(site, 'index.html'), home.replace('</article>', section + '</article>'))
 }

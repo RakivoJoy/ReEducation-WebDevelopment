@@ -38,6 +38,8 @@ Depends on PUB-01.
 
 Red: the Pages builder was missing. Green: a temporary site rebuilt with four, one and zero examples. All emitted asset links resolved and removed routes disappeared.
 
+The launcher check failed on a missing practice/index.html. It now passes with only the enabled links. ESLint passed.
+
 ### PUB-03 Deploy the combined artifact
 
 Depends on PUB-02.
