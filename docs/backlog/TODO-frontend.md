@@ -63,7 +63,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-07](#web-07) | Structure the document for readers and search | 9 | 9 | 8 | 648 | Done |
 | [WEB-08](#web-08) | Mark up three courses | 9 | 9 | 9 | 729 | Done |
 | [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Done |
-| [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Blocked |
+| [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Done |
 | [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Blocked |
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Blocked |
 | [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Blocked |
@@ -280,10 +280,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Define shared typography, spacing, contrast and border-box sizing in native CSS. Explain the width calculation in a comment.
-- [ ] Record a worked width example and verify text wraps without fixed heights. Check actual layout at the final comparison.
+- [x] Define shared typography, spacing, contrast and border-box sizing in native CSS. Explain the width calculation in a comment.
+- [x] Record a worked width example and verify text wraps without fixed heights. Check actual layout at the final comparison.
 
-**Completion** — Pending.
+**Completion** — 29d86bc. Border-box calculation documented. No overflow in Edge at 360 or 1280.
 
 ### WEB-11
 
