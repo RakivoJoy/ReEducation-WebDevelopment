@@ -73,7 +73,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Done |
 | [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Done |
 | [WEB-18](#web-18) | Render a collection repeatedly | 10 | 9 | 8 | 720 | Done |
-| [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Blocked |
+| [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Done |
 | [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Blocked |
@@ -452,10 +452,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Add a search input labelled Filter courses. Test typing and an input event after a value change without submitting a form.
-- [ ] Explain listener registration, the raw string and why keydown alone misses edits.
+- [x] Add a search input labelled Filter courses. Test typing and an input event after a value change without submitting a form.
+- [x] Explain listener registration, the raw string and why keydown alone misses edits.
 
-**Completion** — Pending.
+**Completion** — 957632f. Synthetic input without a keystroke updated the list.
 
 ### WEB-20
 
