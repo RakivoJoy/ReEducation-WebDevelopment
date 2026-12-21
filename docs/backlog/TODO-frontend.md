@@ -71,7 +71,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Done |
 | [WEB-15](#web-15) | Normalize the search term | 9 | 9 | 9 | 729 | Done |
 | [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Done |
-| [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Done |
 | [WEB-18](#web-18) | Render a collection repeatedly | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Blocked |
@@ -418,10 +418,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Create one detached semantic card. Verify its role, heading and summary. A literal markup-like title must remain text.
-- [ ] Explain textContent and the boundary between constructing and attaching a node.
+- [x] Create one detached semantic card. Verify its role, heading and summary. A literal markup-like title must remain text.
+- [x] Explain textContent and the boundary between constructing and attaching a node.
 
-**Completion** — Pending.
+**Completion** — 5fba169. Detached card test preserved literal markup.
 
 ### WEB-18
 
