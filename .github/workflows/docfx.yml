@@ -24,6 +24,11 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet tool restore
       - run: dotnet docfx docfx.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix practice
+      - run: node practice/publishing/build.js
       - uses: actions/upload-artifact@v4
         with:
           name: webdevelopment-docfx
@@ -32,7 +37,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name == 'push' && vars.PUBLISH_DOCFX == 'true'
         with:
-          path: docs/_site
+          path: dist/pages
 
   deploy:
     name: Publish GitHub Pages
