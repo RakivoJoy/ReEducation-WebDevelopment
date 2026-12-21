@@ -90,7 +90,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Done |
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Done |
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Done |
-| [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | In progress |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Blocked |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Blocked |
@@ -746,7 +746,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Add practice/index.html with accessible links to each folder. Configure Vite multi-page production inputs and preview.
 - [ ] Test links and direct loads in dev and preview. Verify built v1 works with scripts disabled and contains no application JavaScript.
 
-**Completion** — Pending.
+**Completion** — Pending multi-page production wiring. Three links verified in Edge.
 
 ### WEB-35
 
