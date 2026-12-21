@@ -74,7 +74,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Done |
 | [WEB-18](#web-18) | Render a collection repeatedly | 10 | 9 | 8 | 720 | Done |
 | [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Done |
-| [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Done |
 | [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Blocked |
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Blocked |
@@ -469,10 +469,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Use the current field value as the query source. Test re then css without reload and confirm only CSS remains.
-- [ ] Comment on which value persists, which values are derived and why the input stays mounted.
+- [x] Use the current field value as the query source. Test re then css without reload and confirm only CSS remains.
+- [x] Comment on which value persists, which values are derived and why the input stays mounted.
 
-**Completion** — Pending.
+**Completion** — f01f1bb. Shared input scenarios passed with focus retained.
 
 ### WEB-21
 
