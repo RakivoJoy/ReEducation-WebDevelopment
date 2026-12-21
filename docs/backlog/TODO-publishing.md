@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | In progress |
+| PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | Done |
 | PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Blocked |
 | PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Blocked |
 | PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
@@ -22,10 +22,12 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 **Learning goal** — Explain what the build selects and where React runs.
 **Prediction** — React executes in the visitor's browser.
 
-- [ ] Accept only boolean choices for supported practice folders. Reject unknown enabled pages.
-- [ ] Default to private web routes for missing or false entries. Keep source visibility separate.
+- [x] Accept only boolean choices for supported practice folders. Reject unknown enabled pages.
+- [x] Default to private web routes for missing or false entries. Keep source visibility separate.
 
 Red: the selection module was missing. Green: nine Vitest cases passed for absent, disabled, enabled and invalid choices.
+
+Verified publish.json selects HTML and both JavaScript variants. React remains disabled.
 
 ### PUB-02 Assemble a clean site and catalogue
 

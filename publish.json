@@ -1,0 +1,10 @@
+{
+  "practice": {
+    "01-html-css": true,
+    "02-javascript-basic": true,
+    "02-javascript": true,
+    "03-react": false
+  },
+  "exercises": {},
+  "apps": {}
+}
