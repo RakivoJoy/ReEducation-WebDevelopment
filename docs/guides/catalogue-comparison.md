@@ -39,3 +39,30 @@ sequenceDiagram
   Handler->>View: Replace cards
   Handler->>Handler: Clear status
 ```
+
+## 3. React and TypeScript
+
+CoursePage combines components much like a Blazor parent. A value travels down and a callback reports edits up. The React function runs again with a new state snapshot. Unlike a mutable component field, a local variable from the previous call cannot store the next query. No effect is needed to derive data from props and state.
+
+Add a fourth typed object in courses.ts or supply new props. The same matching tests still apply. React Testing Library also checks an updated parent list without remounting. React owns DOM updates, which reduces manual coordination as views grow. For three static cards, that convenience costs a runtime, a build and extra component contracts.
+
+| Question | Static | JavaScript | React |
+| --- | --- | --- | --- |
+| Where are cards defined? | HTML list | Detached DOM nodes | CourseCard JSX |
+| What changes after an edit? | No filter | Listener replaces children and updates status | Setter requests a render |
+| Where is the query? | Absent | Input value | CoursePage state |
+| What is tested? | Parsed landmarks | Pure functions and real markup in jsdom | Typed logic, props and interactions |
+| What can drift? | Repeated markup | Multiple DOM updates | Duplicated state if matches are stored |
+
+Follow the callback back to the owner, then trace both outputs of the next render.
+
+```mermaid
+flowchart TD
+  P["CoursePage"] -->|query| F["CourseFilter"]
+  F -->|onQueryChange| S["setQuery"]
+  S -->|next render| P
+  P -->|courses and query| M["matches"]
+  M -->|visible| L["CourseList"]
+  L -->|course| C["CourseCard"]
+  M -->|length| A["Status text"]
+```

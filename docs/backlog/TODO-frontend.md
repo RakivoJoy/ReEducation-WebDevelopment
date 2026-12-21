@@ -89,7 +89,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Done |
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Done |
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Done |
-| [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Blocked |
+| [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Done |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Blocked |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Blocked |
@@ -726,10 +726,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Complete the guide for JavaScript and Blazor developers. Compare structure, rendering, state, events, separation, tests, maintainability, benefits and costs for all three. Trace adding a fourth course.
-- [ ] End v3 with a Mermaid data-flow diagram showing actual props, callback, state owner, derived list and status. Explain what triggers another render.
+- [x] Complete the guide for JavaScript and Blazor developers. Compare structure, rendering, state, events, separation, tests, maintainability, benefits and costs for all three. Trace adding a fourth course.
+- [x] End v3 with a Mermaid data-flow diagram showing actual props, callback, state owner, derived list and status. Explain what triggers another render.
 
-**Completion** — Pending.
+**Completion** — Three SVG diagrams rendered in Edge. Callback and prop names matched source.
 
 ### WEB-34
 
