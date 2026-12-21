@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'
 import { test, expect } from 'vitest'
-import { exercise } from '../../exercise.js'
+import { exercise } from '../../tests/exercise.js'
 
 test('filter the existing cards and restore them without rebuilding the list', async () => {
   const html = readFileSync('02-javascript-basic/index.html', 'utf8')
