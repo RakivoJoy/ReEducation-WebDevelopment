@@ -68,7 +68,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Done |
 | [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Done |
 | [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Done |
-| [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Done |
 | [WEB-15](#web-15) | Normalize the search term | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Blocked |
 | [WEB-17](#web-17) | Create a card with DOM APIs | 9 | 9 | 8 | 648 | Blocked |
@@ -367,10 +367,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Export local data with unique stable IDs. Compare values with the approved fixture and ensure import alone changes no DOM.
-- [ ] Explain binding versus mutation in a comment and relate it to a readonly C# field.
+- [x] Export local data with unique stable IDs. Compare values with the approved fixture and ensure import alone changes no DOM.
+- [x] Explain binding versus mutation in a comment and relate it to a readonly C# field.
 
-**Completion** — Pending.
+**Completion** — e9c0fd1. Typed fixture parity and unique ID tests passed.
 
 ### WEB-15
 
