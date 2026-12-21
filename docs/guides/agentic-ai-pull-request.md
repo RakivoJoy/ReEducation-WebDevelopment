@@ -7,7 +7,7 @@ flowchart TD
     Check -->|Skipped| Labels["I request tests or docs<br/>that were skipped"]
     Labels --> CI
     Check -->|Failed| Fix["I investigate and push<br/>a focused follow-up commit"]
-    Check -->|Yes| Review{"Does my reviewer<br/>approve the change?"}
+    Check -->|Yes| Review{"Have I reviewed and<br/>approved this revision?"}
     Review -->|Changes requested| Fix
     Fix --> CI
     Review -->|Approved| Merge["I confirm all requirements<br/>and merge through GitHub"]
@@ -46,6 +46,8 @@ Check uncommitted changes separately. The comparison above covers committed work
 
 ## Review and merge
 
-Open the PR from the published work branch into `main`. Inspect the actual CI jobs on the latest revision. Identify any missing tests or checks. Ask an independent human to inspect both individual commits and the combined diff. A separate Codex identity supplies attribution only.
+Open the PR from the published work branch into `main`. Inspect the actual CI jobs on the latest revision. Identify any missing tests or checks. Review the individual commits and the combined diff yourself, including agent changes. You can approve your own work under the EALC.
 
-Address feedback in focused commits, repeat affected checks and request renewed review when needed. Merge through the hosting service after required checks and human approval. Confirm the merged behavior and record any follow-up learning goal.
+GitHub requires a PR with zero required approving reviews so a solo author can merge. Human approval is a manual step. Record your decision in a PR comment such as `Reviewed the diff and checks for <commit SHA>. Approved for merge.` GitHub does not enforce this comment.
+
+Address feedback in focused commits, repeat affected checks and review and approve the new revision again. Once the required checks pass and you approve, merge the PR yourself on GitHub. Confirm the merged behavior and record any follow-up learning goal.
