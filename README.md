@@ -39,7 +39,7 @@ block-beta
 Follow [the setup and first site guide](docs/guides/getting-started.md) to connect GitHub, run checks and build one page in three stages.
 
 1. Read the [working agreement](AGENTS.md). Use the current setup branch while the repository is local. Once the remote exists, follow the [branch policy](AGENTS.md#git-branch-policy).
-2. Choose an exercise and write your prediction. For tracked work, copy the [ICE template](docs/templates/ICE-BACKLOG.md) to `docs/backlog/TODO-frontend.md`, creating the directory as needed. Replace the placeholders and agree on the plan.
+2. Choose an exercise and write your prediction. For a new backlog, copy the [ICE template](docs/templates/ICE-BACKLOG.md) to `docs/backlog/TODO-topic.md`, creating the directory as needed. Replace the placeholders and agree on the plan.
 3. Use the [checkpoint example](docs/guides/agentic-ai-demo.md), capture [session notes](docs/guides/agentic-ai-session-log.md) when useful and prepare the [pull request](docs/guides/agentic-ai-pull-request.md).
 
 ## Course progression
@@ -53,23 +53,24 @@ Follow [the setup and first site guide](docs/guides/getting-started.md) to conne
 
 ## Verification
 
-For a standalone HTML exercise, open the exercise page locally. Check keyboard navigation, focus, heading structure and layout at narrow and wide widths. Record the page path, browser, inputs and observations.
+Use Node 24. From the repository root run the following in PowerShell.
 
-Once an npm project exists, run `npm run` from the directory containing `package.json` to list scripts. Use the project's documented Node version. For a clean checkout with a matching `package-lock.json`, use `npm ci`. It replaces the existing dependency installation.
+```powershell
+Set-Location practice
+npm ci
+npm test
+npm run lint
+npm run typecheck
+npm run build
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
 
-Use only entries that match the project. Replace this table with verified project commands when the app is created.
+Open [the launcher](http://127.0.0.1:5173/) and choose a version. Stop with Ctrl+C. See the [comparison guide](docs/guides/catalogue-comparison.md) for examples and production preview.
 
-| Example command | Evidence |
-| --- | --- |
-| `npm run dev` | Open the printed local URL and perform the ticket steps. Stop with Ctrl+C. |
-| `npm run lint` | Record reported issues. |
-| `npm run typecheck` | Record TypeScript diagnostics if this script exists. |
-| `npm test` | If the test script runs Vitest, confirm the expected tests ran once and record counts. |
-| `npm run build` | Confirm a successful production build. Check the script to see whether it also checks types. |
-
-Keep test, build and manual results separate. Report missing scripts as unavailable.
+From the repository root run `./scripts/verify.ps1 -Mode Test` and `./scripts/verify.ps1 -Mode Build` for clean installs across projects. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts.
 
 ## Documentation
+
 
 Use the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md) for source documentation and editor hints.
 

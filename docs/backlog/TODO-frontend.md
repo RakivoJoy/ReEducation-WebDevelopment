@@ -92,7 +92,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Done |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Done |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
-| [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Blocked |
+| [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | In progress |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Blocked |
 
@@ -780,7 +780,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Update README navigation, getting-started and the comparison guide with verified commands, URLs, outcomes, test boundaries and cleanup. Check the checkpoint against actual labels.
 - [ ] Verify all three diagrams, sidebar and links. Record DocFX warnings and outstanding browser checks before handoff.
 
-**Completion** — Pending.
+**Completion** — Pending comparison guide details. README commands match package scripts.
 
 ### WEB-36
 
