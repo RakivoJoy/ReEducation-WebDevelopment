@@ -66,7 +66,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Done |
 | [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Done |
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Done |
-| [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Blocked |
+| [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Done |
 | [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-15](#web-15) | Normalize the search term | 9 | 9 | 9 | 729 | Blocked |
@@ -331,10 +331,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Start docs/guides/catalogue-comparison.md for C# learners and register it in the guide TOC. Explain the static structure, styling, test limits and cost of changing a title.
-- [ ] End v1 with a Mermaid flowchart from HTML and CSS through parsing and layout to painted cards. Explain the arrows and check against the actual files.
+- [x] Start docs/guides/catalogue-comparison.md for C# learners and register it in the guide TOC. Explain the static structure, styling, test limits and cost of changing a title.
+- [x] End v1 with a Mermaid flowchart from HTML and CSS through parsing and layout to painted cards. Explain the arrows and check against the actual files.
 
-**Completion** — Pending.
+**Completion** — 315bb4a. DocFX passed and Edge rendered the flowchart as SVG.
 
 ## 2 · JavaScript filtering
 
