@@ -18,3 +18,5 @@
       href: docfx.md
     - name: Mermaid
       href: mermaid.md
+- name: Comparing the course catalogues
+  href: catalogue-comparison.md
