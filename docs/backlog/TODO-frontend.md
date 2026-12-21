@@ -829,7 +829,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Demonstrate that bad indentation fails formatting and an unused variable fails linting independently. Restore the examples, run both root verification modes and confirm a second formatting pass produces no changes.
 - [ ] Document editor setup, commands and troubleshooting for learners in the getting-started guide. Update README verification, build DocFX and record results.
 
-**Completion** — Workspace settings scoped to frontend languages. Formatter pass and clean validation pending.
+**Completion** — Formatted static example. 33 tests passed and the CLI formatting check passed. Clean verification pending.
 
 ### WEB-39
 
