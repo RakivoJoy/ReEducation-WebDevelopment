@@ -50,7 +50,9 @@ Apply `run-tests` to request Vitest and `gen-docfx` to generate the documentatio
 | Verify | PR with `run-tests`, manual run or nightly on the default branch | Vitest output for each project with a test script |
 | DocFX | PR with `gen-docfx`, manual run or push to main | Download the `webdevelopment-docfx` artifact |
 
-Manual runs are available from Actions once the workflows reach the default branch. For optional documentation deployment, review the published content, choose GitHub Actions as the Pages source and set the repository Actions variable `PUBLISH_DOCFX` to `true`. The next push to main deploys the documentation. Reserve a separate hosting plan for the coursework app if you publish both.
+Choose GitHub Actions as the Pages source and set the repository Actions variable `PUBLISH_DOCFX` to `true`. Each push to `main` then publishes DocFX and the [practice examples selected in publish.json](docfx.md#publish-practice-examples). Review the generated site before merging. The public URLs follow the pattern `/ReEducation-WebDevelopment/practice/01-html-css/`.
+
+Use `gen-docfx` on a PR to check the combined build. PR and manual runs do not deploy. The downloadable `webdevelopment-docfx` artifact contains documentation only.
 
 ## Verify locally
 

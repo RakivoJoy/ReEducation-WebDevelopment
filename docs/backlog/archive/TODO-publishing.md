@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | Done |
 | PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Done |
 | PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Done |
-| PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
+| PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 
 ## Backlog items
 
@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 **Prediction** — React executes in the visitor's browser.
 
 - [x] Accept only boolean choices for supported practice folders. Reject unknown enabled pages.
-- [x] Default to private web routes for missing or false entries. Keep source visibility separate.
+- [x] Omit web routes for missing or false entries. Keep source visibility separate.
 
 Red: the selection module was missing. Green: nine Vitest cases passed for absent, disabled, enabled and invalid choices.
 
@@ -54,7 +54,9 @@ Workflow check failed on the old docs-only Pages path, then passed for dist/page
 
 Depends on PUB-03. Covers this branch's single planned PR.
 
-- [ ] Update the setup and DocFX guides for opt-in publication, removal and local preview.
-- [ ] Build documentation, verify links and record automated checks before handoff.
+- [x] Update the setup and DocFX guides for opt-in publication, removal and local preview.
+- [x] Build documentation, verify links and record automated checks before handoff.
 
 Added enable, disable and preview instructions. DocFX built without warnings or errors and emitted the publishing section anchor.
+
+Verified the setup guide link and its DocFX target. Local HTTP returned 200 for both guides, the homepage, launcher and three selected examples, and 404 for React. All 43 tests, lint, formatting, type checking and production build passed. DocFX reported zero warnings and errors.
