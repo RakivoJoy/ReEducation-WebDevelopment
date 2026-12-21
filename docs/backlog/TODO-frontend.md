@@ -88,7 +88,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Done |
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Done |
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Done |
-| [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Done |
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Blocked |
@@ -709,10 +709,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Run matching cases, replacement, whitespace, empty and clear twice against both implementations with role-based queries. Verify fresh mounts reset state.
-- [ ] Comment on awaited interactions and cleanup. Keep assertions independent of hooks, class names and DOM mutation counts.
+- [x] Run matching cases, replacement, whitespace, empty and clear twice against both implementations with role-based queries. Verify fresh mounts reset state.
+- [x] Comment on awaited interactions and cleanup. Keep assertions independent of hooks, class names and DOM mutation counts.
 
-**Completion** — Pending.
+**Completion** — Shared role queries cover replacement, two clear cycles and fresh mounts in both suites.
 
 ### DOC-04
 
