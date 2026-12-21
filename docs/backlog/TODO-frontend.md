@@ -60,7 +60,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-04](#web-04) | Discover practice in verification | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-05](#web-05) | Record the catalogue and author copy | 9 | 9 | 9 | 729 | Done |
 | [WEB-06](#web-06) | Demonstrate the first failing test | 10 | 9 | 9 | 810 | Done |
-| [WEB-07](#web-07) | Structure the document for readers and search | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-07](#web-07) | Structure the document for readers and search | 9 | 9 | 8 | 648 | Done |
 | [WEB-08](#web-08) | Mark up three courses | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Blocked |
 | [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Blocked |
@@ -229,10 +229,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Test English language, descriptive title, description, viewport and one main landmark. Include the approved bio and a logical heading hierarchy.
-- [ ] Comment on the viewport and heading choices. Inspect parsed headings in reading order.
+- [x] Test English language, descriptive title, description, viewport and one main landmark. Include the approved bio and a logical heading hierarchy.
+- [x] Comment on the viewport and heading choices. Inspect parsed headings in reading order.
 
-**Completion** — Pending.
+**Completion** — 2092381. Language, title, description, viewport and bio passed in structure.test.js.
 
 ### WEB-08
 
