@@ -25,6 +25,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 - [ ] Accept only boolean choices for supported practice folders. Reject unknown enabled pages.
 - [ ] Default to private web routes for missing or false entries. Keep source visibility separate.
 
+Red: the selection module was missing. Green: nine Vitest cases passed for absent, disabled, enabled and invalid choices.
+
 ### PUB-02 Assemble a clean site and catalogue
 
 Depends on PUB-01.
