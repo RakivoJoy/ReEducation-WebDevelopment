@@ -1,0 +1,99 @@
+/* Include padding in the declared width. A 320px card with 24px
+   padding on each side has 272px left before borders. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f5ee;
+  color: #172f30;
+  font:
+    1.05rem/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  width: min(1120px, 90%);
+  margin: 5rem auto;
+}
+small {
+  color: #116452;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+h1,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1;
+  margin: 0.4em 0;
+}
+h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  letter-spacing: -0.05em;
+}
+h3 {
+  font-size: 2rem;
+}
+section {
+  margin-top: 3rem;
+  border-top: 2px solid;
+}
+a {
+  color: #115446;
+}
+.skip {
+  position: absolute;
+  top: -10rem;
+  left: 5%;
+}
+.skip:focus {
+  top: 1rem;
+}
+/* Keep keyboard focus distinct on both light cards and the page. */
+:focus-visible {
+  outline: 3px solid #99330b;
+  outline-offset: 4px;
+}
+
+/* Wrap the biography below the title when their preferred widths no longer fit. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+header > * {
+  flex: 1 1 25rem;
+  min-width: 0;
+}
+
+/* At 360px the container is 324px wide. At 1280px three 320px
+   tracks plus two 20px gaps fit within the 1120px cap. */
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+li {
+  padding: 24px;
+  background: #d3eee2;
+  border-radius: 1rem;
+}
+li:nth-child(2) {
+  background: #ffe3b0;
+}
+li:nth-child(3) {
+  background: #dedffa;
+}
+
+input {
+  display: block;
+  width: min(100%, 28rem);
+  font: inherit;
+  padding: 0.6rem;
+  border: 2px solid;
+  border-radius: 0.5rem;
+}

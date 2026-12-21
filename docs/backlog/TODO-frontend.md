@@ -1,4 +1,4 @@
-# One course catalogue, three implementations
+# One course catalogue, four implementations
 
 **Approved for implementation.** Keep every version runnable side by side. The learning goal is to trace a course from its source to the screen, then explain what changes when the learner edits a search field.
 
@@ -46,6 +46,10 @@ Both filters match trimmed, case-insensitive title substrings. Keep raw input vi
 3. **Teaching comments are acceptance criteria for every code ticket.** Explain each new concept where it first appears, including test setup, event flow, edge cases and one useful C# or Blazor analogy where applicable. Explain where the analogy breaks. Follow the [comments guide](../guides/frontend-comments.md) for summaries, JS parameters and TS signatures. Check examples against tests and editor hints. Avoid narrating obvious syntax.
 4. For every DOC ticket verify examples, links, TOC and `dotnet docfx docfx.json`. Record warnings and check [Mermaid](../guides/mermaid.md) rendering separately using the [DocFX guide](../guides/docfx.md). No screenshots without specific permission. Include the relevant documentation before each independent PR handoff.
 5. Follow the [atomic commit rules](../../AGENTS.md#atomic-commits-for-backlog-work) and [verification guide](../../README.md#verification). Plan buildable splits before editing. Record revision, commands, results, skips and feedback under Completion. Keep hosted checks independent of local WEB-37. Obtain operation-specific permission before authenticated GitHub work. Only a human approves and merges the [PR](../guides/agentic-ai-pull-request.md).
+
+## Follow-up scope
+
+The developer approved WEB-38 through WEB-41 and DOC-06. Codex owns implementation, tests and verification. Preserve the original checkpoint and save follow-up questions for review. WEB-39 owns the planning commit.
 
 ## Prioritization
 
@@ -95,7 +99,11 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
-| [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Later |
+| [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Done |
+| [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Done |
+| [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Done |
+| [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | Done |
+| [DOC-06](#doc-06) | Explain four pages and verification | 9 | 9 | 8 | 648 | Done |
 
 ## 1 · Setup, tests and static HTML and CSS
 
@@ -800,7 +808,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Completion** — Pending hosted revision and artifact checks. Verify builds on PR updates with Node 24. Tests need run-tests and documentation needs gen-docfx on a PR. Both local modes and DocFX passed. No authenticated operations performed.
 
-## Proposed follow-up
+## Approved follow-up
 
 ### WEB-38
 
@@ -810,18 +818,51 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Prediction** — What happens to inconsistent indentation and an unused variable when you save a file, run Prettier and run ESLint?
 
-**Ownership** — Codex implements after developer approval. Keep WEB-37 independent and leave global editor settings unchanged.
+**Ownership** — Codex implements under the approved follow-up. Keep WEB-37 independent and leave global editor settings unchanged.
 
 **Acceptance criteria**
 
-- [ ] Extend ESLint coverage to all practice JavaScript and TypeScript sources, JSX, TSX, shared helpers and tests. Preserve checks for unused variables, unreachable code, constant conditions and React Hooks.
-- [ ] Install Prettier locally in `practice/` and commit the lockfile so contributors and CI use the same formatter. Define shared rules in `.prettierrc` for HTML, CSS, JavaScript, JSX, TypeScript and TSX. Exclude dependencies, generated output and coverage.
-- [ ] Recommend ESLint and Prettier in `.vscode/extensions.json`. Set Prettier as the default formatter with format on save for those languages in `.vscode/settings.json`. Confirm saving a practice file produces the same output as the local CLI.
-- [ ] Provide `npm run format` for intentional edits and `npm run format:check` for read-only verification. Include the latter in the existing Build verification path. Keep formatting-only changes separate from tooling changes.
-- [ ] Demonstrate that bad indentation fails formatting and an unused variable fails linting independently. Restore the examples, run both root verification modes and confirm a second formatting pass produces no changes.
-- [ ] Document editor setup, commands and troubleshooting for learners in the getting-started guide. Update README verification, build DocFX and record results.
+- [x] Extend ESLint coverage to all practice JavaScript and TypeScript sources, JSX, TSX, shared helpers and tests. Preserve checks for unused variables, unreachable code, constant conditions and React Hooks.
+- [x] Install Prettier locally in `practice/` and commit the lockfile so contributors and CI use the same formatter. Define shared rules in `.prettierrc` for HTML, CSS, JavaScript, JSX, TypeScript and TSX. Exclude dependencies, generated output and coverage.
+- [x] Recommend ESLint and Prettier in `.vscode/extensions.json`. Set Prettier as the default formatter with format on save for those languages in `.vscode/settings.json`. Confirm saving a practice file produces the same output as the local CLI.
+- [x] Provide `npm run format` for intentional edits and `npm run format:check` for read-only verification. Include the latter in the existing Build verification path. Keep formatting-only changes separate from tooling changes.
+- [x] Demonstrate that bad indentation fails formatting and an unused variable fails linting independently. Restore the examples, run both root verification modes and confirm a second formatting pass produces no changes.
+- [x] Document editor setup, commands and troubleshooting for learners in the getting-started guide. Update README verification, build DocFX and record results.
 
-**Completion** — Proposed. Awaiting implementation approval.
+**Completion** — Independent whitespace and unused-variable probes failed as expected. Trusted isolated VS Code save matched Prettier 3.10.3. Second pass clean. Both root modes passed in an isolated copy. DocFX passed without warnings.
+
+### WEB-39
+
+**Filter static cards with a classic script** · Depends on WEB-12
+**Learning goal** — Trace a browser event without modules. **Prediction** — Which cards exist before the first keystroke?
+**Ownership** — Codex.
+**Acceptance criteria**
+- [x] Open 02-javascript-basic/index.html from disk and the launcher in dev and preview. Verify keyboard focus, title matching, empty results and recovery with a test under tests/.
+**Completion** — Vitest failed before filtering and passed after. Edge verified disk, dev and preview at 360 and 1280 pixels, including focus and recovery.
+
+### WEB-40
+**Group static and module tests** · Depends on WEB-22
+**Learning goal** — Separate production files from test code. **Prediction** — Which paths change when moving a test?
+**Ownership** — Codex.
+**Acceptance criteria**
+- [x] Move both suites into their own tests/ directories. Keep shared scenarios in dedicated test support and run all affected tests.
+**Completion** — Static and module tests moved. Shared fixtures live in practice/tests. All 33 tests passed.
+
+### WEB-41
+**Group React tests** · Depends on WEB-40
+**Learning goal** — Trace component imports from a test folder. **Prediction** — Which imports still resolve from the new location?
+**Ownership** — Codex.
+**Acceptance criteria**
+- [x] Move all React tests into its tests/ directory. Confirm all four folders have tests and no suite disappears.
+**Completion** — All 11 files under project tests directories. All 33 tests passed.
+
+### DOC-06
+**Explain four pages and verification** · Depends on WEB-38, WEB-39, WEB-41
+**Learning goal** — Help learners choose a launch method. **Prediction** — Which pages can run from disk?
+**Ownership** — Codex.
+**Acceptance criteria**
+- [x] Update README, getting-started and catalogue-comparison for learners. Document tests, formatting and startup. Check links, Mermaid and DocFX.
+**Completion** — README and getting-started updated with WEB-38. Four launcher links passed in Edge at both widths. Four diagrams rendered. DocFX passed without warnings.
 
 ## Final learning checkpoint
 

@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    types: [opened, reopened, synchronize, labeled, unlabeled]
+    types: [opened, reopened, synchronize, labeled]
 
 permissions:
   contents: read
@@ -15,9 +15,7 @@ jobs:
     name: Generate DocFX
     if: >-
       github.event_name != 'pull_request' ||
-      (contains(github.event.pull_request.labels.*.name, 'gen-docfx') &&
-       (github.event.action != 'labeled' || github.event.label.name == 'gen-docfx') &&
-       github.event.action != 'unlabeled')
+      contains(github.event.pull_request.labels.*.name, 'gen-docfx')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

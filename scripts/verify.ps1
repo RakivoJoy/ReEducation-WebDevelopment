@@ -10,7 +10,7 @@ $ran = 0
 
 foreach ($manifest in $manifests) {
     $project = Get-Content -LiteralPath $manifest.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-    $scripts = if ($Mode -eq 'Test') { 'test' } else { 'lint', 'typecheck', 'build' }
+    $scripts = if ($Mode -eq 'Test') { 'test' } else { 'lint', 'format:check', 'typecheck', 'build' }
     $available = @($scripts | Where-Object { $project.scripts.$_ })
     if ($available.Count -eq 0) {
         Write-Host "Skipping $($manifest.DirectoryName) without $Mode scripts."

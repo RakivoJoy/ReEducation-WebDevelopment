@@ -17,7 +17,7 @@ export function mount(root) {
   }
 
   // Input covers paste and clearing too. currentTarget owns the listener.
-  const edit = event => update(event.currentTarget)
+  const edit = (event) => update(event.currentTarget)
   input.addEventListener('input', edit)
   update(input)
   return () => input.removeEventListener('input', edit)

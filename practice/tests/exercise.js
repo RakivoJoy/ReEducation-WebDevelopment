@@ -7,15 +7,25 @@ import { cases } from './cases.js'
 export async function exercise() {
   const user = userEvent.setup()
   const input = screen.getByRole('searchbox', { name: 'Filter courses' })
-  const titles = () => screen.queryAllByRole('heading', { level: 3 }).map(h => h.textContent)
+  const titles = () => screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent)
   const all = ['HTML', 'CSS', 'React']
   expect(titles()).toEqual(all)
   expect(screen.getByRole('main').textContent).toContain('AI Product Engineering')
-  expect(screen.getByRole('link', {name:'Skip to courses'}).hash).toBe('#courses')
+  expect(screen.getByRole('link', { name: 'Skip to courses' }).hash).toBe('#courses')
   await user.click(input)
   // Await each edit before observing the UI. Repetition catches stale state.
-  for (const [query, expected] of [...cases, ['re',['React']], ['css',['CSS']],
-    ...Array(2).fill([['re',['React']], ['xyz',[]], ['',all]]).flat()]) {
+  for (const [query, expected] of [
+    ...cases,
+    ['re', ['React']],
+    ['css', ['CSS']],
+    ...Array(2)
+      .fill([
+        ['re', ['React']],
+        ['xyz', []],
+        ['', all],
+      ])
+      .flat(),
+  ]) {
     await user.clear(input)
     if (query) await user.type(input, query)
     expect(input.value).toBe(query)

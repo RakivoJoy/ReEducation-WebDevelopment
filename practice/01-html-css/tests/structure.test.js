@@ -13,13 +13,16 @@ test('document language and discovery', () => {
   expect(page.getByRole('main').textContent).toContain('AI Product Engineering')
 })
 test('courses are present without scripts', () => {
-  const region = page.getByRole('region', {name:'Courses'})
-  expect(within(region).getAllByRole('article').map(article =>
-    within(article).getByRole('heading').textContent)).toEqual(['HTML','CSS','React'])
+  const region = page.getByRole('region', { name: 'Courses' })
+  expect(
+    within(region)
+      .getAllByRole('article')
+      .map((article) => within(article).getByRole('heading').textContent),
+  ).toEqual(['HTML', 'CSS', 'React'])
   expect(doc.scripts.length).toBe(0)
   expect(page.queryByRole('searchbox')).toBeNull()
 })
 test('skip link points at the course region', () => {
-  const link = page.getByRole('link', {name:'Skip to courses'})
+  const link = page.getByRole('link', { name: 'Skip to courses' })
   expect(doc.querySelector(link.hash)).toBe(page.getByRole('region'))
 })
