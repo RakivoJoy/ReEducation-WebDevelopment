@@ -54,14 +54,8 @@ Manual runs are available from Actions once the workflows reach the default bran
 
 ## Verify locally
 
-Run `./scripts/verify.ps1 -Mode Build` or `./scripts/verify.ps1 -Mode Test` from PowerShell. CI uses Node.js 24 and PowerShell on Linux. Each immediate subfolder of `apps/` and `exercises/` can contain an independent npm project. Commit its lockfile. Each selected project runs `npm ci`, which replaces installed dependencies. Missing scripts are skipped. Check the log for actual test counts before claiming coverage.
+Run `./scripts/verify.ps1 -Mode Build` or `./scripts/verify.ps1 -Mode Test` from PowerShell. CI uses Node.js 24 and PowerShell on Linux. The shared practice package and each immediate subfolder of `apps/` and `exercises/` can contain an independent npm project. Commit its lockfile. Each selected project runs `npm ci`, which replaces installed dependencies. Missing scripts are skipped. Check the log for actual test counts before claiming coverage.
 
-When you reach JavaScript, install Vitest in the project directory with `npm install --save-dev vitest` and set the test script with `npm pkg set "scripts.test=vitest run"`. Use React Testing Library and a DOM test environment when you reach components. The [DocFX guide](docfx.md) covers the separate documentation build.
+## Three independent pages
 
-## One page in three stages
-
-Keep one small course catalogue in `apps/course-list/`. Save each working stage in Git before changing the implementation.
-
-1. **HTML and CSS.** Create `index.html` and `styles.css`. Show a heading and three course cards for HTML, CSS and React. Predict how many columns fit at 360 pixels. Check for horizontal scrolling and readable headings. No npm setup is needed.
-2. **JavaScript.** Add a labelled search input. Predict what happens for `re`, `xyz` and a blank query. Test a pure matching function with Vitest, then connect it to the page. Verify that clearing the input restores all courses.
-3. **React.** Preserve the behavior while moving rendering into components. Decide who owns the query and whether the filtered list needs separate state. Reuse the matching tests and add a component test for clearing the field. Try the [manual checkpoint](agentic-ai-demo.md).
+Keep static markup in `practice/01-html-css/`, browser modules in `practice/02-javascript/` and React in `practice/03-react/`. Use the shared practice package to run Vitest from the first HTML test. Keep test scripts outside the static page. For an existing clone check the branch and upstream and skip initial setup.
