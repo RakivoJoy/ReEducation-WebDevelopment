@@ -54,7 +54,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [WEB-01](#web-01) | Check the existing clone and tools | 10 | 9 | 9 | 810 | Done |
-| [WEB-02](#web-02) | Separate practice from submissions | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-02](#web-02) | Separate practice from submissions | 10 | 9 | 8 | 720 | Done |
 | [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-04](#web-04) | Discover practice in verification | 9 | 8 | 7 | 504 | Blocked |
@@ -127,10 +127,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Reserve the three practice directories, exercises for submissions and apps for larger work. Keep generated files ignored.
-- [ ] Check tracked paths on a fresh tree. Preserve existing assignments and apps.
+- [x] Reserve the three practice directories, exercises for submissions and apps for larger work. Keep generated files ignored.
+- [x] Check tracked paths on a fresh tree. Preserve existing assignments and apps.
 
-**Completion** — Pending.
+**Completion** — 456830a reserved three practice folders. No changes to exercises or apps.
 
 ### DOC-01
 
