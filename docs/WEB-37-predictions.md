@@ -32,6 +32,14 @@ The answers below preserve the learner's original wording.
 
 > Hopefully the course appears immedaitely without a refresh. JS would need to listen to the parent and refresh. I have no idea about React (updatew instructions if not already)
 
+## 4. Original state and derived data
+
+**Question** — Assume `courses` is reassignable and each edit runs `courses = matches(courses, field.value)`. You first type `re`, then replace it with `css`, and finally clear the field. What would you expect to see at each step?
+
+**Prediction**
+
+> The filtering would be run each time a letter changed. SHould be okay for small collections < 1000.
+
 ## Review notes
 
 - The heading test looks for a level-one heading in the body. The tab title cannot satisfy it.

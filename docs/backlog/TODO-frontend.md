@@ -894,4 +894,6 @@ After the predictions, use the first failing test and the React rerender test as
 
 **Developer decision** — Pending.
 
+**Follow-up** — Recorded the [prediction about filtering on each edit](../WEB-37-predictions.md#4-original-state-and-derived-data). The expected cards at each step remain open.
+
 **Completion** — [Questions, predictions and review notes](../WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. Recheck over HTTP. Both manual comparisons and explicit acceptance remain pending.
