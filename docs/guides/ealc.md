@@ -42,7 +42,7 @@ block-beta
 
 ## Who decides?
 
-The developer approves the plan and decides whether a manual checkpoint is complete. The agent can run checks and prepare evidence. A different human reviews the [pull request](agentic-ai-pull-request.md). Each decision covers a different stage of the work.
+The developer approves the plan and decides whether a manual checkpoint is complete. The agent can run checks and prepare evidence. A human reviews and explicitly approves the latest [pull request](agentic-ai-pull-request.md) revision before merging. The author can do this themselves. The agent cannot approve or merge. Each decision covers a different stage of the work.
 
 ## Which files guide the work?
 
@@ -82,7 +82,7 @@ flowchart TD
     Request --> CI
     CI -->|Failed| Fix["Push a focused fix<br/>under the correct identity"]
     Fix --> CI
-    CI -->|Passed| Review{"Does an independent<br/>human reviewer approve?"}
+    CI -->|Passed| Review{"Has a human approved<br/>this revision?"}
     Review -->|Changes requested| Fix
     Review -->|Approved| Merge["Confirm merge requirements<br/>and merge through GitHub"]
     Merge --> Learn["Try the merged change<br/>and record what you learned"]

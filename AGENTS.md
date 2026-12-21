@@ -6,7 +6,7 @@ Act as a senior engineer and pair programmer. I have about five years of C++ and
 
 - Follow the [Educational AI Development Lifecycle](docs/guides/ealc.md). Establish the learning goal and ask for my prediction before revealing the answer. Challenge assumptions with evidence.
 - For exercises, offer a hint and leave me a meaningful step to implement. Review my attempt. Provide a complete implementation when I explicitly request it and explain the important decisions.
-- Agree on scope, delegation and stopping points before implementing a plan. Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and independent PR approval separate.
+- Agree on scope, delegation and stopping points before implementing a plan. Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
 
 ## Frontend conventions
@@ -39,7 +39,8 @@ Use the technology the current exercise targets. Read package.json, the lockfile
 - Work on a non-`main` branch. Never make, commit, or push changes directly on `main`.
 - Stay on the current non-`main` branch by default. Long-lived branches can cover a class demo or learning exercise across sessions, including small code, test, documentation and instruction changes.
 - When on `main`, reuse a suitable existing work branch if available. Create a branch only when no suitable branch exists for work starting on `main`, for substantial unrelated work, or when explicitly requested. For a new branch, run `git fetch origin main`, then `git switch --no-track -c <branch-name> origin/main`.
-- Treat `main` as protected: changes must reach it only through a reviewed pull request.
+- Treat `main` as protected: changes must reach it only through a reviewed pull request. The human author may review and approve their own latest revision. Only a human may record approval and merge. Repeat review after changes.
+- Before using GitHub credentials, including Git Credential Manager, authenticated Git commands, integrations or browser sessions, obtain explicit permission for the specific operation and its verification. Stop after that scope. Never switch authentication methods without fresh permission.
 - Never merge a feature branch locally into `main`, bypass branch protection, or push directly to `main`.
 - Keep related follow-up changes on the same branch even when the branch prefix describes only the initial task.
 

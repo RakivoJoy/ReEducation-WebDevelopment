@@ -38,7 +38,7 @@ The local repository is already initialized. These steps assume an unborn `docs/
    git push --set-upstream origin HEAD:refs/heads/docs/frontend-setup
    ```
 
-6. Open a pull request into `main`. Arrange independent human review and configure branch protection. See the [review guide](agentic-ai-pull-request.md).
+6. Open a pull request into `main`. Require PRs with zero required approving reviews in branch protection. Review and approve the latest revision yourself before merging. See the [review guide](agentic-ai-pull-request.md).
 
 ## GitHub Actions
 
