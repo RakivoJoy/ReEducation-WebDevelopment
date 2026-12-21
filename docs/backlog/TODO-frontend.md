@@ -84,7 +84,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Done |
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Done |
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Blocked |
-| [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Done |
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Blocked |
@@ -641,10 +641,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Test CourseFilter with a supplied value and observer. Verify a raw edit reaches the callback and a new supplied value updates the field.
-- [ ] Comment on the event type, currentTarget and parent ownership. Contrast the explicit callback with Blazor binding.
+- [x] Test CourseFilter with a supplied value and observer. Verify a raw edit reaches the callback and a new supplied value updates the field.
+- [x] Comment on the event type, currentTarget and parent ownership. Contrast the explicit callback with Blazor binding.
 
-**Completion** — Pending.
+**Completion** — Callback and parent rerender passed.
 
 ### WEB-30
 
