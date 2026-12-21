@@ -1,6 +1,6 @@
-# Frontend coursework
+# ReEducation-WebDevelopment
 
-Follow the [Educational AI Development Lifecycle](guides/ealc.md) from a prediction to a reviewed change.
+This repository uses the [Educational AI Development Lifecycle (EALC)](guides/ealc.md) to practise frontend engineering. Each exercise pairs an observable result with a decision the developer should be able to explain.
 
 ```mermaid
 block-beta
@@ -27,6 +27,54 @@ block-beta
     style core fill:#172554,stroke:#172554,color:#ffffff,font-weight:bold
 ```
 
-Start with the [React checkpoint](guides/agentic-ai-demo.md). Record your prediction and observations in the [session log](guides/agentic-ai-session-log.md), then prepare a [pull request](guides/agentic-ai-pull-request.md).
+## Repository layout
 
-Use the [DocFX guide](guides/docfx.md) to preview the site and the [Mermaid guide](guides/mermaid.md) to update diagrams.
+- `practice/` holds personal experiments.
+- `exercises/` holds course submissions. Start with a descriptive folder such as `exercises/01-semantic-html/`.
+- `apps/` holds larger projects that evolve across lessons. Keep each project's dependencies and run instructions together.
+- `docs/` holds the shared guides, backlog and templates. Run DocFX from the repository root.
+
+## Start here
+
+Follow [the setup and first site guide](guides/getting-started.md) to connect GitHub, run checks and build one catalogue four ways.
+
+1. Read the [working agreement](../AGENTS.md). Use the current setup branch while the repository is local. Once the remote exists, follow the [branch policy](../AGENTS.md#git-branch-policy).
+2. Choose an exercise and write your prediction. For a new backlog, copy the [ICE template](templates/ICE-BACKLOG.md) to `docs/backlog/TODO-topic.md`, creating the directory as needed. Replace the placeholders and agree on the plan.
+3. Use the [checkpoint example](guides/agentic-ai-demo.md), capture [session notes](guides/agentic-ai-session-log.md) when useful and prepare the [pull request](guides/agentic-ai-pull-request.md).
+
+## Course progression
+
+| Topic | Question to investigate |
+| --- | --- |
+| Semantic HTML, accessibility, SEO and responsive CSS | What can I navigate with a keyboard before adding JavaScript? How do Grid and Flexbox behave as the viewport narrows? |
+| JavaScript, TypeScript and Fetch | What happens when a server returns a 404 or unexpected JSON? |
+| React, JSX, Vite and npm | Which values need state and which can I calculate from props and state? |
+| JWT, testing and deployment | How does the UI recover from a rejected request? What changes in a production build? |
+
+## Verification
+
+For a server-free example, open `practice/02-javascript-basic/index.html` directly. Each example has its own `tests/` folder.
+
+Use Node 24. From the repository root run the following in PowerShell.
+
+```powershell
+Set-Location practice
+npm ci
+npm test
+npm run lint
+npm run format:check
+npm run typecheck
+npm run build
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the launcher](http://127.0.0.1:5173/) and choose a version. Stop with Ctrl+C. See the [comparison guide](guides/catalogue-comparison.md) for examples and production preview.
+
+From the repository root run `./scripts/verify.ps1 -Mode Test` and `./scripts/verify.ps1 -Mode Build` for clean installs across projects. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts.
+
+## Documentation
+
+
+Use the [React, JavaScript and TypeScript comments guide](guides/frontend-comments.md) for source documentation and editor hints.
+
+Follow the [DocFX guide](guides/docfx.md) to build the site and the [Mermaid guide](guides/mermaid.md) to maintain the diagrams. Only the documentation build needs the .NET SDK.
