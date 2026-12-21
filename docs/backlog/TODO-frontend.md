@@ -58,7 +58,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Done |
 | [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Done |
 | [WEB-04](#web-04) | Discover practice in verification | 9 | 8 | 7 | 504 | Blocked |
-| [WEB-05](#web-05) | Record the catalogue and author copy | 9 | 9 | 9 | 729 | Blocked |
+| [WEB-05](#web-05) | Record the catalogue and author copy | 9 | 9 | 9 | 729 | Done |
 | [WEB-06](#web-06) | Demonstrate the first failing test | 10 | 9 | 9 | 810 | Blocked |
 | [WEB-07](#web-07) | Structure the document for readers and search | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-08](#web-08) | Mark up three courses | 9 | 9 | 9 | 729 | Blocked |
@@ -195,10 +195,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Record the approved copy and stable IDs in practice/content.md. Use the same titles, descriptions, order and bio in every version.
-- [ ] Define shared expected examples for tests. Keep static markup self-contained and prevent accidental edits to earlier pages.
+- [x] Record the approved copy and stable IDs in practice/content.md. Use the same titles, descriptions, order and bio in every version.
+- [x] Define shared expected examples for tests. Keep static markup self-contained and prevent accidental edits to earlier pages.
 
-**Completion** — Pending.
+**Completion** — 7460fbe. Compared titles and descriptions with the shared example.
 
 ### WEB-06
 
