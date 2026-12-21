@@ -87,7 +87,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Done |
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Done |
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Done |
-| [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Blocked |
+| [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Done |
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Blocked |
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Blocked |
@@ -692,10 +692,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Assert xyz yields the exact status message, no cards and no stray zero. Recover to CSS while preserving focus.
-- [ ] Explain the conditional expression and how React updates the persistent status region.
+- [x] Assert xyz yields the exact status message, no cards and no stray zero. Recover to CSS while preserving focus.
+- [x] Explain the conditional expression and how React updates the persistent status region.
 
-**Completion** — Pending.
+**Completion** — Both interfaces remove articles and retain an exact status message.
 
 ### WEB-33
 

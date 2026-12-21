@@ -21,6 +21,10 @@ export async function exercise() {
     expect(input.value).toBe(query)
     expect(titles()).toEqual(expected)
     expect(screen.getByRole('status').textContent).toBe(expected.length ? '' : 'No courses found')
+    if (!expected.length) {
+      expect(screen.queryAllByRole('article')).toHaveLength(0)
+      expect(document.querySelector('section').textContent).not.toContain('0')
+    }
     expect(document.activeElement).toBe(input)
   }
 }
