@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | Done |
 | PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Done |
-| PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Blocked |
+| PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Done |
 | PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
 ## Backlog items
@@ -46,7 +46,9 @@ Built the root manifest with Node 24 and DocFX. Verified all three selected rout
 
 Depends on PUB-02.
 
-- [ ] Check the combined site on DocFX builds and preserve main-only publication and the Pages switch.
+- [x] Check the combined site on DocFX builds and preserve main-only publication and the Pages switch.
+
+Workflow check failed on the old docs-only Pages path, then passed for dist/pages and both publication guards. Clean npm ci, DocFX and the Pages build passed in an isolated copy. The downloadable documentation artifact remains separate. Hosted deployment awaits merge.
 
 ### PUB-04 Document publishing for contributors
 
