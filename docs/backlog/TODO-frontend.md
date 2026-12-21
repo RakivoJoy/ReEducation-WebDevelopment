@@ -65,7 +65,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Done |
 | [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Done |
 | [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Done |
-| [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Blocked |
+| [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Done |
 | [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Blocked |
@@ -314,10 +314,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Target one column at 360 and three at 1280 with consistent gaps. Comment on minimum track width and container padding.
-- [ ] Document the width calculation, run all markup tests and keep visual claims pending real browser evidence.
+- [x] Target one column at 360 and three at 1280 with consistent gaps. Comment on minimum track width and container padding.
+- [x] Document the width calculation, run all markup tests and keep visual claims pending real browser evidence.
 
-**Completion** — Pending.
+**Completion** — 29d86bc. Edge measured three distinct card rows at 360 and one at 1280.
 
 ### DOC-02
 
