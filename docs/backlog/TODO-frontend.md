@@ -85,7 +85,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Done |
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Done |
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Done |
-| [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Done |
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Blocked |
@@ -658,10 +658,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Use one top-level useState for the raw query. Verify successive edits and clearing with user events and retained focus.
-- [ ] Explain render-local variables, hook order and why the handler is passed as a function.
+- [x] Use one top-level useState for the raw query. Verify successive edits and clearing with user events and retained focus.
+- [x] Explain render-local variables, hook order and why the handler is passed as a function.
 
-**Completion** — Pending.
+**Completion** — Two clear cycles passed with focus retained.
 
 ### WEB-31
 
