@@ -83,7 +83,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Done |
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Done |
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Done |
-| [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Done |
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Done |
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Blocked |
@@ -624,10 +624,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Render CoursePage with courses supplied as props. Preserve the shared layout, skip link, bio, title and headings.
-- [ ] Explain composition with a Blazor comparison. Run the initial-content contract across all versions.
+- [x] Render CoursePage with courses supplied as props. Preserve the shared layout, skip link, bio, title and headings.
+- [x] Explain composition with a Blazor comparison. Run the initial-content contract across all versions.
 
-**Completion** — Pending.
+**Completion** — Initial content and keyboard checks passed in Edge.
 
 ### WEB-29
 
