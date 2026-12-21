@@ -95,6 +95,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
+| [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Later |
 
 ## 1 · Setup, tests and static HTML and CSS
 
@@ -798,6 +799,29 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] On an authorized PR inspect the latest revision, run-tests and gen-docfx labels, test counts and webdevelopment-docfx artifact. Record hosted checks as pending until observed.
 
 **Completion** — Pending hosted revision and artifact checks. Verify builds on PR updates with Node 24. Tests need run-tests and documentation needs gen-docfx on a PR. Both local modes and DocFX passed. No authenticated operations performed.
+
+## Proposed follow-up
+
+### WEB-38
+
+**Align ESLint and Prettier across practice pages** · Depends on WEB-35
+
+**Learning goal** — Explain why a correctly formatted file can still fail linting and how local checks match GitHub Actions.
+
+**Prediction** — What happens to inconsistent indentation and an unused variable when you save a file, run Prettier and run ESLint?
+
+**Ownership** — Codex implements after developer approval. Keep WEB-37 independent and leave global editor settings unchanged.
+
+**Acceptance criteria**
+
+- [ ] Extend ESLint coverage to all practice JavaScript and TypeScript sources, JSX, TSX, shared helpers and tests. Preserve checks for unused variables, unreachable code, constant conditions and React Hooks.
+- [ ] Install Prettier locally in `practice/` and commit the lockfile so contributors and CI use the same formatter. Define shared rules in `.prettierrc` for HTML, CSS, JavaScript, JSX, TypeScript and TSX. Exclude dependencies, generated output and coverage.
+- [ ] Recommend ESLint and Prettier in `.vscode/extensions.json`. Set Prettier as the default formatter with format on save for those languages in `.vscode/settings.json`. Confirm saving a practice file produces the same output as the local CLI.
+- [ ] Provide `npm run format` for intentional edits and `npm run format:check` for read-only verification. Include the latter in the existing Build verification path. Keep formatting-only changes separate from tooling changes.
+- [ ] Demonstrate that bad indentation fails formatting and an unused variable fails linting independently. Restore the examples, run both root verification modes and confirm a second formatting pass produces no changes.
+- [ ] Document editor setup, commands and troubleshooting for learners in the getting-started guide. Update README verification, build DocFX and record results.
+
+**Completion** — Proposed. Awaiting implementation approval.
 
 ## Final learning checkpoint
 
