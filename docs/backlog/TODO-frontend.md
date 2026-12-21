@@ -147,7 +147,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [x] For new learners update AGENTS.md, README, docs/index.md and the getting-started and EALC guides. Replace the single apps/course-list progression and late testing advice. Distinguish initial setup from an existing clone.
 - [x] Require Red–Green–Refactor from static markup onward. Explain how an approved final quiz defers learner predictions. Align both overview diagrams with all eight steps and verify navigation.
 
-**Completion** — 6a90113 and e3b8828. DocFX passed without warnings.
+**Completion** — 6a90113 and e3b8828. DocFX passed without warnings. Added progress rule.
 
 ### WEB-03
 

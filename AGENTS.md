@@ -98,6 +98,7 @@ When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKL
 
 ### Atomic commits for backlog work
 
+- Update the active ticket in every backlog commit. Mark the start, record intermediate evidence or mark verified completion in that same commit.
 - Work on one backlog ticket at a time. Every backlog commit must belong to exactly one ticket and include only that ticket's ID in the subject. This applies to planning, implementation, tests, and backlog status updates.
 - Prefer several small commits within a ticket whenever the work can be split into independently verifiable steps. Identify those steps before editing. Use one commit when the ticket has a single cohesive change.
 - Split a ticket into multiple buildable commits when its diff touches 3 or more files or totals 50 or more added and deleted lines. Plan the split before editing and keep tightly coupled changes together within a step.
