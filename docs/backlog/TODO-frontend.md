@@ -92,7 +92,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Done |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Done |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
-| [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | In progress |
+| [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Blocked |
 
@@ -777,10 +777,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Update README navigation, getting-started and the comparison guide with verified commands, URLs, outcomes, test boundaries and cleanup. Check the checkpoint against actual labels.
-- [ ] Verify all three diagrams, sidebar and links. Record DocFX warnings and outstanding browser checks before handoff.
+- [x] Update README navigation, getting-started and the comparison guide with verified commands, URLs, outcomes, test boundaries and cleanup. Check the checkpoint against actual labels.
+- [x] Verify all three diagrams, sidebar and links. Record DocFX warnings and outstanding browser checks before handoff.
 
-**Completion** — Pending final navigation check. Getting started links to verification and comparison.
+**Completion** — DocFX zero warnings and errors. Three diagrams rendered in Edge. Dev and preview served all pages on loopback test ports.
 
 ### WEB-36
 

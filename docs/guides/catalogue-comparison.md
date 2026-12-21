@@ -1,5 +1,19 @@
 # Comparing the course catalogues
 
+## Run the comparison
+
+Follow the [setup commands](../../README.md#verification) from the root with Node 24. With Vite running, open [the launcher](http://127.0.0.1:5173/) or visit the three paths directly.
+
+| Path | Entry files |
+| --- | --- |
+| `/01-html-css/` | index.html and styles.css, with JavaScript only in test files |
+| `/02-javascript/` | index.html, styles.css and main.js |
+| `/03-react/` | index.html, styles.css and main.tsx |
+
+Use Tab and Enter on **Skip to courses**. In the interactive versions type `re`, replace it with `xyz` and clear **Filter courses**. Expect React, an empty message and then three cards. Check focus and wrapping at 360 and 1280 CSS pixels. Stop the server with Ctrl+C.
+
+From `practice/`, run `npm run build` then `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Repeat at [the production preview](http://127.0.0.1:4173/). Stop with Ctrl+C. The build writes to the ignored dist folder.
+
 ## 1. HTML and CSS
 
 Open `practice/01-html-css/index.html` directly. Read the heading and list in source order. The browser builds a document tree and calculates styles before it knows where each card fits. Vitest reads the real file with jsdom. Its role queries can detect a missing heading but cannot measure wrapping or visible focus. Adding a fourth course means editing markup.
