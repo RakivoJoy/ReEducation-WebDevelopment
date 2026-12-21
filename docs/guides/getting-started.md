@@ -56,8 +56,25 @@ Manual runs are available from Actions once the workflows reach the default bran
 
 Run `./scripts/verify.ps1 -Mode Build` or `./scripts/verify.ps1 -Mode Test` from PowerShell. CI uses Node.js 24 and PowerShell on Linux. The shared practice package and each immediate subfolder of `apps/` and `exercises/` can contain an independent npm project. Commit its lockfile. Each selected project runs `npm ci`, which replaces installed dependencies. Missing scripts are skipped. Check the log for actual test counts before claiming coverage.
 
-## Three independent pages
+## Four independent pages
 
-Keep static markup in `practice/01-html-css/`, browser modules in `practice/02-javascript/` and React in `practice/03-react/`. Use the shared practice package to run Vitest from the first HTML test. Keep test scripts outside the static page. For an existing clone check the branch and upstream and skip initial setup.
+Keep static markup in `practice/01-html-css/`, classic scripts in `practice/02-javascript-basic/`, browser modules in `practice/02-javascript/` and React in `practice/03-react/`. Use the shared practice package to run Vitest from the first HTML test. Keep test scripts outside the static page. For an existing clone check the branch and upstream and skip initial setup.
 
-Follow [verification](../../README.md#verification) to install and launch all three examples. Use the [comparison guide](catalogue-comparison.md) for direct addresses and browser checks.
+Follow [verification](../../README.md#verification) to install and launch all four examples. Use the [comparison guide](catalogue-comparison.md) for direct addresses and browser checks.
+
+## Test one page
+
+From `practice/`, run `npm ci` once after checkout. Stop Vite with Ctrl+C before a clean install on Windows because running processes can lock native dependencies. Each example has a `tests/` subfolder. Shared search cases and interactions live in `practice/tests/`. Use the trailing slash to distinguish the two JavaScript paths.
+
+```powershell
+npm test -- 01-html-css/tests/
+npm test -- 02-javascript-basic/tests/
+npm test -- 02-javascript/tests/
+npm test -- 03-react/tests/
+```
+
+## Format and lint
+
+Open the repository root in VS Code. In Extensions, search for `@recommended` and install Prettier and ESLint. This workspace selects Prettier on save for HTML, CSS, JavaScript, JSX, TypeScript and TSX. The practice package pins the formatter and supplies `.prettierrc`. If saving has no effect, check whether VS Code shows Restricted Mode. Only trust folders you have reviewed. Check the language mode, select **Format Document With...** and inspect the Prettier output channel. Run `npm ci` in practice if local tools are missing.
+
+From `practice/`, run `npm run format:check` to report formatting differences. Run `npm run format` to rewrite the matched files and review the diff. Saving and formatting again should produce no further changes. Use `npm run lint` to catch issues such as an unused variable that still looks neatly formatted. The root Build check runs both read-only checks before type checking and bundling.
