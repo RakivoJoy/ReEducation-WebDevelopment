@@ -11,9 +11,12 @@ afterEach(cleanup)
 test('updated courses are filtered with the existing query', async () => {
   const view = render(<CoursePage courses={courses} />)
   await userEvent.setup().type(screen.getByRole('searchbox'), 're')
-  const redux = {id:'redux', title:'Redux', summary:'Extra fixture'}
+  const redux = { id: 'redux', title: 'Redux', summary: 'Extra fixture' }
   view.rerender(<CoursePage courses={[...courses, redux]} />)
-  expect(screen.getAllByRole('heading', {level:3}).map(h => h.textContent)).toEqual(['React','Redux'])
+  expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+    'React',
+    'Redux',
+  ])
   view.rerender(<CoursePage courses={courses} />)
   expect(screen.queryByText('Redux')).toBeNull()
 })

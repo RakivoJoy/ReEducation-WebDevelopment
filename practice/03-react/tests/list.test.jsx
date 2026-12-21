@@ -10,5 +10,5 @@ afterEach(cleanup)
 test('the list follows the supplied order', () => {
   const view = render(<CourseList courses={courses} />)
   view.rerender(<CourseList courses={[courses[2], courses[0]]} />)
-  expect(screen.getAllByRole('heading').map(h => h.textContent)).toEqual(['React','HTML'])
+  expect(screen.getAllByRole('heading').map((h) => h.textContent)).toEqual(['React', 'HTML'])
 })

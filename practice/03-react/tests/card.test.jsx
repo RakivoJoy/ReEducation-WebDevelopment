@@ -8,7 +8,7 @@ import { courses } from '../courses'
 afterEach(cleanup)
 
 test('a title remains text', () => {
-  render(<CourseCard course={{...courses[0], title:'<em>HTML</em>'}} />)
-  expect(screen.getByRole('heading', {name:'<em>HTML</em>'})).toBeTruthy()
+  render(<CourseCard course={{ ...courses[0], title: '<em>HTML</em>' }} />)
+  expect(screen.getByRole('heading', { name: '<em>HTML</em>' })).toBeTruthy()
   expect(screen.getByText(courses[0].summary)).toBeTruthy()
 })
