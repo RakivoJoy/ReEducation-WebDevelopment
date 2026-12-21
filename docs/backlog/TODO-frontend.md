@@ -103,7 +103,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Done |
 | [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Done |
 | [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | Done |
-| [DOC-06](#doc-06) | Explain four pages and verification | 9 | 9 | 8 | 648 | In progress |
+| [DOC-06](#doc-06) | Explain four pages and verification | 9 | 9 | 8 | 648 | Done |
 
 ## 1 · Setup, tests and static HTML and CSS
 
@@ -861,8 +861,8 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Learning goal** — Help learners choose a launch method. **Prediction** — Which pages can run from disk?
 **Ownership** — Codex.
 **Acceptance criteria**
-- [ ] Update README, getting-started and catalogue-comparison for learners. Document tests, formatting and startup. Check links, Mermaid and DocFX.
-**Completion** — Shared content updated. All 33 tests passed. Comparison guide pending.
+- [x] Update README, getting-started and catalogue-comparison for learners. Document tests, formatting and startup. Check links, Mermaid and DocFX.
+**Completion** — README and getting-started updated with WEB-38. Four launcher links passed in Edge at both widths. Four diagrams rendered. DocFX passed without warnings.
 
 ## Final learning checkpoint
 
