@@ -62,7 +62,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-06](#web-06) | Demonstrate the first failing test | 10 | 9 | 9 | 810 | Done |
 | [WEB-07](#web-07) | Structure the document for readers and search | 9 | 9 | 8 | 648 | Done |
 | [WEB-08](#web-08) | Mark up three courses | 9 | 9 | 9 | 729 | Done |
-| [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Blocked |
+| [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Done |
 | [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Blocked |
 | [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Blocked |
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Blocked |
@@ -263,10 +263,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Add a first focusable link named Skip to courses with a valid target on the course section. Test its destination.
-- [ ] Comment on focus styling and keep the outline visible. Reserve real keyboard evidence for the final comparison.
+- [x] Add a first focusable link named Skip to courses with a valid target on the course section. Test its destination.
+- [x] Comment on focus styling and keep the outline visible. Reserve real keyboard evidence for the final comparison.
 
-**Completion** — Pending.
+**Completion** — 29d86bc. Edge Tab and Enter reached the courses on both widths.
 
 ### WEB-10
 
