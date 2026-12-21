@@ -53,7 +53,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [WEB-01](#web-01) | Check the existing clone and tools | 10 | 9 | 9 | 810 | Ready |
+| [WEB-01](#web-01) | Check the existing clone and tools | 10 | 9 | 9 | 810 | Done |
 | [WEB-02](#web-02) | Separate practice from submissions | 10 | 9 | 8 | 720 | Blocked |
 | [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Blocked |
@@ -110,10 +110,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Record status, upstream, Node 24, npm and .NET versions. Resolve missing PATH entries or arrange installation with the developer. Never replay the unborn-branch reset.
-- [ ] Confirm the work branch tracks its own name. List unverified GitHub settings separately.
+- [x] Record status, upstream, Node 24, npm and .NET versions. Resolve missing PATH entries or arrange installation with the developer. Never replay the unborn-branch reset.
+- [x] Confirm the work branch tracks its own name. List unverified GitHub settings separately.
 
-**Completion** — Pending.
+**Completion** — Node 24.24.0, npm 11.21.3 and .NET 10.0.405 verified on the same-named upstream. Hosted settings unverified.
 
 ### WEB-02
 
