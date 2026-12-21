@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | Done |
-| PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Blocked |
+| PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | In progress |
 | PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Blocked |
 | PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
@@ -35,6 +35,8 @@ Depends on PUB-01.
 
 - [ ] Build all four variants independently with portable assets and a filtered homepage.
 - [ ] Verify removal, no enabled pages and production links without changing the local launcher.
+
+Red: the Pages builder was missing. Green: a temporary site rebuilt with four, one and zero examples. All emitted asset links resolved and removed routes disappeared.
 
 ### PUB-03 Deploy the combined artifact
 
