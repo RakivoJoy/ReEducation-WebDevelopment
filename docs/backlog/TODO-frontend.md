@@ -1,6 +1,6 @@
 # One course catalogue, three implementations
 
-**Proposed for review.** Keep every version runnable side by side. The learning goal is to trace a course from its source to the screen, then explain what changes when the learner edits a search field.
+**Approved for implementation.** Keep every version runnable side by side. The learning goal is to trace a course from its source to the screen, then explain what changes when the learner edits a search field.
 
 ## Delivery and approval
 
@@ -8,11 +8,11 @@
 
 Use the current `docs/frontend-setup` branch and propose one pull request into `main`. All three pages share a runner, fixtures for comparison and a guide. One branch keeps them runnable together without waiting for intermediate merges. The combined diff will be larger, so review the commits in these groups. Record the last commit of each group when available.
 
-| Review section | Tickets | Last commit |
+| Review section | Tickets | Review reference |
 | --- | --- | --- |
-| 1 · Setup, tests and static HTML and CSS | WEB-01 through WEB-12, DOC-01 and DOC-02 | Pending |
-| 2 · JavaScript filtering | WEB-13 through WEB-22 and DOC-03 | Pending |
-| 3 · React, launcher and verification | WEB-23 through WEB-36, DOC-04 and DOC-05 | Pending |
+| 1 · Setup, tests and static HTML and CSS | WEB-01 through WEB-12, DOC-01 and DOC-02 | 315bb4a |
+| 2 · JavaScript filtering | WEB-13 through WEB-22 and DOC-03 | 9a5fb3b |
+| 3 · React, launcher and verification | WEB-23 through WEB-36, DOC-04 and DOC-05 | c9a6697 |
 
 **One learner ticket remains at the end.** In [WEB-37](#web-37), Codex asks the short quiz and waits for predictions before discussing results. The developer runs both comparisons and makes one checkpoint decision. No other ticket assigns the learner an exercise.
 
@@ -93,7 +93,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Done |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
-| [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Blocked |
+| [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Blocked |
 
 ## 1 · Setup, tests and static HTML and CSS
@@ -794,10 +794,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Trace both workflows against practice discovery, Node 24 and the docs artifact. Correct demonstrated gaps only. Record local verification separately.
+- [x] Trace both workflows against practice discovery, Node 24 and the docs artifact. Correct demonstrated gaps only. Record local verification separately.
 - [ ] On an authorized PR inspect the latest revision, run-tests and gen-docfx labels, test counts and webdevelopment-docfx artifact. Record hosted checks as pending until observed.
 
-**Completion** — Pending.
+**Completion** — Pending hosted revision and artifact checks. Verify builds on PR updates with Node 24. Tests need run-tests and documentation needs gen-docfx on a PR. Both local modes and DocFX passed. No authenticated operations performed.
 
 ## Final learning checkpoint
 
