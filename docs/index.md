@@ -4,19 +4,27 @@ Follow the [Educational AI Development Lifecycle](guides/ealc.md) from a predict
 
 ```mermaid
 block-beta
-    columns 3
-    goal("1 · Set a goal<br/>and predict") space plan("2 · Plan together<br/>and agree on scope")
-    space titleBox["Educational AI<br/>Development Lifecycle"] space
-    learn("4 · Review<br/>and reflect") space build("3 · Implement<br/>and test")
-    goal --> plan
-    plan --> build
-    build --> learn
-    learn --> goal
+    columns 5
+    goal("1 · Choose a<br/>learning goal") space predict("2 · Predict and<br/>investigate") space plan("3 · Plan<br/>the work")
+    space:5
+    feedback("8 · Give<br/>feedback") space core["EALC<br/>Educational AI<br/>Development<br/>Lifecycle"] space approve("4 · Approve<br/>the plan")
+    space:5
+    tryIt("7 · Try the result<br/>yourself") space record("6 · Make atomic<br/>commits") space test("5 · Test the<br/>prediction with TDD")
+    goal --> predict
+    predict --> plan
+    plan --> approve
+    approve --> test
+    test --> record
+    record --> tryIt
+    tryIt --> feedback
+    feedback --> goal
     classDef human fill:#d1fae5,stroke:#047857,color:#064e3b
-    class goal,learn human
-    style plan fill:#dbeafe,stroke:#2563eb,color:#172554
-    style build fill:#fef3c7,stroke:#b45309,color:#78350f
-    style titleBox fill:#172554,stroke:#60a5fa,stroke-width:3px,color:#ffffff,font-weight:bold,font-size:20px
+    classDef shared fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef agent fill:#fef3c7,stroke:#b45309,color:#78350f
+    class goal,approve,tryIt,feedback human
+    class predict,plan shared
+    class test,record agent
+    style core fill:#172554,stroke:#172554,color:#ffffff,font-weight:bold
 ```
 
 Start with the [React checkpoint](guides/agentic-ai-demo.md). Record your prediction and observations in the [session log](guides/agentic-ai-session-log.md), then prepare a [pull request](guides/agentic-ai-pull-request.md).

@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$manifests = Get-Item -Path "$root/apps/*/package.json", "$root/exercises/*/package.json" -ErrorAction SilentlyContinue
+$manifests = Get-Item -Path "$root/practice/package.json", "$root/apps/*/package.json", "$root/exercises/*/package.json" -ErrorAction SilentlyContinue
 $ran = 0
 
 foreach ($manifest in $manifests) {
@@ -37,7 +37,7 @@ foreach ($manifest in $manifests) {
 }
 
 if ($ran -eq 0) {
-    $message = "No $Mode scripts found in apps/* or exercises/*. No checks ran."
+    $message = "No $Mode scripts found in practice, apps/* or exercises/*. No checks ran."
     Write-Host $message
     if ($env:GITHUB_STEP_SUMMARY) { Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value $message }
 }
