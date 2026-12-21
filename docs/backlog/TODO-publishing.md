@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | Done |
 | PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Done |
 | PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Done |
-| PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
+| PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
 
 ## Backlog items
 
@@ -56,3 +56,5 @@ Depends on PUB-03. Covers this branch's single planned PR.
 
 - [ ] Update the setup and DocFX guides for opt-in publication, removal and local preview.
 - [ ] Build documentation, verify links and record automated checks before handoff.
+
+Added enable, disable and preview instructions. DocFX built without warnings or errors and emitted the publishing section anchor.
