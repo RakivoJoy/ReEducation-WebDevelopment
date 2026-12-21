@@ -59,3 +59,5 @@ Run `./scripts/verify.ps1 -Mode Build` or `./scripts/verify.ps1 -Mode Test` from
 ## Three independent pages
 
 Keep static markup in `practice/01-html-css/`, browser modules in `practice/02-javascript/` and React in `practice/03-react/`. Use the shared practice package to run Vitest from the first HTML test. Keep test scripts outside the static page. For an existing clone check the branch and upstream and skip initial setup.
+
+Follow [verification](../../README.md#verification) to install and launch all three examples. Use the [comparison guide](catalogue-comparison.md) for direct addresses and browser checks.

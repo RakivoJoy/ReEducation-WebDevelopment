@@ -780,7 +780,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Update README navigation, getting-started and the comparison guide with verified commands, URLs, outcomes, test boundaries and cleanup. Check the checkpoint against actual labels.
 - [ ] Verify all three diagrams, sidebar and links. Record DocFX warnings and outstanding browser checks before handoff.
 
-**Completion** — Pending comparison guide details. README commands match package scripts.
+**Completion** — Pending final navigation check. Getting started links to verification and comparison.
 
 ### WEB-36
 
