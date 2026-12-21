@@ -542,7 +542,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Add React, React DOM, TypeScript, relevant types and Vite React support in practice. Configure strict checking and a separate typecheck script.
 - [ ] Mount a minimal v3 shell. Explain createRoot and TSX in comments. Smoke-test all entries and confirm an isolated invalid prop fails type checking.
 
-**Completion** — Pending entry point. Invalid query produced TS2322.
+**Completion** — Pending mount wiring. Numeric query rejected by compiler.
 
 ### WEB-24
 
