@@ -56,7 +56,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-01](#web-01) | Check the existing clone and tools | 10 | 9 | 9 | 810 | Done |
 | [WEB-02](#web-02) | Separate practice from submissions | 10 | 9 | 8 | 720 | Done |
 | [DOC-01](#doc-01) | Teach the revised setup and TDD loop | 10 | 9 | 7 | 630 | Done |
-| [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Blocked |
+| [WEB-03](#web-03) | Prepare one practice test runner | 10 | 9 | 7 | 630 | Done |
 | [WEB-04](#web-04) | Discover practice in verification | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-05](#web-05) | Record the catalogue and author copy | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-06](#web-06) | Demonstrate the first failing test | 10 | 9 | 9 | 810 | Blocked |
@@ -161,10 +161,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Add one practice/package.json and lockfile. Justify Vitest for assertions and jsdom for parsing static HTML. Use Node for pure tests and opt into DOM environments as needed.
-- [ ] Verify a clean install and runner version. Defer the first actual test to WEB-06. Never count zero tests as success.
+- [x] Add one practice/package.json and lockfile. Justify Vitest for assertions and jsdom for parsing static HTML. Use Node for pure tests and opt into DOM environments as needed.
+- [x] Verify a clean install and runner version. Defer the first actual test to WEB-06. Never count zero tests as success.
 
-**Completion** — Pending.
+**Completion** — 5bfa71d. Vitest 5.1.2 ran with jsdom after install.
 
 ### WEB-04
 
