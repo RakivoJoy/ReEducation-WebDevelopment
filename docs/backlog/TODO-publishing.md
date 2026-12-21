@@ -1,0 +1,46 @@
+# Selective GitHub Pages publishing
+
+Deliver one Pages site with DocFX and explicitly selected practice examples.
+Codex owns implementation and automated verification. No course checkpoint.
+Publication and human PR review remain separate.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencies first.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| PUB-01 | Validate public examples | 10 | 9 | 9 | 810 | In progress |
+| PUB-02 | Assemble a clean site and catalogue | 10 | 8 | 7 | 560 | Blocked |
+| PUB-03 | Deploy the combined artifact | 9 | 9 | 8 | 648 | Blocked |
+| PUB-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
+
+## Backlog items
+
+### PUB-01 Validate public examples
+
+**Learning goal** — Explain what the build selects and where React runs.
+**Prediction** — React executes in the visitor's browser.
+
+- [ ] Accept only boolean choices for supported practice folders. Reject unknown enabled pages.
+- [ ] Default to private web routes for missing or false entries. Keep source visibility separate.
+
+### PUB-02 Assemble a clean site and catalogue
+
+Depends on PUB-01.
+
+- [ ] Build all four variants independently with portable assets and a filtered homepage.
+- [ ] Verify removal, no enabled pages and production links without changing the local launcher.
+
+### PUB-03 Deploy the combined artifact
+
+Depends on PUB-02.
+
+- [ ] Check the combined site on DocFX builds and preserve main-only publication and the Pages switch.
+
+### PUB-04 Document publishing for contributors
+
+Depends on PUB-03. Covers this branch's single planned PR.
+
+- [ ] Update the setup and DocFX guides for opt-in publication, removal and local preview.
+- [ ] Build documentation, verify links and record automated checks before handoff.
