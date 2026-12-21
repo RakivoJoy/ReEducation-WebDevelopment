@@ -78,7 +78,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Done |
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Done |
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Done |
-| [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
+| [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | In progress |
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Done |
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Done |
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Blocked |
@@ -542,7 +542,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [ ] Add React, React DOM, TypeScript, relevant types and Vite React support in practice. Configure strict checking and a separate typecheck script.
 - [ ] Mount a minimal v3 shell. Explain createRoot and TSX in comments. Smoke-test all entries and confirm an isolated invalid prop fails type checking.
 
-**Completion** — Pending.
+**Completion** — Pending entry point. Invalid query produced TS2322.
 
 ### WEB-24
 
