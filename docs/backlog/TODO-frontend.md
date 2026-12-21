@@ -838,7 +838,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Ownership** — Codex.
 **Acceptance criteria**
 - [ ] Open 02-javascript-basic/index.html from disk and the launcher in dev and preview. Verify keyboard focus, title matching, empty results and recovery with a test under tests/.
-**Completion** — Filter existing cards with a deferred classic script. Focused test passed after the initial unfiltered failure. Launcher wiring pending.
+**Completion** — Test recovery and retained card identity. Focused test passed after the initial unfiltered failure. Launcher wiring pending.
 
 ### WEB-40
 **Group static and module tests** · Depends on WEB-22
