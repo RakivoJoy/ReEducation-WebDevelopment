@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Match the layout viewport to the device so narrow screens can reflow. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn HTML, CSS and React through three small web development courses.">
+  <script defer src="./filter.js"></script>
+  <title>JavaScript Basic | Course catalogue</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#courses">Skip to courses</a>
+<main>
+  <header>
+    <div>
+      <small>Frontend / Field notes</small>
+      <h1>Course catalogue</h1>
+    </div>
+    <p>I spent years thinking in C++ and C#. Now I’m learning web development by building the same tiny catalogue three times. My favourite bug so far made a course disappear forever after one search. I’m interested in AI Product Engineering, especially tools that let people inspect a suggestion, challenge it and undo it with one click.</p>
+  </header>
+  <section id="courses" tabindex="-1" aria-labelledby="heading">
+    <h2 id="heading">Courses</h2>
+    <label>Filter courses <input type="search"></label>
+    <p role="status"></p>
+    <!-- List semantics convey the number of courses independently of the grid. -->
+    <ul>
+      <li><article><h3>HTML</h3><p>Give a page structure that makes sense with the screen turned off.</p></article></li>
+      <li><article><h3>CSS</h3><p>Build a card layout that fits a phone and a desktop.</p></article></li>
+      <li><article><h3>React</h3><p>Keep a list in sync with what someone types.</p></article></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
