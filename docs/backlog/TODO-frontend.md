@@ -79,7 +79,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Done |
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Done |
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
-| [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Done |
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Blocked |
@@ -556,10 +556,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Represent the fixture as readonly typed data. Verify parity and duplicate-ID detection with runtime tests.
-- [ ] Explain what readonly protects and where a runtime check would be necessary. Avoid assertions that suppress diagnostics.
+- [x] Represent the fixture as readonly typed data. Verify parity and duplicate-ID detection with runtime tests.
+- [x] Explain what readonly protects and where a runtime check would be necessary. Avoid assertions that suppress diagnostics.
 
-**Completion** — Pending.
+**Completion** — Fixture parity and unique IDs passed.
 
 ### WEB-25
 
