@@ -76,7 +76,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-19](#web-19) | Label the filter and read edits | 9 | 9 | 9 | 729 | Done |
 | [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Done |
 | [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Done |
-| [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Blocked |
+| [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Done |
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Blocked |
@@ -503,10 +503,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Test re → xyz → clear twice with user-level actions. Assert focus, original order, no stale message and no duplicates.
-- [ ] Explain test isolation, listener lifetime and cleanup. Use a fresh fixture per test and rerun the full suite.
+- [x] Test re → xyz → clear twice with user-level actions. Assert focus, original order, no stale message and no duplicates.
+- [x] Explain test isolation, listener lifetime and cleanup. Use a fresh fixture per test and rerun the full suite.
 
-**Completion** — Pending.
+**Completion** — 6da1073. Two clear cycles passed in the DOM suite.
 
 ### DOC-03
 
