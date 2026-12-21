@@ -64,7 +64,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-08](#web-08) | Mark up three courses | 9 | 9 | 9 | 729 | Done |
 | [WEB-09](#web-09) | Make keyboard navigation useful | 9 | 8 | 8 | 576 | Done |
 | [WEB-10](#web-10) | Measure a card with the box model | 9 | 8 | 8 | 576 | Done |
-| [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Blocked |
+| [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Done |
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Blocked |
 | [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Blocked |
@@ -297,10 +297,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Lay out the intro and navigation in reading order. Comment on shrinking, wrapping and long text.
-- [ ] Check source order without CSS and add a long-text case to the final layout notes.
+- [x] Lay out the intro and navigation in reading order. Comment on shrinking, wrapping and long text.
+- [x] Check source order without CSS and add a long-text case to the final layout notes.
 
-**Completion** — Pending.
+**Completion** — 29d86bc. Full biography fit both viewports in source order.
 
 ### WEB-12
 
