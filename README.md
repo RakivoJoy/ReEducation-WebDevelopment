@@ -36,7 +36,7 @@ block-beta
 
 ## Start here
 
-Follow [the setup and first site guide](docs/guides/getting-started.md) to connect GitHub, run checks and build one page in three stages.
+Follow [the setup and first site guide](docs/guides/getting-started.md) to connect GitHub, run checks and build one catalogue four ways.
 
 1. Read the [working agreement](AGENTS.md). Use the current setup branch while the repository is local. Once the remote exists, follow the [branch policy](AGENTS.md#git-branch-policy).
 2. Choose an exercise and write your prediction. For a new backlog, copy the [ICE template](docs/templates/ICE-BACKLOG.md) to `docs/backlog/TODO-topic.md`, creating the directory as needed. Replace the placeholders and agree on the plan.
@@ -53,6 +53,8 @@ Follow [the setup and first site guide](docs/guides/getting-started.md) to conne
 
 ## Verification
 
+For a server-free example, open `practice/02-javascript-basic/index.html` directly. Each example has its own `tests/` folder.
+
 Use Node 24. From the repository root run the following in PowerShell.
 
 ```powershell
@@ -60,6 +62,7 @@ Set-Location practice
 npm ci
 npm test
 npm run lint
+npm run format:check
 npm run typecheck
 npm run build
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
