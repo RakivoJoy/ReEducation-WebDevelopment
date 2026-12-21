@@ -94,7 +94,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
-| [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
 
 ## 1 · Setup, tests and static HTML and CSS
 
@@ -870,4 +870,4 @@ After the predictions, use the first failing test and the React rerender test as
 
 **Developer decision** — Pending.
 
-**Completion** — Pending.
+**Completion** — Pending developer predictions, both comparisons, feedback and explicit acceptance. Local checks passed independently.
