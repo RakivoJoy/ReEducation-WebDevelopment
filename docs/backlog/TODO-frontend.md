@@ -86,7 +86,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Done |
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Done |
 | [WEB-30](#web-30) | Remember the query with useState | 10 | 9 | 8 | 720 | Done |
-| [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-31](#web-31) | Derive matches during render | 10 | 9 | 8 | 720 | Done |
 | [WEB-32](#web-32) | Render the empty state declaratively | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Blocked |
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Blocked |
@@ -675,10 +675,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Filter current props with the query. Test a rerender adding Redux while re remains active, then remove the extra fixture.
-- [ ] Comment on derived results and the absence of an external system to synchronize. Avoid a second state variable or an effect for filtering.
+- [x] Filter current props with the query. Test a rerender adding Redux while re remains active, then remove the extra fixture.
+- [x] Comment on derived results and the absence of an external system to synchronize. Avoid a second state variable or an effect for filtering.
 
-**Completion** — Pending.
+**Completion** — Two tests failed without filtering and passed with derived results.
 
 ### WEB-32
 
