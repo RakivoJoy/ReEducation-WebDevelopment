@@ -1,7 +1,7 @@
 import { test, expect } from 'vitest'
-import { courses } from './courses.js'
-import { matches, normalize } from './search.js'
-import { cases } from '../cases.js'
+import { courses } from '../courses.js'
+import { matches, normalize } from '../search.js'
+import { cases } from '../../cases.js'
 
 test('only outer whitespace is removed', () => {
   expect(normalize(' Re Act ')).toBe('re act')

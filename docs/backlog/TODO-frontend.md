@@ -846,7 +846,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Ownership** — Codex.
 **Acceptance criteria**
 - [ ] Move both suites into their own tests/ directories. Keep shared scenarios in dedicated test support and run all affected tests.
-**Completion** — Static tests passed. Module suite and shared support pending.
+**Completion** — 18 checks passed across the static and JavaScript suites. Shared support relocation pending.
 
 ### WEB-41
 **Group React tests** · Depends on WEB-40

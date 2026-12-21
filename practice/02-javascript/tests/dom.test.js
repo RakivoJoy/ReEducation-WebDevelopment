@@ -2,11 +2,11 @@
 import { readFileSync } from 'node:fs'
 import { test, expect } from 'vitest'
 import { within, fireEvent } from '@testing-library/dom'
-import { mount } from './mount.js'
-import { card } from './card.js'
-import { render } from './render.js'
-import { courses } from './courses.js'
-import { exercise } from '../exercise.js'
+import { mount } from '../mount.js'
+import { card } from '../card.js'
+import { render } from '../render.js'
+import { courses } from '../courses.js'
+import { exercise } from '../../exercise.js'
 
 test('card titles are literal', () => {
   const item = card({title:'<em>HTML</em>', summary:'Text'})
