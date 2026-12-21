@@ -77,7 +77,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-20](#web-20) | Connect state to the results | 10 | 9 | 8 | 720 | Done |
 | [WEB-21](#web-21) | Announce an empty result | 9 | 9 | 8 | 648 | Done |
 | [WEB-22](#web-22) | Recover without reloading | 10 | 9 | 9 | 810 | Done |
-| [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Blocked |
+| [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Done |
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Blocked |
@@ -520,10 +520,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Extend the comparison guide for learners moving from HTML. Compare module boundaries, events, state, testing and maintenance with v1.
-- [ ] End v2 with a Mermaid sequence diagram from user input through handler, matcher and renderer to cards and status. Include the empty and recovery paths.
+- [x] Extend the comparison guide for learners moving from HTML. Compare module boundaries, events, state, testing and maintenance with v1.
+- [x] End v2 with a Mermaid sequence diagram from user input through handler, matcher and renderer to cards and status. Include the empty and recovery paths.
 
-**Completion** — Pending.
+**Completion** — Edge rendered the sequence as SVG. Compared names with source.
 
 ## 3 · React and delivery
 
