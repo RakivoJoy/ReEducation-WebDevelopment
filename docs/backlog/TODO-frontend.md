@@ -81,7 +81,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | In progress |
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Done |
 | [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Done |
-| [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Blocked |
+| [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Done |
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-29](#web-29) | Build a controlled search field | 10 | 9 | 8 | 720 | Blocked |
@@ -590,10 +590,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Configure React Testing Library with jsdom and cleanup. Render CourseCard with a course prop and test its heading and text including literal markup.
-- [ ] Explain JSX expressions, escaping and one-way props beside the component.
+- [x] Configure React Testing Library with jsdom and cleanup. Render CourseCard with a course prop and test its heading and text including literal markup.
+- [x] Explain JSX expressions, escaping and one-way props beside the component.
 
-**Completion** — Pending.
+**Completion** — Literal title and summary passed.
 
 ### WEB-27
 
