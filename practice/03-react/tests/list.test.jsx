@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, expect, test } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
-import { CourseList } from './CourseList'
-import { courses } from './courses'
+import { CourseList } from '../CourseList'
+import { courses } from '../courses'
 
 // Unmount each tree to isolate state between tests.
 afterEach(cleanup)

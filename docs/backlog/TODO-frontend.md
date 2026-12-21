@@ -102,7 +102,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Ready |
 | [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Done |
 | [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Done |
-| [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | Blocked |
+| [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | In progress |
 | [DOC-06](#doc-06) | Explain four pages and verification | 9 | 9 | 8 | 648 | Blocked |
 
 ## 1 · Setup, tests and static HTML and CSS
@@ -854,7 +854,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Ownership** — Codex.
 **Acceptance criteria**
 - [ ] Move all React tests into its tests/ directory. Confirm all four folders have tests and no suite disappears.
-**Completion** — Pending.
+**Completion** — Five component tests moved. Typed matcher suite pending.
 
 ### DOC-06
 **Explain four pages and verification** · Depends on WEB-38, WEB-39, WEB-41

@@ -2,7 +2,7 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { CourseFilter } from './CourseFilter'
+import { CourseFilter } from '../CourseFilter'
 
 // Unmount each tree to isolate state between tests.
 afterEach(cleanup)
