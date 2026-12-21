@@ -100,7 +100,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
 | [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Ready |
-| [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Ready |
+| [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | In progress |
 | [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Ready |
 | [WEB-41](#web-41) | Group React tests | 9 | 8 | 8 | 576 | Blocked |
 | [DOC-06](#doc-06) | Explain four pages and verification | 9 | 9 | 8 | 648 | Blocked |
@@ -838,7 +838,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Ownership** — Codex.
 **Acceptance criteria**
 - [ ] Open 02-javascript-basic/index.html from disk and the launcher in dev and preview. Verify keyboard focus, title matching, empty results and recovery with a test under tests/.
-**Completion** — Pending.
+**Completion** — Reuse the catalogue styling. Focused test passed after the initial unfiltered failure. Launcher wiring pending.
 
 ### WEB-40
 **Group static and module tests** · Depends on WEB-22
