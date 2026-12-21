@@ -80,7 +80,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [DOC-03](#doc-03) | Diagram one JavaScript edit | 9 | 9 | 8 | 648 | Done |
 | [WEB-23](#web-23) | Add a typed React entry point | 10 | 9 | 7 | 630 | Blocked |
 | [WEB-24](#web-24) | Port the course contract to TypeScript | 9 | 9 | 8 | 648 | Done |
-| [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Blocked |
+| [WEB-25](#web-25) | Reuse the matching examples | 9 | 9 | 9 | 729 | Done |
 | [WEB-26](#web-26) | Test the first TSX component | 10 | 9 | 8 | 720 | Blocked |
 | [WEB-27](#web-27) | Compose the list with stable keys | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-28](#web-28) | Assemble the page from components | 9 | 9 | 8 | 648 | Blocked |
@@ -573,10 +573,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Run the same input and expected title table against the JS and typed matchers. Keep both callable without mounting a component.
-- [ ] Document blank behavior and compare the TS signature with JSDoc. Keep types out of TS comments.
+- [x] Run the same input and expected title table against the JS and typed matchers. Keep both callable without mounting a component.
+- [x] Document blank behavior and compare the TS signature with JSDoc. Keep types out of TS comments.
 
-**Completion** — Pending.
+**Completion** — Nine cases passed in both languages.
 
 ### WEB-26
 
