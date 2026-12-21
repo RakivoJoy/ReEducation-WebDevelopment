@@ -42,7 +42,7 @@ The local repository is already initialized. These steps assume an unborn `docs/
 
 ## GitHub Actions
 
-Create the labels `run-tests` and `gen-docfx` in the repository. Apply them to the PR to request the corresponding jobs. Subsequent commits on a labelled PR repeat those checks.
+Apply `run-tests` to request Vitest and `gen-docfx` to generate the documentation. Adding any label reruns the frontend build and all checks selected by the current labels. With both labels attached, each new commit runs all three checks. Removing a label does not start a run.
 
 | Workflow | Trigger | Evidence |
 | --- | --- | --- |
