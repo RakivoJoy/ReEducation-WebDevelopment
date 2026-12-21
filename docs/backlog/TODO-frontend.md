@@ -91,7 +91,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-33](#web-33) | Compare user behavior across both UIs | 10 | 9 | 8 | 720 | Done |
 | [DOC-04](#doc-04) | Diagram React and finish the comparison | 10 | 9 | 8 | 720 | Done |
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Done |
-| [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | In progress |
+| [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Blocked |
 | [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Blocked |
@@ -760,10 +760,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Provide scoped linting for JS, TS and React hooks. From practice run npm ci, npm run lint, npm run typecheck, npm test and npm run build.
-- [ ] Run both root verification modes. Record counts, failures, skips and output paths. Check the production entry points.
+- [x] Provide scoped linting for JS, TS and React hooks. From practice run npm ci, npm run lint, npm run typecheck, npm test and npm run build.
+- [x] Run both root verification modes. Record counts, failures, skips and output paths. Check the production entry points.
 
-**Completion** — Pending full clean verification. Lint covers browser modules, TypeScript and hooks.
+**Completion** — Both root verification modes passed. 32 tests in 10 files, lint, strict type checking and four dist HTML entries. Edge confirmed 360 and 1280 widths without overflow.
 
 ### DOC-05
 
