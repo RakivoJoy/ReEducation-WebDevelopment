@@ -67,7 +67,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-11](#web-11) | Use Flexbox for the introduction | 8 | 8 | 7 | 448 | Done |
 | [WEB-12](#web-12) | Make the catalogue responsive with Grid | 10 | 9 | 7 | 630 | Done |
 | [DOC-02](#doc-02) | Draw the static page and start the guide | 9 | 9 | 8 | 648 | Done |
-| [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Blocked |
+| [WEB-13](#web-13) | Load an independent ES module | 9 | 9 | 8 | 648 | Done |
 | [WEB-14](#web-14) | Represent courses as objects | 9 | 9 | 8 | 648 | Blocked |
 | [WEB-15](#web-15) | Normalize the search term | 9 | 9 | 9 | 729 | Blocked |
 | [WEB-16](#web-16) | Filter titles with a predicate | 10 | 9 | 9 | 810 | Blocked |
@@ -350,10 +350,10 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 
 **Acceptance criteria**
 
-- [ ] Preserve v1 and reproduce its shell and styles in v2. Introduce Vite for local HTTP module loading and a dev script.
-- [ ] Verify both URLs and module response. Comment on module execution timing and why file URLs are unsuitable.
+- [x] Preserve v1 and reproduce its shell and styles in v2. Introduce Vite for local HTTP module loading and a dev script.
+- [x] Verify both URLs and module response. Comment on module execution timing and why file URLs are unsuitable.
 
-**Completion** — Pending.
+**Completion** — 9b77759 and f01f1bb. Both pages loaded under Vite and preview.
 
 ### WEB-14
 
