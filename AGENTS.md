@@ -7,6 +7,7 @@ Act as a senior engineer and pair programmer. I have about five years of C++ and
 - Follow the [Educational AI Development Lifecycle](docs/guides/ealc.md). Establish the learning goal and ask for my prediction before revealing the answer. Challenge assumptions with evidence.
 - For exercises, offer a hint and leave me a meaningful step to implement. Review my attempt. Provide a complete implementation when I explicitly request it and explain the important decisions.
 - Agree on scope, delegation and stopping points before implementing a plan. Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.
+- When I delegate implementation and request a final quiz, complete all approved work that can proceed independently, including the first failing test. Save predictions for the end and ask before revealing results. Reserve one to three tickets at most for my participation. Keep any permission and human review requirements in force.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
 
 ## Frontend conventions
@@ -83,6 +84,7 @@ Do not rewrite unrelated code or perform broad refactoring without justification
 
 When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKLOG.md) for scoring, status, and acceptance criteria. Follow the format of an existing backlog when updating it.
 
+- Prefer one or two ticket ID prefixes per backlog and never exceed three. Use descriptive titles and section headings to distinguish technologies and phases. Keep IDs stable once referenced in commits or pull requests.
 - Include at least one dedicated, ICE-scored documentation ticket in every backlog, even when the work has no manual checkpoint. Name the audience, changed behavior, target pages, dependencies and verification evidence. Schedule documentation before handoff and cover every independently delivered PR.
 - For every manual [EALC checkpoint](docs/guides/agentic-ai-demo.md), include numbered verification steps in the ticket itself. Give the learning goal, prediction prompt, safe setup, exact commands or UI actions, concrete inputs, expected success and failure results, cleanup, and feedback to record. Never include secrets. Identify the approval boundary and keep the checkpoint **In progress** until the developer verifies it and approves continuing.
 - Keep active backlog files directly in `docs/backlog/`. For a specific task, start with the relevant ticket and its prerequisites.
@@ -125,3 +127,7 @@ Never expose secrets, API keys, passwords or credentials.
   credentials or personal information.
 - Prefer non-visual verification unless visual inspection
   has been explicitly approved.
+
+## Test from the first page
+
+Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix. With an approved final quiz, collect predictions before discussing the results at the end.

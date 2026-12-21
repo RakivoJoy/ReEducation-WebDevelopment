@@ -93,3 +93,7 @@ flowchart TD
 ```
 
 Follow the [PR walkthrough](agentic-ai-pull-request.md) to inspect the branch, check the evidence and request human review.
+
+## Test from the first page
+
+Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix. With an approved final quiz, collect predictions before discussing the results at the end.
