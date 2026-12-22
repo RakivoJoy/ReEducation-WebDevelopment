@@ -2,7 +2,9 @@
 
 Use CSS Grid to park five vehicles on either side of a clear central roadway.
 
-Open [övning2.html](övning2.html) in a browser to view the garage. The layout is defined in [garage-grid.css](garage-grid.css).
+[Live demo](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/02-garage-grid/) · [HTML](övning2.html) · [CSS](garage-grid.css) · [All exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
+Open `övning2.html` locally to view the garage.
 
 ## Assignment
 
@@ -89,4 +91,3 @@ whole garage. That lets one roadway cross all three rows.
 the bottom right becomes empty. Now uncheck `grid-column: 2` on `.roadway`.
 The browser moves the three-row roadway to the first column and repacks
 the vehicles. Reload to restore the original layout.
-

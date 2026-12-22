@@ -58,9 +58,11 @@ Clean git archive at 742fe86 (last package change) passed verify.ps1 Test (55 te
 
 Depends on EX-05. Help visitors find demos and contributors maintain links.
 
-- [ ] Link the catalogue from the root README and both garage READMEs. Include demo and source links.
+- [x] Link the catalogue from the root README and both garage READMEs. Include demo and source links.
 - [ ] Explain disabled routes in the DocFX guide. Check links against the assembled site.
 
 Red — the root README had no public catalogue link.
 
 The root catalogue link resolves to the assembled exercises/index.html.
+
+Both garage demo targets and catalogue links resolve in dist/pages. Relative source, PDF and image links passed.
