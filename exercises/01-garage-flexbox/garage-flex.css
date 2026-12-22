@@ -1,0 +1,21 @@
+.garage-container {
+    /* TODO: Limit the garage to 800px and center it on the page. */
+}
+
+.garage-floor {
+    /* TODO: Arrange the spots in rows that wrap with equal gaps. */
+}
+
+.parking-spot {
+    box-sizing: border-box;
+    width: 150px;
+    height: 100px;
+    border: 2px dashed #475569;
+    background-color: #f1f5f9;
+
+    /* TODO: Center the car horizontally and vertically. */
+}
+
+.car {
+    font-size: 2rem;
+}
