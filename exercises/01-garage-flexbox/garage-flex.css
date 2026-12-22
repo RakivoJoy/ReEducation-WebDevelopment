@@ -3,6 +3,23 @@
     margin: 0 auto;
 }
 
+.garage-container h1 {
+    margin: 32px 0 24px;
+    text-align: center;
+    font: 800 clamp(1.4rem, 5vw, 2.5rem) / 1.15 system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    color: #1e293b;
+    overflow-wrap: anywhere;
+}
+
+.garage-container h1::after {
+    content: "";
+    display: block;
+    width: 88px;
+    margin: 12px auto 0;
+    border-bottom: 5px dashed #e99b13;
+}
+
 .garage-floor {
     display: flex;
     flex-wrap: wrap;
@@ -10,6 +27,8 @@
 }
 
 .parking-spot {
+    container-type: size;
+    overflow: hidden;
     box-sizing: border-box;
     width: 150px;
     height: 100px;
@@ -21,5 +40,7 @@
 }
 
 .car {
-    font-size: 2rem;
+    font-size: min(100cqh, 66cqw);
+    line-height: 1;
+    transform: scaleX(1.5);
 }
