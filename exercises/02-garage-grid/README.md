@@ -13,6 +13,11 @@ The [original instructions (PDF, Swedish)](Övning%202%20-%20CSS%20Grid%20Garage
 3. Position the vehicles using numbered grid lines with `grid-column` and `grid-row`.
 4. Use `span` to give the VIP limousine two vertically adjacent spaces in one outer column without blocking the roadway.
 
+## Rendered example
+
+![Three vehicles on the left and a taxi above the two-row VIP space on the right, with a clear roadway between them](render-garage-grid.png)
+
+
 ## Concepts learned
 
 ### Reading the garage
@@ -85,6 +90,3 @@ the bottom right becomes empty. Now uncheck `grid-column: 2` on `.roadway`.
 The browser moves the three-row roadway to the first column and repacks
 the vehicles. Reload to restore the original layout.
 
-## Rendered example
-
-![Three vehicles on the left and a taxi above the two-row VIP space on the right, with a clear roadway between them](render-garage-grid.png)

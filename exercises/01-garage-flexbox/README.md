@@ -14,6 +14,10 @@ The [original instructions (PDF, Swedish)](Övning%201%20-%20Flexbox%20Garaget.P
 4. Keep the gaps between parking spaces even.
 5. Center each vehicle horizontally and vertically inside its space.
 
+## Rendered example
+
+![Eight vehicles in two rows of four evenly spaced parking spaces](render-garage-flex.png)
+
 ## Concepts learned
 
 ### Two levels of Flexbox
@@ -84,6 +88,4 @@ The visible emoji depends on the font.
 Inspect a `.car` and check that its computed font size falls to 76px.
 Resize the window to watch rows wrap, then reload to reset the changes.
 
-## Rendered example
 
-![Eight vehicles in two rows of four evenly spaced parking spaces](render-garage-flex.png)
