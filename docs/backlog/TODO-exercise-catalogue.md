@@ -47,4 +47,6 @@ Depends on EX-05 through EX-07.
 
 - [ ] Teach contributors registration and learning notes in DocFX and getting-started guides. Verify diagrams, package checks, site build and HTTP routes before handoff.
 
+Getting-started preview verified under /ReEducation-WebDevelopment/ in Edge at 320px. Home, both catalogues and both garages fit. Tab reached all three exercise catalogue links with solid outlines. DocFX serve returned 200 for home, launchers, garages and CSS, 404 for disabled React and a source README. All six fenced blocks parsed and rendered to SVG with bundled Mermaid. Grid measurements confirmed the VIP span and DevTools experiment. No screenshots or hosted checks.
+
 Clean git archive at 742fe86 (last package change) passed verify.ps1 Test (55 tests) and Build (ESLint, full Prettier, TypeScript, Vite). Registration guide built with zero DocFX warnings or errors. Combined build passed.
