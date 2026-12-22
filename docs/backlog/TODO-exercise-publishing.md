@@ -71,7 +71,7 @@ Depends on EX-02. The garage sources arrived in PR #6 (1542b40).
   under `dist/pages`. Record failures or unavailable checks.
 - [ ] Preserve the existing main push and PUBLISH_DOCFX gates. No deployment required.
 
-**Completion** — Tracked Flexbox sources produced exactly index.html and garage-flex.css, eight spots and a working homepage link. Scope expanded to Grid by request.
+**Completion** — Tracked Flexbox sources produced exactly index.html and garage-flex.css, eight spots and a working homepage link. Scope expanded to Grid by request. Grid-only fixture failed with `Invalid publish.json entry: exercises/02-garage-grid` before registration. All 54 tests, lint and focused formatting passed afterwards.
 
 ### EX-04 Document publishing for contributors
 

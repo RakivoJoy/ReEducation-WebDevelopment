@@ -11,6 +11,11 @@ export const exercises = {
     html: 'övning1.html',
     stylesheet: 'garage-flex.css',
   },
+  '02-garage-grid': {
+    title: 'CSS Grid Garage',
+    html: 'övning2.html',
+    stylesheet: 'garage-grid.css',
+  },
 }
 
 const registry = { practice: titles, exercises, apps: {} }
