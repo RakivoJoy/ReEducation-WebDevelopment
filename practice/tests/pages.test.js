@@ -24,6 +24,24 @@ function garageFixture(onTestFinished) {
   return { root, docs, source, site, config: { exercises: { [name]: true } } }
 }
 
+test('links the garage under a project subpath with or without practice', async ({
+  onTestFinished,
+}) => {
+  const { docs, root, site, config } = garageFixture(onTestFinished)
+  for (const enabled of [true, false]) {
+    await assemble(docs, root, { ...config, practice: { '02-javascript-basic': enabled } })
+    const home = readFileSync(join(site, 'index.html'), 'utf8')
+    expect(home).toContain('>Exercises</h2>')
+    expect(home.includes('href="practice/02-javascript-basic/"')).toBe(enabled)
+    const route = 'exercises/01-garage-flexbox/'
+    expect(home).toContain(`href="${route}">Flexbox Garage</a>`)
+    const page = new URL(route, 'https://example.org/course/')
+    const html = readFileSync(join(site, route, 'index.html'), 'utf8')
+    const css = new URL(html.match(/href="([^"]+)"/)[1], page)
+    expect(css.pathname).toBe('/course/exercises/01-garage-flexbox/garage-flex.css')
+  }
+})
+
 test('copies only the registered garage files', async ({ onTestFinished }) => {
   const { docs, root, site, config } = garageFixture(onTestFinished)
   await assemble(docs, root, config)

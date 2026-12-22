@@ -33,16 +33,26 @@ export async function assemble(docs, workspace, config) {
   const home = readFileSync(join(docs, 'index.html'), 'utf8')
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
-  for (const name of selectedExercises(config)) {
+  const exerciseNames = selectedExercises(config)
+  if (!names.length && !exerciseNames.length) return
+  if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
+  let section = names.length ? await buildPractice(site, names) : ''
+  const links = []
+  for (const name of exerciseNames) {
     const { html, stylesheet } = exercises[name]
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
     copyFileSync(join(source, stylesheet), join(output, stylesheet))
+    links.push(`<li><a href="exercises/${name}/">${exercises[name].title}</a></li>`)
   }
-  if (!names.length) return
-  if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
+  if (links.length) section += `<h2 id="exercises">Exercises</h2><ul>${links.join('')}</ul>`
+  writeFileSync(join(site, 'index.html'), home.replace('</article>', section + '</article>'))
+}
+
+/** Build the practice launcher and return its homepage section. */
+async function buildPractice(site, names) {
   const practice = join(site, 'practice')
   for (const name of names) {
     await buildPage(name, join(practice, name))
@@ -67,6 +77,5 @@ export async function assemble(docs, workspace, config) {
 </main></body>
 </html>`,
   )
-  const section = `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
-  writeFileSync(join(site, 'index.html'), home.replace('</article>', section + '</article>'))
+  return `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
 }

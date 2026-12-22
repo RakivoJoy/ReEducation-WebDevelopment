@@ -52,7 +52,7 @@ Depends on EX-01. Use isolated fixtures to test selection without editing live f
   the same workspace and verify stale files and links disappear. Exclude PDFs,
   READMEs and unlisted assets. Leave `docs/_site` unchanged.
 
-**Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied.
+**Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied. The missing Exercises heading failed next. All 3 tests passed after linking mixed and exercise-only builds under `/course/`.
 
 ### EX-03 Enable the Flexbox garage
 
