@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 | EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Done |
 | EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Done |
 | EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Done |
-| EX-09 | Link published exercises | 8 | 10 | 9 | 720 | In progress |
+| EX-09 | Link published exercises | 8 | 10 | 9 | 720 | Done |
 
 ## Backlog items
 
@@ -59,10 +59,12 @@ Clean git archive at 742fe86 (last package change) passed verify.ps1 Test (55 te
 Depends on EX-05. Help visitors find demos and contributors maintain links.
 
 - [x] Link the catalogue from the root README and both garage READMEs. Include demo and source links.
-- [ ] Explain disabled routes in the DocFX guide. Check links against the assembled site.
+- [x] Explain disabled routes in the DocFX guide. Check links against the assembled site.
 
 Red — the root README had no public catalogue link.
 
 The root catalogue link resolves to the assembled exercises/index.html.
 
 Both garage demo targets and catalogue links resolve in dist/pages. Relative source, PDF and image links passed.
+
+DocFX built with zero warnings and errors. The combined build passed. Hosted URLs await deployment verification.
