@@ -53,4 +53,5 @@
     background: #88502d;
     border-color: #ffd166;
     /* TODO 4: Use span to occupy two rows in one side column. */
+    grid-row: span 2;
 }
