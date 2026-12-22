@@ -5,6 +5,8 @@
     "02-javascript": true,
     "03-react": false
   },
-  "exercises": {},
+  "exercises": {
+    "01-garage-flexbox": true
+  },
   "apps": {}
 }

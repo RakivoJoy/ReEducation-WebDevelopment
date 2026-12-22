@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Done |
-| EX-03 | Enable the Flexbox garage | 9 | 9 | 9 | 729 | Blocked |
+| EX-03 | Enable both garages | 9 | 9 | 9 | 729 | In progress |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
 ## Backlog items
@@ -54,7 +54,7 @@ Depends on EX-01. Use isolated fixtures to test selection without editing live f
 
 **Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied. The missing Exercises heading failed next. All 3 tests passed after linking mixed and exercise-only builds under `/course/`. All 5 artifact tests passed including missing files, unchanged DocFX input and stale route removal. Formatting passed.
 
-### EX-03 Enable the Flexbox garage
+### EX-03 Enable both garages
 
 Depends on EX-02. The garage sources arrived in PR #6 (1542b40).
 
@@ -64,14 +64,14 @@ Depends on EX-02. The garage sources arrived in PR #6 (1542b40).
 
 **Acceptance criteria**
 
-- [ ] Confirm the HTML and CSS are tracked. Enable only `01-garage-flexbox`
+- [ ] Confirm the HTML and CSS are tracked. Enable `01-garage-flexbox` and `02-garage-grid`
   under exercises in `publish.json`. Preserve all practice flags.
 - [ ] Run the README checks, build DocFX and run `node practice/publishing/build.js`.
-  Verify the homepage link, eight spots, stylesheet and exact exercise file list
+  Verify both homepage links, eight Flexbox spots, five Grid spots, stylesheets and exact file list
   under `dist/pages`. Record failures or unavailable checks.
 - [ ] Preserve the existing main push and PUBLISH_DOCFX gates. No deployment required.
 
-**Completion** — Pending source and local build evidence.
+**Completion** — Tracked Flexbox sources produced exactly index.html and garage-flex.css, eight spots and a working homepage link. Scope expanded to Grid by request.
 
 ### EX-04 Document publishing for contributors
 
@@ -96,7 +96,7 @@ Depends on EX-03. Complete before PR handoff.
 > Continue on `feature/exercise-publishing`. Read AGENTS.md, README verification,
 > this backlog and the archived selective publishing backlog. Inspect publish.json,
 > practice/publishing, publishing tests and the DocFX workflow. The garage
-> sources are already on this branch. Leave Grid disabled.
+> sources are already on this branch. The developer approved both garages.
 > Ask for my prediction and agree on delegation and stopping points before coding.
 > Start with EX-01 and record the first failing test. Follow ticket-specific atomic
 > commits and update evidence in each. Complete documentation before handoff.
