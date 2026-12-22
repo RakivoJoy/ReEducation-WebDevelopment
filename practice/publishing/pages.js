@@ -2,7 +2,7 @@ import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } 
 import { join } from 'node:path'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import { selectedPages, titles } from './selection.js'
+import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
 async function buildPage(name, outDir) {
@@ -33,6 +33,14 @@ export async function assemble(docs, workspace, config) {
   const home = readFileSync(join(docs, 'index.html'), 'utf8')
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
+  for (const name of selectedExercises(config)) {
+    const { html, stylesheet } = exercises[name]
+    const source = join(workspace, 'exercises', name)
+    const output = join(site, 'exercises', name)
+    mkdirSync(output, { recursive: true })
+    copyFileSync(join(source, html), join(output, 'index.html'))
+    copyFileSync(join(source, stylesheet), join(output, stylesheet))
+  }
   if (!names.length) return
   if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
   const practice = join(site, 'practice')

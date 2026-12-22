@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
-| EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Blocked |
+| EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | In progress |
 | EX-03 | Enable the Flexbox garage | 9 | 9 | 9 | 729 | Blocked |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
@@ -52,7 +52,7 @@ Depends on EX-01. Use isolated fixtures to test selection without editing live f
   the same workspace and verify stale files and links disappear. Exclude PDFs,
   READMEs and unlisted assets. Leave `docs/_site` unchanged.
 
-**Completion** — Pending artifact tests.
+**Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied.
 
 ### EX-03 Enable the Flexbox garage
 

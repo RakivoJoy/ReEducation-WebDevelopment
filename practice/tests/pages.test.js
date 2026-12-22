@@ -1,8 +1,36 @@
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { test, expect } from 'vitest'
 import { assemble } from '../publishing/pages.js'
+
+/** Create a disposable repository with only the files needed for a garage build. */
+function garageFixture(onTestFinished) {
+  const root = mkdtempSync(join(tmpdir(), 'garage-'))
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+  const docs = join(root, 'docs')
+  const name = '01-garage-flexbox'
+  const source = join(root, 'exercises', name)
+  const site = join(root, 'dist', 'pages')
+  mkdirSync(docs)
+  mkdirSync(source, { recursive: true })
+  writeFileSync(join(docs, 'index.html'), '<article>Docs</article>')
+  writeFileSync(join(source, 'övning1.html'), '<link rel="stylesheet" href="garage-flex.css">')
+  writeFileSync(join(source, 'garage-flex.css'), '.garage {}')
+  for (const file of ['README.md', 'assignment.pdf', 'render.png']) {
+    writeFileSync(join(source, file), 'private')
+  }
+  return { root, docs, source, site, config: { exercises: { [name]: true } } }
+}
+
+test('copies only the registered garage files', async ({ onTestFinished }) => {
+  const { docs, root, site, config } = garageFixture(onTestFinished)
+  await assemble(docs, root, config)
+  const output = join(site, 'exercises', '01-garage-flexbox')
+  expect(existsSync(join(output, 'index.html'))).toBe(true)
+  expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
+})
 
 test('rebuilding replaces public routes and their links, including the last one', async ({
   onTestFinished,
