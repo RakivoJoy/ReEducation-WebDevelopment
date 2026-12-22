@@ -8,7 +8,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | In progress |
+| EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | Done |
 | EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Ready |
 | EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Ready |
 | EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Blocked |
@@ -17,7 +17,9 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 
 ### EX-05 Generate the exercise catalogue
 
-- [ ] Verify all four selections, mixed builds, relative links, asset isolation and stale removal. Preserve direct links and deployment gates.
+- [x] Verify all four selections, mixed builds, relative links, asset isolation and stale removal. Preserve direct links and deployment gates.
+
+Green — all seven page tests passed, including repeated mixed builds for both, Grid, Flexbox and neither. All 15 selection tests passed. No workflow changes.
 
 Shared the standalone catalogue template and stylesheet. Six page tests passed with the updated heading and Grid output checks.
 
