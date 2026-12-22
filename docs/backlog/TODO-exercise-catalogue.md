@@ -9,7 +9,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | Done |
-| EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Ready |
+| EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | In progress |
 | EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Ready |
 | EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Blocked |
 
@@ -28,6 +28,8 @@ Red — 3 of 7 page tests failed, including ENOENT for exercises/index.html. Add
 ### EX-06 Explain Flexbox
 
 - [ ] Connect the Flexbox README diagrams to nested axes, wrapping, spacing and vehicle sizing. Include a DevTools experiment.
+
+Checked nested direct children, default row axes and centering rules against the source. Local links resolve.
 
 ### EX-07 Explain Grid
 
