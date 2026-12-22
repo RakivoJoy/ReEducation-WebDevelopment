@@ -1,0 +1,34 @@
+# Exercise catalogue
+
+One planned PR for selective navigation and learning notes. Coursework stays unchanged.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before documenting it.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | In progress |
+| EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Ready |
+| EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Ready |
+| EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Blocked |
+
+## Backlog items
+
+### EX-05 Generate the exercise catalogue
+
+- [ ] Verify all four selections, mixed builds, relative links, asset isolation and stale removal. Preserve direct links and deployment gates.
+
+### EX-06 Explain Flexbox
+
+- [ ] Connect the Flexbox README diagrams to nested axes, wrapping, spacing and vehicle sizing. Include a DevTools experiment.
+
+### EX-07 Explain Grid
+
+- [ ] Illustrate the Grid README with tracks, roadway, VIP span and actual automatic placement. Compare Flexbox and include a DevTools experiment.
+
+### EX-08 Document and verify publication
+
+Depends on EX-05 through EX-07.
+
+- [ ] Teach contributors registration and learning notes in DocFX and getting-started guides. Verify diagrams, package checks, site build and HTTP routes before handoff.
