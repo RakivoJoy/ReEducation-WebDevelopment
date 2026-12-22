@@ -62,3 +62,5 @@ Depends on EX-05. Help visitors find demos and contributors maintain links.
 - [ ] Explain disabled routes in the DocFX guide. Check links against the assembled site.
 
 Red — the root README had no public catalogue link.
+
+The root catalogue link resolves to the assembled exercises/index.html.
