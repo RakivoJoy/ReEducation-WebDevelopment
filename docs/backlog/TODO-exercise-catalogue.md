@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | Done |
 | EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Done |
-| EX-07 | Explain Grid | 8 | 9 | 8 | 576 | In progress |
+| EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Done |
 | EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Blocked |
 
 ## Backlog items
@@ -35,7 +35,9 @@ Checked nested direct children, default row axes and centering rules against the
 
 ### EX-07 Explain Grid
 
-- [ ] Illustrate the Grid README with tracks, roadway, VIP span and actual automatic placement. Compare Flexbox and include a DevTools experiment.
+- [x] Illustrate the Grid README with tracks, roadway, VIP span and actual automatic placement. Compare Flexbox and include a DevTools experiment.
+
+Verified automatic order 1, 2, 3, VIP, 4 and explicit roadway rules. Documented the outstanding assignment TODO without editing coursework.
 
 Traced six children and the four lines on each axis against the rendered example. Verified local links.
 

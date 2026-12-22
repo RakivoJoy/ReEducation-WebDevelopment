@@ -50,6 +50,41 @@ and occupies one column. `grid-row: 1 / -1` runs from the first line to
 the last explicit line, here line 4. The VIP space occupies two cells
 vertically. The labels show the spans even where the diagram scales them.
 
+### Which item gets the next cell?
+
+The assignment asks for numbered vehicle positions. In this implementation
+the roadway has explicit coordinates. The TODO for `.spot-1` through
+`.spot-4` remains open. The browser places them automatically in HTML order,
+scanning each row from left to right and skipping occupied cells.
+
+```mermaid
+flowchart TD
+    road["Reserve the middle column"] --> first["Spots 1 and 2 fill the top corners"]
+    first --> third["Spot 3 takes the middle left"]
+    third --> check{"Two free rows on the right?"}
+    check -->|Yes| vip["VIP takes the middle and bottom right"]
+    vip --> last["Spot 4 takes the bottom left"]
+    check -->|No| scan["Continue scanning for a fit"]
+```
+
+The VIP appears **before spot 4** in the HTML. Its `grid-row: span 2`
+sets the height in tracks and leaves the starting cell to the browser.
+
+The roadway and spaces are themselves grids. Their `place-items: center`
+centers the label or vehicle along both axes inside its area.
+
+### Compare with Flexbox
+
+Flexbox arranges items along one main axis and distributes space separately
+on each wrapped line. Grid shares row and column boundaries across the
+whole garage. That lets one roadway cross all three rows.
+
+**Try it in DevTools.** Enable the grid overlay on `.grid-garage`. Uncheck
+`grid-row: span 2` on `.vip-limo`. The VIP stays in the middle right but
+the bottom right becomes empty. Now uncheck `grid-column: 2` on `.roadway`.
+The browser moves the three-row roadway to the first column and repacks
+the vehicles. Reload to restore the original layout.
+
 ## Rendered example
 
 ![Three vehicles on the left and a taxi above the two-row VIP space on the right, with a clear roadway between them](render-garage-grid.png)
