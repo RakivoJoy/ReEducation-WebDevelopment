@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 | EX-05 | Generate the exercise catalogue | 10 | 9 | 8 | 720 | Done |
 | EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Done |
 | EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Done |
-| EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Blocked |
+| EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | In progress |
 
 ## Backlog items
 
@@ -46,3 +46,5 @@ Traced six children and the four lines on each axis against the rendered example
 Depends on EX-05 through EX-07.
 
 - [ ] Teach contributors registration and learning notes in DocFX and getting-started guides. Verify diagrams, package checks, site build and HTTP routes before handoff.
+
+Clean git archive at 742fe86 (last package change) passed verify.ps1 Test (55 tests) and Build (ESLint, full Prettier, TypeScript, Vite). Registration guide built with zero DocFX warnings or errors. Combined build passed.
