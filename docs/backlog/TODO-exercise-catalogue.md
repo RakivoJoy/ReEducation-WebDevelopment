@@ -19,6 +19,8 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 
 - [ ] Verify all four selections, mixed builds, relative links, asset isolation and stale removal. Preserve direct links and deployment gates.
 
+Red — 3 of 7 page tests failed, including ENOENT for exercises/index.html. Added descriptions to the trusted registry before wiring the launcher.
+
 ### EX-06 Explain Flexbox
 
 - [ ] Connect the Flexbox README diagrams to nested axes, wrapping, spacing and vehicle sizing. Include a DevTools experiment.
