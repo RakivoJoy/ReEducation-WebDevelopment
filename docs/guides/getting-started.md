@@ -50,7 +50,9 @@ Apply `run-tests` to request Vitest and `gen-docfx` to generate the documentatio
 | Verify | PR with `run-tests`, manual run or nightly on the default branch | Vitest output for each project with a test script |
 | DocFX | PR with `gen-docfx`, manual run or push to main | Download the `webdevelopment-docfx` artifact |
 
-Choose GitHub Actions as the Pages source and set the repository Actions variable `PUBLISH_DOCFX` to `true`. Each push to `main` then publishes DocFX and the [practice examples selected in publish.json](docfx.md#publish-practice-examples). Review the generated site before merging. The public URLs follow the pattern `/ReEducation-WebDevelopment/practice/01-html-css/`.
+Choose GitHub Actions as the Pages source and set the repository Actions variable `PUBLISH_DOCFX` to `true`. Each push to `main` then publishes DocFX and the [examples and exercises selected in publish.json](docfx.md#publish-practice-examples). A human reviews the latest revision and merges the PR.
+
+For a new garage, [register the source filenames](docfx.md#register-a-static-exercise) before enabling its folder under `exercises`. [Preview the combined site](docfx.md#preview-the-combined-site) from `dist/pages`. Check both `/exercises/01-garage-flexbox/` and `/exercises/02-garage-grid/` locally. On Pages these paths start with `/ReEducation-WebDevelopment/`. To remove a route, set its flag to `false` and rebuild. The build clears stale files and links. Deployment replaces the public copy.
 
 Use `gen-docfx` on a PR to check the combined build. PR and manual runs do not deploy. The downloadable `webdevelopment-docfx` artifact contains documentation only.
 

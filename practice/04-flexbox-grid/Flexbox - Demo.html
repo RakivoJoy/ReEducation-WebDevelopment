@@ -1,73 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sv">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo: Flexbox</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      margin: 2rem;
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    h2 {
-      margin-top: 2rem;
-      font-size: 1.1rem;
-    }
-    /* 1. Meny på en rad, jämnt fördelad */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.75rem 1.25rem;
-      border-radius: 8px;
-    }
-    .nav-links {
-      display: flex;
-      gap: 1rem;
-    }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-    }
-    /* 2. Kort som wrap:ar när bredden minskar */
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .card {
-      flex: 1 1 200px; /* växer, krymper, grundbredd 200px */
-      min-width: 0;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 1rem;
-    }
-  </style>
-</head>
-<body>
-  <h1>Flexbox-demo (1D)</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo: Flexbox</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      h2 {
+        margin-top: 2rem;
+        font-size: 1.1rem;
+      }
+      /* 1. Meny på en rad, jämnt fördelad */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        background: #0f172a;
+        color: #fff;
+        padding: 0.75rem 1.25rem;
+        border-radius: 8px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+      }
+      .nav-links a {
+        color: #e2e8f0;
+        text-decoration: none;
+      }
+      /* 2. Kort som wrap:ar när bredden minskar */
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .card {
+        flex: 1 1 200px; /* växer, krymper, grundbredd 200px */
+        min-width: 0;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Flexbox-demo (1D)</h1>
 
-  <h2>Navbar: justify-content + align-items</h2>
-  <nav class="navbar">
-    <strong>Logga</strong>
-    <div class="nav-links">
-      <a href="#">Start</a>
-      <a href="#">Kurser</a>
-      <a href="#">Kontakt</a>
+    <h2>Navbar: justify-content + align-items</h2>
+    <nav class="navbar">
+      <strong>Logga</strong>
+      <div class="nav-links">
+        <a href="#">Start</a>
+        <a href="#">Kurser</a>
+        <a href="#">Kontakt</a>
+      </div>
+    </nav>
+
+    <h2>Kortrad: flex-wrap + flex: 1 1 200px</h2>
+    <div class="cards">
+      <article class="card">Kort 1</article>
+      <article class="card">Kort 2</article>
+      <article class="card">Kort 3</article>
     </div>
-  </nav>
-
-  <h2>Kortrad: flex-wrap + flex: 1 1 200px</h2>
-  <div class="cards">
-    <article class="card">Kort 1</article>
-    <article class="card">Kort 2</article>
-    <article class="card">Kort 3</article>
-  </div>
-</body>
+  </body>
 </html>

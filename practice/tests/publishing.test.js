@@ -1,5 +1,11 @@
 import { expect, test } from 'vitest'
-import { selectedPages } from '../publishing/selection.js'
+import { selectedExercises, selectedPages } from '../publishing/selection.js'
+
+test('selects the Flexbox garage independently of practice pages', () => {
+  const config = { practice: { '01-html-css': true }, exercises: { '01-garage-flexbox': true } }
+  expect(selectedPages(config)).toEqual(['01-html-css'])
+  expect(selectedExercises(config)).toEqual(['01-garage-flexbox'])
+})
 
 test('only explicit true flags add a supported route', () => {
   expect(selectedPages({})).toEqual([])
@@ -8,7 +14,18 @@ test('only explicit true flags add a supported route', () => {
   ])
 })
 
+test('omitted and disabled exercises stay out of the site', () => {
+  expect(selectedExercises({})).toEqual([])
+  expect(
+    selectedExercises({ exercises: { '01-garage-flexbox': false, '02-garage-grid': false } }),
+  ).toEqual([])
+})
+
 test.each([
+  { exercises: { unknown: true } },
+  { exercises: { '../docs': true } },
+  { exercises: { '01-garage-flexbox': 'true' } },
+  { apps: { '01-garage-flexbox': true } },
   null,
   [],
   { practice: null },

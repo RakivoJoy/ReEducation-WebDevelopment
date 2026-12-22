@@ -1,8 +1,80 @@
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
+import { readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect } from 'vitest'
 import { assemble } from '../publishing/pages.js'
+
+/** Create a disposable repository with only the files needed for a garage build. */
+function garageFixture(onTestFinished) {
+  const root = mkdtempSync(join(tmpdir(), 'garage-'))
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+  const docs = join(root, 'docs')
+  const name = '01-garage-flexbox'
+  const source = join(root, 'exercises', name)
+  const site = join(root, 'dist', 'pages')
+  mkdirSync(docs)
+  mkdirSync(source, { recursive: true })
+  writeFileSync(join(docs, 'index.html'), '<article>Docs</article>')
+  writeFileSync(join(source, 'övning1.html'), '<link rel="stylesheet" href="garage-flex.css">')
+  writeFileSync(join(source, 'garage-flex.css'), '.garage {}')
+  for (const file of ['README.md', 'assignment.pdf', 'render.png']) {
+    writeFileSync(join(source, file), 'private')
+  }
+  return { root, docs, source, site, config: { exercises: { [name]: true } } }
+}
+
+test('links the garage under a project subpath with or without practice', async ({
+  onTestFinished,
+}) => {
+  const { docs, root, site, config } = garageFixture(onTestFinished)
+  for (const enabled of [true, false]) {
+    await assemble(docs, root, { ...config, practice: { '02-javascript-basic': enabled } })
+    const home = readFileSync(join(site, 'index.html'), 'utf8')
+    expect(home).toContain('>Exercises</h2>')
+    expect(home.includes('href="practice/02-javascript-basic/"')).toBe(enabled)
+    const route = 'exercises/01-garage-flexbox/'
+    expect(home).toContain(`href="${route}">Flexbox Garage</a>`)
+    const page = new URL(route, 'https://example.org/course/')
+    const html = readFileSync(join(site, route, 'index.html'), 'utf8')
+    const css = new URL(html.match(/href="([^"]+)"/)[1], page)
+    expect(css.pathname).toBe('/course/exercises/01-garage-flexbox/garage-flex.css')
+  }
+})
+
+for (const file of ['övning1.html', 'garage-flex.css']) {
+  test(`reports a missing ${file}`, async ({ onTestFinished }) => {
+    const { docs, root, source, config } = garageFixture(onTestFinished)
+    rmSync(join(source, file))
+    await expect(assemble(docs, root, config)).rejects.toThrow(file)
+  })
+}
+
+test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => {
+  const { docs, root, site } = garageFixture(onTestFinished)
+  const route = 'exercises/02-garage-grid'
+  mkdirSync(join(root, route))
+  writeFileSync(join(root, route, 'övning2.html'), '<link href="garage-grid.css">')
+  writeFileSync(join(root, route, 'garage-grid.css'), '.grid {}')
+  await assemble(docs, root, { exercises: { '02-garage-grid': true } })
+  expect(readdirSync(join(site, 'exercises'))).toEqual(['02-garage-grid'])
+  expect(readdirSync(join(site, route)).sort()).toEqual(['garage-grid.css', 'index.html'])
+  expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
+    `href="${route}/">CSS Grid Garage</a>`,
+  )
+})
+
+test('copies only the registered garage files', async ({ onTestFinished }) => {
+  const { docs, root, site, config } = garageFixture(onTestFinished)
+  await assemble(docs, root, config)
+  const output = join(site, 'exercises', '01-garage-flexbox')
+  expect(existsSync(join(output, 'index.html'))).toBe(true)
+  expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
+  expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
+  await assemble(docs, root, { exercises: { '01-garage-flexbox': false } })
+  expect(readdirSync(site)).toEqual(['index.html'])
+  expect(readFileSync(join(site, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
+})
 
 test('rebuilding replaces public routes and their links, including the last one', async ({
   onTestFinished,

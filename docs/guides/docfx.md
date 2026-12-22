@@ -16,7 +16,7 @@ Check the build output for warnings and errors. Open [the local site](http://loc
 
 ## Publish practice examples
 
-Edit `publish.json` in the repository root. Each key under `practice` is a folder name. For example, this configuration publishes only React.
+Edit `publish.json` in the repository root. Each key under `practice` or `exercises` is a registered folder name. This example selects React and both garages.
 
 ```json
 {
@@ -26,15 +26,29 @@ Edit `publish.json` in the repository root. Each key under `practice` is a folde
     "02-javascript": false,
     "03-react": true
   },
-  "exercises": {},
+  "exercises": {
+    "01-garage-flexbox": true,
+    "02-garage-grid": true
+  },
   "apps": {}
 }
 ```
 
 - Set a flag to `true` to include the example. Use JSON booleans without quotes.
 - Set it to `false` or remove the entry to remove the route, its files and its links on the next successful deployment. The repository and any previously downloaded copies remain public or available to their owners.
-- Set `practice` to `{}` to publish documentation alone. Keep `PUBLISH_DOCFX` enabled so the update actually replaces the old site. Disabling deployment leaves the last site online.
-- Only the four practice folders above are supported. Enabling an unknown page or an entry in the reserved `exercises` or `apps` sections stops the build. To support another Vite page, register its folder and title in `practice/publishing/selection.js`, add a build test in `practice/tests/pages.test.js` and check its relative assets before opting in.
+- Empty both `practice` and `exercises` with `{}` for documentation alone. Keep `PUBLISH_DOCFX` enabled so the deployment replaces the previous site.
+- Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `practice/publishing/selection.js` and test their relative assets before enabling them.
+
+### Register a static exercise
+
+Add the folder name to `exercises` in `practice/publishing/selection.js`. Supply a trusted plain-text `title`, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
+
+| Source under exercises | Output under dist/pages/exercises | Adjacent stylesheet |
+| --- | --- | --- |
+| `01-garage-flexbox/övning1.html` | `01-garage-flexbox/index.html` | `garage-flex.css` |
+| `02-garage-grid/övning2.html` | `02-garage-grid/index.html` | `garage-grid.css` |
+
+The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `practice/tests/publishing.test.js` and `practice/tests/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
 
 ### Preview the combined site
 
@@ -48,7 +62,9 @@ node practice/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/) and follow **Live examples**. With the example configuration, only React appears. Open its filter and type `css` to see the CSS course. Stop with Ctrl+C. After a flag change, rerun the last two commands. With every flag off the homepage has no live examples section and the old example URLs return 404.
+Open [the preview](http://localhost:8080/). The example configuration lists React under **Live examples** and both garages under **Exercises**. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
+
+Use the `gen-docfx` label to check the combined build on a PR. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Only a push to `main` with `PUBLISH_DOCFX` set to `true` deploys the combined site. Manual runs and PRs only build.
 
 The build replaces the generated `dist/pages` directory. Keep source files elsewhere. The local Vite launcher still shows every example. Never put secrets in frontend files.
 
@@ -56,7 +72,7 @@ The build replaces the generated `dist/pages` directory. Keep source files elsew
 
 1. Put new guides under `docs/guides/` and register each page in `docs/guides/toc.yml`. Use `docs/toc.yml` for top navigation.
 2. Link to source Markdown with relative paths. The content list in `docfx.json` includes the README, working agreement and ICE template so their links resolve. Review that list before publishing. Backlogs are excluded by default.
-3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The Pages build adds **Live examples** to the generated homepage when examples are enabled.
+3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The Pages build adds **Live examples** and **Exercises** independently.
 4. Rebuild and record the result in the documentation ticket. Edit the sources only. The generated `docs/_site/` directory is ignored by Git.
 
 ## Add an image to a guide
