@@ -52,6 +52,8 @@ The builder copies only those two files per exercise. PDFs, previews and READMEs
 
 The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The homepage heading opens this catalogue. Direct links still open individual exercises. Every link is relative so the same output works under the repository path.
 
+README links to GitHub Pages are maintained by hand. When disabling an exercise, remove its **Live demo** link in the same change. If no exercises remain enabled, also remove the catalogue links from the root and exercise READMEs. Restore the links when re-enabling those routes.
+
 Keep a **Concepts learned** section in each exercise README. Connect each [Mermaid diagram](mermaid.md) to actual selectors and HTML order, describe what changes during a reversible DevTools experiment and identify any differences from the assignment. Keep the PDF link and rendered example alongside these notes.
 
 ### Preview the combined site

@@ -2,6 +2,8 @@
 
 This repository uses the [Educational AI Development Lifecycle (EALC)](docs/guides/ealc.md) to practise frontend engineering. Each exercise pairs an observable result with a decision the developer should be able to explain.
 
+[Browse the live exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
 ```mermaid
 block-beta
     columns 5

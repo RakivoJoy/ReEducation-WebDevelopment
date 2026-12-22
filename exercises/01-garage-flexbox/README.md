@@ -2,7 +2,9 @@
 
 Use Flexbox to park eight vehicles in rows that adapt to the available width.
 
-Open [övning1.html](övning1.html) in a browser and resize the window to see how the rows wrap. The layout is defined in [garage-flex.css](garage-flex.css).
+[Live demo](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/01-garage-flexbox/) · [HTML](övning1.html) · [CSS](garage-flex.css) · [All exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
+Open `övning1.html` locally and resize the window to see how the rows wrap.
 
 ## Assignment
 
@@ -87,5 +89,3 @@ The visible emoji depends on the font.
 **Try it in DevTools.** Change the shared `.parking-spot` height to 80px.
 Inspect a `.car` and check that its computed font size falls to 76px.
 Resize the window to watch rows wrap, then reload to reset the changes.
-
-
