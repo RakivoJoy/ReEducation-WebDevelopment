@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Ready |
+| EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | In progress |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Blocked |
 | EX-03 | Enable the Flexbox garage | 9 | 9 | 9 | 729 | Blocked |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
@@ -31,7 +31,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
   Reject unknown enabled names, traversal attempts, enabled apps and non-booleans.
 - [ ] Keep source paths and titles in trusted metadata. Leave live flags unchanged.
 
-**Completion** — Pending selection test evidence.
+**Completion** — Red: mixed selection failed with `Invalid publish.json entry: exercises/01-garage-flexbox` (1 failed, 9 passed). Green: 10 selection tests passed. Edge cases pending.
 
 ### EX-02 Build and link selected exercises
 
