@@ -31,7 +31,7 @@ test('links the garage under a project subpath with or without practice', async 
   for (const enabled of [true, false]) {
     await assemble(docs, root, { ...config, practice: { '02-javascript-basic': enabled } })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
-    expect(home).toContain('>Exercises</h2>')
+    expect(home).toContain('href="exercises/">Exercises</a></h2>')
     expect(home.includes('href="practice/02-javascript-basic/"')).toBe(enabled)
     const route = 'exercises/01-garage-flexbox/'
     expect(home).toContain(`href="${route}">Flexbox Garage</a>`)
@@ -57,7 +57,11 @@ test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => 
   writeFileSync(join(root, route, 'övning2.html'), '<link href="garage-grid.css">')
   writeFileSync(join(root, route, 'garage-grid.css'), '.grid {}')
   await assemble(docs, root, { exercises: { '02-garage-grid': true } })
-  expect(readdirSync(join(site, 'exercises'))).toEqual(['02-garage-grid'])
+  expect(readdirSync(join(site, 'exercises'))).toEqual([
+    '02-garage-grid',
+    'index.html',
+    'styles.css',
+  ])
   expect(readdirSync(join(site, route)).sort()).toEqual(['garage-grid.css', 'index.html'])
   expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
     `href="${route}/">CSS Grid Garage</a>`,

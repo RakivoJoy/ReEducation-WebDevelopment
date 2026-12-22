@@ -19,6 +19,8 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 
 - [ ] Verify all four selections, mixed builds, relative links, asset isolation and stale removal. Preserve direct links and deployment gates.
 
+Shared the standalone catalogue template and stylesheet. Six page tests passed with the updated heading and Grid output checks.
+
 Red — 3 of 7 page tests failed, including ENOENT for exercises/index.html. Added descriptions to the trusted registry before wiring the launcher.
 
 ### EX-06 Explain Flexbox

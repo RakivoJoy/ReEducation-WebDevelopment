@@ -38,16 +38,22 @@ export async function assemble(docs, workspace, config) {
   if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
   let section = names.length ? await buildPractice(site, names) : ''
   const links = []
+  const entries = []
   for (const name of exerciseNames) {
-    const { html, stylesheet } = exercises[name]
+    const { html, stylesheet, title, description } = exercises[name]
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
     copyFileSync(join(source, stylesheet), join(output, stylesheet))
-    links.push(`<li><a href="exercises/${name}/">${exercises[name].title}</a></li>`)
+    links.push(`<li><a href="exercises/${name}/">${title}</a></li>`)
+    const number = name.split('-')[0]
+    entries.push(`<li><a href="./${name}/">${number} — ${title}</a><p>${description}</p></li>`)
   }
-  if (links.length) section += `<h2 id="exercises">Exercises</h2><ul>${links.join('')}</ul>`
+  if (links.length) {
+    writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
+    section += `<h2 id="exercises"><a href="exercises/">Exercises</a></h2><ul>${links.join('')}</ul>`
+  }
   writeFileSync(join(site, 'index.html'), home.replace('</article>', section + '</article>'))
 }
 
@@ -59,23 +65,28 @@ async function buildPractice(site, names) {
   }
   const list = (base) =>
     names.map((name) => `<li><a href="${base}/${name}/">${titles[name]}</a></li>`).join('')
-  copyFileSync(join(import.meta.dirname, '..', 'styles.css'), join(practice, 'styles.css'))
+  writeCatalogue(practice, 'Live examples', list('.'))
+  return `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
+}
+
+/** Keep each catalogue self-contained under its own relative URL. */
+function writeCatalogue(folder, heading, entries) {
+  copyFileSync(join(import.meta.dirname, '..', 'styles.css'), join(folder, 'styles.css'))
   writeFileSync(
-    join(practice, 'index.html'),
+    join(folder, 'index.html'),
     `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Live examples | Frontend coursework</title>
+  <title>${heading} | Frontend coursework</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body><main>
   <a href="../">Frontend coursework</a>
-  <h1>Live examples</h1>
-  <nav aria-label="Course catalogues"><ul>${list('.')}</ul></nav>
+  <h1>${heading}</h1>
+  <nav aria-label="${heading}"><ul>${entries}</ul></nav>
 </main></body>
 </html>`,
   )
-  return `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
 }
