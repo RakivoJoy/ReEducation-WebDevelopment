@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo: CSS Grid</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 2rem;
+        background: #f1f5f9;
+        color: #0f172a;
+      }
+      h2 {
+        margin-top: 2rem;
+        font-size: 1.1rem;
+      }
+      /* 1. Responsivt rutnät med repeat + fr */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .tile {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 1.25rem;
+        text-align: center;
+        font-weight: 600;
+      }
+      /* 2. Sidlayout med linje-/span-placering */
+      .layout {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: 60px 180px 55px;
+        gap: 0.75rem;
+      }
+      .layout > * {
+        background: #fff;
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+      header,
+      footer {
+        grid-column: 1 / span 2;
+        background: #e0f2fe;
+      }
+      @media (max-width: 640px) {
+        .gallery,
+        .layout {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+        header,
+        footer {
+          grid-column: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CSS Grid-demo (2D)</h1>
+
+    <h2>Rutnät: repeat(3, minmax(0, 1fr))</h2>
+    <div class="gallery">
+      <div class="tile">1</div>
+      <div class="tile">2</div>
+      <div class="tile">3</div>
+      <div class="tile">4</div>
+      <div class="tile">5</div>
+      <div class="tile">6</div>
+    </div>
+
+    <h2>Dashboard: 200px + 1fr & span 2</h2>
+    <div class="layout">
+      <header>Header</header>
+      <aside>Sidebar2</aside>
+      <main>Main</main>
+      <footer>Footer</footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+.garage-container {
+    box-sizing: border-box;
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: #422442;
+}
+
+.garage-container h1 {
+    margin: 4px 0 20px;
+    text-align: center;
+    font: 800 clamp(1.4rem, 5vw, 2.5rem) / 1.15 system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    color: #fff1e6;
+    overflow-wrap: anywhere;
+}
+
+.garage-container h1::after {
+    content: "";
+    display: block;
+    width: 88px;
+    margin: 12px auto 0;
+    border-bottom: 5px dashed #ffaf97;
+}
+
+.garage-floor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    border: 2px solid #aa81ac;
+    border-radius: 14px;
+    background-color: #603b63;
+}
+
+.parking-spot {
+    container-type: size;
+    overflow: hidden;
+    box-sizing: border-box;
+    width: 150px;
+    height: 100px;
+    border: 2px dashed #80518b;
+    border-radius: 10px;
+    background-color: #f2e3fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.car {
+    font-size: 100cqmin;
+    line-height: 1;
+}
