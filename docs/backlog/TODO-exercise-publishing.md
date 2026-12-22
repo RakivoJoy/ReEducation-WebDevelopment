@@ -2,7 +2,7 @@
 
 Extend the existing Pages build for static exercises. Deliver one reviewed PR.
 Keep the practice catalogue, DocFX output and deployment gates intact.
-The approved scope so far is planning only.
+The developer delegated local implementation and verification for both garages.
 
 ## Prioritization
 
@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Done |
 | EX-03 | Enable both garages | 9 | 9 | 9 | 729 | Done |
-| EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
+| EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 
 ## Backlog items
 
@@ -83,22 +83,15 @@ Depends on EX-03. Complete before PR handoff.
 
 **Acceptance criteria**
 
-- [ ] Update `docs/guides/getting-started.md` and `docs/guides/docfx.md`
+- [x] Update `docs/guides/getting-started.md` and `docs/guides/docfx.md`
   with registration, flags, output paths, preview, removal and cleanup.
   Explain the gen-docfx label, human review and deployment conditions.
-- [ ] Verify examples against project scripts, links and navigation. Build DocFX,
+- [x] Verify examples against project scripts, links and navigation. Build DocFX,
   record warnings and confirm the assembled site still links to the garage.
 
-**Completion** — DocFX built with 0 warnings and 0 errors. Confirmed the registration anchor in `docs/_site/docs/guides/docfx.html`.
+**Completion** — DocFX reported 0 warnings and 0 errors. Verified guide navigation and all three generated anchors. Reassembled Pages and confirmed HTTP 200 for the homepage, both guides, both garage pages and both stylesheets.
 
-## Handover prompt
+## Handoff
 
-> Continue on `feature/exercise-publishing`. Read AGENTS.md, README verification,
-> this backlog and the archived selective publishing backlog. Inspect publish.json,
-> practice/publishing, publishing tests and the DocFX workflow. The garage
-> sources are already on this branch. The developer approved both garages.
-> Ask for my prediction and agree on delegation and stopping points before coding.
-> Start with EX-01 and record the first failing test. Follow ticket-specific atomic
-> commits and update evidence in each. Complete documentation before handoff.
-> Stop before any GitHub operation requiring credentials and obtain specific
-> permission. Leave PR approval and merge to a human. No screenshots without consent.
+Local implementation complete on `feature/exercise-publishing`. Obtain specific
+permission before authenticated GitHub operations. Human review and merge remain pending.
