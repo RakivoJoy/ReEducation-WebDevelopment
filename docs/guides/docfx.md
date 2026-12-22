@@ -41,7 +41,7 @@ Edit `publish.json` in the repository root. Each key under `practice` or `exerci
 
 ### Register a static exercise
 
-Add the folder name to `exercises` in `practice/publishing/selection.js`. Supply a trusted plain-text `title`, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
+Add the folder name to `exercises` in `practice/publishing/selection.js`. Use a numbered folder such as `03-photo-gallery`. The prefix before the first hyphen supplies the exercise number. Entries follow registry order. Supply a trusted plain-text `title`, a short `description` of the layout or interaction, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
 
 | Source under exercises | Output under dist/pages/exercises | Adjacent stylesheet |
 | --- | --- | --- |
@@ -49,6 +49,10 @@ Add the folder name to `exercises` in `practice/publishing/selection.js`. Supply
 | `02-garage-grid/övning2.html` | `02-garage-grid/index.html` | `garage-grid.css` |
 
 The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `practice/tests/publishing.test.js` and `practice/tests/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
+
+The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The homepage heading opens this catalogue. Direct links still open individual exercises. Every link is relative so the same output works under the repository path.
+
+Keep a **Concepts learned** section in each exercise README. Connect each [Mermaid diagram](mermaid.md) to actual selectors and HTML order, describe what changes during a reversible DevTools experiment and identify any differences from the assignment. Keep the PDF link and rendered example alongside these notes.
 
 ### Preview the combined site
 
@@ -62,7 +66,7 @@ node practice/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/). The example configuration lists React under **Live examples** and both garages under **Exercises**. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
+Open [the preview](http://localhost:8080/). The example configuration lists React under **Live examples** and both garages under **Exercises**. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
 
 Use the `gen-docfx` label to check the combined build on a PR. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Only a push to `main` with `PUBLISH_DOCFX` set to `true` deploys the combined site. Manual runs and PRs only build.
 

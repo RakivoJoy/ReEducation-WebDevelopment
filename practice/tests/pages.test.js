@@ -31,7 +31,7 @@ test('links the garage under a project subpath with or without practice', async 
   for (const enabled of [true, false]) {
     await assemble(docs, root, { ...config, practice: { '02-javascript-basic': enabled } })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
-    expect(home).toContain('>Exercises</h2>')
+    expect(home).toContain('href="exercises/">Exercises</a></h2>')
     expect(home.includes('href="practice/02-javascript-basic/"')).toBe(enabled)
     const route = 'exercises/01-garage-flexbox/'
     expect(home).toContain(`href="${route}">Flexbox Garage</a>`)
@@ -57,7 +57,11 @@ test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => 
   writeFileSync(join(root, route, 'övning2.html'), '<link href="garage-grid.css">')
   writeFileSync(join(root, route, 'garage-grid.css'), '.grid {}')
   await assemble(docs, root, { exercises: { '02-garage-grid': true } })
-  expect(readdirSync(join(site, 'exercises'))).toEqual(['02-garage-grid'])
+  expect(readdirSync(join(site, 'exercises'))).toEqual([
+    '02-garage-grid',
+    'index.html',
+    'styles.css',
+  ])
   expect(readdirSync(join(site, route)).sort()).toEqual(['garage-grid.css', 'index.html'])
   expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
     `href="${route}/">CSS Grid Garage</a>`,
@@ -112,3 +116,49 @@ test('rebuilding replaces public routes and their links, including the last one'
   expect(home()).toBe(original)
   expect(existsSync(join(site, 'practice'))).toBe(false)
 }, 20000)
+
+test('rebuilds the catalogue under a project path as garages are disabled', async ({
+  onTestFinished,
+}) => {
+  const { docs, root, site } = garageFixture(onTestFinished)
+  const grid = join(root, 'exercises', '02-garage-grid')
+  mkdirSync(grid)
+  writeFileSync(join(grid, 'övning2.html'), '<link href="garage-grid.css">')
+  writeFileSync(join(grid, 'garage-grid.css'), '.grid {}')
+  const folder = join(site, 'exercises')
+  const base = new URL('https://example.org/course/exercises/')
+  for (const [flex, gridEnabled] of [
+    [true, true],
+    [false, true],
+    [true, false],
+    [false, false],
+  ]) {
+    await assemble(docs, root, {
+      practice: { '02-javascript-basic': true },
+      exercises: { '01-garage-flexbox': flex, '02-garage-grid': gridEnabled },
+    })
+    const home = readFileSync(join(site, 'index.html'), 'utf8')
+    expect(home).toContain('href="practice/"')
+    expect(home.includes('id="exercises"')).toBe(flex || gridEnabled)
+    expect(existsSync(folder)).toBe(flex || gridEnabled)
+    const page = flex || gridEnabled ? readFileSync(join(folder, 'index.html'), 'utf8') : ''
+    if (page) {
+      expect(page).toContain('href="../"')
+      expect(page).toContain('href="./styles.css"')
+      expect(existsSync(join(folder, 'styles.css'))).toBe(true)
+      for (const [, href] of page.matchAll(/href="([^"]+)"/g)) {
+        expect(new URL(href, base).pathname.startsWith('/course/')).toBe(true)
+      }
+    }
+    for (const [name, enabled, label, concept] of [
+      ['01-garage-flexbox', flex, '01 — Flexbox Garage', 'wrap'],
+      ['02-garage-grid', gridEnabled, '02 — CSS Grid Garage', 'span'],
+    ]) {
+      expect(home.includes('exercises/' + name + '/')).toBe(enabled)
+      expect(page.includes('href="./' + name + '/"')).toBe(enabled)
+      expect(page.includes(label)).toBe(enabled)
+      expect(page.includes(concept)).toBe(enabled)
+      expect(existsSync(join(folder, name))).toBe(enabled)
+    }
+  }
+})
