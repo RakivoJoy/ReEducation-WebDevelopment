@@ -50,7 +50,6 @@
 }
 
 .car {
-    font-size: min(100cqh, 66cqw);
+    font-size: 100cqmin;
     line-height: 1;
-    transform: scaleX(1.5);
 }
