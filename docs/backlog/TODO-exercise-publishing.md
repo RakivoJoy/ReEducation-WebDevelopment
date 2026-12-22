@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | In progress |
+| EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Blocked |
 | EX-03 | Enable the Flexbox garage | 9 | 9 | 9 | 729 | Blocked |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
@@ -25,13 +25,13 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 
 **Acceptance criteria**
 
-- [ ] Record a failing selection test. Accept the registered garage under
+- [x] Record a failing selection test. Accept the registered garage under
   `exercises` and preserve existing practice behavior and callers.
-- [ ] Test omitted and false entries, including disabled `02-garage-grid`.
+- [x] Test omitted and false entries, including disabled `02-garage-grid`.
   Reject unknown enabled names, traversal attempts, enabled apps and non-booleans.
-- [ ] Keep source paths and titles in trusted metadata. Leave live flags unchanged.
+- [x] Keep source paths and titles in trusted metadata. Leave live flags unchanged.
 
-**Completion** — Red: mixed selection failed with `Invalid publish.json entry: exercises/01-garage-flexbox` (1 failed, 9 passed). Green: 10 selection tests passed. Edge cases pending.
+**Completion** — Red: mixed selection failed with `Invalid publish.json entry: exercises/01-garage-flexbox` (1 failed, 9 passed). Green: 15 selection tests passed including disabled Grid and invalid flags. Live configuration unchanged.
 
 ### EX-02 Build and link selected exercises
 

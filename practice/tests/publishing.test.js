@@ -14,7 +14,18 @@ test('only explicit true flags add a supported route', () => {
   ])
 })
 
+test('omitted and disabled exercises stay out of the site', () => {
+  expect(selectedExercises({})).toEqual([])
+  expect(
+    selectedExercises({ exercises: { '01-garage-flexbox': false, '02-garage-grid': false } }),
+  ).toEqual([])
+})
+
 test.each([
+  { exercises: { unknown: true } },
+  { exercises: { '../docs': true } },
+  { exercises: { '01-garage-flexbox': 'true' } },
+  { apps: { '01-garage-flexbox': true } },
   null,
   [],
   { practice: null },
