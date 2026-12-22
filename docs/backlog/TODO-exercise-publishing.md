@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Done |
 | EX-03 | Enable both garages | 9 | 9 | 9 | 729 | Done |
-| EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
+| EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
 
 ## Backlog items
 
@@ -89,7 +89,7 @@ Depends on EX-03. Complete before PR handoff.
 - [ ] Verify examples against project scripts, links and navigation. Build DocFX,
   record warnings and confirm the assembled site still links to the garage.
 
-**Completion** — Pending guide verification.
+**Completion** — DocFX built with 0 warnings and 0 errors. Confirmed the registration anchor in `docs/_site/docs/guides/docfx.html`.
 
 ## Handover prompt
 
