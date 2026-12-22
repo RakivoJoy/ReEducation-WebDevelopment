@@ -93,5 +93,7 @@ Depends on EX-03. Complete before PR handoff.
 
 ## Handoff
 
+Archive check: no tracked links referenced the previous backlog path.
+
 Local implementation complete on `feature/exercise-publishing`. Obtain specific
 permission before authenticated GitHub operations. Human review and merge remain pending.
