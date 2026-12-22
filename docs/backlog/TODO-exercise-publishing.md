@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
 | EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Done |
-| EX-03 | Enable both garages | 9 | 9 | 9 | 729 | In progress |
+| EX-03 | Enable both garages | 9 | 9 | 9 | 729 | Done |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
 ## Backlog items
@@ -64,14 +64,14 @@ Depends on EX-02. The garage sources arrived in PR #6 (1542b40).
 
 **Acceptance criteria**
 
-- [ ] Confirm the HTML and CSS are tracked. Enable `01-garage-flexbox` and `02-garage-grid`
+- [x] Confirm the HTML and CSS are tracked. Enable `01-garage-flexbox` and `02-garage-grid`
   under exercises in `publish.json`. Preserve all practice flags.
-- [ ] Run the README checks, build DocFX and run `node practice/publishing/build.js`.
+- [x] Run the README checks, build DocFX and run `node practice/publishing/build.js`.
   Verify both homepage links, eight Flexbox spots, five Grid spots, stylesheets and exact file list
   under `dist/pages`. Record failures or unavailable checks.
-- [ ] Preserve the existing main push and PUBLISH_DOCFX gates. No deployment required.
+- [x] Preserve the existing main push and PUBLISH_DOCFX gates. No deployment required.
 
-**Completion** — Tracked Flexbox sources produced exactly index.html and garage-flex.css, eight spots and a working homepage link. Scope expanded to Grid by request. Grid-only fixture failed with `Invalid publish.json entry: exercises/02-garage-grid` before registration. All 54 tests, lint and focused formatting passed afterwards.
+**Completion** — Tracked Flexbox sources produced exactly index.html and garage-flex.css, eight spots and a working homepage link. Scope expanded to Grid by request. Grid-only fixture failed with `Invalid publish.json entry: exercises/02-garage-grid` before registration. All 54 tests, lint and focused formatting passed afterwards. Both tracked garages linked with only index.html and their matching CSS (8 and 5 spots). Practice flags and deployment gates unchanged. DocFX 0 warnings/errors. Locked Rolldown blocked npm ci locally. Isolated clean Test passed (53 before Grid), Build stopped on existing `04-flexbox-grid/Flexbox - Demo.html` formatting. Restored dependencies with npm install --no-save. Separate typecheck and production build passed.
 
 ### EX-04 Document publishing for contributors
 

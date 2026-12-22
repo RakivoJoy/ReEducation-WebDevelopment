@@ -6,7 +6,8 @@
     "03-react": false
   },
   "exercises": {
-    "01-garage-flexbox": true
+    "01-garage-flexbox": true,
+    "02-garage-grid": true
   },
   "apps": {}
 }
