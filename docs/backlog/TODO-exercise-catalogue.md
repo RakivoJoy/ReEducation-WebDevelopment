@@ -12,6 +12,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Implement navigation before do
 | EX-06 | Explain Flexbox | 8 | 9 | 9 | 648 | Done |
 | EX-07 | Explain Grid | 8 | 9 | 8 | 576 | Done |
 | EX-08 | Document and verify publication | 9 | 9 | 7 | 567 | Done |
+| EX-09 | Link published exercises | 8 | 10 | 9 | 720 | In progress |
 
 ## Backlog items
 
@@ -52,3 +53,12 @@ Final DocFX rebuild reported zero warnings and errors. Combined site rebuilt suc
 Getting-started preview verified under /ReEducation-WebDevelopment/ in Edge at 320px. Home, both catalogues and both garages fit. Tab reached all three exercise catalogue links with solid outlines. DocFX serve returned 200 for home, launchers, garages and CSS, 404 for disabled React and a source README. All six fenced blocks parsed and rendered to SVG with bundled Mermaid. Grid measurements confirmed the VIP span and DevTools experiment. No screenshots or hosted checks.
 
 Clean git archive at 742fe86 (last package change) passed verify.ps1 Test (55 tests) and Build (ESLint, full Prettier, TypeScript, Vite). Registration guide built with zero DocFX warnings or errors. Combined build passed.
+
+### EX-09 Link published exercises
+
+Depends on EX-05. Help visitors find demos and contributors maintain links.
+
+- [ ] Link the catalogue from the root README and both garage READMEs. Include demo and source links.
+- [ ] Explain disabled routes in the DocFX guide. Check links against the assembled site.
+
+Red — the root README had no public catalogue link.
