@@ -1,6 +1,6 @@
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { readdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect } from 'vitest'
 import { assemble } from '../publishing/pages.js'
@@ -42,12 +42,24 @@ test('links the garage under a project subpath with or without practice', async 
   }
 })
 
+for (const file of ['övning1.html', 'garage-flex.css']) {
+  test(`reports a missing ${file}`, async ({ onTestFinished }) => {
+    const { docs, root, source, config } = garageFixture(onTestFinished)
+    rmSync(join(source, file))
+    await expect(assemble(docs, root, config)).rejects.toThrow(file)
+  })
+}
+
 test('copies only the registered garage files', async ({ onTestFinished }) => {
   const { docs, root, site, config } = garageFixture(onTestFinished)
   await assemble(docs, root, config)
   const output = join(site, 'exercises', '01-garage-flexbox')
   expect(existsSync(join(output, 'index.html'))).toBe(true)
   expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
+  expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
+  await assemble(docs, root, { exercises: { '01-garage-flexbox': false } })
+  expect(readdirSync(site)).toEqual(['index.html'])
+  expect(readFileSync(join(site, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
 })
 
 test('rebuilding replaces public routes and their links, including the last one', async ({

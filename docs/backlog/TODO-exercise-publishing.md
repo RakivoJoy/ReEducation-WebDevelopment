@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each from 1 to 10. Follow dependencies first
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | EX-01 | Validate exercise selection | 10 | 9 | 8 | 720 | Done |
-| EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | In progress |
+| EX-02 | Build and link selected exercises | 10 | 8 | 7 | 560 | Done |
 | EX-03 | Enable the Flexbox garage | 9 | 9 | 9 | 729 | Blocked |
 | EX-04 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 
@@ -43,16 +43,16 @@ Depends on EX-01. Use isolated fixtures to test selection without editing live f
 
 **Acceptance criteria**
 
-- [ ] First reproduce a missing output page. Copy only `övning1.html` as
+- [x] First reproduce a missing output page. Copy only `övning1.html` as
   `exercises/01-garage-flexbox/index.html` and adjacent `garage-flex.css`
   into the Pages artifact. Fail clearly if a required file is missing.
-- [ ] Link enabled exercises from a conditional Exercises section on the generated
+- [x] Link enabled exercises from a conditional Exercises section on the generated
   homepage. Verify relative links under a project subpath and preserve practice links.
-- [ ] Test mixed, exercise-only and empty builds. Rebuild with the flag off in
+- [x] Test mixed, exercise-only and empty builds. Rebuild with the flag off in
   the same workspace and verify stale files and links disappear. Exclude PDFs,
   READMEs and unlisted assets. Leave `docs/_site` unchanged.
 
-**Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied. The missing Exercises heading failed next. All 3 tests passed after linking mixed and exercise-only builds under `/course/`.
+**Completion** — Red: the exercise-only build lacked `index.html` (1 failed, 1 passed). Green: both artifact tests passed with only HTML and CSS copied. The missing Exercises heading failed next. All 3 tests passed after linking mixed and exercise-only builds under `/course/`. All 5 artifact tests passed including missing files, unchanged DocFX input and stale route removal. Formatting passed.
 
 ### EX-03 Enable the Flexbox garage
 
