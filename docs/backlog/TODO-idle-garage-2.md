@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-08 | Buy spaces and floors | Done | 9 | 8 | 720 | Blocked |
-| IGS-09 | Add VIP multipliers | 9 | 9 | 8 | 648 | Blocked |
+| IGS-09 | Add VIP multipliers | In progress | 9 | 8 | 648 | Blocked |
 | IGS-10 | Track lifetime statistics | 7 | 9 | 9 | 567 | Blocked |
 | IGS-11 | Save and recover | 10 | 9 | 7 | 630 | Blocked |
 | IGS-12 | Estimate offline progress | 10 | 8 | 6 | 480 | Blocked |
@@ -44,3 +44,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 IGS-08 — Purchase limits and exact deductions after missing module failure.
 
 IGS-08 — Cover purchase limits and exact deductions with passing garage suite.
+
+IGS-09 — Apply independent VIP rolls and bonuses after expected 6 returned 2.

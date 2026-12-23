@@ -1,9 +1,10 @@
-﻿import { random, delay } from './model.js'
+import { random, delay } from './model.js'
 import { pick } from './vehicles.js'
 import { fit } from './bays.js'
 export function arrive(g, f, emit) {
   const v = {
     ...pick(random(g), random(g)),
+    vip: random(g) < 0.05,
     key: ++g.serial,
     expiry: g.time + 10000 + Math.floor(random(g) * 20001),
   }

@@ -1,6 +1,6 @@
-﻿import { release } from './bays.js'
+import { release } from './bays.js'
 export function rate(f, v) {
-  return v.rate
+  return v.rate * (v.vip ? 3 : 1) * (v.bays?.some((b) => f.vip.includes(b)) ? 2 : 1)
 }
 export function income(g) {
   return g.floors.reduce((sum, f) => f.parked.reduce((n, v) => n + rate(f, v), sum), 0)
