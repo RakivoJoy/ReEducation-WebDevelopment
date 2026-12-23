@@ -203,3 +203,25 @@ summary {
     padding: 8px;
   }
 }
+#shop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+#shop select {
+  background: white;
+  min-width: 55px;
+}
+#shop button {
+  grid-column: span 2;
+}
+#shop button:disabled {
+  background: #edf1f7;
+  color: #455671;
+  border-color: #bec9da;
+  cursor: default;
+}
+#shop button:enabled:hover {
+  background: #ffdf92;
+}

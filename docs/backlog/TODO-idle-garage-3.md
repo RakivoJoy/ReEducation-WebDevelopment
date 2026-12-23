@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-15 | Render independent floors | Done | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | Done | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
-| IGS-18 | Connect the shop | In progress | 9 | 8 | 720 | Blocked |
+| IGS-18 | Connect the shop | Done | 9 | 8 | 720 | Blocked |
 | IGS-19 | Inspect parking spaces | 8 | 9 | 8 | 576 | Blocked |
 | IGS-20 | Welcome returning players | 9 | 9 | 7 | 567 | Blocked |
 
@@ -24,7 +24,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-15** After 14, use CSS Grid for two banks of spaces around a marked lane. Collapse each floor independently without stopping income. Test layout assignments and retained focus.
 - [x] **IGS-16** After 15, display each queue, remaining patience and one glyph per vehicle spanning its assigned bays. Test changes with controlled time, including expiry and departure.
 - [x] **IGS-17** After 16, show coins, income per second, occupancy, floor counts and statistics. Test large numbers and consistency with the model. Update changed values without rebuilding focused controls.
-- [ ] **IGS-18** After 17, choose the target floor and VIP bay. Show cost and reasons for unavailable purchases. Test keyboard and pointer actions, repeated clicks, exact deductions and reload persistence.
+- [x] **IGS-18** After 17, choose the target floor and VIP bay. Show cost and reasons for unavailable purchases. Test keyboard and pointer actions, repeated clicks, exact deductions and reload persistence.
 - [ ] **IGS-19** After 16, expose floor, bay number, status, vehicle name, size, VIP and rate through native controls. Test Tab, Enter, Space and a departure while inspecting. Hide redundant emoji from assistive technology.
 - [ ] **IGS-20** After 18–19, show elapsed and credited time, cap, estimated earnings and observed activity. Test dismissal, focus return, save warnings and single credit through a full start, play, hide, restore and resume flow.
 
@@ -61,3 +61,5 @@ IGS-17 — Update dashboard values without replacing controls and pass 27 tests.
 IGS-17 — Correct entry syntax missed by unit tests and verify production build.
 
 IGS-18 — Prevent repeat spending after missing controls failure and verify one save.
+
+IGS-18 — Wire floor and bay choices with shortfalls and immediate persistence.
