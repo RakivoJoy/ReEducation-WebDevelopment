@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-21 | Animate traffic | In progress | 8 | 7 | 504 | Blocked |
+| IGS-21 | Animate traffic | Done | 8 | 7 | 504 | Blocked |
 | IGS-22 | Show coin effects | 9 | 9 | 8 | 648 | Blocked |
 | IGS-23 | Celebrate milestones | 8 | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | 9 | 9 | 7 | 567 | Blocked |
@@ -18,7 +18,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 ## Acceptance criteria
 
-- [ ] **IGS-21** Show arrivals, parking and departure trails 💨. Expired customers leave with 😤. Test interrupted movement, collapsed floors and cleanup after removal.
+- [x] **IGS-21** Show arrivals, parking and departure trails 💨. Expired customers leave with 😤. Test interrupted movement, collapsed floors and cleanup after removal.
 - [ ] **IGS-22** After 21, group income into floating 🪙 amounts and highlight VIP payouts with 💰 and ✨. Verify displayed amounts match grouped earnings and disabling effects leaves the balance unchanged.
 - [ ] **IGS-23** After 22, celebrate rare arrivals 🌈, first rare vehicle 🛸, full occupancy 🔥, upgrades ⭐, new floors 🏗️ and earnings thresholds 🎊. Test preview isolation, overlapping events and no duplicate celebrations on reload.
 - [ ] **IGS-24** After 23, respect reduced motion and a saved effects toggle. Cap active effects, skip hidden rendering and release timers, listeners and nodes. Test repeated mount, hide and resume cycles with a controlled animation clock.
@@ -35,3 +35,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 **Evidence** — Phase 4 planned under IGS-00. Verification pending.
 
 IGS-21 — Check collapse and interruption cleanup after missing motion failure.
+
+IGS-21 — Animate traffic events and verify production bundle.

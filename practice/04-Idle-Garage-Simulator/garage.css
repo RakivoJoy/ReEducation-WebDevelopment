@@ -239,3 +239,37 @@ summary {
 .return button {
   margin-top: 10px;
 }
+details {
+  position: relative;
+}
+.fx {
+  position: absolute;
+  top: 15%;
+  z-index: 3;
+  pointer-events: none;
+  font-size: 1.75rem;
+  background: white;
+  border-radius: 20px;
+  padding: 4px 10px;
+  box-shadow: 0 3px 12px #17294440;
+  animation: float 1.5s ease-out forwards;
+}
+main > .fx {
+  position: fixed;
+  top: 30%;
+}
+.fx.park {
+  animation-name: park;
+}
+@keyframes float {
+  to {
+    transform: translateY(-65px);
+    opacity: 0;
+  }
+}
+@keyframes park {
+  to {
+    transform: translateY(90px);
+    opacity: 0;
+  }
+}
