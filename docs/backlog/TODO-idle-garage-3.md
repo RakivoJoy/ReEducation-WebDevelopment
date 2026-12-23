@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-14 | Build the application shell | Done | 9 | 8 | 648 | Blocked |
-| IGS-15 | Render independent floors | In progress | 9 | 7 | 630 | Blocked |
+| IGS-15 | Render independent floors | Done | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | 10 | 9 | 8 | 720 | Blocked |
@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 ## Acceptance criteria
 
 - [x] **IGS-14** Use semantic regions, title, description, headings, rounded colorful panels and readable contrast. Test accessible names and startup with new and restored games.
-- [ ] **IGS-15** After 14, use CSS Grid for two banks of spaces around a marked lane. Collapse each floor independently without stopping income. Test layout assignments and retained focus.
+- [x] **IGS-15** After 14, use CSS Grid for two banks of spaces around a marked lane. Collapse each floor independently without stopping income. Test layout assignments and retained focus.
 - [ ] **IGS-16** After 15, display each queue, remaining patience and one glyph per vehicle spanning its assigned bays. Test changes with controlled time, including expiry and departure.
 - [ ] **IGS-17** After 16, show coins, income per second, occupancy, floor counts and statistics. Test large numbers and consistency with the model. Update changed values without rebuilding focused controls.
 - [ ] **IGS-18** After 17, choose the target floor and VIP bay. Show cost and reasons for unavailable purchases. Test keyboard and pointer actions, repeated clicks, exact deductions and reload persistence.
@@ -47,3 +47,5 @@ IGS-14 — Prepare responsive panels and lock controlled startup.
 IGS-14 — Connect named parking and management regions to startup with passing suite.
 
 IGS-15 — Preserve floor controls after missing renderer failure and pass focus test.
+
+IGS-15 — Connect two banks around a marked lane and rerun 25 tests.

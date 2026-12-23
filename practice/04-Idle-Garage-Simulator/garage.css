@@ -87,3 +87,32 @@ select {
     display: block;
   }
 }
+summary {
+  font-size: 1.35rem;
+}
+.lot {
+  display: grid;
+  grid-template-columns: 1fr 16% 1fr;
+  grid-auto-rows: 126px;
+  gap: 8px;
+  position: relative;
+  background: #354763;
+  border-radius: 16px;
+  padding: 12px;
+}
+.lane {
+  grid-column: 2;
+  grid-row: 1;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  font-size: 2rem;
+  color: white;
+  text-align: center;
+  border-inline: 3px dashed #fff8;
+}
+.lot button {
+  background: #e2f6ec;
+  border: 2px dashed #78b9a7;
+  color: #19544f;
+}

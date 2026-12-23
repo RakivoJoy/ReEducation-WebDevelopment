@@ -1,5 +1,6 @@
-﻿import { owner } from './owner.js'
+import { owner } from './owner.js'
 import { play } from './play.js'
+import { floors } from './floors.js'
 const root = document.querySelector('main')
 const template = root.innerHTML
 function start() {
@@ -10,7 +11,7 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, () => ({}))
+  const stop = play(root, storage, (g) => ({ draw: floors(root.querySelector('#floors'), g) }))
   return () => {
     stop()
     root.textContent = 'Paused · Waiting for garage access'
