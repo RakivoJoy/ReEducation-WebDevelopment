@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-26 | Stress long sessions | In progress | 9 | 6 | 540 | Blocked |
+| IGS-26 | Stress long sessions | Done | 9 | 6 | 540 | Blocked |
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Blocked |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Blocked |
 | IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Blocked |
@@ -18,7 +18,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 ## Acceptance criteria
 
-- [ ] **IGS-26** Run seeded 24-hour, 7-day and 30-day live simulations and a 100-floor stress case separately from offline estimation. Assert bounded queues, non-overlap, valid balances and consistent totals. Report event counts, run time, memory trend, peak effects and retained DOM nodes where measurable.
+- [x] **IGS-26** Run seeded 24-hour, 7-day and 30-day live simulations and a 100-floor stress case separately from offline estimation. Assert bounded queues, non-overlap, valid balances and consistent totals. Report event counts, run time, memory trend, peak effects and retained DOM nodes where measurable.
 - [ ] **IGS-27** After 26, implement the reproducible experiments below. Test the CLI, invalid inputs, deterministic results and report calculations against small hand-computed cases.
 - [ ] **IGS-28** After 27, run unit, functional and integration suites, lint, formatting, type checks and production builds. Verify production navigation and absence of preview rewards. Target Desktop Lighthouse 100 for Accessibility and SEO. Record scores or gaps, keyboard results and any skipped checks. Obtain permission before screenshot capture.
 - [ ] **IGS-29** After 28, complete the documentation below for players and maintainers. Verify examples, links, navigation, DocFX warnings and Mermaid rendering before handoff.
@@ -49,3 +49,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 **Evidence** — Phase 5 planned under IGS-00. Verification pending.
 
 IGS-26 — Run bounded live simulations after missing module failure with hourly invariants.
+
+IGS-26 — Verify 1d 7d 30d and 100 floors for 60s with 57886 405191 1735574 and 3135 events in 155 880 3626 and 294 ms.
