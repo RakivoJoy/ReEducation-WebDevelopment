@@ -63,3 +63,5 @@ IGS-28 — Restore original ICE scores and reconcile all phase status columns wi
 IGS-28 — Verify 94 tests lint format types build six routes and preview exclusion with Lighthouse unavailable.
 
 IGS-29 — Record simulation ownership and storage tradeoffs.
+
+IGS-29 — Publish local guide navigation and verify four Mermaid renders with zero DocFX warnings.
