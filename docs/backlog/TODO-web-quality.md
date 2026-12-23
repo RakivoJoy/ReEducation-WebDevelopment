@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Done |
 | WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Done |
 | WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Done |
-| WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Ready |
+| WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | In progress |
 
 ## Backlog items
 
@@ -74,4 +74,4 @@ After WQ-04, the learner verifies the result. Keep this ticket **In progress** u
 5. In DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
 6. Close the tab and stop the server with Ctrl+C. Record Chrome version, scores, focus order, names, surprises and the learner’s decision here. Pause handoff until the learner approves continuing.
 
-**Completion** — Pending verification and learner acceptance.
+**Completion** — [Four Desktop runs](../../exercises/03-web-quality/reports/README.md) recorded. Final CLI scores 100/100. Keyboard order, names, focus styles and toggles verified in Chrome. All 55 practice tests, lint, formatting, type checks and build passed individually after a file lock blocked npm ci. Awaiting [learner review](../guides/web-quality-checkpoint.md) and acceptance.
