@@ -41,3 +41,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 IGS-14 — Start new and restored sessions after missing play module failure.
 
 IGS-14 — Fix mount fixture returning a Chai assertion and verify all 24 tests pass.
+
+IGS-14 — Prepare responsive panels and lock controlled startup.
