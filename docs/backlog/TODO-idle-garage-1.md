@@ -19,7 +19,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | In progress |
+| IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
 | IGS-01 | Register the practice project | 10 | 10 | 9 | 900 | Blocked |
 | IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
@@ -30,7 +30,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 
 ## Acceptance criteria
 
-- [ ] **IGS-00** Commit all phase plans, check scores, links, ticket coverage and the 150-line limit. Record approval separately.
+- [x] **IGS-00** Commit all phase plans, check scores, links, ticket coverage and the 150-line limit. Record approval separately.
 - [ ] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
 - [ ] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
 - [ ] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
@@ -45,4 +45,4 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 2. Compare arrivals, allocations, exits and earnings. Both traces should match. Check that departure frees every occupied space and waiting earns zero.
 3. Run again with `--seconds -1` instead of 120. Expect a clear input error. Record the seed and event time of any discrepancy. The demo writes no save.
 
-**Evidence** — Planning started. Game checks await implementation.
+**Evidence** — Player approved all five phases on 2026-12-23. Stop for IGS-30 playtest acceptance. Game checks await implementation.
