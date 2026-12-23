@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-14 | Build the application shell | Done | 9 | 8 | 648 | Blocked |
 | IGS-15 | Render independent floors | Done | 9 | 7 | 630 | Blocked |
-| IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Blocked |
+| IGS-16 | Show traffic and patience | In progress | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | 10 | 9 | 8 | 720 | Blocked |
 | IGS-19 | Inspect parking spaces | 8 | 9 | 8 | 576 | Blocked |
@@ -49,3 +49,5 @@ IGS-14 — Connect named parking and management regions to startup with passing 
 IGS-15 — Preserve floor controls after missing renderer failure and pass focus test.
 
 IGS-15 — Connect two banks around a marked lane and rerun 25 tests.
+
+IGS-16 — Render one spanning glyph after missing painter failure and verify controlled traffic.
