@@ -56,7 +56,7 @@ After WQ-03, prepare the exercise for handoff.
 - [x] Create `exercises/03-web-quality/README.md` in English with links to the brief and source files, local launch and cleanup instructions, keyboard behavior and the two Desktop audit targets.
 - [x] Verify relative links, run the instructions from the repository root and record results. Update the README if WQ-05 changes behavior.
 
-**Completion** — README links verified, local URL served successfully and DocFX built without warnings.
+**Completion** — README links verified. Opening the HTML directly in Chrome loaded the stylesheet and supported keyboard navigation and status toggles.
 
 ### WQ-05 Verify keyboard use and both audits
 
