@@ -116,3 +116,46 @@ summary {
   border: 2px dashed #78b9a7;
   color: #19544f;
 }
+.lane {
+  grid-column: auto;
+  grid-row: auto;
+  left: 42%;
+  right: 42%;
+}
+.queue {
+  background: #edf1fb;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 16px;
+  font-weight: 650;
+  white-space: pre-wrap;
+}
+.lot .busy {
+  background: #ffdf9a;
+  border: 2px solid #ffbc45;
+  color: #593813;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.vehicle {
+  pointer-events: none;
+  place-self: center;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  z-index: 1;
+  transform: translateY(10px);
+  filter: drop-shadow(0 5px 2px #17294429);
+}
+@media (max-width: 500px) {
+  .panel {
+    padding: 10px;
+  }
+  .lot {
+    padding: 6px;
+    gap: 4px;
+  }
+  .lot button {
+    font-size: 0.84rem;
+    padding: 4px;
+  }
+}
