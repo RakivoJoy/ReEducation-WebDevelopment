@@ -1,0 +1,10 @@
+import { join } from 'node:path'
+import { projects } from '../projects.js'
+import { buildPage } from './pages.js'
+import { titles } from './selection.js'
+
+const name = projects[process.argv[2]]
+if (!Object.hasOwn(titles, name)) {
+  throw new Error('Choose a practice project: html, basic, javascript, react or garage')
+}
+await buildPage(name, join(import.meta.dirname, '..', 'dist', name))

@@ -3,6 +3,7 @@ export const titles = {
   '02-javascript-basic': 'JavaScript Basic',
   '02-javascript': 'JavaScript modules',
   '03-react': 'React',
+  '04-Idle-Garage-Simulator': 'Idle Garage Simulator',
 }
 
 export const exercises = {
