@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-14 | Build the application shell | In progress | 9 | 8 | 648 | Blocked |
+| IGS-14 | Build the application shell | Done | 9 | 8 | 648 | Blocked |
 | IGS-15 | Render independent floors | 10 | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Blocked |
@@ -20,7 +20,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 ## Acceptance criteria
 
-- [ ] **IGS-14** Use semantic regions, title, description, headings, rounded colorful panels and readable contrast. Test accessible names and startup with new and restored games.
+- [x] **IGS-14** Use semantic regions, title, description, headings, rounded colorful panels and readable contrast. Test accessible names and startup with new and restored games.
 - [ ] **IGS-15** After 14, use CSS Grid for two banks of spaces around a marked lane. Collapse each floor independently without stopping income. Test layout assignments and retained focus.
 - [ ] **IGS-16** After 15, display each queue, remaining patience and one glyph per vehicle spanning its assigned bays. Test changes with controlled time, including expiry and departure.
 - [ ] **IGS-17** After 16, show coins, income per second, occupancy, floor counts and statistics. Test large numbers and consistency with the model. Update changed values without rebuilding focused controls.
@@ -43,3 +43,5 @@ IGS-14 — Start new and restored sessions after missing play module failure.
 IGS-14 — Fix mount fixture returning a Chai assertion and verify all 24 tests pass.
 
 IGS-14 — Prepare responsive panels and lock controlled startup.
+
+IGS-14 — Connect named parking and management regions to startup with passing suite.
