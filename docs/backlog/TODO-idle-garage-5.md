@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-26 | Stress long sessions | Done | 9 | 6 | 540 | Blocked |
-| IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Blocked |
+| IGS-27 | Build balance tools | In progress | 9 | 6 | 540 | Blocked |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Blocked |
 | IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Blocked |
 | IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | Blocked |
@@ -51,3 +51,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 IGS-26 — Run bounded live simulations after missing module failure with hourly invariants.
 
 IGS-26 — Verify 1d 7d 30d and 100 floors for 60s with 57886 405191 1735574 and 3135 events in 155 880 3626 and 294 ms.
+
+IGS-27 — Check deterministic strategies invalid inputs and median after missing experiment failure.
