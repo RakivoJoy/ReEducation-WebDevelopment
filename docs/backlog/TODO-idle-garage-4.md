@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-21 | Animate traffic | Done | 8 | 7 | 504 | Blocked |
 | IGS-22 | Show coin effects | Done | 9 | 8 | 648 | Blocked |
-| IGS-23 | Celebrate milestones | 8 | 9 | 8 | 576 | Blocked |
+| IGS-23 | Celebrate milestones | In progress | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | 9 | 9 | 7 | 567 | Blocked |
 | IGS-25 | Review responsive accessibility | 10 | 9 | 7 | 630 | Blocked |
 
@@ -41,3 +41,5 @@ IGS-21 — Animate traffic events and verify production bundle.
 IGS-22 — Verify exact grouped payouts after missing payout failure.
 
 IGS-22 — Connect three second payout display and pass 32 tests.
+
+IGS-23 — Test isolated preview and rare celebration after missing module failure.
