@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-21 | Animate traffic | 9 | 8 | 7 | 504 | Blocked |
+| IGS-21 | Animate traffic | In progress | 8 | 7 | 504 | Blocked |
 | IGS-22 | Show coin effects | 9 | 9 | 8 | 648 | Blocked |
 | IGS-23 | Celebrate milestones | 8 | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | 9 | 9 | 7 | 567 | Blocked |
@@ -33,3 +33,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 5. Record distracting effects or clipping, close the private session and stop Vite with Ctrl+C.
 
 **Evidence** — Phase 4 planned under IGS-00. Verification pending.
+
+IGS-21 — Check collapse and interruption cleanup after missing motion failure.
