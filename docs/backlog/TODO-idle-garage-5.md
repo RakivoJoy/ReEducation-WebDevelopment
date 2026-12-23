@@ -71,3 +71,5 @@ IGS-29 — Relocate linked game references together and repair handover paths.
 IGS-29 — Add player instructions and verify 45 local Markdown links.
 
 IGS-30 — Preserve preapproval handover and open player acceptance checkpoint.
+
+IGS-30 — Record evidence and remaining human checks without accepting playtest.
