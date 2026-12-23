@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-10 | Track lifetime statistics | Done | 9 | 9 | 567 | Blocked |
 | IGS-11 | Save and recover | Done | 9 | 7 | 630 | Blocked |
 | IGS-12 | Estimate offline progress | Done | 8 | 6 | 480 | Blocked |
-| IGS-13 | Coordinate tabs and resumes | In progress | 8 | 6 | 432 | Blocked |
+| IGS-13 | Coordinate tabs and resumes | Done | 8 | 6 | 432 | Blocked |
 
 ## Acceptance criteria
 
@@ -24,7 +24,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-10** After 09, count admissions, missed customers, VIPs, rarities and lifetime income. Test one milestone event per threshold, multiple crossings and no extra rewards.
 - [x] **IGS-11** After 10, validate versioned localStorage records, save every 15 seconds and on hide. Test round trips, unavailable storage, invalid fields, corrupted data and unknown versions. Preserve recoverable data and surface failures.
 - [x] **IGS-12** After 11, implement the ten-second rule below. Test 0, 5, 10, 11, 86,400 and 90,000 seconds, clock rollback, zero yield, fractional amounts and repeated reloads.
-- [ ] **IGS-13** After 12, restrict progress and writes to one active owner. Test tab handover, visibility changes, stale saves and simultaneous resumes. Add the isolated economy demo below.
+- [x] **IGS-13** After 12, restrict progress and writes to one active owner. Test tab handover, visibility changes, stale saves and simultaneous resumes. Add the isolated economy demo below.
 
 ## Offline calculation
 
@@ -64,3 +64,5 @@ IGS-12 — Capped projection and idempotent resume after missing module failure.
 IGS-12 — Cover capped projection and idempotent resume with passing garage suite.
 
 IGS-13 — Serialize visible tab ownership after missing module failure and verify handover.
+
+IGS-13 — Verify capped and five second economy demos with zero extra credit on both reloads.
