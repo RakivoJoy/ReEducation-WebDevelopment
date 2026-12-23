@@ -40,11 +40,21 @@
 .parking-spot {
     display: grid;
     place-items: center;
-    min-height: 80px;
+    container-type: size;
+    min-height: 96px;
     border: 2px solid #fff1e6;
     border-radius: 8px;
     background: #624263;
-    font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+.car {
+    font-size: min(100cqmin, 70cqw);
+    line-height: 1;
+}
+
+.vip-limo .car {
+    font-size: min(96px, 35cqw);
+    white-space: nowrap;
 }
 
 /* TODO 3: Add rules for .spot-1 through .spot-4 using numbered grid lines. */
