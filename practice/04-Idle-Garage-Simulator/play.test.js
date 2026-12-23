@@ -1,4 +1,4 @@
-﻿// @vitest-environment jsdom
+// @vitest-environment jsdom
 import { expect, test } from 'vitest'
 import { create } from './model.js'
 import { play } from './play.js'
@@ -9,8 +9,10 @@ test('start fresh or restore', () => {
     const g = create()
     g.coins = g.total = n
     if (n) store(localStorage, g)
-    const stop = play(document.querySelector('main'), localStorage, (game) =>
-      expect(game.coins).toBe(n),
+    const stop = play(
+      document.querySelector('main'),
+      localStorage,
+      (game) => void expect(game.coins).toBe(n),
     )
     stop()
   }

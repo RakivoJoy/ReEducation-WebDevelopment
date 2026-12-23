@@ -39,3 +39,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 **Evidence** — Phase 3 planned under IGS-00. Verification pending.
 
 IGS-14 — Start new and restored sessions after missing play module failure.
+
+IGS-14 — Fix mount fixture returning a Chai assertion and verify all 24 tests pass.
