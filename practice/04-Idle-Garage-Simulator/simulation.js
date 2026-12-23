@@ -1,6 +1,11 @@
-﻿import { earn, depart } from './income.js'
+import { earn, depart } from './income.js'
 import { admit, arrive } from './traffic.js'
-export function advance(g, ms, emit = () => {}) {
+import { record, reward } from './stats.js'
+export function advance(g, ms, notify = () => {}) {
+  function emit(k, f, v) {
+    record(g, k, v)
+    notify(k, f, v)
+  }
   const end = g.time + ms
   if (ms < 0 || !Number.isSafeInteger(end))
     throw RangeError('Expected nonnegative whole milliseconds')
@@ -13,6 +18,7 @@ export function advance(g, ms, emit = () => {}) {
     }
     earn(g, next - g.time)
     g.time = next
+    reward(g, notify)
     for (const f of g.floors) {
       depart(g, f, emit)
       admit(g, f, emit)
