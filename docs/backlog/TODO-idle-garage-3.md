@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-14 | Build the application shell | 9 | 9 | 8 | 648 | Blocked |
+| IGS-14 | Build the application shell | In progress | 9 | 8 | 648 | Blocked |
 | IGS-15 | Render independent floors | 10 | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Blocked |
@@ -37,3 +37,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 5. Record any controls that were hard to use. Close the private session and stop Vite with Ctrl+C.
 
 **Evidence** — Phase 3 planned under IGS-00. Verification pending.
+
+IGS-14 — Start new and restored sessions after missing play module failure.
