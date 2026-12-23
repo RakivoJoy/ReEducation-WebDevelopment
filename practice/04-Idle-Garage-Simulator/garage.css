@@ -159,3 +159,47 @@ summary {
     padding: 4px;
   }
 }
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+#metrics div {
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 12px 18px;
+  border: 2px solid;
+  box-shadow: 0 4px var(--ink);
+  background: #adead6;
+  overflow-wrap: anywhere;
+}
+#metrics div:first-child {
+  background: var(--gold);
+}
+#metrics div:nth-child(3) {
+  background: #c9c4ff;
+}
+#metrics div:last-child {
+  background: #ffbfaf;
+}
+#metrics strong {
+  display: block;
+  font-size: 1.55rem;
+  font-variant-numeric: tabular-nums;
+}
+#stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #dfe4ea;
+}
+@media (max-width: 620px) {
+  #metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  #metrics div {
+    padding: 8px;
+  }
+}

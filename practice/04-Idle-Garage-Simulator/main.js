@@ -2,6 +2,7 @@ import { owner } from './owner.js'
 import { play } from './play.js'
 import { floors } from './floors.js'
 import { paint } from './paint.js'
+import { metrics } from './metrics.js'
 const root = document.querySelector('main')
 const template = root.innerHTML
 function start() {
@@ -12,10 +13,10 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, (g) => ({
-    draw: floors(root.querySelector('#floors'), g, paint(g)),
-  }))
-  return () => {
+  const stop = play(root, storage, g=>{
+const draw=floors(root.querySelector('#floors'),g,paint(g))
+return {draw(){draw();metrics(root,g)}}
+})  return () => {
     stop()
     root.textContent = 'Paused · Waiting for garage access'
   }
