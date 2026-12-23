@@ -1,0 +1,77 @@
+# Exercise 03 — Web quality
+
+Make the four spaces in the [SmartParking assignment](../../exercises/03-web-quality/exercise03.md) understandable by keyboard and assistive technology. Explain what a Lighthouse score can and cannot tell us about that experience.
+
+**Draft for review.** Estimate 90–150 minutes for one learner including one audit correction round. Agree on ownership before implementation. Proposed split — the learner adapts one occupied space and one free space, Codex reviews the attempt and helps with the remaining work, and the learner accepts WQ-05. PR review is separate.
+
+Keep the Swedish interface and existing Flexbox layout. The final HTML-only note conflicts with the explicit CSS focus and audit requirements. Limit CSS changes to those needs. No JavaScript, booking, live data, details panel, new dependencies or publishing.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencies first.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Minutes | Status |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Ready |
+| WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Blocked |
+| WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Blocked |
+| WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Blocked |
+| WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
+
+## Backlog items
+
+### WQ-01 Record the starting behavior
+
+**Prediction** — From the Info link, where will Tab take you next? What information will a screen reader have about the empty space?
+
+- [ ] Record the prediction before testing. Use WQ-05 steps 2–5 on the untouched starter. Record the first observed failure, both baseline scores and audit findings in text.
+- [ ] Repeat each failed check after the relevant change. Keep the same Chrome settings throughout.
+
+**Completion** — Pending baseline.
+
+### WQ-02 Repair structure and metadata
+
+After WQ-01, check how the page outline and navigation describe the garage.
+
+- [ ] Remove Office metadata, declare Swedish and preserve UTF-8 and stylesheet loading. Check the browser title starts with or places “Parkeringsgarage” early and the Swedish description is about 150 characters.
+- [ ] Inspect header, navigation, main, separate map and information sections, footer and a single h1 followed by h2 headings. Preserve the price and zone information.
+- [ ] Activate Karta and Info with Enter. Confirm each fragment targets its own section.
+
+**Completion** — Pending structure and navigation checks.
+
+### WQ-03 Make each space accessible
+
+After WQ-02, compare keyboard focus with the accessible name of each space.
+
+- [ ] Use naturally tabbable HTML without JavaScript. Ensure the instructions describe only available behavior.
+- [ ] Give every space a Swedish aria-label with its number and actual status. Hide only the emoji from assistive technology. Check against the starter, where space 3 is free.
+- [ ] Make keyboard focus unmistakable. Check sidebar contrast and adjacent menu targets, correct failures and repeat WQ-05 steps 3–4.
+
+**Completion** — Pending keyboard and accessible name checks.
+
+### WQ-04 Document local use for learners
+
+After WQ-03, prepare the exercise for handoff.
+
+- [ ] Create `exercises/03-web-quality/README.md` in English with links to the brief and source files, local launch and cleanup instructions, keyboard behavior and the two Desktop audit targets.
+- [ ] Verify relative links, run the instructions from the repository root and record results. Update the README if WQ-05 changes behavior.
+
+**Completion** — Pending link and command checks.
+
+### WQ-05 Verify keyboard use and both audits
+
+After WQ-04, the learner verifies the result. Keep this ticket **In progress** until the learner accepts the checkpoint.
+
+- [ ] Confirm all four spaces are reachable, visibly focused and correctly named.
+- [ ] Obtain 100 Accessibility and 100 SEO in the same Desktop run. Record results and developer feedback before handoff.
+
+#### Manual checkpoint verification
+
+1. Predict whether two perfect scores guarantee the correct space is labelled free. Explain how you will check independently.
+2. From the repository root run `dotnet docfx serve exercises/03-web-quality -n localhost -p 8080`. Open [the local garage](http://localhost:8080/%C3%B6vning3.html) in Chrome. Use only the static example. No account or screenshots are needed.
+3. Reload and press Tab through Karta, Info and spaces 1–4. Reverse with Shift+Tab. A skipped space, invisible outline or trapped focus fails the check.
+4. In DevTools → Elements, inspect each space in the Accessibility pane. Expect “Parkeringsruta 1: Upptagen”, the same status for 2 and 4, and “Parkeringsruta 3: Ledig”. Fail any mismatch or separately exposed car emoji.
+5. In DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
+6. Close the tab and stop the server with Ctrl+C. Record Chrome version, scores, focus order, names, surprises and the learner’s decision here. Pause handoff until the learner approves continuing.
+
+**Completion** — Pending verification and learner acceptance.
