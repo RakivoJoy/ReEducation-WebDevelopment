@@ -7,6 +7,10 @@ test('selects the Flexbox garage independently of practice pages', () => {
   expect(selectedExercises(config)).toEqual(['01-garage-flexbox'])
 })
 
+test('selects Web Quality independently of the earlier garages', () => {
+  expect(selectedExercises({ exercises: { '03-web-quality': true } })).toEqual(['03-web-quality'])
+})
+
 test('only explicit true flags add a supported route', () => {
   expect(selectedPages({})).toEqual([])
   expect(selectedPages({ practice: { '01-html-css': true, '03-react': false } })).toEqual([

@@ -47,6 +47,7 @@ Add the folder name to `exercises` in `practice/publishing/selection.js`. Use a 
 | --- | --- | --- |
 | `01-garage-flexbox/övning1.html` | `01-garage-flexbox/index.html` | `garage-flex.css` |
 | `02-garage-grid/övning2.html` | `02-garage-grid/index.html` | `garage-grid.css` |
+| `03-web-quality/övning3.html` | `03-web-quality/index.html` | `övning3.css` |
 
 The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `practice/tests/publishing.test.js` and `practice/tests/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
 
@@ -70,7 +71,7 @@ dotnet docfx serve dist/pages
 
 Open [the preview](http://localhost:8080/). The example configuration lists React under **Live examples** and both garages under **Exercises**. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
 
-Use the `gen-docfx` label to check the combined build on a PR. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Only a push to `main` with `PUBLISH_DOCFX` set to `true` deploys the combined site. Manual runs and PRs only build.
+Use the `gen-docfx` label to check the combined build on a PR and `run-tests` to run Vitest. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Each push to `main` rebuilds the combined site and runs Vitest. Deployment requires both steps to pass and `PUBLISH_DOCFX` to be `true`. Manual runs and PRs never deploy.
 
 The build replaces the generated `dist/pages` directory. Keep source files elsewhere. The local Vite launcher still shows every example. Never put secrets in frontend files.
 
