@@ -10,13 +10,13 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-14 | Build the application shell | Done | 9 | 8 | 648 | Blocked |
-| IGS-15 | Render independent floors | Done | 9 | 7 | 630 | Blocked |
-| IGS-16 | Show traffic and patience | Done | 9 | 7 | 630 | Blocked |
-| IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
-| IGS-18 | Connect the shop | Done | 9 | 8 | 720 | Blocked |
-| IGS-19 | Inspect parking spaces | Done | 9 | 8 | 576 | Blocked |
-| IGS-20 | Welcome returning players | Done | 9 | 7 | 567 | Blocked |
+| IGS-14 | Build the application shell | 9 | 9 | 8 | 648 | Done |
+| IGS-15 | Render independent floors | 10 | 9 | 7 | 630 | Done |
+| IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Done |
+| IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Done |
+| IGS-18 | Connect the shop | 10 | 9 | 8 | 720 | Done |
+| IGS-19 | Inspect parking spaces | 8 | 9 | 8 | 576 | Done |
+| IGS-20 | Welcome returning players | 9 | 9 | 7 | 567 | Done |
 
 ## Acceptance criteria
 
@@ -36,7 +36,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 4. Switch away for 30 seconds. Return, read the estimate and dismiss it. Reload immediately and verify the same absence is never paid twice.
 5. Record any controls that were hard to use. Close the private session and stop Vite with Ctrl+C.
 
-**Evidence** — Phase 3 planned under IGS-00. Verification pending.
+**Evidence** — Phase 3 planned under IGS-00. See ticket evidence below.
 
 IGS-14 — Start new and restored sessions after missing play module failure.
 

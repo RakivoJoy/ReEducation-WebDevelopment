@@ -10,12 +10,12 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-08 | Buy spaces and floors | Done | 9 | 8 | 720 | Blocked |
-| IGS-09 | Add VIP multipliers | Done | 9 | 8 | 648 | Blocked |
-| IGS-10 | Track lifetime statistics | Done | 9 | 9 | 567 | Blocked |
-| IGS-11 | Save and recover | Done | 9 | 7 | 630 | Blocked |
-| IGS-12 | Estimate offline progress | Done | 8 | 6 | 480 | Blocked |
-| IGS-13 | Coordinate tabs and resumes | Done | 8 | 6 | 432 | Blocked |
+| IGS-08 | Buy spaces and floors | 10 | 9 | 8 | 720 | Done |
+| IGS-09 | Add VIP multipliers | 9 | 9 | 8 | 648 | Done |
+| IGS-10 | Track lifetime statistics | 7 | 9 | 9 | 567 | Done |
+| IGS-11 | Save and recover | 10 | 9 | 7 | 630 | Done |
+| IGS-12 | Estimate offline progress | 10 | 8 | 6 | 480 | Done |
+| IGS-13 | Coordinate tabs and resumes | 9 | 8 | 6 | 432 | Done |
 
 ## Acceptance criteria
 
@@ -39,7 +39,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 2. Expect one successful space purchase, a rejected second purchase and an unchanged balance on rejection. Check the away report caps at 86,400 seconds and shows the sample, projection and total.
 3. Verify the demo reloads the same save twice with zero extra credit. Repeat with `--away 5` replacing 90000 and expect no extrapolation. Record any mismatch. No cleanup needed.
 
-**Evidence** — Phase 2 planned under IGS-00. Verification pending.
+**Evidence** — Phase 2 planned under IGS-00. See ticket evidence below.
 
 IGS-08 — Purchase limits and exact deductions after missing module failure.
 

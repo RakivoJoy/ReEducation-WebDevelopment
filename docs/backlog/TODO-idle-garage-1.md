@@ -20,13 +20,13 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
-| IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
-| IGS-02 | Define the vehicle catalogue | Done | 10 | 9 | 810 | Blocked |
-| IGS-03 | Create deterministic state | Done | 9 | 8 | 720 | Blocked |
-| IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
-| IGS-05 | Manage queues per floor | Done | 9 | 7 | 630 | Blocked |
-| IGS-06 | Account for parked time | Done | 9 | 7 | 630 | Blocked |
-| IGS-07 | Advance scheduled events | Done | 8 | 6 | 480 | Blocked |
+| IGS-01 | Register the practice project | 10 | 10 | 9 | 900 | Done |
+| IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Done |
+| IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Done |
+| IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Done |
+| IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Done |
+| IGS-06 | Account for parked time | 10 | 9 | 7 | 630 | Done |
+| IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Done |
 
 ## Acceptance criteria
 
@@ -45,7 +45,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 2. Compare arrivals, allocations, exits and earnings. Both traces should match. Check that departure frees every occupied space and waiting earns zero.
 3. Run again with `--seconds -1` instead of 120. Expect a clear input error. Record the seed and event time of any discrepancy. The demo writes no save.
 
-**Evidence** — Player approved all five phases on 2026-12-23. Stop for IGS-30 playtest acceptance. Game checks await implementation.
+**Evidence** — Player approved all five phases on 2026-12-23. Stop for IGS-30 playtest acceptance. See ticket evidence below.
 
 IGS-01 — Add standalone page after missing launcher link failed the entry test.
 

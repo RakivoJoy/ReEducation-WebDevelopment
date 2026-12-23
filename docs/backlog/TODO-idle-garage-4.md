@@ -10,11 +10,11 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-21 | Animate traffic | Done | 8 | 7 | 504 | Blocked |
-| IGS-22 | Show coin effects | Done | 9 | 8 | 648 | Blocked |
-| IGS-23 | Celebrate milestones | Done | 9 | 8 | 576 | Blocked |
-| IGS-24 | Bound visual work | Done | 9 | 7 | 567 | Blocked |
-| IGS-25 | Review responsive accessibility | Done | 9 | 7 | 630 | Blocked |
+| IGS-21 | Animate traffic | 9 | 8 | 7 | 504 | Done |
+| IGS-22 | Show coin effects | 9 | 9 | 8 | 648 | Done |
+| IGS-23 | Celebrate milestones | 8 | 9 | 8 | 576 | Done |
+| IGS-24 | Bound visual work | 9 | 9 | 7 | 567 | Done |
+| IGS-25 | Review responsive accessibility | 10 | 9 | 7 | 630 | Done |
 
 ## Acceptance criteria
 
@@ -32,7 +32,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 4. Narrow the window and check that prices, parking status and actions remain readable. Close the preview and open the ordinary game. Preview rewards should be absent.
 5. Record distracting effects or clipping, close the private session and stop Vite with Ctrl+C.
 
-**Evidence** — Phase 4 planned under IGS-00. Verification pending.
+**Evidence** — Phase 4 planned under IGS-00. See ticket evidence below.
 
 IGS-21 — Check collapse and interruption cleanup after missing motion failure.
 
