@@ -27,12 +27,12 @@ export function paint(g) {
     lot.querySelectorAll('.vehicle').forEach((x) => x.remove())
     buttons.forEach((button, b) => {
       const v = f.parked.find((v) => v.bays.includes(b))
-      button.className = v ? (v.bays[0] === b ? 'busy' : 'busy tail') : ''
+      button.className = v ? (v.bays.indexOf(b) < Math.ceil(v.size / 2) ? 'busy' : 'busy tail') : ''
       button.textContent =
         (f.vip.includes(b) ? '★ ' : '') + 'Bay ' + (b + 1) + (v ? (v.vip ? ' VIP' : '') : ' · Free')
       if (v?.bays[0] === b) {
         const icon = document.createElement('span')
-        icon.className = 'vehicle'
+        icon.className = v.size % 2 === 0 ? 'vehicle wide' : 'vehicle'
         icon.setAttribute('aria-hidden', 'true')
         icon.textContent = v.glyph
         icon.style.gridColumn = button.style.gridColumn
