@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-26 | Stress long sessions | 10 | 9 | 6 | 540 | Done |
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Done |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Done |
-| IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Blocked |
+| IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | In progress |
 | IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | Blocked |
 
 ## Acceptance criteria
@@ -61,3 +61,5 @@ IGS-27 — Export 60 live and 120 offline runs with median first buys at 35s spa
 IGS-28 — Restore original ICE scores and reconcile all phase status columns with checklists.
 
 IGS-28 — Verify 94 tests lint format types build six routes and preview exclusion with Lighthouse unavailable.
+
+IGS-29 — Record simulation ownership and storage tradeoffs.
