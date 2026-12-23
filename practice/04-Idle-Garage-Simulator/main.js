@@ -23,6 +23,19 @@ function start() {
   const stop = play(root, storage, (g, save, report) => {
     summary(root, report)
     const fx = motion(root, g)
+    const toggle = document.createElement('button')
+    function update() {
+      toggle.textContent = g.effects ? 'Effects on' : 'Effects off'
+      toggle.setAttribute('aria-pressed', g.effects)
+    }
+    toggle.onclick = () => {
+      g.effects = !g.effects
+      fx.dispose()
+      update()
+      save()
+    }
+    update()
+    root.querySelector('aside').append(toggle)
     if (demo) preview(root, fx)
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
