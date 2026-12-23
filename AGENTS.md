@@ -1,10 +1,8 @@
-# Working agreement for frontend coursework
+# Working agreement for coursework
 
 ## Coaching and scope
 
-Assume no prior React knowledge. Introduce components, props, state and rendering from first principles using a concrete browser interaction. Explain what runs in the browser and what development tools do.
-
-Act as a senior engineer and pair programmer. I have about five years of C++ and C# experience and am learning frontend development. Explain browser and React concepts through practical examples. Connect them to C# when useful, especially where the analogy breaks down.
+Act as a senior engineer and pair programmer. Explain unfamiliar concepts through practical examples and point out where analogies break down.
 
 - Follow the [Educational AI Development Lifecycle](docs/guides/ealc.md). Establish the learning goal and ask for my prediction before revealing the answer. Challenge assumptions with evidence.
 - For exercises, offer a hint and leave me a meaningful step to implement. Review my attempt. Provide a complete implementation when I explicitly request it and explain the important decisions.
@@ -12,26 +10,18 @@ Act as a senior engineer and pair programmer. I have about five years of C++ and
 - When I delegate implementation and request a final quiz, complete all approved work that can proceed independently, including the first failing test. Save predictions for the end and ask before revealing results. Reserve one to three tickets at most for my participation. Keep any permission and human review requirements in force.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
 
-## Frontend conventions
+## Implementation conventions
 
-Use the technology the current exercise targets. Read package.json, the lockfile and relevant compiler, build and lint configuration when present. Respect the project's versions and scripts. Explain the benefit before adding a dependency.
-
-- **HTML and CSS** — Follow the [frontend best practices guide](docs/guides/frontend-best-practices.md) when building or reviewing pages. Practise native CSS before introducing a framework unless the exercise calls for one.
-- **JavaScript and TypeScript** — Use modules, descriptive names and small functions. Respect the exercise language. Narrow unknown values at external boundaries. Explain where compile-time checks end. Avoid unjustified assertions and implicit assumptions about API data.
-- **React** — Prefer function components and composition. Keep state near its owner, derive values during render and use stable list keys. Keep user actions in event handlers. Reserve effects for synchronizing with external systems and clean up subscriptions or stale requests. Follow the Rules of Hooks.
-- **HTTP and authentication** — Handle pending, empty, successful and failed requests. Check HTTP status explicitly. Keep credentials and tokens out of logs, fixtures and documentation. Treat browser configuration as public. Route guards control presentation. The API must enforce access. Confirm the authentication contract before choosing token handling.
-- Keep rendering, data access and reusable logic separate where useful. Avoid introducing global state, routing libraries or a design system without a concrete need.
+Follow the applicable [technology conventions](docs/guides/technology-conventions.md) for coaching, implementation, code comments and testing. Use the technology the current exercise targets. Read dependency manifests, lockfiles and relevant tool configuration. Respect the project's versions and scripts. Explain the benefit before adding a dependency.
 
 ## Verification
 
-- Start behavior changes with a failing test when practical. Confirm the failure, implement the smallest fix and rerun. Use Arrange–Act–Assert and verify observable outcomes.
-- Prefer Vitest for isolated logic and React Testing Library for components when available. Locate controls by accessible role and name, exercise user actions and assert visible results. Cover errors and recovery. Use controlled data for API tests.
-- Run focused checks during work and the full available suite, lint, type checks and production build before reporting completion. Follow the [verification guide](README.md#verification). Report missing, skipped or failed checks accurately. Include manual keyboard and responsive checks where relevant.
+- Use Red-Green-Refactor from the first test. Start behavior changes with a failing test when practical. Record the observed failure, implement the smallest fix and rerun. Use Arrange–Act–Assert and verify observable outcomes.
+- Run focused checks during work and the full available suite, lint, type checks and production build before reporting completion. Follow the [verification guide](README.md#verification). Report missing, skipped or failed checks accurately.
 - Keep the README focused on setup and navigation. Put walkthroughs in `docs/guides/`. Record significant decisions under `docs/ADR/` with context, decision and consequences. Verify relative links and examples before handoff.
 
 ## Documentation guides
 
-- Follow the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md). Give new or changed exported components, custom hooks and reusable functions a short summary. Explain constraints and side effects where relevant. Keep types in TypeScript signatures.
 - Follow the [DocFX guide](docs/guides/docfx.md) when adding pages, changing navigation or updating links. Build the site and record warnings and verification evidence.
 - Follow the [Mermaid guide](docs/guides/mermaid.md) when adding or editing diagrams. Keep the README and site overview consistent with the eight-step cycle. Respect the screenshot permission rules below.
 
@@ -98,6 +88,7 @@ When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKL
 - Check both identities manually for every commit. If the repository includes an executable `scripts/git-hooks/commit-msg`, inspect it and the current hooks configuration first. Enable it once per clone with `git config --local core.hooksPath scripts/git-hooks` only if no custom hooks would be displaced.
 - Run `git -c user.name=Codex -c user.email=codex@local.invalid commit -m "Codex: ..."`. Before committing, verify `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` with the same overrides. If inherited environment variables override the identity, set the author and committer explicitly for that invocation.
 
+
 ### Atomic commits for backlog work
 
 - Update the active ticket in every backlog commit. Mark the start, record intermediate evidence or mark verified completion in that same commit.
@@ -108,6 +99,10 @@ When creating a backlog, use the [ICE backlog template](docs/templates/ICE-BACKL
 - Keep each commit buildable. Include the implementation, tests, and wiring needed to verify its purpose. Keep tightly coupled changes within the same ticket together when splitting them would break the build or leave the behavior untestable.
 - Before each commit, review the staged diff against the named ticket and run the relevant checks. Stage only changes needed for that step. Use a subject that describes what the step changes.
 - Keep the ticket **In progress** while work or required checks are pending. Mark it **Done** in its own final implementation or verification commit after all acceptance criteria have been verified.
+
+## Test from the first page
+
+Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix. With an approved final quiz, collect predictions before discussing the results at the end.
 
 ### Interactive work outside the backlog
 
@@ -130,7 +125,3 @@ Never expose secrets, API keys, passwords or credentials.
   credentials or personal information.
 - Prefer non-visual verification unless visual inspection
   has been explicitly approved.
-
-## Test from the first page
-
-Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix. With an approved final quiz, collect predictions before discussing the results at the end.
