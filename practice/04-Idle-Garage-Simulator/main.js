@@ -4,6 +4,7 @@ import { floors } from './floors.js'
 import { paint } from './paint.js'
 import { metrics } from './metrics.js'
 import { controls } from './controls.js'
+import { summary } from './summary.js'
 const root = document.querySelector('main')
 const template = root.innerHTML
 function start() {
@@ -14,7 +15,8 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, (g, save) => {
+  const stop = play(root, storage, (g, save, report) => {
+    summary(root, report)
     const shop = controls(root.querySelector('#shop'), g, save)
     const draw = floors(root.querySelector('#floors'), g, paint(g))
     return {

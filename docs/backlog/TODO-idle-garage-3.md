@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | Done | 9 | 8 | 720 | Blocked |
 | IGS-19 | Inspect parking spaces | Done | 9 | 8 | 576 | Blocked |
-| IGS-20 | Welcome returning players | In progress | 9 | 7 | 567 | Blocked |
+| IGS-20 | Welcome returning players | Done | 9 | 7 | 567 | Blocked |
 
 ## Acceptance criteria
 
@@ -26,7 +26,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-17** After 16, show coins, income per second, occupancy, floor counts and statistics. Test large numbers and consistency with the model. Update changed values without rebuilding focused controls.
 - [x] **IGS-18** After 17, choose the target floor and VIP bay. Show cost and reasons for unavailable purchases. Test keyboard and pointer actions, repeated clicks, exact deductions and reload persistence.
 - [x] **IGS-19** After 16, expose floor, bay number, status, vehicle name, size, VIP and rate through native controls. Test Tab, Enter, Space and a departure while inspecting. Hide redundant emoji from assistive technology.
-- [ ] **IGS-20** After 18–19, show elapsed and credited time, cap, estimated earnings and observed activity. Test dismissal, focus return, save warnings and single credit through a full start, play, hide, restore and resume flow.
+- [x] **IGS-20** After 18–19, show elapsed and credited time, cap, estimated earnings and observed activity. Test dismissal, focus return, save warnings and single credit through a full start, play, hide, restore and resume flow.
 
 ## Optional manual check after phase 3
 
@@ -69,3 +69,5 @@ IGS-19 — Verify inspection follows departure after missing inspector failure.
 IGS-19 — Connect native bay controls with 29 passing tests.
 
 IGS-20 — Test capped summary and focus after missing summary failure.
+
+IGS-20 — Show return report after lock acquisition and pass 30 tests plus build.

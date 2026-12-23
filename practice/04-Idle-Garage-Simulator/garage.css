@@ -233,3 +233,9 @@ summary {
 .lot [aria-pressed='true'] {
   box-shadow: inset 0 0 0 4px #b12f68;
 }
+.return {
+  background: #ffdf92;
+}
+.return button {
+  margin-top: 10px;
+}
