@@ -1,5 +1,7 @@
 - name: Setup and first site
   href: getting-started.md
+- name: WCAG and SEO checklist
+  href: wcag-and-seo.md
 - name: Learning with AI
   items:
     - name: EALC overview
