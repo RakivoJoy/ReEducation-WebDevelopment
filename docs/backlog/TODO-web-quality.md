@@ -2,9 +2,9 @@
 
 Make the four spaces in the [SmartParking assignment](../../exercises/03-web-quality/exercise03.md) understandable by keyboard and assistive technology. Explain what a Lighthouse score can and cannot tell us about that experience.
 
-**Draft for review.** Estimate 90–150 minutes for one learner including one audit correction round. Agree on ownership before implementation. Proposed split — the learner adapts one occupied space and one free space, Codex reviews the attempt and helps with the remaining work, and the learner accepts WQ-05. PR review is separate.
+Codex handles implementation and checks. The learner reviews once at WQ-05 before any PR. Predictions are deferred to that review. Keep raw Lighthouse reports local.
 
-Keep the Swedish interface and existing Flexbox layout. The final HTML-only note conflicts with the explicit CSS focus and audit requirements. Limit CSS changes to those needs. No JavaScript, booking, live data, details panel, new dependencies or publishing.
+Keep the Swedish interface and existing Flexbox layout. The final HTML-only note conflicts with the explicit CSS focus and audit requirements. Limit CSS changes to those needs. No JavaScript, booking, live data, details panel, new runtime dependencies or publishing.
 
 ## Prioritization
 
@@ -12,8 +12,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Minutes | Status |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Ready |
-| WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Blocked |
+| WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Done |
+| WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Ready |
 | WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Blocked |
 | WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Blocked |
 | WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
@@ -24,10 +24,10 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 
 **Prediction** — From the Info link, where will Tab take you next? What information will a screen reader have about the empty space?
 
-- [ ] Record the prediction before testing. Use WQ-05 steps 2–5 on the untouched starter. Record the first observed failure, both baseline scores and audit findings in text.
-- [ ] Repeat each failed check after the relevant change. Keep the same Chrome settings throughout.
+- [x] Save the learner prediction for final review. Use WQ-05 steps 2–5 on the untouched starter. Record the first observed failure, both baseline scores and audit findings in text.
+- [x] Record Desktop settings for subsequent checks (Lighthouse 13.9.1, Accessibility and SEO).
 
-**Completion** — Pending baseline.
+**Completion** — Desktop baseline 53 Accessibility and 80 SEO. Missing title, description, language and main landmark, plus failed contrast. Chrome skipped all four spaces after Info. Neither fragment resolved. Local report 01-baseline.json.
 
 ### WQ-02 Repair structure and metadata
 
