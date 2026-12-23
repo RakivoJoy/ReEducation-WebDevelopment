@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
-async function buildPage(name, outDir) {
+export async function buildPage(name, outDir) {
   const root = join(import.meta.dirname, '..', name)
   if (name === '02-javascript-basic') {
     // Preserve the classic script and its file:// behaviour.

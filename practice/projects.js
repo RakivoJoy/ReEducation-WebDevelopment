@@ -1,0 +1,8 @@
+export const projects = {
+  html: '01-html-css',
+  basic: '02-javascript-basic',
+  javascript: '02-javascript',
+  react: '03-react',
+  garage: '04-Idle-Garage-Simulator',
+  publishing: 'tests',
+}

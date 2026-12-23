@@ -15,3 +15,22 @@ test('one spanning glyph and live queue', () => {
   expect(document.querySelectorAll('.vehicle')).toHaveLength(g.floors[0].parked.length)
   expect(document.querySelector('.queue').textContent).toContain('Waiting')
 })
+test.each([1, 2, 3, 4])('place labels around a %i-bay icon', (size) => {
+  const g = create()
+  const f = g.floors[0]
+  f.capacity = 8
+  f.parked = [
+    {
+      key: 1,
+      name: 'Test',
+      glyph: 'X',
+      size,
+      rate: 1,
+      bays: Array.from({ length: size }, (_, i) => 2 * i),
+    },
+  ]
+  const root = document.createElement('div')
+  floors(root, g, paint(g))()
+  expect(root.querySelector('.vehicle').classList.contains('wide')).toBe(size % 2 === 0)
+  expect(root.querySelectorAll('.tail')).toHaveLength(Math.floor(size / 2))
+})

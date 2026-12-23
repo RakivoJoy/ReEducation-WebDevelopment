@@ -1,5 +1,10 @@
 import { expect, test } from 'vitest'
 import { selectedExercises, selectedPages } from '../publishing/selection.js'
+import config from '../../publish.json' with { type: 'json' }
+
+test('the checked-in publication settings only enable registered routes', () => {
+  expect(() => selectedPages(config)).not.toThrow()
+})
 
 test('selects the Flexbox garage independently of practice pages', () => {
   const config = { practice: { '01-html-css': true }, exercises: { '01-garage-flexbox': true } }

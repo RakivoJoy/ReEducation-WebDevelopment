@@ -107,8 +107,17 @@ test('rebuilding replaces public routes and their links, including the last one'
   const original = '<article>Documentation</article>'
   mkdirSync(docs)
   writeFileSync(join(docs, 'index.html'), original)
-  const names = ['01-html-css', '02-javascript-basic', '02-javascript', '03-react']
+  const names = [
+    '01-html-css',
+    '02-javascript-basic',
+    '02-javascript',
+    '03-react',
+    '04-Idle-Garage-Simulator',
+  ]
   await assemble(docs, temp, { practice: Object.fromEntries(names.map((name) => [name, true])) })
+  expect(readFileSync(join(site, 'practice', 'index.html'), 'utf8')).toContain(
+    'href="./04-Idle-Garage-Simulator/">Idle Garage Simulator</a>',
+  )
   for (const name of names) {
     const folder = join(site, 'practice', name)
     expect(home()).toContain(`href="practice/${name}/"`)
@@ -123,6 +132,8 @@ test('rebuilding replaces public routes and their links, including the last one'
   }
   await assemble(docs, temp, { practice: { '01-html-css': true, '03-react': false } })
   expect(home()).not.toContain('03-react')
+  expect(home()).not.toContain('04-Idle-Garage-Simulator')
+  expect(existsSync(join(site, 'practice', '04-Idle-Garage-Simulator'))).toBe(false)
   const launcher = readFileSync(join(site, 'practice', 'index.html'), 'utf8')
   expect(launcher).toContain('href="./01-html-css/"')
   expect(launcher).not.toContain('03-react')

@@ -1,5 +1,20 @@
 # Development workflow
 
+## Verification scope
+
+Limit checks to the affected project. From `practice/` with Node 24 and dependencies installed, use these commands for garage-only work.
+
+```powershell
+npm run test:garage
+npm exec -- eslint 04-Idle-Garage-Simulator
+npm exec -- prettier --check "04-Idle-Garage-Simulator/**/*.{html,css,js}"
+npm run build:project -- garage
+```
+
+The test alias is equivalent to `npm test -- --project garage`. Substitute the project name and folder from `practice/projects.js`. Include JSX and TypeScript extensions where used. Type checking currently covers only React. The isolated build writes to the selected folder under `practice/dist/`.
+
+For shared changes, explain which consumers are affected and run their checks. Validate publication settings with `npm run test:publishing` and the [combined Pages build](docfx.md). For documentation alone, check affected links and examples and follow the DocFX guide. Run [full verification](../../README.md#verification) for repository-wide or uncertain impact, before merging or on request. Record scope and any gaps.
+
 ## Git branch policy
 
 - Stay on the current non-`main` branch by default. Long-lived branches can cover a class demo or learning exercise across sessions, including small code, test, documentation and instruction changes.

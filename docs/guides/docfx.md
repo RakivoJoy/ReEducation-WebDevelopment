@@ -16,7 +16,7 @@ Check the build output for warnings and errors. Open [the local site](http://loc
 
 ## Publish practice examples
 
-Edit `publish.json` in the repository root. Each key under `practice` or `exercises` is a registered folder name. This example selects React and both garages.
+Edit `publish.json` in the repository root. Each key under `practice` or `exercises` is a registered folder name. This example selects React, the simulator and two garage exercises.
 
 ```json
 {
@@ -24,7 +24,8 @@ Edit `publish.json` in the repository root. Each key under `practice` or `exerci
     "01-html-css": false,
     "02-javascript-basic": false,
     "02-javascript": false,
-    "03-react": true
+    "03-react": true,
+    "04-Idle-Garage-Simulator": true
   },
   "exercises": {
     "01-garage-flexbox": true,
@@ -38,6 +39,8 @@ Edit `publish.json` in the repository root. Each key under `practice` or `exerci
 - Set it to `false` or remove the entry to remove the route, its files and its links on the next successful deployment. The repository and any previously downloaded copies remain public or available to their owners.
 - Empty both `practice` and `exercises` with `{}` for documentation alone. Keep `PUBLISH_DOCFX` enabled so the deployment replaces the previous site.
 - Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `practice/publishing/selection.js` and test their relative assets before enabling them.
+
+The local launcher is `practice/index.html`. Pages generates its own launcher and homepage links from enabled titles. Preserve the exact case of `practice/04-Idle-Garage-Simulator/`. Run `npm run test:publishing` from `practice/` to verify the manifest and generated routes.
 
 ### Register a static exercise
 
