@@ -13,10 +13,16 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, g=>{
-const draw=floors(root.querySelector('#floors'),g,paint(g))
-return {draw(){draw();metrics(root,g)}}
-})  return () => {
+  const stop = play(root, storage, (g) => {
+    const draw = floors(root.querySelector('#floors'), g, paint(g))
+    return {
+      draw() {
+        draw()
+        metrics(root, g)
+      },
+    }
+  })
+  return () => {
     stop()
     root.textContent = 'Paused · Waiting for garage access'
   }

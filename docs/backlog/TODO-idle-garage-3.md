@@ -57,3 +57,5 @@ IGS-16 — Display waiting time and parked traffic with 26 tests passing.
 IGS-17 — Check formatted balance and derived occupancy after missing metrics failure.
 
 IGS-17 — Update dashboard values without replacing controls and pass 27 tests.
+
+IGS-17 — Correct entry syntax missed by unit tests and verify production build.
