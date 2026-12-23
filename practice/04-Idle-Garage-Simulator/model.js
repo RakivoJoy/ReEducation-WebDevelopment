@@ -15,6 +15,7 @@ export function create(seed = 42, clock = Date.now) {
     saved: clock(),
     coins: 0,
     total: 0,
+    effects: true,
     level: 0,
     stats: { admitted: 0, lost: 0, vip: 0, rare: 0, uncommon: 0 },
     serial: 0,
