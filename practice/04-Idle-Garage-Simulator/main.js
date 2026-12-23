@@ -7,24 +7,32 @@ import { controls } from './controls.js'
 import { summary } from './summary.js'
 import { motion } from './motion.js'
 import { payout } from './payout.js'
+import { celebrate, preview } from './celebrate.js'
+const demo =
+  import.meta.env.DEV && new URLSearchParams(location.search).get('preview') === 'effects'
 const root = document.querySelector('main')
 const template = root.innerHTML
 function start() {
   root.innerHTML = template
   let storage
   try {
-    storage = window.localStorage
+    storage = demo ? { getItem: () => null, setItem: () => {} } : window.localStorage
   } catch {
     storage = null
   }
   const stop = play(root, storage, (g, save, report) => {
     summary(root, report)
     const fx = motion(root, g)
+    if (demo) preview(root, fx)
+    const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
-    const shop = controls(root.querySelector('#shop'), g, save)
+    const shop = controls(root.querySelector('#shop'), g, save, party)
     const draw = floors(root.querySelector('#floors'), g, paint(g))
     return {
-      event: fx.event,
+      event(...args) {
+        fx.event(...args)
+        party(...args)
+      },
       dispose: fx.dispose,
       draw() {
         draw()
