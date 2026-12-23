@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-14 | Build the application shell | Done | 9 | 8 | 648 | Blocked |
-| IGS-15 | Render independent floors | 10 | 9 | 7 | 630 | Blocked |
+| IGS-15 | Render independent floors | In progress | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | 10 | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | 9 | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | 10 | 9 | 8 | 720 | Blocked |
@@ -45,3 +45,5 @@ IGS-14 — Fix mount fixture returning a Chai assertion and verify all 24 tests 
 IGS-14 — Prepare responsive panels and lock controlled startup.
 
 IGS-14 — Connect named parking and management regions to startup with passing suite.
+
+IGS-15 — Preserve floor controls after missing renderer failure and pass focus test.
