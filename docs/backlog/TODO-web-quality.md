@@ -68,10 +68,10 @@ After WQ-04, the learner verifies the result. Keep this ticket **In progress** u
 #### Manual checkpoint verification
 
 1. Predict whether two perfect scores guarantee the correct space is labelled free. Explain how you will check independently.
-2. From the repository root run `dotnet docfx serve exercises/03-web-quality -n localhost -p 8080`. Open [the local garage](http://localhost:8080/%C3%B6vning3.html) in Chrome. Use only the static example. No account or screenshots are needed.
+2. In Chrome press Ctrl+O and select `exercises/03-web-quality/övning3.html`. Keep the CSS in the same folder. No server is needed for steps 2–4.
 3. Reload and press Tab through Karta, Info and spaces 1–4. Reverse with Shift+Tab. A skipped space, invisible outline or trapped focus fails the check.
 4. In DevTools → Elements, inspect each space in the Accessibility pane. Expect “Parkeringsruta 1: Upptagen”, the same status for 2 and 4, and “Parkeringsruta 3: Ledig”. Fail any mismatch or separately exposed car emoji.
-5. In DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
-6. Close the tab and stop the server with Ctrl+C. Record Chrome version, scores, focus order, names, surprises and the learner’s decision here. Pause handoff until the learner approves continuing.
+5. Serve the garage over HTTP using the [checkpoint instructions](../guides/web-quality-checkpoint.md). In Chrome DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
+6. Close the tabs and stop the local server. Record Chrome version, scores, focus order, names, surprises and the learner’s decision here. Pause handoff until the learner approves continuing.
 
 **Completion** — [Four Desktop runs](../../exercises/03-web-quality/reports/README.md) recorded. Final CLI scores 100/100. Keyboard order, names, focus styles and toggles verified in Chrome. All 55 practice tests, lint, formatting, type checks and build passed individually after a file lock blocked npm ci. Awaiting [learner review](../guides/web-quality-checkpoint.md) and acceptance.

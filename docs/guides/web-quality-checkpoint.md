@@ -9,13 +9,7 @@ Allow about ten minutes. Your goal is to explain how a driver can find a free sp
 
 ## 2. Start the garage
 
-From the repository root, run the following in PowerShell with the repository’s .NET tools installed.
-
-```powershell
-dotnet docfx serve exercises/03-web-quality -n localhost -p 8080
-```
-
-Open [Garageplan A](http://localhost:8080/%C3%B6vning3.html) in a fresh Chrome tab. No sign-in or live data is involved.
+Keep `övning3.html` and `övning3.css` together in `exercises/03-web-quality/`. In Chrome, press Ctrl+O and select `övning3.html`. The keyboard checks work directly from disk.
 
 ## 3. Use the keyboard
 
@@ -26,7 +20,9 @@ Open [Garageplan A](http://localhost:8080/%C3%B6vning3.html) in a fresh Chrome t
 
 ## 4. Run the required Desktop audit
 
-Open the original garage URL again. In DevTools choose **Lighthouse → Navigation → Desktop**. Select only **Accessibility** and **SEO**, then **Analyze page load**. Both scores must reach 100 in one run.
+For this step, serve the exercise folder over HTTP. For example, in VS Code with Live Server installed, right-click `övning3.html` and choose **Open with Live Server**. Open the resulting local HTTP address in Chrome.
+
+Press F12 and choose **Lighthouse → Navigation → Desktop**. Select only **Accessibility** and **SEO**, then **Analyze page load**. Both scores must reach 100 in one run.
 
 Compare your results with `exercises/03-web-quality/reports/README.md`. A valid label can still describe the wrong space. The keyboard and name checks catch errors the score can miss.
 
@@ -34,4 +30,4 @@ Compare your results with `exercises/03-web-quality/reports/README.md`. A valid 
 
 Record Chrome version, both scores, focus order, any incorrect names and one observation about your predictions in WQ-05. If anything fails, describe the first failing step and request a correction. Otherwise explicitly accept the checkpoint. PR approval remains separate.
 
-Close the tab and press Ctrl+C in PowerShell. Reloading the original URL resets the disclosures.
+Close the garage tabs and stop the server you started. In VS Code, click the Live Server port in the status bar to stop it.
