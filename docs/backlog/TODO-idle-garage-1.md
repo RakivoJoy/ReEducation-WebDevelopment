@@ -20,7 +20,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
-| IGS-01 | Register the practice project | 10 | 10 | 9 | 900 | Blocked |
+| IGS-01 | Register the practice project | In progress | 10 | 9 | 900 | Blocked |
 | IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
@@ -46,3 +46,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 3. Run again with `--seconds -1` instead of 120. Expect a clear input error. Record the seed and event time of any discrepancy. The demo writes no save.
 
 **Evidence** — Player approved all five phases on 2026-12-23. Stop for IGS-30 playtest acceptance. Game checks await implementation.
+
+IGS-01 — Add standalone page after missing launcher link failed the entry test.
