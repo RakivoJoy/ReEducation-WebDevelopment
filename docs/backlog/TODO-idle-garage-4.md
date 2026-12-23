@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-22 | Show coin effects | Done | 9 | 8 | 648 | Blocked |
 | IGS-23 | Celebrate milestones | Done | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | Done | 9 | 7 | 567 | Blocked |
-| IGS-25 | Review responsive accessibility | In progress | 9 | 7 | 630 | Blocked |
+| IGS-25 | Review responsive accessibility | Done | 9 | 7 | 630 | Blocked |
 
 ## Acceptance criteria
 
@@ -22,7 +22,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-22** After 21, group income into floating 🪙 amounts and highlight VIP payouts with 💰 and ✨. Verify displayed amounts match grouped earnings and disabling effects leaves the balance unchanged.
 - [x] **IGS-23** After 22, celebrate rare arrivals 🌈, first rare vehicle 🛸, full occupancy 🔥, upgrades ⭐, new floors 🏗️ and earnings thresholds 🎊. Test preview isolation, overlapping events and no duplicate celebrations on reload.
 - [x] **IGS-24** After 23, respect reduced motion and a saved effects toggle. Cap active effects, skip hidden rendering and release timers, listeners and nodes. Test repeated mount, hide and resume cycles with a controlled animation clock.
-- [ ] **IGS-25** After 24, check 320, 768 and 1440 CSS pixels, zoom, touch targets, focus visibility, contrast and text equivalents. Test keyboard operation through rerenders and avoid announcing each tick or decorative emoji.
+- [x] **IGS-25** After 24, check 320, 768 and 1440 CSS pixels, zoom, touch targets, focus visibility, contrast and text equivalents. Test keyboard operation through rerenders and avoid announcing each tick or decorative emoji.
 
 ## Optional manual check after phase 4
 
@@ -53,3 +53,5 @@ IGS-24 — Persist effects choice and clear particles immediately with all 34 te
 IGS-25 — Add queue descriptions and mark trailing bays after failed label check.
 
 IGS-25 — Separate spanning labels and constrain narrow grids with 35 tests passing.
+
+IGS-25 — Verify Tab Enter Space and 44px controls at 320 768 and 1440 widths.
