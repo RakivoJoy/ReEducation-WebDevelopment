@@ -51,3 +51,5 @@ IGS-24 — Reduce observed 30 effects to eight and respect hidden and reduced mo
 IGS-24 — Persist effects choice and clear particles immediately with all 34 tests passing.
 
 IGS-25 — Add queue descriptions and mark trailing bays after failed label check.
+
+IGS-25 — Separate spanning labels and constrain narrow grids with 35 tests passing.

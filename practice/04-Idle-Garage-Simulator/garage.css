@@ -273,3 +273,26 @@ main > .fx {
     opacity: 0;
   }
 }
+.lot .tail {
+  align-items: flex-end;
+}
+.fx {
+  max-width: 37%;
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+  animation-fill-mode: both;
+}
+.vehicle {
+  font-size: clamp(2rem, 4vw, 3.35rem);
+}
+@media (max-width: 500px) {
+  .lot button {
+    font-size: 0.8rem;
+  }
+  h1 {
+    font-size: 1.15rem;
+  }
+  .lot {
+    grid-template-columns: minmax(0, 1fr) 16% minmax(0, 1fr);
+  }
+}
