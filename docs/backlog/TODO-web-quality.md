@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Minutes | Status |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Done |
-| WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Ready |
+| WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | In progress |
 | WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Blocked |
 | WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Blocked |
 | WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
@@ -37,7 +37,7 @@ After WQ-01, check how the page outline and navigation describe the garage.
 - [ ] Inspect header, navigation, main, separate map and information sections, footer and a single h1 followed by h2 headings. Preserve the price and zone information.
 - [ ] Activate Karta and Info with Enter. Confirm each fragment targets its own section.
 
-**Completion** — Pending structure and navigation checks.
+**Completion** — Swedish metadata added. Structure and navigation checks pending.
 
 ### WQ-03 Make each space accessible
 
