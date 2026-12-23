@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
 | IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
-| IGS-02 | Define the vehicle catalogue | In progress | 10 | 9 | 810 | Blocked |
+| IGS-02 | Define the vehicle catalogue | Done | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Blocked |
@@ -32,7 +32,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 
 - [x] **IGS-00** Commit all phase plans, check scores, links, ticket coverage and the 150-line limit. Record approval separately.
 - [x] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
-- [ ] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
+- [x] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
 - [ ] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
 - [ ] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
 - [ ] **IGS-05** After 04, start with arrivals every 2–5 seconds, eight waiting places per floor and 10–30 seconds of patience. Test overflow, expiry, independent floors and oldest fitting first.
@@ -52,3 +52,5 @@ IGS-01 — Add standalone page after missing launcher link failed the entry test
 IGS-01 — Register garage and verify entry test plus all six development and preview routes.
 
 IGS-02 — Define transport catalogue and tier boundaries after missing module failure.
+
+IGS-02 — Cover define transport catalogue and tier boundaries with passing garage suite.
