@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Done |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Done |
 | IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Done |
-| IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | Blocked |
+| IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | In progress |
 
 ## Acceptance criteria
 
@@ -69,3 +69,5 @@ IGS-29 — Publish local guide navigation and verify four Mermaid renders with z
 IGS-29 — Relocate linked game references together and repair handover paths.
 
 IGS-29 — Add player instructions and verify 45 local Markdown links.
+
+IGS-30 — Preserve preapproval handover and open player acceptance checkpoint.
