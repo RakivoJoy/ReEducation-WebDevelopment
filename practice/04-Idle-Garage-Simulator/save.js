@@ -58,3 +58,15 @@ export function load(storage) {
 export function store(storage, g) {
   storage.setItem(key, JSON.stringify({ version: 1, g }))
 }
+export function autosave(g, storage, warn) {
+  return (now, force = false) => {
+    if (!force && !due(g, now)) return
+    try {
+      const saved = Math.max(g.saved, now)
+      store(storage, { ...g, saved })
+      g.saved = saved
+    } catch {
+      warn('Unable to save. Keep this tab open.')
+    }
+  }
+}

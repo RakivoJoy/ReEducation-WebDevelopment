@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-08 | Buy spaces and floors | Done | 9 | 8 | 720 | Blocked |
 | IGS-09 | Add VIP multipliers | Done | 9 | 8 | 648 | Blocked |
 | IGS-10 | Track lifetime statistics | Done | 9 | 9 | 567 | Blocked |
-| IGS-11 | Save and recover | In progress | 9 | 7 | 630 | Blocked |
+| IGS-11 | Save and recover | Done | 9 | 7 | 630 | Blocked |
 | IGS-12 | Estimate offline progress | 10 | 8 | 6 | 480 | Blocked |
 | IGS-13 | Coordinate tabs and resumes | 9 | 8 | 6 | 432 | Blocked |
 
@@ -22,7 +22,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-08** Start space prices at 100 × 1.35^prior purchases on that floor, and new floors at 5,000 × 3.5^prior floor purchases. Round up once. Test exact funds, rejected purchases without mutation, 24 spaces per floor, new four-space floors and overflow protection.
 - [x] **IGS-09** After 08, roll VIP independently at 5%. Charge 750 × 1.65^prior conversions per floor, rounded up. Prefer VIP bays for VIP traffic and allow ordinary use. Test ×3 vehicles, ×2 for a VIP bay, ×6 combined and no repeated bonus across a multi-space vehicle.
 - [x] **IGS-10** After 09, count admissions, missed customers, VIPs, rarities and lifetime income. Test one milestone event per threshold, multiple crossings and no extra rewards.
-- [ ] **IGS-11** After 10, validate versioned localStorage records, save every 15 seconds and on hide. Test round trips, unavailable storage, invalid fields, corrupted data and unknown versions. Preserve recoverable data and surface failures.
+- [x] **IGS-11** After 10, validate versioned localStorage records, save every 15 seconds and on hide. Test round trips, unavailable storage, invalid fields, corrupted data and unknown versions. Preserve recoverable data and surface failures.
 - [ ] **IGS-12** After 11, implement the ten-second rule below. Test 0, 5, 10, 11, 86,400 and 90,000 seconds, clock rollback, zero yield, fractional amounts and repeated reloads.
 - [ ] **IGS-13** After 12, restrict progress and writes to one active owner. Test tab handover, visibility changes, stale saves and simultaneous resumes. Add the isolated economy demo below.
 
@@ -56,3 +56,5 @@ IGS-10 — Verify admission accounting and one event per threshold in eleven pas
 IGS-11 — Validate versioned records after missing save failure.
 
 IGS-11 — Verify round trips corruption and storage failure with twelve passing tests.
+
+IGS-11 — Save every fifteen seconds and force on hide after missing autosave failure then thirteen passing tests.
