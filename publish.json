@@ -3,7 +3,8 @@
     "01-html-css": true,
     "02-javascript-basic": true,
     "02-javascript": true,
-    "03-react": false
+    "03-react": false,
+    "04-Idle-Garage-Simulator" : true
   },
   "exercises": {
     "01-garage-flexbox": true,
