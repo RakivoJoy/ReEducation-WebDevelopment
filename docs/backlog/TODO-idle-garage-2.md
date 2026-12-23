@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-10 | Track lifetime statistics | Done | 9 | 9 | 567 | Blocked |
 | IGS-11 | Save and recover | Done | 9 | 7 | 630 | Blocked |
 | IGS-12 | Estimate offline progress | Done | 8 | 6 | 480 | Blocked |
-| IGS-13 | Coordinate tabs and resumes | 9 | 8 | 6 | 432 | Blocked |
+| IGS-13 | Coordinate tabs and resumes | In progress | 8 | 6 | 432 | Blocked |
 
 ## Acceptance criteria
 
@@ -62,3 +62,5 @@ IGS-11 — Save every fifteen seconds and force on hide after missing autosave f
 IGS-12 — Capped projection and idempotent resume after missing module failure.
 
 IGS-12 — Cover capped projection and idempotent resume with passing garage suite.
+
+IGS-13 — Serialize visible tab ownership after missing module failure and verify handover.
