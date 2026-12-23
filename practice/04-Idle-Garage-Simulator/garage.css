@@ -225,3 +225,11 @@ summary {
 #shop button:enabled:hover {
   background: #ffdf92;
 }
+.inspection {
+  padding-top: 14px;
+  font-weight: 600;
+  color: #374961;
+}
+.lot [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 4px #b12f68;
+}

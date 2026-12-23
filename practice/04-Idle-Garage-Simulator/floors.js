@@ -1,4 +1,5 @@
-﻿export function floors(root, g, paint = () => {}) {
+import { inspect } from './inspect.js'
+export function floors(root, g, paint = () => {}) {
   const cards = []
   return () =>
     g.floors.forEach((f, i) => {
@@ -26,5 +27,6 @@
         lot.append(button)
       }
       paint(el, f, buttons, i)
+      if (el.open) inspect(el, f, buttons, i)
     })
 }
