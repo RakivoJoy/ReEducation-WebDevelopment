@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-16 | Show traffic and patience | Done | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | Done | 9 | 8 | 720 | Blocked |
-| IGS-19 | Inspect parking spaces | 8 | 9 | 8 | 576 | Blocked |
+| IGS-19 | Inspect parking spaces | In progress | 9 | 8 | 576 | Blocked |
 | IGS-20 | Welcome returning players | 9 | 9 | 7 | 567 | Blocked |
 
 ## Acceptance criteria
@@ -63,3 +63,5 @@ IGS-17 — Correct entry syntax missed by unit tests and verify production build
 IGS-18 — Prevent repeat spending after missing controls failure and verify one save.
 
 IGS-18 — Wire floor and bay choices with shortfalls and immediate persistence.
+
+IGS-19 — Verify inspection follows departure after missing inspector failure.
