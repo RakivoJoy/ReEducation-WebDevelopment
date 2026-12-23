@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-21 | Animate traffic | Done | 8 | 7 | 504 | Blocked |
-| IGS-22 | Show coin effects | 9 | 9 | 8 | 648 | Blocked |
+| IGS-22 | Show coin effects | In progress | 9 | 8 | 648 | Blocked |
 | IGS-23 | Celebrate milestones | 8 | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | 9 | 9 | 7 | 567 | Blocked |
 | IGS-25 | Review responsive accessibility | 10 | 9 | 7 | 630 | Blocked |
@@ -37,3 +37,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 IGS-21 — Check collapse and interruption cleanup after missing motion failure.
 
 IGS-21 — Animate traffic events and verify production bundle.
+
+IGS-22 — Verify exact grouped payouts after missing payout failure.
