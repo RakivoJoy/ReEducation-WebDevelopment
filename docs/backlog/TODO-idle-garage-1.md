@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
 | IGS-02 | Define the vehicle catalogue | Done | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | Done | 9 | 8 | 720 | Blocked |
-| IGS-04 | Allocate adjacent spaces | In progress | 9 | 7 | 630 | Blocked |
+| IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Blocked |
 | IGS-06 | Account for parked time | 10 | 9 | 7 | 630 | Blocked |
 | IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
@@ -34,7 +34,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 - [x] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
 - [x] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
 - [x] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
-- [ ] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
+- [x] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
 - [ ] **IGS-05** After 04, start with arrivals every 2–5 seconds, eight waiting places per floor and 10–30 seconds of patience. Test overflow, expiry, independent floors and oldest fitting first.
 - [ ] **IGS-06** After 05, pay by parked time for 15–60 second stays. Larger vehicles earn more. Test partial intervals, simultaneous departures, rounding and no income while waiting.
 - [ ] **IGS-07** After 06, advance by elapsed time between events. Test equal-time ordering, zero and negative deltas, and equivalence of one long advance to many small ones. Provide a seeded terminal demo with a readable event trace and totals.
@@ -60,3 +60,5 @@ IGS-03 — Seeded model and independent replay after missing module failure.
 IGS-03 — Cover seeded model and independent replay with passing garage suite.
 
 IGS-04 — Contiguous allocation and release after missing module failure.
+
+IGS-04 — Cover contiguous allocation and release with passing garage suite.
