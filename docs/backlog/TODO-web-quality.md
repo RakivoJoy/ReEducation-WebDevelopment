@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Done |
 | WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Done |
 | WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Done |
-| WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Ready |
+| WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | In progress |
 | WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
 
 ## Backlog items
@@ -56,7 +56,7 @@ After WQ-03, prepare the exercise for handoff.
 - [ ] Create `exercises/03-web-quality/README.md` in English with links to the brief and source files, local launch and cleanup instructions, keyboard behavior and the two Desktop audit targets.
 - [ ] Verify relative links, run the instructions from the repository root and record results. Update the README if WQ-05 changes behavior.
 
-**Completion** — Pending link and command checks.
+**Completion** — Checkpoint guide built with zero DocFX warnings. README pending.
 
 ### WQ-05 Verify keyboard use and both audits
 
