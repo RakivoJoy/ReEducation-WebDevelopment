@@ -14,8 +14,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Done |
 | WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Done |
-| WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | In progress |
-| WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Blocked |
+| WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Done |
+| WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Ready |
 | WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
 
 ## Backlog items
@@ -43,11 +43,11 @@ After WQ-01, check how the page outline and navigation describe the garage.
 
 After WQ-02, compare keyboard focus with the accessible name of each space.
 
-- [ ] Use naturally tabbable HTML without JavaScript. Ensure the instructions describe only available behavior.
-- [ ] Give every space a Swedish aria-label with its number and actual status. Hide only the emoji from assistive technology. Check against the starter, where space 3 is free.
-- [ ] Make keyboard focus unmistakable. Check sidebar contrast and adjacent menu targets, correct failures and repeat WQ-05 steps 3–4.
+- [x] Use naturally tabbable HTML without JavaScript. Ensure the instructions describe only available behavior.
+- [x] Give every space a Swedish aria-label with its number and actual status. Hide only the emoji from assistive technology. Check against the starter, where space 3 is free.
+- [x] Make keyboard focus unmistakable. Check sidebar contrast and adjacent menu targets, correct failures and repeat WQ-05 steps 3–4.
 
-**Completion** — Chrome verified four accessible names and forward and reverse order. Default focus was only 1px.
+**Completion** — Desktop 100 in both categories. Chrome verified four names, forward and reverse order, 4px outlines and Enter and Space toggles.
 
 ### WQ-04 Document local use for learners
 
