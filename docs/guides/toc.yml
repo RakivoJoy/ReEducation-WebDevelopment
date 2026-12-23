@@ -1,5 +1,7 @@
 - name: Setup and first site
   href: getting-started.md
+- name: Development workflow
+  href: development-workflow.md
 - name: Technology conventions
   href: technology-conventions.md
 - name: Frontend best practices
