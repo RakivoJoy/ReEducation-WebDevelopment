@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-26 | Stress long sessions | 10 | 9 | 6 | 540 | Blocked |
+| IGS-26 | Stress long sessions | In progress | 9 | 6 | 540 | Blocked |
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Blocked |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Blocked |
 | IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Blocked |
@@ -47,3 +47,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 5. Record pacing, readability, any repeatable failures and an accept or revise decision. Close private windows and stop Vite with Ctrl+C. Pause for player acceptance here only.
 
 **Evidence** — Phase 5 planned under IGS-00. Verification pending.
+
+IGS-26 — Run bounded live simulations after missing module failure with hourly invariants.
