@@ -25,7 +25,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-03 | Create deterministic state | Done | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | Done | 9 | 7 | 630 | Blocked |
-| IGS-06 | Account for parked time | In progress | 9 | 7 | 630 | Blocked |
+| IGS-06 | Account for parked time | Done | 9 | 7 | 630 | Blocked |
 | IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
 
 ## Acceptance criteria
@@ -36,7 +36,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 - [x] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
 - [x] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
 - [x] **IGS-05** After 04, start with arrivals every 2–5 seconds, eight waiting places per floor and 10–30 seconds of patience. Test overflow, expiry, independent floors and oldest fitting first.
-- [ ] **IGS-06** After 05, pay by parked time for 15–60 second stays. Larger vehicles earn more. Test partial intervals, simultaneous departures, rounding and no income while waiting.
+- [x] **IGS-06** After 05, pay by parked time for 15–60 second stays. Larger vehicles earn more. Test partial intervals, simultaneous departures, rounding and no income while waiting.
 - [ ] **IGS-07** After 06, advance by elapsed time between events. Test equal-time ordering, zero and negative deltas, and equivalence of one long advance to many small ones. Provide a seeded terminal demo with a readable event trace and totals.
 
 ## Optional manual check after phase 1
@@ -68,3 +68,5 @@ IGS-05 — Queue expiry overflow and oldest fitting admission after missing modu
 IGS-05 — Cover queue expiry overflow and oldest fitting admission with passing garage suite.
 
 IGS-06 — Fractional payouts and simultaneous exits after missing module failure.
+
+IGS-06 — Cover fractional payouts and simultaneous exits with passing garage suite.
