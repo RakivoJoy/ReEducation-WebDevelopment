@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
 | IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
-| IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Blocked |
+| IGS-02 | Define the vehicle catalogue | In progress | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Blocked |
@@ -50,3 +50,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 IGS-01 — Add standalone page after missing launcher link failed the entry test.
 
 IGS-01 — Register garage and verify entry test plus all six development and preview routes.
+
+IGS-02 — Define transport catalogue and tier boundaries after missing module failure.
