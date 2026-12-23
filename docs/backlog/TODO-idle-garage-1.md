@@ -20,7 +20,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | Done |
-| IGS-01 | Register the practice project | In progress | 10 | 9 | 900 | Blocked |
+| IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
 | IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
@@ -31,7 +31,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 ## Acceptance criteria
 
 - [x] **IGS-00** Commit all phase plans, check scores, links, ticket coverage and the 150-line limit. Record approval separately.
-- [ ] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
+- [x] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
 - [ ] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
 - [ ] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
 - [ ] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
@@ -48,3 +48,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 **Evidence** — Player approved all five phases on 2026-12-23. Stop for IGS-30 playtest acceptance. Game checks await implementation.
 
 IGS-01 — Add standalone page after missing launcher link failed the entry test.
+
+IGS-01 — Register garage and verify entry test plus all six development and preview routes.

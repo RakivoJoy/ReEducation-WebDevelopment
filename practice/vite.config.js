@@ -24,6 +24,7 @@ export default defineConfig({
         '01-html-css/index.html',
         '02-javascript/index.html',
         '03-react/index.html',
+        '04-Idle-Garage-Simulator/index.html',
       ],
     },
   },
