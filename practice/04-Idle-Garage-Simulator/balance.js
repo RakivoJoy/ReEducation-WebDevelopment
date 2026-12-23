@@ -75,12 +75,10 @@ function run(opts, seed, strategy) {
 }
 function forecast(seed, kind) {
   const g = create(seed, () => 0)
-  if (kind !== 'empty') advance(g, 60000)
+  if (['busy', 'vip', 'fragmented'].includes(kind)) advance(g, 60000)
   const f = g.floors[0]
   if (kind === 'vip') f.vip = [0, 1, 2, 3]
   if (kind === 'fragmented') {
-    f.parked = f.parked.filter((v) => v.size === 1)
-    f.parked.slice(0, 2).forEach((v, i) => (v.bays = [i]))
     f.parked = [0, 1].map((i) => ({ size: 1, rate: 1, bays: [i], exit: g.time + 30000 }))
   }
   if (kind === 'zero') f.next = 15000

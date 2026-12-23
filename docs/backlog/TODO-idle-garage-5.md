@@ -53,3 +53,5 @@ IGS-26 — Run bounded live simulations after missing module failure with hourly
 IGS-26 — Verify 1d 7d 30d and 100 floors for 60s with 57886 405191 1735574 and 3135 events in 155 880 3626 and 294 ms.
 
 IGS-27 — Check deterministic strategies invalid inputs and median after missing experiment failure.
+
+IGS-27 — Correct synthetic timers after zero sample returned income and pass regression.
