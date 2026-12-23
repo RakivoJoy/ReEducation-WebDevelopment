@@ -54,3 +54,5 @@ IGS-10 — Add counters and milestone thresholds after missing statistics failur
 IGS-10 — Verify admission accounting and one event per threshold in eleven passing tests.
 
 IGS-11 — Validate versioned records after missing save failure.
+
+IGS-11 — Verify round trips corruption and storage failure with twelve passing tests.
