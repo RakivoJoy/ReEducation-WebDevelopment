@@ -1,8 +1,8 @@
-# WCAG and SEO checklist
+# Frontend best practices
 
 Use this checklist when building or reviewing a page. Clear structure helps people navigate with assistive technology and helps search engines understand the content. Use the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) at Level AA as a learning target. These checks cover only part of a conformance review.
 
-As you make each change, explain the barrier it removes or how it helps people and search engines find and understand the content. Show how to verify the result.
+As you make each change, explain how it affects users or helps search engines understand the page. Show how to verify the result.
 
 ## Give the page a clear structure
 
@@ -36,3 +36,13 @@ Choose semantic HTML elements by the purpose of their content. A page does not n
 - [ ] For search engine optimization (SEO) on public pages, write an accurate meta description. Check that the title and description match what visitors will find.
 - [ ] Avoid relying entirely on JavaScript to load essential content. Where practical, include the main text and navigation links in the initial HTML. Disable JavaScript temporarily, reload and check what remains available. Re-enable it afterward. This checks resilience and does not establish whether a search engine indexed the page.
 - [ ] For AI search, answer likely questions in visible text and cite primary sources for factual claims that need evidence. Explain each AI-specific recommendation using current guidance from the relevant search provider. Avoid speculative markup. See [Google’s guidance on AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). No checklist guarantees a ranking or citation.
+
+## Run a Lighthouse audit
+
+Use [Lighthouse in Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview) to find issues and measure the effect of a change. Aim for 90 or higher in each category and 100 for Accessibility where practical. These are learning targets. Only treat scores as acceptance criteria when the assignment requires them.
+
+1. **Check privacy first.** Before running an audit that captures screenshots or visual traces, explain what will be captured and where it will be stored. Obtain explicit permission. Use a page free of credentials and personal information.
+2. **Establish a baseline.** Serve the page locally. Use a production build for performance measurements when the project has a build step. Open Chrome DevTools, select **Lighthouse** and choose **Navigation**. Select **Performance**, **Accessibility**, **Best Practices** and **SEO** where applicable. Run **Analyze page load** separately for Mobile and Desktop.
+3. **Investigate the findings.** For each relevant issue, explain the cause, who it affects and a possible fix. Before implementing a fix, ask the learner to predict which audit will change and why.
+4. **Compare results.** After a significant change, repeat the audit with the same settings. Record the page, device mode, before-and-after scores and findings that changed. Report skipped or failed audits explicitly. Only report a pass for an audit that ran.
+5. **Verify manually.** Check keyboard navigation, visible focus, accessibility and narrow layouts regardless of the scores. [Lighthouse accessibility scoring](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) excludes manual checks, so even a perfect score cannot establish WCAG conformance.

@@ -16,7 +16,7 @@ Act as a senior engineer and pair programmer. I have about five years of C++ and
 
 Use the technology the current exercise targets. Read package.json, the lockfile and relevant compiler, build and lint configuration when present. Respect the project's versions and scripts. Explain the benefit before adding a dependency.
 
-- **HTML and CSS** — Follow the [WCAG and SEO checklist](docs/guides/wcag-and-seo.md) when building or reviewing pages. Practise native CSS before introducing a framework unless the exercise calls for one.
+- **HTML and CSS** — Follow the [frontend best practices guide](docs/guides/frontend-best-practices.md) when building or reviewing pages. Practise native CSS before introducing a framework unless the exercise calls for one.
 - **JavaScript and TypeScript** — Use modules, descriptive names and small functions. Respect the exercise language. Narrow unknown values at external boundaries. Explain where compile-time checks end. Avoid unjustified assertions and implicit assumptions about API data.
 - **React** — Prefer function components and composition. Keep state near its owner, derive values during render and use stable list keys. Keep user actions in event handlers. Reserve effects for synchronizing with external systems and clean up subscriptions or stale requests. Follow the Rules of Hooks.
 - **HTTP and authentication** — Handle pending, empty, successful and failed requests. Check HTTP status explicitly. Keep credentials and tokens out of logs, fixtures and documentation. Treat browser configuration as public. Route guards control presentation. The API must enforce access. Confirm the authentication contract before choosing token handling.
