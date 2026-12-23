@@ -1,0 +1,61 @@
+# Idle Garage Simulator systems
+
+Read the [decision log](Game-Design-Decisions.md) for what the player chose. This is a proposed contract for the [game design](Game-Design-Document.md). Values are provisional until measured. No game code exists at the initial handover.
+
+## Vehicle data
+
+Pick a tier first, then a vehicle within it. Roll VIP independently. Store a stable ID, display glyph, accessible name, tier, size and base coins per second. Review Unicode transport candidates during IGS-02, including multi-code-point emoji. This seed list preserves the original suggestions.
+
+| Tier           | One bay                    | Two bays                | Three bays                       | Four bays |
+| -------------- | -------------------------- | ----------------------- | -------------------------------- | --------- |
+| Common 85%     | 🚗 🚙 🚕 🚓 🚔 🚖 🚘       | 🛻 🚑 🚐 🚌 🚎 🚍 🚒 🚚 | 🚛                               | —         |
+| Uncommon 14.5% | 🛴 🚲 🛵 🏍️ 🛺 🛹 🛼 🦽 🦼 | 🏎️ 🚜 🚠 🚡 🚟          | —                                | —         |
+| Rare 0.5%      | 🛸 🚁 🛶 🛷                | 🚀 ✈️ 🛩️ ⛵ 🚤          | 🚂 🚊 🚋 🚇 🚆 🚈 🚄 🚅 🚞 🚝 🛥️ | 🚢 🛳️ ⛴️  |
+
+## From queue to payout
+
+1. Each floor schedules an arrival every 2–5 seconds. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
+2. Select the oldest vehicle that fits a contiguous free run on one side of the lane. An oversized visitor can wait while smaller ones park. Show one vehicle across its entire footprint.
+3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. A parked vehicle stays 15–60 seconds. On departure release its entire footprint and retry the queue.
+4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic (5% chance) and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
+5. Track occupancy, current rate, lifetime income, admissions, losses, VIPs and rare visitors separately from spendable coins. Milestones trigger cosmetic effects once per threshold.
+
+## Growth
+
+Start with zero coins and one floor with four spaces. Each new floor starts with four. Round each price up once after exponentiation. Reject insufficient funds, duplicate conversions, invalid targets and unsafe amounts without changing state.
+
+| Purchase       | Price in coins       | Meaning of n                                                     |
+| -------------- | -------------------- | ---------------------------------------------------------------- |
+| Space          | `ceil(100 × 1.35^n)` | Extra spaces already bought on that floor, up to 24 total spaces |
+| VIP conversion | `ceil(750 × 1.65^n)` | Previous conversions on that floor                               |
+| Floor          | `ceil(5000 × 3.5^n)` | Floors already purchased, excluding the starting floor           |
+
+## Live time, saves and absence
+
+Advance to scheduled arrivals, expirations and departures using elapsed time. Accrue the previous parked rate up to each event. Define tie order and verify identical outcomes across frame sizes. Ten ticks a second would imply 864,000 ticks per day. Rendering frequency should never set the income rate.
+
+Use one active writer across tabs. Save a versioned snapshot and timestamp together every 15 seconds and when hidden. Validate on read, preserve recoverable data and surface write errors. Suspend hidden rendering. Reconcile elapsed time once on resume or ownership transfer.
+
+- Clamp absence to 0–86,400 seconds. For zero, skip division and credit nothing.
+- Simulate up to the first ten seconds. For a shorter absence, use the actual result. Otherwise apply the sample rate to the remaining credited time.
+- For example, 20 coins in 10 seconds over a minute gives 20 sampled and 100 projected, for 120 total. The sample is already in the balance.
+- Keep sampled occupancy and remaining timers, rebased to resume time. Persist the credit with the actual resume timestamp, even after the cap. A second reload cannot claim the skipped interval.
+- Label projections. Never manufacture rare sightings or replay thousands of animations. Compare estimates with full runs in IGS-27.
+
+## Proposed module boundaries
+
+| Area                          | Responsibility and pattern                                                                                                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/main.js`                 | Wire ES modules, clock, randomness, storage and UI at startup. Clean up handlers when disposed.                                                                                                       |
+| `src/config/`                 | Keep balance, vehicle data and milestones separate from rules so experiments can supply their own settings.                                                                                           |
+| `src/simulation/`             | Own engine, garage, parking, queue, economy and progression. Pure pricing and fit calculations can run without the DOM. Inject a seed and clock to reproduce failures.                                |
+| `src/persistence/`            | Validate external data, coordinate saves and calculate offline awards. Test with in-memory storage.                                                                                                   |
+| `src/ui/` and `styles/`       | Derive the dashboard, floors and shop from state. Route player events through validated actions. Update changed elements, preserve focus and bound effects using CSS transforms and animation frames. |
+| `tests/` and simulation tools | Share the real engine across Vitest unit cases, functional DOM tests, integration scenarios and seeded command-line runs.                                                                             |
+
+## Evidence to collect
+
+- Test real interactions by role and name. Cover fragmented capacity, simultaneous events, partial income, invalid purchases, broken saves, tab takeover, repeated resumes and reduced motion.
+- Run 24 hours, seven days, thirty days and a 100-floor stress scenario. Track event counts, time, memory trends, queues, effects and retained nodes.
+- Compare floor-first, space-first and VIP-first strategies across seeds. Report time to purchases, unreachable goals, income, occupancy, lost customers, VIP share and offline estimation errors. Preserve settings with each report.
+- IGS-29 will diagram vehicle flow, income and upgrades, module dependencies and the resume sequence against the implemented code. Follow the [Mermaid guide](../../../docs/guides/mermaid.md) and [DocFX guide](../../../docs/guides/docfx.md).
