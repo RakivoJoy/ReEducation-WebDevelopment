@@ -26,7 +26,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | Done | 9 | 7 | 630 | Blocked |
 | IGS-06 | Account for parked time | Done | 9 | 7 | 630 | Blocked |
-| IGS-07 | Advance scheduled events | In progress | 8 | 6 | 480 | Blocked |
+| IGS-07 | Advance scheduled events | Done | 8 | 6 | 480 | Blocked |
 
 ## Acceptance criteria
 
@@ -37,7 +37,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 - [x] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
 - [x] **IGS-05** After 04, start with arrivals every 2–5 seconds, eight waiting places per floor and 10–30 seconds of patience. Test overflow, expiry, independent floors and oldest fitting first.
 - [x] **IGS-06** After 05, pay by parked time for 15–60 second stays. Larger vehicles earn more. Test partial intervals, simultaneous departures, rounding and no income while waiting.
-- [ ] **IGS-07** After 06, advance by elapsed time between events. Test equal-time ordering, zero and negative deltas, and equivalence of one long advance to many small ones. Provide a seeded terminal demo with a readable event trace and totals.
+- [x] **IGS-07** After 06, advance by elapsed time between events. Test equal-time ordering, zero and negative deltas, and equivalence of one long advance to many small ones. Provide a seeded terminal demo with a readable event trace and totals.
 
 ## Optional manual check after phase 1
 
@@ -72,3 +72,5 @@ IGS-06 — Fractional payouts and simultaneous exits after missing module failur
 IGS-06 — Cover fractional payouts and simultaneous exits with passing garage suite.
 
 IGS-07 — Advance between events with passing partition and ordering tests after missing module failure.
+
+IGS-07 — Verify matching seed 42 traces at 453.944 coins and reject negative duration.

@@ -19,6 +19,7 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
+    "garage:demo": "node 04-Idle-Garage-Simulator/demo.js",
     "test": "vitest run",
     "dev": "vite",
     "build": "vite build",
