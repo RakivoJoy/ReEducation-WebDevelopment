@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-26 | Stress long sessions | 10 | 9 | 6 | 540 | Done |
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Done |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Done |
-| IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | In progress |
+| IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Done |
 | IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | Blocked |
 
 ## Acceptance criteria
@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 - [x] **IGS-26** Run seeded 24-hour, 7-day and 30-day live simulations and a 100-floor stress case separately from offline estimation. Assert bounded queues, non-overlap, valid balances and consistent totals. Report event counts, run time, memory trend, peak effects and retained DOM nodes where measurable.
 - [x] **IGS-27** After 26, implement the reproducible experiments below. Test the CLI, invalid inputs, deterministic results and report calculations against small hand-computed cases.
 - [x] **IGS-28** After 27, run unit, functional and integration suites, lint, formatting, type checks and production builds. Verify production navigation and absence of preview rewards. Target Desktop Lighthouse 100 for Accessibility and SEO. Record scores or gaps, keyboard results and any skipped checks. Obtain permission before screenshot capture.
-- [ ] **IGS-29** After 28, complete the documentation below for players and maintainers. Verify examples, links, navigation, DocFX warnings and Mermaid rendering before handoff.
+- [x] **IGS-29** After 28, complete the documentation below for players and maintainers. Verify examples, links, navigation, DocFX warnings and Mermaid rendering before handoff.
 - [ ] **IGS-30** After 29, report automated evidence and remaining issues. Keep In progress until the player explicitly accepts the final playtest. PR approval remains separate.
 
 ## IGS-27 experiments
@@ -67,3 +67,5 @@ IGS-29 — Record simulation ownership and storage tradeoffs.
 IGS-29 — Publish local guide navigation and verify four Mermaid renders with zero DocFX warnings.
 
 IGS-29 — Relocate linked game references together and repair handover paths.
+
+IGS-29 — Add player instructions and verify 45 local Markdown links.
