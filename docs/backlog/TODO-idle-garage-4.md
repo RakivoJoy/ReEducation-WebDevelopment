@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-22 | Show coin effects | Done | 9 | 8 | 648 | Blocked |
 | IGS-23 | Celebrate milestones | Done | 9 | 8 | 576 | Blocked |
 | IGS-24 | Bound visual work | Done | 9 | 7 | 567 | Blocked |
-| IGS-25 | Review responsive accessibility | 10 | 9 | 7 | 630 | Blocked |
+| IGS-25 | Review responsive accessibility | In progress | 9 | 7 | 630 | Blocked |
 
 ## Acceptance criteria
 
@@ -49,3 +49,5 @@ IGS-23 — Connect celebrations and isolate development preview storage.
 IGS-24 — Reduce observed 30 effects to eight and respect hidden and reduced motion states.
 
 IGS-24 — Persist effects choice and clear particles immediately with all 34 tests passing.
+
+IGS-25 — Add queue descriptions and mark trailing bays after failed label check.
