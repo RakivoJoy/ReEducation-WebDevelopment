@@ -4,7 +4,7 @@ Make the four spaces in the [SmartParking assignment](../../exercises/03-web-qua
 
 Codex handles implementation and checks. The learner reviews once at WQ-05 before any PR. Predictions are deferred to that review. Keep raw Lighthouse reports local.
 
-Keep the Swedish interface and existing Flexbox layout. The final HTML-only note conflicts with the explicit CSS focus and audit requirements. Limit CSS changes to those needs. No JavaScript, booking, live data, details panel, new runtime dependencies or publishing.
+Keep the Swedish interface and existing Flexbox layout. The final HTML-only note conflicts with the explicit CSS focus and audit requirements. Limit CSS changes to those needs. Use native inline status disclosures. No JavaScript, booking, live data, new runtime dependencies or publishing.
 
 ## Prioritization
 
@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Follow dependencie
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | WQ-01 | Record the starting behavior | 8 | 10 | 10 | 800 | 10–15 | Done |
 | WQ-02 | Repair structure and metadata | 9 | 10 | 8 | 720 | 20–30 | Done |
-| WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | Ready |
+| WQ-03 | Make each space accessible | 10 | 9 | 7 | 630 | 25–40 | In progress |
 | WQ-04 | Document local use for learners | 6 | 10 | 9 | 540 | 10–15 | Blocked |
 | WQ-05 | Verify keyboard use and both audits | 10 | 8 | 6 | 480 | 25–50 | Blocked |
 
@@ -47,7 +47,7 @@ After WQ-02, compare keyboard focus with the accessible name of each space.
 - [ ] Give every space a Swedish aria-label with its number and actual status. Hide only the emoji from assistive technology. Check against the starter, where space 3 is free.
 - [ ] Make keyboard focus unmistakable. Check sidebar contrast and adjacent menu targets, correct failures and repeat WQ-05 steps 3–4.
 
-**Completion** — Pending keyboard and accessible name checks.
+**Completion** — Chrome verified four accessible names and forward and reverse order. Default focus was only 1px.
 
 ### WQ-04 Document local use for learners
 
