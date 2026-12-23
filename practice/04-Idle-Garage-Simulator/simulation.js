@@ -1,0 +1,25 @@
+﻿import { earn, depart } from './income.js'
+import { admit, arrive } from './traffic.js'
+export function advance(g, ms, emit = () => {}) {
+  const end = g.time + ms
+  if (ms < 0 || !Number.isSafeInteger(end))
+    throw RangeError('Expected nonnegative whole milliseconds')
+  while (g.time < end) {
+    let next = end
+    for (const f of g.floors) {
+      next = Math.min(next, f.next)
+      for (const v of f.parked) next = Math.min(next, v.exit)
+      for (const v of f.queue) next = Math.min(next, v.expiry)
+    }
+    earn(g, next - g.time)
+    g.time = next
+    for (const f of g.floors) {
+      depart(g, f, emit)
+      admit(g, f, emit)
+      if (f.next <= next) {
+        arrive(g, f, emit)
+        admit(g, f, emit)
+      }
+    }
+  }
+}

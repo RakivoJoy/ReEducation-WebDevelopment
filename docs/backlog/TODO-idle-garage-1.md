@@ -26,7 +26,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | Done | 9 | 7 | 630 | Blocked |
 | IGS-06 | Account for parked time | Done | 9 | 7 | 630 | Blocked |
-| IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
+| IGS-07 | Advance scheduled events | In progress | 8 | 6 | 480 | Blocked |
 
 ## Acceptance criteria
 
@@ -70,3 +70,5 @@ IGS-05 — Cover queue expiry overflow and oldest fitting admission with passing
 IGS-06 — Fractional payouts and simultaneous exits after missing module failure.
 
 IGS-06 — Cover fractional payouts and simultaneous exits with passing garage suite.
+
+IGS-07 — Advance between events with passing partition and ordering tests after missing module failure.
