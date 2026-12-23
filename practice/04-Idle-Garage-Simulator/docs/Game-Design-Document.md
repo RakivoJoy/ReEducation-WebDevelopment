@@ -2,7 +2,7 @@
 
 A colorful idle tycoon for long browser sessions. Leave the garage open on a second monitor, watch traffic come and go, and occasionally decide where to spend the coins. A VIP flying saucer pulling in beside a skateboard should feel like a small event.
 
-**Returning to the project?** Read the [latest numbered handover](handovers/), then the [decision log](Game-Design-Decisions.md). [Game systems](Game-Systems.md) owns the numerical starting values and technical rules. This document describes the intended experience.
+**Returning to the project?** Read the [latest numbered handover](../handovers/), then the [decision log](Game-Design-Decisions.md). [Game systems](Game-Systems.md) owns the numerical starting values and technical rules. This document describes the intended experience.
 
 ## The first few minutes
 
@@ -31,9 +31,9 @@ Floor 1 ▾                             Shop
 └────────┘         └────────┘
 ```
 
-- Borrow large emoji, playful color and rounded tiles from the [Flexbox garage](../../exercises/01-garage-flexbox/render-garage-flex.png).
-- Borrow opposing banks, lane markings and the spanning bus from the [Grid garage](../../exercises/02-garage-grid/render-garage-grid.png).
-- Borrow the information panel and inspectable spaces from [SmartParking](../../exercises/03-web-quality/render-garage-web-quality.png). Read its [keyboard and Lighthouse findings](../../exercises/03-web-quality/README.md).
+- Borrow large emoji, playful color and rounded tiles from the [Flexbox garage](../../../exercises/01-garage-flexbox/render-garage-flex.png).
+- Borrow opposing banks, lane markings and the spanning bus from the [Grid garage](../../../exercises/02-garage-grid/render-garage-grid.png).
+- Borrow the information panel and inspectable spaces from [SmartParking](../../../exercises/03-web-quality/render-garage-web-quality.png). Read its [keyboard and Lighthouse findings](../../../exercises/03-web-quality/README.md).
 - Distinguish available, occupied and VIP bays with text or symbols as well as color. Show patience, occupancy, earnings and purchase affordability without opening a menu.
 
 ## Moments worth watching

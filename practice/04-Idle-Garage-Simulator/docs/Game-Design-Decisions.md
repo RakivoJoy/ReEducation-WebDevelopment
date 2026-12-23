@@ -26,4 +26,4 @@ This is a record of the design conversation, including its revisions. Use [the d
 
 ## Keeping the record useful
 
-Append a dated entry with the change, reason, evidence and affected ticket when a decision changes. Mark superseded choices explicitly. Update the companion documents and link the decision from the next [handover](handovers/). Keep implementation evidence in the owning backlog ticket.
+Append a dated entry with the change, reason, evidence and affected ticket when a decision changes. Mark superseded choices explicitly. Update the companion documents and link the decision from the next [handover](../handovers/). Keep implementation evidence in the owning backlog ticket.

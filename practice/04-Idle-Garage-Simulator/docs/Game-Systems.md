@@ -58,4 +58,4 @@ Use one active writer across tabs. Save a versioned snapshot and timestamp toget
 - Test real interactions by role and name. Cover fragmented capacity, simultaneous events, partial income, invalid purchases, broken saves, tab takeover, repeated resumes and reduced motion.
 - Run 24 hours, seven days, thirty days and a 100-floor stress scenario. Track event counts, time, memory trends, queues, effects and retained nodes.
 - Compare floor-first, space-first and VIP-first strategies across seeds. Report time to purchases, unreachable goals, income, occupancy, lost customers, VIP share and offline estimation errors. Preserve settings with each report.
-- IGS-29 will diagram vehicle flow, income and upgrades, module dependencies and the resume sequence against the implemented code. Follow the [Mermaid guide](../../docs/guides/mermaid.md) and [DocFX guide](../../docs/guides/docfx.md).
+- IGS-29 will diagram vehicle flow, income and upgrades, module dependencies and the resume sequence against the implemented code. Follow the [Mermaid guide](../../../docs/guides/mermaid.md) and [DocFX guide](../../../docs/guides/docfx.md).

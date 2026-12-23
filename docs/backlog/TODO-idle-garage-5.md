@@ -65,3 +65,5 @@ IGS-28 — Verify 94 tests lint format types build six routes and preview exclus
 IGS-29 — Record simulation ownership and storage tradeoffs.
 
 IGS-29 — Publish local guide navigation and verify four Mermaid renders with zero DocFX warnings.
+
+IGS-29 — Relocate linked game references together and repair handover paths.
