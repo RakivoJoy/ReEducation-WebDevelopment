@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
 | IGS-18 | Connect the shop | Done | 9 | 8 | 720 | Blocked |
 | IGS-19 | Inspect parking spaces | Done | 9 | 8 | 576 | Blocked |
-| IGS-20 | Welcome returning players | 9 | 9 | 7 | 567 | Blocked |
+| IGS-20 | Welcome returning players | In progress | 9 | 7 | 567 | Blocked |
 
 ## Acceptance criteria
 
@@ -67,3 +67,5 @@ IGS-18 — Wire floor and bay choices with shortfalls and immediate persistence.
 IGS-19 — Verify inspection follows departure after missing inspector failure.
 
 IGS-19 — Connect native bay controls with 29 passing tests.
+
+IGS-20 — Test capped summary and focus after missing summary failure.
