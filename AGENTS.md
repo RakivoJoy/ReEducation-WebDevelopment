@@ -10,6 +10,12 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - When I delegate implementation and request a final quiz, complete all approved work that can proceed independently, including the first failing test. Save predictions for the end and ask before revealing results. Reserve one to three tickets at most for my participation. Keep any permission and human review requirements in force.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
 
+## Hierarchical instructions
+
+- Before editing files, check each target directory and its ancestors for `AGENTS.md`. Read applicable files from the repository root down to each target directory.
+- Apply more specific instructions within their directory tree. Report conflicts before proceeding. Repository-wide security, privacy and approval requirements remain in force everywhere.
+- Reserve nested `AGENTS.md` files for folders with distinct working rules. Do not create one for every practice example or exercise. Keep exercise-specific requirements in each exercise’s required `README.md`.
+
 ## Implementation conventions
 
 Follow the applicable [technology conventions](docs/guides/technology-conventions.md) for coaching, implementation, code comments and testing. Use the technology the current exercise targets. Read dependency manifests, lockfiles and relevant tool configuration. Respect the project's versions and scripts. Explain the benefit before adding a dependency.
