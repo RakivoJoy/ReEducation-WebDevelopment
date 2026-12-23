@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-01 | Register the practice project | Done | 10 | 9 | 900 | Blocked |
 | IGS-02 | Define the vehicle catalogue | Done | 10 | 9 | 810 | Blocked |
 | IGS-03 | Create deterministic state | Done | 9 | 8 | 720 | Blocked |
-| IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
+| IGS-04 | Allocate adjacent spaces | In progress | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Blocked |
 | IGS-06 | Account for parked time | 10 | 9 | 7 | 630 | Blocked |
 | IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
@@ -58,3 +58,5 @@ IGS-02 — Cover define transport catalogue and tier boundaries with passing gar
 IGS-03 — Seeded model and independent replay after missing module failure.
 
 IGS-03 — Cover seeded model and independent replay with passing garage suite.
+
+IGS-04 — Contiguous allocation and release after missing module failure.
