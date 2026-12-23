@@ -28,6 +28,8 @@ Follow the [React, JavaScript and TypeScript comments guide](frontend-comments.m
 
 ## Verification
 
+- Follow the [verification scope](development-workflow.md#verification-scope). Register new practice test folders in `practice/projects.js` and add a matching test alias. The full run also discovers tests outside named folders.
+
 - Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix.
 - Prefer Vitest for isolated logic and React Testing Library for components when available. Locate controls by accessible role and name, exercise user actions and assert visible results. Cover errors and recovery. Use controlled data for API tests.
 - Include manual keyboard and responsive checks where relevant.

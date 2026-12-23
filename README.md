@@ -2,7 +2,7 @@
 
 This repository uses the [Educational AI Development Lifecycle (EALC)](docs/guides/ealc.md) to practise frontend engineering. Each exercise pairs an observable result with a decision the developer should be able to explain.
 
-[Browse the live exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+[Play Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/) · [Browse practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/) · [Browse exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
 
 ```mermaid
 block-beta
@@ -55,22 +55,23 @@ Follow [the setup and first site guide](docs/guides/getting-started.md) to conne
 
 ## Verification
 
-For a server-free example, open `practice/02-javascript-basic/index.html` directly. Each example has its own `tests/` folder.
+For a server-free example, open `practice/02-javascript-basic/index.html` directly. See the [garage guide](docs/guides/idle-garage-simulator.md) for the simulator.
 
 Use Node 24. From the repository root run the following in PowerShell.
 
 ```powershell
 Set-Location practice
 npm ci
-npm test
-npm run lint
-npm run format:check
-npm run typecheck
-npm run build
+npm run test:garage
+npm run build:project -- garage
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [the launcher](http://127.0.0.1:5173/) and choose a version. Stop with Ctrl+C. See the [comparison guide](docs/guides/catalogue-comparison.md) for examples and production preview.
+Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See the [comparison guide](docs/guides/catalogue-comparison.md) for production preview.
+
+Replace `garage` with `html`, `basic`, `javascript` or `react` for another project. Use `npm run test:publishing` for Pages. See [verification scope](docs/guides/development-workflow.md#verification-scope) for folder checks.
+
+For repository-wide checks and before merge, run `npm test`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from `practice/`.
 
 From the repository root run `./scripts/verify.ps1 -Mode Test` and `./scripts/verify.ps1 -Mode Build` for clean installs across projects. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts.
 

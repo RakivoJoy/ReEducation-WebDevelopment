@@ -1,9 +1,30 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { configDefaults } from 'vitest/config'
+import { projects } from './projects.js'
 
 // Each HTML file is an entry point so a direct visit also works after build.
 export default defineConfig({
+  test: {
+    projects: [
+      ...Object.entries(projects).map(([name, dir]) => ({
+        extends: true,
+        test: { name, include: configDefaults.include.map((pattern) => dir + '/' + pattern) },
+      })),
+      // Keep new or unregistered folders visible to the full suite.
+      {
+        extends: true,
+        test: {
+          name: 'other',
+          exclude: [
+            ...configDefaults.exclude,
+            ...Object.values(projects).map((dir) => dir + '/**'),
+          ],
+        },
+      },
+    ],
+  },
   plugins: [
     react(),
     {

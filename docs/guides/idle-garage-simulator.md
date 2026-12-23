@@ -90,7 +90,7 @@ A minute away with 20 sampled coins yields 20 plus 100 projected. Only the sampl
 From `practice/`, run the following with Node 24 and installed dependencies.
 
 ```sh
-npm test
+npm run test:garage
 npm run garage:demo -- --seed 42 --seconds 120
 npm run garage:demo -- --scenario economy --seed 42 --away 90000
 node 04-Idle-Garage-Simulator/stress.js --stress
