@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-15 | Render independent floors | Done | 9 | 7 | 630 | Blocked |
 | IGS-16 | Show traffic and patience | Done | 9 | 7 | 630 | Blocked |
 | IGS-17 | Show finances and statistics | Done | 9 | 8 | 648 | Blocked |
-| IGS-18 | Connect the shop | 10 | 9 | 8 | 720 | Blocked |
+| IGS-18 | Connect the shop | In progress | 9 | 8 | 720 | Blocked |
 | IGS-19 | Inspect parking spaces | 8 | 9 | 8 | 576 | Blocked |
 | IGS-20 | Welcome returning players | 9 | 9 | 7 | 567 | Blocked |
 
@@ -59,3 +59,5 @@ IGS-17 — Check formatted balance and derived occupancy after missing metrics f
 IGS-17 — Update dashboard values without replacing controls and pass 27 tests.
 
 IGS-17 — Correct entry syntax missed by unit tests and verify production build.
+
+IGS-18 — Prevent repeat spending after missing controls failure and verify one save.
