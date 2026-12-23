@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-08 | Buy spaces and floors | 10 | 9 | 8 | 720 | Blocked |
+| IGS-08 | Buy spaces and floors | In progress | 9 | 8 | 720 | Blocked |
 | IGS-09 | Add VIP multipliers | 9 | 9 | 8 | 648 | Blocked |
 | IGS-10 | Track lifetime statistics | 7 | 9 | 9 | 567 | Blocked |
 | IGS-11 | Save and recover | 10 | 9 | 7 | 630 | Blocked |
@@ -40,3 +40,5 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 3. Verify the demo reloads the same save twice with zero extra credit. Repeat with `--away 5` replacing 90000 and expect no extrapolation. Record any mismatch. No cleanup needed.
 
 **Evidence** — Phase 2 planned under IGS-00. Verification pending.
+
+IGS-08 — Purchase limits and exact deductions after missing module failure.
