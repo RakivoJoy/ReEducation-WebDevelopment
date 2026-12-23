@@ -25,7 +25,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then
 | IGS-03 | Create deterministic state | Done | 9 | 8 | 720 | Blocked |
 | IGS-04 | Allocate adjacent spaces | Done | 9 | 7 | 630 | Blocked |
 | IGS-05 | Manage queues per floor | Done | 9 | 7 | 630 | Blocked |
-| IGS-06 | Account for parked time | 10 | 9 | 7 | 630 | Blocked |
+| IGS-06 | Account for parked time | In progress | 9 | 7 | 630 | Blocked |
 | IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
 
 ## Acceptance criteria
@@ -66,3 +66,5 @@ IGS-04 — Cover contiguous allocation and release with passing garage suite.
 IGS-05 — Queue expiry overflow and oldest fitting admission after missing module failure.
 
 IGS-05 — Cover queue expiry overflow and oldest fitting admission with passing garage suite.
+
+IGS-06 — Fractional payouts and simultaneous exits after missing module failure.
