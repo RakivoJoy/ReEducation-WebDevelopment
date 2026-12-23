@@ -50,6 +50,22 @@ for (const file of ['övning1.html', 'garage-flex.css']) {
   })
 }
 
+test('lists Web Quality and ships only its page and stylesheet', async ({ onTestFinished }) => {
+  const { docs, root, site } = garageFixture(onTestFinished)
+  const route = 'exercises/03-web-quality'
+  const source = join(root, route)
+  mkdirSync(join(source, 'reports'), { recursive: true })
+  writeFileSync(join(source, 'reports', 'audit.json'), '{}')
+  writeFileSync(join(source, 'övning3.html'), '<link href="övning3.css">')
+  writeFileSync(join(source, 'övning3.css'), '.garage {}')
+
+  await assemble(docs, root, { exercises: { '03-web-quality': true } })
+
+  const catalogue = readFileSync(join(site, 'exercises', 'index.html'), 'utf8')
+  expect(catalogue).toContain('href="./03-web-quality/">03 — Web Quality Garage</a>')
+  expect(readdirSync(join(site, route)).sort()).toEqual(['index.html', 'övning3.css'])
+})
+
 test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => {
   const { docs, root, site } = garageFixture(onTestFinished)
   const route = 'exercises/02-garage-grid'

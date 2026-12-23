@@ -18,6 +18,12 @@ export const exercises = {
     html: 'övning2.html',
     stylesheet: 'garage-grid.css',
   },
+  '03-web-quality': {
+    title: 'Web Quality Garage',
+    description: 'Use the keyboard to reveal the number and status of each parking space.',
+    html: 'övning3.html',
+    stylesheet: 'övning3.css',
+  },
 }
 
 const registry = { practice: titles, exercises, apps: {} }

@@ -2,6 +2,8 @@
 
 Explore four parking spaces using semantic HTML and CSS.
 
+[Live demo](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/03-web-quality/) · [All exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
 [Swedish assignment](exercise03.md) · [HTML](övning3.html) · [CSS](övning3.css) · [Review checkpoint](../../docs/guides/web-quality-checkpoint.md)
 
 Keep `övning3.html` and `övning3.css` in the same folder. Open the HTML file directly in Chrome. No server, extensions or build tools are needed to try the garage.

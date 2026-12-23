@@ -29,6 +29,9 @@ jobs:
           node-version: '24'
       - run: npm ci --prefix practice
       - run: node practice/publishing/build.js
+      - name: Run Vitest before publishing
+        if: github.event_name == 'push'
+        run: npm test --prefix practice
       - uses: actions/upload-artifact@v4
         with:
           name: webdevelopment-docfx

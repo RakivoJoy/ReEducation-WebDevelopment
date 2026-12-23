@@ -7,7 +7,8 @@
   },
   "exercises": {
     "01-garage-flexbox": true,
-    "02-garage-grid": true
+    "02-garage-grid": true,
+    "03-web-quality": true
   },
   "apps": {}
 }
