@@ -1,0 +1,48 @@
+# Idle Garage Simulator | Phase 1 of 5 | Simulation
+
+Simulation · [Economy](TODO-idle-garage-2.md) · [Interface](TODO-idle-garage-3.md) · [Effects](TODO-idle-garage-4.md) · [Delivery](TODO-idle-garage-5.md)
+
+Build a self-running, colorful emoji garage under `practice/04-Idle-Garage-Simulator/` using browser JavaScript, CSS, HTML and the existing Vite and Vitest setup.
+
+## Delivery agreement
+
+- IGS-00 owns planning only. Wait for backlog approval before implementation. Codex then implements all five phases in order without waiting at optional checks.
+- Only IGS-30 requires player acceptance. Keep PR review separate. No publishing or screenshots included.
+- Use one ticket per commit, update its evidence every time and split work per the repository workflow. Keep phase checks reproducible at the last commit of each phase.
+- Start behavior changes with a failing Vitest case. Record the observed failure, minimal fix and passing rerun. Use Arrange–Act–Assert and test observable results.
+- Across phases combine unit boundary tables, functional tests of player actions and integration tests across real modules. Inject time and randomness instead of sleeping.
+- Keep scope to parking, space and floor purchases, VIP conversions and cosmetic milestones. Defer prestige, other upgrades and serious tuning until after playtesting.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each 1–10. Apply prerequisites first, then prefer higher scores. Blocked tickets need their listed dependencies or plan approval.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| IGS-00 | Record the five phases and manual checks | 9 | 10 | 10 | 900 | In progress |
+| IGS-01 | Register the practice project | 10 | 10 | 9 | 900 | Blocked |
+| IGS-02 | Define the vehicle catalogue | 9 | 10 | 9 | 810 | Blocked |
+| IGS-03 | Create deterministic state | 10 | 9 | 8 | 720 | Blocked |
+| IGS-04 | Allocate adjacent spaces | 10 | 9 | 7 | 630 | Blocked |
+| IGS-05 | Manage queues per floor | 10 | 9 | 7 | 630 | Blocked |
+| IGS-06 | Account for parked time | 10 | 9 | 7 | 630 | Blocked |
+| IGS-07 | Advance scheduled events | 10 | 8 | 6 | 480 | Blocked |
+
+## Acceptance criteria
+
+- [ ] **IGS-00** Commit all phase plans, check scores, links, ticket coverage and the 150-line limit. Record approval separately.
+- [ ] **IGS-01** After approval, add the catalogue link and Vite entry. Verify direct development and production loads and existing pages.
+- [ ] **IGS-02** After 01, review Unicode transport emoji. Store stable IDs, accessible names, glyphs, sizes (1–4) and rates. Test duplicates, valid sizes and tier boundaries. Start at 85% road traffic, 14.5% unusual wheels and 0.5% oddities including spacecraft, boats and trains.
+- [ ] **IGS-03** After 01, isolate a DOM-free game model with injected seed and clock. Start with zero coins and one four-space floor. Verify independent instances and reproducible runs.
+- [ ] **IGS-04** After 02–03, test exact fits, fragmented vacancies, lane boundaries and release. A vehicle occupies one contiguous run on one side and never overlaps another.
+- [ ] **IGS-05** After 04, start with arrivals every 2–5 seconds, eight waiting places per floor and 10–30 seconds of patience. Test overflow, expiry, independent floors and oldest fitting first.
+- [ ] **IGS-06** After 05, pay by parked time for 15–60 second stays. Larger vehicles earn more. Test partial intervals, simultaneous departures, rounding and no income while waiting.
+- [ ] **IGS-07** After 06, advance by elapsed time between events. Test equal-time ordering, zero and negative deltas, and equivalence of one long advance to many small ones. Provide a seeded terminal demo with a readable event trace and totals.
+
+## Optional manual check after phase 1
+
+1. From the repository root run `cd practice`, then `npm ci` if dependencies are missing. Run `npm run garage:demo -- --seed 42 --seconds 120` twice.
+2. Compare arrivals, allocations, exits and earnings. Both traces should match. Check that departure frees every occupied space and waiting earns zero.
+3. Run again with `--seconds -1` instead of 120. Expect a clear input error. Record the seed and event time of any discrepancy. The demo writes no save.
+
+**Evidence** — Planning started. Game checks await implementation.
