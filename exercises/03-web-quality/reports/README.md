@@ -13,12 +13,15 @@ Chrome keyboard checks reached Karta, Info and spaces 1–4 in both directions. 
 
 ## Repeat after a change
 
-Start the server from the [exercise README](../README.md). In a second PowerShell terminal at the repository root, use the per-user Lighthouse installation. A timestamp keeps previous reports intact.
+To repeat the audit in Chrome, follow the [DevTools checkpoint](../../../docs/guides/web-quality-checkpoint.md).
+
+To save another JSON report with the per-user Lighthouse CLI installation, keep the local server running. In PowerShell at the repository root, run the following and paste the garage’s full HTTP address from Chrome when prompted. A timestamp keeps previous reports intact.
 
 ```powershell
+$url = Read-Host 'Local HTTP address of the garage'
 $cli = "$env:LOCALAPPDATA\Programs\web-quality-tools\node_modules\.bin\lighthouse.cmd"
 $file = "exercises/03-web-quality/reports/$(Get-Date -Format yyyyMMdd-HHmmss).json"
-& $cli 'http://localhost:8080/%C3%B6vning3.html' --preset=desktop --only-categories=accessibility,seo --chrome-flags="--headless" --output=json --output-path=$file
+& $cli $url --preset=desktop --only-categories=accessibility,seo --chrome-flags="--headless" --output=json --output-path=$file
 ```
 
-For the learner review, use the [DevTools checkpoint](../../../docs/guides/web-quality-checkpoint.md).
+Stop the local server when finished.
