@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Done |
 | IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Done |
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Done |
-| IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Ready |
+| IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | In progress |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Blocked |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Ready |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Blocked |
@@ -55,6 +55,8 @@ The page module was missing. Four tests passed for navigation, focus, layout and
 ## IGS-46 | Settings and confirmed reset
 
 - [ ] Offer player preferences and a cancellable progression reset. Keep display preferences, replace only this game's save and protect against failed writes and stale timers.
+
+Both reset tests failed before the restart callback existed. Eight focused tests now pass including failed storage, unrelated keys, stale saves and preferences.
 
 ## IGS-47 | Local development tools
 
