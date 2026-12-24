@@ -9,7 +9,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-39 | Stabilize changing numbers | 9 | 10 | 8 | 720 | Done |
-| IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Ready |
+| IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Done |
 | IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Blocked |
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Ready |
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Ready |
@@ -30,9 +30,11 @@ Tests exposed missing zeros and three-place payouts. All five focused checks pas
 
 ## IGS-40 | Expand or collapse all floors
 
-- [ ] Add one keyboard-accessible button beside Floor order. When any floor is open, offer Collapse all. When all are closed, offer Expand all. Update after individual changes, purchases and reloads. Preserve focus and order.
-- [ ] Keep manual per-floor controls and saved preferences. A bulk change should save once. Leave the upgrade and traffic panels alone.
-- [ ] Retain the collapsed display already implemented in IGS-38. Check live income, parked vehicles counted once per vehicle, waiting order and empty queues after a bulk collapse.
+- [x] Add one keyboard-accessible button beside Floor order. When any floor is open, offer Collapse all. When all are closed, offer Expand all. Update after individual changes, purchases and reloads. Preserve focus and order.
+- [x] Keep manual per-floor controls and saved preferences. A bulk change should save once. Leave the upgrade and traffic panels alone.
+- [x] Retain the collapsed display already implemented in IGS-38. Check live income, parked vehicles counted once per vehicle, waiting order and empty queues after a bulk collapse.
+
+The missing action failed first. Ten tests passed including mixed states, new floors, a single save per bulk action and live summaries.
 
 ## IGS-41 | Pin a compact metrics bar
 
