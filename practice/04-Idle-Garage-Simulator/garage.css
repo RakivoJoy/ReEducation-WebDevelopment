@@ -367,3 +367,23 @@ aside {
 #floors details[open] summary small {
   display: none;
 }
+main,
+button,
+select {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#metrics strong,
+#stats strong,
+.fx,
+aside small,
+#floors summary span {
+  font-family: ui-monospace, Consolas, monospace;
+}
+#metrics strong {
+  min-height: 1.45em;
+  font-size: clamp(1rem, 2.1vw, 1.42rem);
+}
+#shop button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -8,7 +8,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-39 | Stabilize changing numbers | 9 | 10 | 8 | 720 | In progress |
+| IGS-39 | Stabilize changing numbers | 9 | 10 | 8 | 720 | Done |
 | IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Ready |
 | IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Blocked |
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Ready |
@@ -21,10 +21,12 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 
 ## IGS-39 | Stabilize changing numbers
 
-- [ ] Use a shared formatter for fractional coin amounts, including the wallet, lifetime earnings, expansion reserve, payout effects and return report. Show 0.00, 12.30 and 1,234.00 consistently. Preserve internal millicoin precision and avoid overstating available funds.
-- [ ] Give changing digits equal widths and reserve space for the values. Keep whole counts, queue positions and timers as integers. Test transitions through zero, a trailing zero and a thousands separator without changing purchase eligibility.
+- [x] Use a shared formatter for fractional coin amounts, including the wallet, lifetime earnings, expansion reserve, payout effects and return report. Show 0.00, 12.30 and 1,234.00 consistently. Preserve internal millicoin precision and avoid overstating available funds.
+- [x] Give changing digits equal widths and reserve space for the values. Keep whole counts, queue positions and timers as integers. Test transitions through zero, a trailing zero and a thousands separator without changing purchase eligibility.
 
 Approved the extended plan, including settings, developer controls and floor variation. Start with coin display regression tests.
+
+Tests exposed missing zeros and three-place payouts. All five focused checks passed with two displayed decimals and unchanged purchase arithmetic.
 
 ## IGS-40 | Expand or collapse all floors
 
