@@ -101,5 +101,7 @@ function start() {
     root.textContent = 'Paused · Waiting for garage access'
   }
 }
-if (navigator.locks) owner(document, navigator.locks, start)
-else root.textContent = 'Open on localhost or HTTPS with Web Locks support.'
+/** Release timers and document listeners when the entry module is unloaded. */
+export const stopGarage = navigator.locks ? owner(document, navigator.locks, start) : undefined
+if (import.meta.hot && stopGarage) import.meta.hot.dispose(stopGarage)
+if (!navigator.locks) root.textContent = 'Open on localhost or HTTPS with Web Locks support.'

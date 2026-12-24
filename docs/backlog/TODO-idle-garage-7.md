@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Done |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Done |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Done |
-| IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Blocked |
+| IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | In progress |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Blocked |
 | IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Blocked |
 
@@ -82,6 +82,8 @@ Requires IGS-39–42 and IGS-46–48. Use the existing Vitest garage project, de
 - [ ] **Mid** — Upgrade an occupied bay to VIP, grow to two floors, reverse order, collapse all and verify live parked and waiting summaries. Pin the metrics, reload, expand all and check saved order and balances.
 - [ ] **Advanced** — Run auto-buy across several floors, check that purchases rotate and expansion uses savings. Simulate hiding and returning. Verify one offline credit, no offline purchases, a fresh decision interval and recovery of layout and automation settings.
 - [ ] Run repeatedly without real-time sleeps. Clean up clocks, storage, listeners and timers. Keep speed controls out of the shipped game.
+
+The entry point initially exposed no cleanup for isolated journeys. The Basic journey now passes with a deterministic clock and releases the active owner after the test.
 
 ## IGS-44 | Name and document interface areas
 
