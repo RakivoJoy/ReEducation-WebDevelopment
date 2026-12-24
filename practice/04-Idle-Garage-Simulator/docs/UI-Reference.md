@@ -55,7 +55,7 @@ On narrow screens the two management panels stack. Pinning the metrics bar (03) 
 | **04** Management toolbar | Floor ↑ or Floor ↓ reverses order. Collapse all or Expand all changes every floor. Effects and Auto-buy show their current states. | Saved, [layout.js](../layout.js) and [main.js](../main.js) |
 | Expansion reserve | Beside Auto-buy, the note shows the minimum wallet share and current savings. | Saved within the balance, [autobuy.js](../autobuy.js) |
 | Pinned area | Holds compact metrics and either management panel. Scroll within it if both panels are tall. | Independent saved pins, [layout.js](../layout.js) |
-| **05** Garage upgrades | Choose Floor and Bay. Add space, Make VIP and New floor show costs or limits. | Purchases, pin and collapse saved. Target selection is temporary. [controls.js](../controls.js) |
+| **05** Garage upgrades | Choose Floor and Bay. Add space, Make VIP and New floor show costs or limits. Access upgrades offers per-floor Wayfinding signs and Covered waiting lanes. | Purchases, pin and collapse saved. Target selection is temporary. [controls.js](../controls.js) |
 | **06** Traffic report | Vehicles parked, Missed, VIP visitors, Uncommon, Rare and Lifetime coins | Saved statistics, pin and collapse, [metrics.js](../metrics.js) |
 
 ## Parking floors
