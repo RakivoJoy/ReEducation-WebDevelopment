@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Done |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Done |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Done |
-| IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | In progress |
+| IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Done |
 | IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Blocked |
 | IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | Blocked |
 
@@ -76,13 +76,15 @@ Six focused tests passed, including pinning, invalid preferences, sorting and re
 
 Requires IGS-31–35. Prefer a short deterministic rule over an optimizer.
 
-- [ ] Put an accessible Auto-buy toggle beside Effects. Default off. Save the choice and reserve. Only the visible owner may buy. Skip offline catch-up, hidden tabs, shutdown ticks and replay of missed decisions.
-- [ ] Earmark 25% of new online earnings while enabled for the next floor. Carry fractions forward. This is part of the wallet. Manual purchases remain possible and clamp the reserve to the remaining balance. Test 400 coins earned from zero with a 100-coin reserve before spending.
-- [ ] At each configured interval buy at most once. Buy the next floor when fully reserved or when all upgrades are exhausted and funds suffice. Reset the reserve after expansion. Otherwise spend only unreserved coins.
-- [ ] Rotate among floors with affordable upgrades. On a busy floor with a queue prefer space, otherwise prefer a VIP conversion on an occupied bay. Fall back to the cheapest legal option on that floor. Use stable ties and the manual purchase validation path.
-- [ ] Keep the decision function separate from execution so future profiles can replace it. Test configurable savings, fair rotation, newly unlocked floors, capped upgrades, toggle changes, reload, tab transfers and zero offline purchases. Compare seeded expansion times with automation off and on.
+- [x] Put an accessible Auto-buy toggle beside Effects. Default off. Save the choice and reserve. Only the visible owner may buy. Skip offline catch-up, hidden tabs, shutdown ticks and replay of missed decisions.
+- [x] Earmark 25% of new online earnings while enabled for the next floor. Carry fractions forward. This is part of the wallet. Manual purchases remain possible and clamp the reserve to the remaining balance. Test 400 coins earned from zero with a 100-coin reserve before spending.
+- [x] At each configured interval buy at most once. Buy the next floor when fully reserved or when all upgrades are exhausted and funds suffice. Reset the reserve after expansion. Otherwise spend only unreserved coins.
+- [x] Rotate among floors with affordable upgrades. On a busy floor with a queue prefer space, otherwise prefer a VIP conversion on an occupied bay. Fall back to the cheapest legal option on that floor. Use stable ties and the manual purchase validation path.
+- [x] Keep the decision function separate from execution so future profiles can replace it. Test configurable savings, fair rotation, newly unlocked floors, capped upgrades, toggle changes, reload, tab transfers and zero offline purchases. Compare seeded expansion times with automation off and on.
 
 Auto-buy tests failed on the missing module. Five tests now pass for purchase validation, fractional savings, rotation, caps and expansion.
+
+Live integration initially kept four bays after the first decision. All 50 garage tests passed after wiring the owner timer and toggle. Seed 42 expanded at 1,416 seconds with automation and stayed on floor 1 after two hours without purchases.
 
 ## IGS-37 | Document play and tuning
 
