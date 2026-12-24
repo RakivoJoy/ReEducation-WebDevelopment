@@ -36,6 +36,12 @@ In [traffic.json](../config/traffic.json), each profile sets arrival and stay ra
 | Overnight | 6–11 | 75–150 | 9% |
 | Festival Matinee / Premiere | 1–2 / 2–4 | 12–28 | 6% / 18% |
 
+## Demand and access
+
+After the first scheduled visitor, the next arrival interval uses the configured random gap relative to its mean. The base interval follows average parking time divided by capacity. Queue length and occupancy adjust it at each arrival. The minimum interval is 100 ms. The queue still holds eight and vehicles still need a contiguous fit. The table above gives the input ranges before adaptive scaling.
+
+The target is around 95% occupied bay time. Each specialty has a configurable queue band. Below the band, signs reduce arrival gaps to 65% of normal. Covered waiting lanes add 15 seconds to new visitors' patience. Both apply once per floor and use the shop's floor multiplier and rounding bands. Old saves start without them. Reset clears them. Auto-buy leaves these decisions to the player.
+
 ## Growth
 
 Start with zero coins and one floor with four spaces. Each new floor starts with four. Apply the floor multiplier before rounding upgrades. Reject insufficient funds, duplicate conversions, invalid targets and unsafe amounts without changing state.
