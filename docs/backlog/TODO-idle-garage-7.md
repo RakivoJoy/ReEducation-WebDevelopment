@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Done |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Done |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Done |
-| IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | In progress |
+| IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Done |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Blocked |
 | IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Blocked |
 
@@ -78,12 +78,14 @@ Commuter, Overnight and Festival join the rotation. Premium and Festival roll a 
 
 Requires IGS-39–42 and IGS-46–48. Use the existing Vitest garage project, deterministic random seeds, isolated storage and simulated time. Route actions through real UI controls and simulation code. Advance the decision clock at live intervals for auto-buy. A single time jump cannot substitute for repeated purchase decisions.
 
-- [ ] **Basic** — Start fresh, visit About and return. Confirm Add space is unavailable at zero. Earn the first 100 coins, purchase a space and verify capacity, debit and reload.
-- [ ] **Mid** — Upgrade an occupied bay to VIP, grow to two floors, reverse order, collapse all and verify live parked and waiting summaries. Pin the metrics, reload, expand all and check saved order and balances.
-- [ ] **Advanced** — Run auto-buy across several floors, check that purchases rotate and expansion uses savings. Simulate hiding and returning. Verify one offline credit, no offline purchases, a fresh decision interval and recovery of layout and automation settings.
-- [ ] Run repeatedly without real-time sleeps. Clean up clocks, storage, listeners and timers. Keep speed controls out of the shipped game.
+- [x] **Basic** — Start fresh, visit About and return. Confirm Add space is unavailable at zero. Earn the first 100 coins, purchase a space and verify capacity, debit and reload.
+- [x] **Mid** — Upgrade an occupied bay to VIP, grow to two floors, reverse order, collapse all and verify live parked and waiting summaries. Pin the metrics, reload, expand all and check saved order and balances.
+- [x] **Advanced** — Run auto-buy across several floors, check that purchases rotate and expansion uses savings. Simulate hiding and returning. Verify one offline credit, no offline purchases, a fresh decision interval and recovery of layout and automation settings.
+- [x] Run repeatedly without real-time sleeps. Clean up clocks, storage, listeners and timers. Keep speed controls out of the shipped game.
 
 The entry point initially exposed no cleanup for isolated journeys. The Basic journey now passes with a deterministic clock and releases the active owner after the test.
+
+Mid and Advanced journeys passed twice with the real controls, owner lifecycle, simulated clock and isolated saves. A fourth journey covers reset from Settings. Full garage run passed all 65 tests.
 
 ## IGS-44 | Name and document interface areas
 
