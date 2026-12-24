@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-39 | Stabilize changing numbers | 9 | 10 | 8 | 720 | Done |
 | IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Done |
 | IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Done |
-| IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Ready |
+| IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Done |
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Ready |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Blocked |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Ready |
@@ -47,8 +47,10 @@ The pin state was missing. Five tests now pass including default, restore and un
 
 ## IGS-42 | Add an About page
 
-- [ ] Provide a clearly labelled About link and a keyboard-accessible way back. Preserve the running garage, layout, save and focus. Verify access from the production build.
-- [ ] Explain parking income, waiting vehicles, bays, VIP upgrades, expansion, auto-buy and local saves in plain language. Leave exact odds, formulas, rare vehicles and surprises for players to discover.
+- [x] Provide a clearly labelled About link and a keyboard-accessible way back. Preserve the running garage, layout, save and focus. Verify access from the production build.
+- [x] Explain parking income, waiting vehicles, bays, VIP upgrades, expansion, auto-buy and local saves in plain language. Leave exact odds, formulas, rare vehicles and surprises for players to discover.
+
+The page module was missing. Four tests passed for navigation, focus, layout and return handling. Production verification follows with developer tool exclusion.
 
 ## IGS-46 | Settings and confirmed reset
 

@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { economy } from './config.js'
 import { layout } from './layout.js'
 import { owner } from './owner.js'
@@ -23,8 +24,9 @@ function start() {
     storage = null
   }
   const stop = play(root, storage, (g, save, report) => {
+    pages(root)
     layout(root, g, save)
-    summary(root, report)
+    summary(root.querySelector('#garage'), report)
     const fx = motion(root, g)
     const toggle = document.createElement('button')
     function update() {

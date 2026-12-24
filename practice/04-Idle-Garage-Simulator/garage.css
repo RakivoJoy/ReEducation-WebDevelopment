@@ -442,3 +442,35 @@ aside small,
   min-width: 0;
   overflow-wrap: anywhere;
 }
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+nav button,
+.back {
+  background: white;
+}
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px);
+  line-height: 1.6;
+}
+.page h2 {
+  font-size: 1.75rem;
+}
+.page h3 {
+  margin-top: 1.25rem;
+  color: var(--teal);
+}
+.page p {
+  margin-block: 0.5rem 1rem;
+}
+.page .back {
+  margin-top: 1.25rem;
+}
+[hidden] {
+  display: none !important;
+}
