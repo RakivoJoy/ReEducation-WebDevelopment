@@ -29,7 +29,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-49 | Reproduce demand and measure crowding | 10 | 10 | 8 | 800 | Ready |
+| IGS-49 | Reproduce demand and measure crowding | 10 | 10 | 8 | 800 | Done |
 | IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | Blocked |
 | IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Blocked |
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Ready |
@@ -43,8 +43,10 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 
 ## IGS-49 | Reproduce demand and measure crowding
 
-- [ ] Extend the existing balance tools with repeatable 4, 12 and 24 bay cases. Cover every named variant explicitly with matched seeds. Include a live expansion from four to 24 and a warm-up period after expansion.
-- [ ] Report per-floor occupied bay time divided by available bay time, share of time with a queue, queue length distribution, overflow, expiry, regular and VIP counts, income and next-floor timing. Keep misses separate from occupancy. Verify against a hand-counted multi-bay fixture.
+- [x] Extend the existing balance tools with repeatable 4, 12 and 24 bay cases. Cover every named variant explicitly with matched seeds. Include a live expansion from four to 24 and a warm-up period after expansion.
+- [x] Report per-floor occupied bay time divided by available bay time, share of time with a queue, queue length distribution, overflow, expiry, regular and VIP counts, income and next-floor timing. Keep misses separate from occupancy. Verify against a hand-counted multi-bay fixture.
+
+Missing sampler failed first. Hand-counted bay-time fixture and simulation invariants passed. CLI emits matched JSON lines.
 
 ## IGS-50 | Scale arrivals and adjust queue pressure
 

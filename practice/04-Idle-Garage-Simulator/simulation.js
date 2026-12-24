@@ -1,7 +1,8 @@
 import { earn, depart } from './income.js'
 import { admit, arrive } from './traffic.js'
 import { record, reward } from './stats.js'
-export function advance(g, ms, notify = () => {}) {
+/** Report optional elapsed intervals before each event for exact occupancy integration. */
+export function advance(g, ms, notify = () => {}, interval) {
   function emit(k, f, v) {
     record(g, k, v)
     notify(k, f, v)
@@ -16,6 +17,7 @@ export function advance(g, ms, notify = () => {}) {
       for (const v of f.parked) next = Math.min(next, v.exit)
       for (const v of f.queue) next = Math.min(next, v.expiry)
     }
+    interval?.(next - g.time)
     earn(g, next - g.time)
     g.time = next
     reward(g, notify)
