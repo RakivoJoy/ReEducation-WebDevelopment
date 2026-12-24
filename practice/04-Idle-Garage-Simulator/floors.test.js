@@ -1,4 +1,4 @@
-﻿// @vitest-environment jsdom
+// @vitest-environment jsdom
 import { expect, test } from 'vitest'
 import { create } from './model.js'
 import { floors } from './floors.js'
@@ -8,6 +8,8 @@ test('retain manual collapse and focus', () => {
     draw = floors(root, g)
   draw()
   const el = root.querySelector('summary')
+  expect(el.textContent).toContain('Mixed')
+  expect(root.textContent).toContain('Standard arrivals')
   el.focus()
   el.click()
   draw()

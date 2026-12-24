@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-31 | Expose editable game settings | 10 | 9 | 7 | 630 | Done |
 | IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Done |
-| IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | In progress |
+| IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Done |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Ready |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Blocked |
 | IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Blocked |
@@ -45,11 +45,13 @@ The floor test first returned 100 on every floor. All five purchase, control and
 
 Requires IGS-31. Use stable floor numbers regardless of display order.
 
-- [ ] Start with the existing mixed traffic. Rotate configurable specialties from floor 2. Try Express with faster arrivals and shorter stays, Premium with more VIPs and longer arrival gaps, and Freight with more large vehicles that pay more but need contiguous bays.
-- [ ] Show the specialty and explain its advantage and cost in the UI. Ensure every future floor has a profile. Preserve existing occupants and pending events on reload.
-- [ ] Test seeded arrivals, vehicle mix, payouts, queue pressure and frame independence. Compare income and lost customers at equal capacity against mixed traffic and record any dominant profile.
+- [x] Start with the existing mixed traffic. Rotate configurable specialties from floor 2. Try Express with faster arrivals and shorter stays, Premium with more VIPs and longer arrival gaps, and Freight with more large vehicles that pay more but need contiguous bays.
+- [x] Show the specialty and explain its advantage and cost in the UI. Ensure every future floor has a profile. Preserve existing occupants and pending events on reload.
+- [x] Test seeded arrivals, vehicle mix, payouts, queue pressure and frame independence. Compare income and lost customers at equal capacity against mixed traffic and record any dominant profile.
 
 The missing profile lookup failed first. Five tests passed after wiring the simulation. Seed 42, four bays each, one hour sampled every second gave Mixed 4.27 coins/s and 685 lost, Express 4.44 and 1188, Premium 5.21 and 307, Freight 4.21 and 752. Premium led on both measures in this sample.
+
+The floor DOM test passed with the profile name, description and retained focus.
 
 ## IGS-34 | Show live income on every floor
 

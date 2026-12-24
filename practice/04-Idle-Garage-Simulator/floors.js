@@ -1,4 +1,6 @@
+import { profile } from './model.js'
 import { inspect } from './inspect.js'
+/** Maintain stable floor controls through simulation updates. */
 export function floors(root, g, paint = () => {}) {
   const cards = []
   return () =>
@@ -11,6 +13,11 @@ export function floors(root, g, paint = () => {}) {
           '<summary>Floor ' +
           (i + 1) +
           '</summary><div class="queue"></div><div class="lot"><div aria-hidden="true" class="lane">↓</div></div><p class="inspection"></p>'
+        const info = profile(i)
+        el.querySelector('summary').append(' · ' + info.name)
+        const description = document.createElement('p')
+        description.textContent = info.description
+        el.querySelector('summary').after(description)
         root.append(el)
         cards.push(el)
       }
