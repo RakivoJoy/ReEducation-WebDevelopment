@@ -1,4 +1,4 @@
-﻿import { test, expect } from 'vitest'
+import { test, expect } from 'vitest'
 import { create } from './model.js'
 import { buy, price } from './shop.js'
 test('exact funds, bounds and rejected transactions', () => {
@@ -16,4 +16,19 @@ test('exact funds, bounds and rejected transactions', () => {
   expect(g.floors[1].capacity).toBe(4)
   g.floors.length = 50
   expect(price(g, 'floor')).toBe(Infinity)
+})
+test('round once after scaling each floor and reject unsafe quotes', () => {
+  const g = create()
+  g.floors = Array(60).fill(g.floors[0])
+  expect(Array.from({ length: 7 }, (_, i) => price(g, 'space', i) / 1000)).toEqual([
+    100, 100, 100, 150, 225, 350, 600,
+  ])
+  expect(price(g, 'vip', 3)).toBe(1200000)
+  g.coins = 1199999
+  expect(buy(g, 'vip', 3)).toBe(false)
+  g.coins++
+  expect(buy(g, 'vip', 3)).toBe(true)
+  expect(g.coins).toBe(0)
+  g.floors[0].capacity = 23
+  expect(price(g, 'space', 59)).toBe(Infinity)
 })

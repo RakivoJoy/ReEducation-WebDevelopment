@@ -1,0 +1,39 @@
+{
+  "uncommonPercent": 14.5,
+  "rarePercent": 0.5,
+  "patienceSeconds": [10, 30],
+  "profiles": [
+    {
+      "name": "Mixed",
+      "description": "Standard arrivals and fares.",
+      "arrivalSeconds": [2, 5],
+      "staySeconds": [15, 60],
+      "vipPercent": 5,
+      "largePercent": 0
+    },
+    {
+      "name": "Express",
+      "description": "More arrivals, shorter stays.",
+      "arrivalSeconds": [1, 3],
+      "staySeconds": [10, 35],
+      "vipPercent": 5,
+      "largePercent": 0
+    },
+    {
+      "name": "Premium",
+      "description": "More VIP visitors, longer gaps.",
+      "arrivalSeconds": [4, 8],
+      "staySeconds": [15, 60],
+      "vipPercent": 20,
+      "largePercent": 0
+    },
+    {
+      "name": "Freight",
+      "description": "More large vehicles pay higher fares but need adjacent bays.",
+      "arrivalSeconds": [2, 5],
+      "staySeconds": [15, 60],
+      "vipPercent": 5,
+      "largePercent": 50
+    }
+  ]
+}

@@ -31,7 +31,16 @@ const tiers = groups.map((rows, tier) =>
   ),
 )
 export const fleet = tiers.flat()
+import { traffic } from './config.js'
+/** Select a tier and then a vehicle using independent rolls. */
 export function pick(x, y) {
-  const pool = tiers[x < 0.85 ? 0 : x < 0.995 ? 1 : 2]
+  const pool =
+    tiers[
+      x * 100 < 100 - traffic.uncommonPercent - traffic.rarePercent
+        ? 0
+        : x * 100 < 100 - traffic.rarePercent
+          ? 1
+          : 2
+    ]
   return pool[Math.floor(y * pool.length)]
 }

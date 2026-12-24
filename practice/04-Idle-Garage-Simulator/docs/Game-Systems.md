@@ -1,10 +1,10 @@
 # Idle Garage Simulator systems
 
-Read the [decision log](Game-Design-Decisions.md) for what the player chose. This is a proposed contract for the [game design](Game-Design-Document.md). Values are provisional until measured. No game code exists at the initial handover.
+Read the [decision log](Game-Design-Decisions.md) for what the player chose. The [game design](Game-Design-Document.md) explains the experience. The [JSON files](../config/) define the current tuning.
 
 ## Vehicle data
 
-Pick a tier first, then a vehicle within it. Roll VIP independently. Store a stable ID, display glyph, accessible name, tier, size and base coins per second. Review Unicode transport candidates during IGS-02, including multi-code-point emoji. This seed list preserves the original suggestions.
+On Freight, half the rolls select uniformly from vehicles needing at least two bays. For all other rolls pick a tier first, then a vehicle within it. Roll VIP independently. Store a stable ID, display glyph, accessible name, tier, size and base coins per second. The table shows the default tier distribution.
 
 | Tier           | One bay                    | Two bays                | Three bays                       | Four bays |
 | -------------- | -------------------------- | ----------------------- | -------------------------------- | --------- |
@@ -14,21 +14,29 @@ Pick a tier first, then a vehicle within it. Roll VIP independently. Store a sta
 
 ## From queue to payout
 
-1. Each floor schedules an arrival every 2–5 seconds. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
+1. Mixed and Freight schedule arrivals every 2–5 seconds, Express every 1–3 and Premium every 4–8. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
 2. Select the oldest vehicle that fits a contiguous free run on one side of the lane. An oversized visitor can wait while smaller ones park. Show one vehicle across its entire footprint.
-3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. A parked vehicle stays 15–60 seconds. On departure release its entire footprint and retry the queue.
-4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic (5% chance) and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
+3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. Stays last 15–60 seconds except on Express, where they last 10–35. On departure release its entire footprint and retry the queue.
+4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic (20% on Premium and 5% elsewhere) and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
 5. Track occupancy, current rate, lifetime income, admissions, losses, VIPs and rare visitors separately from spendable coins. Milestones trigger cosmetic effects once per threshold.
 
 ## Growth
 
-Start with zero coins and one floor with four spaces. Each new floor starts with four. Round each price up once after exponentiation. Reject insufficient funds, duplicate conversions, invalid targets and unsafe amounts without changing state.
+Start with zero coins and one floor with four spaces. Each new floor starts with four. Apply the floor multiplier before rounding upgrades. Reject insufficient funds, duplicate conversions, invalid targets and unsafe amounts without changing state.
 
 | Purchase       | Price in coins       | Meaning of n                                                     |
 | -------------- | -------------------- | ---------------------------------------------------------------- |
-| Space          | `ceil(100 × 1.35^n)` | Extra spaces already bought on that floor, up to 24 total spaces |
-| VIP conversion | `ceil(750 × 1.65^n)` | Previous conversions on that floor                               |
+| Space          | `100 × 1.35^n` | Extra spaces already bought on that floor, up to 24 total spaces |
+| VIP conversion | `750 × 1.65^n` | Previous conversions on that floor                               |
 | Floor          | `ceil(5000 × 3.5^n)` | Floors already purchased, excluding the starting floor           |
+
+Spaces and VIP conversions share the same base prices on floors 1–3. Multiply the previous floor's unrounded cost by 1.5 on floors 4–6 and by 1.65 thereafter. Round up to a multiple of 25 below 500, 50 below 1,000, 100 below 10,000 and 1,000 above that threshold, including 10,000. Floor unlocks use their own curve.
+
+## Automatic purchases
+
+Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. On each enabled live tick, raise savings to at least 25% of the current wallet. This includes earlier and offline earnings without counting savings twice. Buy a floor at the savings target or earlier if all upgrades are exhausted and cash covers it. Reset savings on expansion. Manual purchases can draw down savings.
+
+Rotate through affordable floors. Prefer space for a queue, then a VIP conversion that boosts a parked vehicle, then the cheaper eligible upgrade. Skip hidden time and start a fresh decision clock on resume. Version 1 saves retain progress. Missing preferences take their defaults and automation starts off.
 
 ## Live time, saves and absence
 

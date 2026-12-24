@@ -1,4 +1,4 @@
-﻿// @vitest-environment jsdom
+// @vitest-environment jsdom
 import { expect, test } from 'vitest'
 import { create } from './model.js'
 import { paint } from './paint.js'
@@ -33,4 +33,27 @@ test.each([1, 2, 3, 4])('place labels around a %i-bay icon', (size) => {
   floors(root, g, paint(g))()
   expect(root.querySelector('.vehicle').classList.contains('wide')).toBe(size % 2 === 0)
   expect(root.querySelectorAll('.tail')).toHaveLength(Math.floor(size / 2))
+})
+test('collapsed floors show each parked vehicle once and update the waiting line', () => {
+  const g = create()
+  const f = g.floors[0]
+  const root = document.createElement('div')
+  const draw = floors(root, g, paint(g))
+  f.collapsed = true
+  f.parked = [{ name: 'Bus', glyph: '🚌', bays: [0, 2], size: 2, rate: 2 }]
+  f.queue = [
+    { name: 'Car', glyph: '🚗' },
+    { name: 'Taxi', glyph: '🚕' },
+  ]
+  draw()
+  const summary = root.querySelector('summary')
+  expect(summary.textContent).toContain('Parked 1 · 🚌')
+  expect(summary.textContent.match(/🚌/gu)).toHaveLength(1)
+  expect(summary.textContent).toContain('Waiting 2/8 · 🚗 🚕')
+  f.parked = []
+  f.queue.shift()
+  draw()
+  expect(summary.textContent).toContain('Parked 0')
+  expect(summary.textContent).toContain('Waiting 1/8 · 🚕')
+  expect(summary.textContent).not.toContain('🚗')
 })

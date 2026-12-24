@@ -1,6 +1,20 @@
-﻿# Idle Garage Simulator
+# Idle Garage Simulator
 
 Start in `practice/04-Idle-Garage-Simulator/`. The project README covers play. [Decision 001](../ADR/001-idle-garage.md) explains the clock and ownership model.
+
+## Tune the garage
+
+Open `practice/04-Idle-Garage-Simulator/config/` in a text editor. Copy the file you plan to change to a safe location first. Edit one value at a time and preserve quotes around names, commas between entries and square brackets around ranges.
+
+| File | What to change | Limits |
+| --- | --- | --- |
+| `economy.json` | Costs, growth, rounding, VIP bonuses, savings and decision interval | Growth factors 1–10. Reserve a whole 0–100 percent. Other amounts are positive whole numbers up to 1,000,000. Rounding bands start at zero and increase. |
+| `traffic.json` | Arrival gaps, patience, parking duration and vehicle mix | Ranges use whole seconds from 1 to 1,000,000 with minimum first. Percentages can include decimals. Uncommon plus rare cannot exceed 100. Keep a starter and at least one repeating specialty. |
+| `settings.json` | Effects, order, pins and open panels | Use `true` or `false`. Saved preferences take priority. |
+
+For example, replace `"reservePercent": 25` with `"reservePercent": 30` in `economy.json`. Save and reload a private playtest using the local development server. Turn on Auto-buy and check that the note shows 30%. Restore the original number or backup and reload to undo. If startup fails, check the development console for the file and field or JSON syntax error. Keep your saved garage.
+
+From `practice/`, run `npm run test:garage` and `npm run build:project -- garage` with Node 24. A deployed copy needs a fresh build to include edits. Tests that assert the original balance may need new expectations for intentional changes. The balance CLI shares tuning with play. Its scripted purchase strategies are separate from live auto-buy.
 
 ## Follow one arrival
 
@@ -99,7 +113,7 @@ npm run garage:balance -- --seed 42 --runs 20 --hours 24
 
 The balance command writes a timestamped JSON file. Optional flags include `--floors 2`, `--pricing 1.25` for a purchase cost multiplier and `--strategies space,vip`. Each strategy checks every five seconds until it buys one of each upgrade, starting with its priority and then using the remaining floor, space, VIP order. Read p10, median and p90 alongside missing goals. Income is lifetime coins per second, occupancy is the final fraction, losses are counts and VIP share is the fraction of arrivals.
 
-Seeds 42 through 61 gave median first purchases of 35 seconds for space, 185 seconds for VIP and 1,167.5 seconds for floor. Median daily rates clustered between 10.76 and 10.81 coins per second. Review first-floor pacing during play before changing prices.
+Before floor specialties and rounded pricing, seeds 42 through 61 gave median first purchases of 35 seconds for space, 185 seconds for VIP and 1,167.5 seconds for floor. Median daily rates clustered between 10.76 and 10.81 coins per second. Review first-floor pacing during play before changing prices.
 
 Offline comparisons always use one hour. Signed error is estimate minus full simulation. Mean absolute error ignores direction. Busy garages averaged +994 coins of bias and 2,427 coins of absolute error. Empty garages averaged −9,707 coins of bias. The synthetic zero sample missed 15,365 coins on average and a rare VIP start overestimated by 19,223. Treat the return report as an estimate.
 

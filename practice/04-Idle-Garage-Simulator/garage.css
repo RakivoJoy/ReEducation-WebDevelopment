@@ -59,7 +59,7 @@ h2 {
 }
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 24px;
 }
 button,
@@ -298,4 +298,72 @@ main > .fx {
   .lot {
     grid-template-columns: minmax(0, 1fr) 16% minmax(0, 1fr);
   }
+}
+aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+#order {
+  margin-right: auto;
+  background: white;
+}
+#pinned:not(:empty) {
+  position: sticky;
+  top: 0;
+  max-height: 46dvh;
+  overflow: auto;
+  z-index: 5;
+  background: #f6f3eb;
+  padding: 8px 0;
+}
+.columns .panel {
+  min-width: 0;
+}
+.columns button[id] {
+  float: right;
+  position: relative;
+  z-index: 1;
+  margin-left: 6px;
+}
+.columns summary {
+  font-size: 1.15rem;
+  padding-block: 8px;
+}
+[aria-pressed='true']:not(.lot button) {
+  background: var(--teal);
+  color: white;
+}
+#floors summary span {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+#floors summary + p {
+  margin: 0 0 12px;
+}
+#stats div {
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+#floors :focus-visible,
+#panels :focus-visible {
+  scroll-margin-top: 48dvh;
+}
+#shop label {
+  min-width: 0;
+}
+#floors summary small {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+#floors summary .waiting {
+  color: #455671;
+}
+#floors details[open] summary small {
+  display: none;
 }

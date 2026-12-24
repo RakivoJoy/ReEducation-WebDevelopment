@@ -1,3 +1,4 @@
+/** Route limited effects by stable floor index, regardless of sorting. */
 export function motion(root, g) {
   const live = new Set()
   function pop(text, host = root, kind = '') {
@@ -23,7 +24,7 @@ export function motion(root, g) {
     }
   }
   function event(k, f, v) {
-    const host = root.querySelectorAll('details')[g.floors.indexOf(f)]
+    const host = root.querySelector('[data-floor="' + g.floors.indexOf(f) + '"]')
     const symbol = { arrival: '↘', park: '🅿️', exit: '💨', lost: '😤' }[k]
     if (symbol) pop(v.glyph + symbol, host, k)
   }

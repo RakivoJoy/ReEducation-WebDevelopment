@@ -1,4 +1,4 @@
-﻿# Idle Garage Simulator
+# Idle Garage Simulator
 
 [Play Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/) · [Browse practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
 
@@ -8,8 +8,12 @@ Run `npm run test:garage` and `npm run build:project -- garage` from `practice/`
 
 - Cars park automatically. Select a bay to inspect it. Tab moves between controls. Enter or Space activates them. Collapse a floor to hide it while it keeps earning.
 - Choose a floor for **Add space** and a bay for **Make VIP**. Stars mark VIP bays. A VIP visitor pays triple, a VIP bay doubles the fare once. A new floor starts with four spaces.
+- Pin or collapse Garage upgrades and Traffic report independently. Select **Floor ↑** (lowest first) or **Floor ↓** (highest first) to reverse the order. The game remembers these choices and collapsed floors. Each heading shows live coins per second. Collapsed floors also show parked vehicles and the waiting queue.
+- **Auto-buy** starts off. While this tab owns the visible game, it rotates upgrades across floors and reserves at least 25% of the current balance for expansion, including coins earned while away. Manual purchases can spend reserved coins. Offline earnings never trigger offline purchases.
 - **Effects off** hides particles. System reduced motion also suppresses them.
 - Use one visible tab. The game saves locally on purchases, every 15 seconds and when hidden. Private browsing keeps playtests separate. A storage warning means progress may be temporary.
 - Returning simulates up to ten seconds and projects that rate for the rest of the absence, up to 24 hours total. A slow sample can earn nothing. Only observed vehicles count.
+
+Edit [economy](config/economy.json), [traffic](config/traffic.json) or [defaults](config/settings.json) using the [tuning guide](../../docs/guides/idle-garage-simulator.md#tune-the-garage).
 
 See the [design](docs/Game-Design-Document.md), [systems](docs/Game-Systems.md), [decisions](docs/Game-Design-Decisions.md), [maintainer guide](../../docs/guides/idle-garage-simulator.md) and [handovers](handovers/).
