@@ -2,14 +2,20 @@ import { floorIncome } from './income.js'
 import { profile } from './model.js'
 import { inspect } from './inspect.js'
 /** Maintain stable floor controls through simulation updates. */
-export function floors(root, g, paint = () => {}) {
+export function floors(root, g, paint = () => {}, save = () => {}) {
   const cards = []
   return () =>
     g.floors.forEach((f, i) => {
       if (!cards[i]) {
         const el = document.createElement('details')
         el.className = 'panel'
-        el.open = true
+        el.dataset.floor = i
+        el.open = f.collapsed !== true
+        el.ontoggle = () => {
+          if (Boolean(f.collapsed) === !el.open) return
+          f.collapsed = !el.open
+          save()
+        }
         el.innerHTML =
           '<summary>Floor ' +
           (i + 1) +
@@ -22,7 +28,8 @@ export function floors(root, g, paint = () => {}) {
         const description = document.createElement('p')
         description.textContent = info.description
         el.querySelector('summary').after(description)
-        root.append(el)
+        if (g.layout?.highestFirst) root.prepend(el)
+        else root.append(el)
         cards.push(el)
       }
       const el = cards[i],

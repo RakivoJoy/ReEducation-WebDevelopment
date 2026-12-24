@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Done |
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Done |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Done |
-| IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Blocked |
+| IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | In progress |
 | IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Blocked |
 | IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Blocked |
 | IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | Blocked |
@@ -67,6 +67,8 @@ Requires IGS-31 and IGS-34.
 - [ ] Place Garage Upgrades and Traffic Report above all floors. Make each independently collapsible and optionally sticky. Keep controls keyboard accessible and content reachable at 320px and desktop widths with both pinned.
 - [ ] Offer lowest or highest floor first. Insert new floors accordingly. Retain the selected purchase target, correct price and focus through sorting. Never reorder simulation state.
 - [ ] Restore order, pins, panel expansion and individual floor expansion after reload. Test older saves, invalid preferences and unavailable storage without losing progress.
+
+Layout import failed first. Stable floor identifiers now route effects and preserve collapse state. Floor and motion tests passed.
 
 ## IGS-36 | Automate online purchases and expansion
 
