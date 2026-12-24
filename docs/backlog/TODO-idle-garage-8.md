@@ -36,7 +36,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Done |
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Done |
 | IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Done |
-| IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Blocked |
+| IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Done |
 | IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Blocked |
 | IGS-58 | Document player controls and benchmark comparisons | 8 | 9 | 8 | 576 | Blocked |
 | IGS-59 | Playtest and review evidence | 9 | 9 | 8 | 648 | Blocked |
@@ -109,8 +109,10 @@ Warm-up and three Chrome repetitions completed at each size. P95 update time ran
 
 Requires IGS-55.
 
-- [ ] Keep JSON, Markdown and generated interactive HTML under ignored `artifacts/idle-garage/`. Provide a local viewer with file import for extracted CI JSON, filters by scenario and environment, trend lines, sample counts and revision comparisons.
-- [ ] Exercise missing data, changed versions, malformed imports and mixed environments. Keep benchmark files out of the shipped game. Document local archiving before remote artifacts expire.
+- [x] Keep JSON, Markdown and generated interactive HTML under ignored `artifacts/idle-garage/`. Provide a local viewer with file import for extracted CI JSON, filters by scenario and environment, trend lines, sample counts and revision comparisons.
+- [x] Exercise missing data, changed versions, malformed imports and mixed environments. Keep benchmark files out of the shipped game. Document local archiving before remote artifacts expire.
+
+Missing validation failed first. Invalid imports, incompatible environments, insufficient history and warning tests passed. Generated offline HTML with local measurements and checked rendering in jsdom.
 
 ## IGS-57 | Save selected merge and changed nightly results
 

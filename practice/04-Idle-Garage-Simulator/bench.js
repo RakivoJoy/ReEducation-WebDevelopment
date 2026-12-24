@@ -20,7 +20,7 @@ export function compare(run, history) {
       if (
         !Array.isArray(values) ||
         values.length < 3 ||
-        !previous.every((r) => r[key]?.length >= 3)
+        !previous.every((r) => r[key]?.length >= 3 && r[key].every(Number.isFinite))
       )
         continue
       const base = percentile(previous.map((r) => percentile(r[key])))
@@ -34,4 +34,25 @@ export function compare(run, history) {
     }
   }
   return notes
+}
+/** Accept versioned measurements, treating null samples as unavailable. */
+export function validReport(r) {
+  return (
+    r?.version === 1 &&
+    typeof r.environment === 'string' &&
+    typeof r.revision === 'string' &&
+    Number.isFinite(Date.parse(r.date)) &&
+    Array.isArray(r.rows) &&
+    r.rows.length > 0 &&
+    r.rows.every(
+      (row) =>
+        typeof row?.scenario === 'string' &&
+        Array.isArray(row.update) &&
+        Object.entries(row).every(
+          ([k, v]) =>
+            k === 'scenario' ||
+            (Array.isArray(v) && v.every((n) => n === null || Number.isFinite(n))),
+        ),
+    )
+  )
 }

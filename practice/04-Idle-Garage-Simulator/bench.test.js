@@ -12,3 +12,8 @@ test('warn only on repeatable comparable slowdowns', () => {
   expect(compare({ ...slow, environment: 'ci' }, history)[0]).toContain('Insufficient')
   expect(compare(report, history)).toEqual([])
 })
+import { validReport } from './bench.js'
+test('reject invalid and incompatible imports', () => {
+  for (const value of [null, {}, { version: 2, rows: [] }, { version: 1, rows: [null] }])
+    expect(validReport(value)).toBe(false)
+})

@@ -1,6 +1,6 @@
 import { browser } from './browser.js'
 import { stress } from './stress.js'
-import { compare, percentile } from './bench.js'
+import { compare, percentile, validReport } from './bench.js'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
@@ -47,7 +47,7 @@ const history = []
 for (const name of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
   try {
     const run = JSON.parse(readFileSync(join(dir, name)))
-    if (Array.isArray(run?.rows)) history.push(run)
+    if (validReport(run)) history.push(run)
   } catch {
     console.warn('Skipped invalid report')
   }
