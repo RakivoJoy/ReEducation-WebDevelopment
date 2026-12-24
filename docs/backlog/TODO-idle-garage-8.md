@@ -31,7 +31,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-49 | Reproduce demand and measure crowding | 10 | 10 | 8 | 800 | Done |
 | IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | Done |
-| IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Blocked |
+| IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | In progress |
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Ready |
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Ready |
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Ready |
@@ -66,6 +66,8 @@ Requires IGS-50. Proposed player-facing category is **Access upgrades** in Garag
 
 - [ ] Prototype per-floor **Wayfinding signs** to attract visitors during quiet periods and **Covered waiting lanes** to extend visitor patience during a rush. Give each a distinct measurable benefit, price, limit and plain-language preview. Test whether improvements remain useful when feedback is active. Drop redundant effects before shipping.
 - [ ] Tune benefits and prices in JSON. Reject unaffordable and maxed purchases without debiting. Preserve old saves and reset behavior. Start with manual purchases so automation cannot silently redirect savings. Compare occupancy, waits, losses and earnings before and after each upgrade.
+
+Purchases failed before adding access quotes. Seven focused tests passed. Seed 42 Gala at 12 bays earned 17.77/s with 175 losses, signs 18.39/s with 175 losses, cover 17.25/s with 66 losses. Occupancy 94.1%, 94.9%, 94.4% respectively.
 
 ## IGS-52 | Show occupancy in every floor summary
 

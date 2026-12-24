@@ -1,11 +1,13 @@
-import { traffic } from './config.js'
+import { traffic, economy } from './config.js'
 import { random, delay, profile } from './model.js'
 import { pick, fleet } from './vehicles.js'
 import { fit } from './bays.js'
 const large = fleet.filter((v) => v.size >= 2)
 /** Adjust once per arrival, using expected turnover and bounded queue feedback. */
 function interval(g, f, p) {
-  const raw = delay(g, p.arrivalSeconds)
+  const raw =
+    delay(g, p.arrivalSeconds) *
+    (f.signs && f.queue.length < p.queueBand[0] ? economy.quietGapPercent / 100 : 1)
   if (f.policy === 'fixed') return raw
   if (f.policy === 'linear') return Math.max(1, Math.round((raw * 4) / f.capacity))
   const [low, high] = p.queueBand
@@ -28,7 +30,10 @@ export function arrive(g, f, emit) {
     ...(freight ? large[Math.floor(random(g) * large.length)] : pick(random(g), random(g))),
     vip: random(g) < config.vipPercent / 100,
     key: ++g.serial,
-    expiry: g.time + delay(g, traffic.patienceSeconds),
+    expiry:
+      g.time +
+      delay(g, traffic.patienceSeconds) +
+      (f.cover ? economy.extraPatienceSeconds * 1000 : 0),
   }
   f.next = g.time + interval(g, f, config)
   emit('arrival', f, v)

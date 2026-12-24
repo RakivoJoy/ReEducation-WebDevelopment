@@ -10,6 +10,9 @@ export function validate(e, t, s) {
   const integer = (n, min = 1, max = 1000000) => Number.isInteger(n) && n >= min && n <= max
   let file = 'economy'
   for (const k of [
+    'signsCoins',
+    'coverCoins',
+    'extraPatienceSeconds',
     'spaceCoins',
     'vipCoins',
     'floorCoins',
@@ -37,6 +40,7 @@ export function validate(e, t, s) {
       'rounding ' + i,
     ),
   )
+  check(integer(e.quietGapPercent, 1, 99), 'quietGapPercent')
   file = 'traffic'
   const range = (r) =>
     Array.isArray(r) && r.length === 2 && r.every((n) => integer(n)) && r[0] <= r[1]

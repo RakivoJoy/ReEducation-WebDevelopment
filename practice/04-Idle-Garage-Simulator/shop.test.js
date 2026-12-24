@@ -32,3 +32,14 @@ test('round once after scaling each floor and reject unsafe quotes', () => {
   g.floors[0].capacity = 23
   expect(price(g, 'space', 59)).toBe(Infinity)
 })
+test('access purchases are manual, affordable and limited per floor', () => {
+  const g = create()
+  for (const type of ['signs', 'cover']) {
+    g.coins = price(g, type) - 1
+    expect(buy(g, type)).toBe(false)
+    g.coins++
+    expect(buy(g, type)).toBe(true)
+    expect(g.floors[0][type]).toBe(true)
+    expect(price(g, type)).toBe(Infinity)
+  }
+})

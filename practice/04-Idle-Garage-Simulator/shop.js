@@ -5,6 +5,7 @@ export function price(g, type, i = 0, b = 0) {
   const f = g.floors[i]
   if (!f || !Number.isInteger(i)) return Infinity
   let cost = Infinity
+  if ((type === 'signs' || type === 'cover') && !f[type]) cost = economy[type + 'Coins']
   if (type === 'vip' && Number.isInteger(b) && b >= 0 && b < f.capacity && !f.vip.includes(b))
     cost = economy.vipCoins * economy.vipGrowth ** f.vip.length
   if (type === 'space' && f.capacity < 24)
@@ -36,6 +37,7 @@ export function buy(g, type, i = 0, b = 0) {
   }
   if (type === 'floor') g.floors.push(floor(g))
   else if (type === 'vip') g.floors[i].vip.push(b)
-  else g.floors[i].capacity++
+  else if (type === 'space') g.floors[i].capacity++
+  else g.floors[i][type] = true
   return true
 }
