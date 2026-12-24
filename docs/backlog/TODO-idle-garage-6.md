@@ -113,4 +113,6 @@ Updated the displayed reserve rule and player documentation. All 51 garage tests
 
 The player requested a single floor order button. The missing button failed the DOM test first. Both layout and control tests passed with keyboard focus retained and the arrow restored after reload.
 
+Collapsed headings initially lacked the parked bus in the regression test. They now show each parked vehicle once and update the waiting queue in order. All 52 garage tests, lint, formatting, relative links and the isolated production build passed.
+
 **Completion evidence** — The local game page, main module, auto-buy module and economy settings returned HTTP 200 with the new controls and configuration. Automatic approval review blocked headless browser measurements. During the playtest check that both pinned panels remain usable at 320px and desktop widths with Tab, Enter and Space. Awaiting the player's prediction, feedback and explicit acceptance. IGS-30 remains separate.

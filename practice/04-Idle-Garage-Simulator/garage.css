@@ -354,3 +354,16 @@ aside {
 #shop label {
   min-width: 0;
 }
+#floors summary small {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+#floors summary .waiting {
+  color: #455671;
+}
+#floors details[open] summary small {
+  display: none;
+}
