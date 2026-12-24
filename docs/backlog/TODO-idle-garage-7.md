@@ -17,7 +17,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Done |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Done |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Done |
-| IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Blocked |
+| IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | In progress |
 
 ## IGS-39 | Stabilize changing numbers
 
@@ -106,4 +106,7 @@ Requires IGS-43 and IGS-44. Record garage tests, scoped lint, formatting, build 
 2. From `practice/` with Node 24 and dependencies installed, run `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Open `http://127.0.0.1:5173/04-Idle-Garage-Simulator/` in a fresh private window.
 3. Open About and return using the keyboard. Before earning 100 coins, try Add space. Expect no purchase or debit. After reaching 100 coins, buy one space and check for five bays.
 4. Pin the metrics and both management panels. Collapse all floors, check parked and waiting icons, then reload and expand all. Check the saved layout, changing decimal values, focus and reachability at 320px and desktop widths.
-5. Close the private window and stop the test server with Ctrl+C. Record confusing labels, clipping, unexpected balance changes and any reproducible issues. Pause for player feedback and explicit acceptance. Human PR approval remains separate.
+5. In that private test session only, open Settings and expand Developer tools. Grant 25,000 coins, buy two floors and check the Premium label after reload. Force a VIP car on floor 3. Check for the visitor in the lot or queue. Cancel a progress reset and verify the floors remain. Confirm a reset only with disposable test progress and verify one four-bay floor and unchanged display settings.
+6. Close the private window and stop the test server with Ctrl+C if you started it. Record confusing labels, clipping, unexpected balance changes and any reproducible issues. Pause for player feedback and explicit acceptance. Human PR approval remains separate.
+
+Node 24 via VS Code ran all 65 garage tests, scoped ESLint, Prettier and the standard production build successfully. The emitted entry bundle and a clean isolated build excluded debug controls. The local development modules returned HTTP 200. Crashpad logged access denied without failing the commands. TypeScript covers React only. No screenshots were taken and browser automation was skipped. Awaiting the player's prediction, viewport and keyboard feedback, and explicit acceptance.
