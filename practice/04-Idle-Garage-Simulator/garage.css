@@ -524,3 +524,21 @@ nav button,
 #shop summary {
   font-size: 1rem;
 }
+#floors .occupancy {
+  display: inline-block;
+  margin: 4px 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffd8db;
+}
+.occupancy[data-level='green'] {
+  background: #adead6 !important;
+}
+.occupancy[data-level='yellow'] {
+  background: #ffed93 !important;
+}
+.occupancy[data-level='orange'] {
+  background: #ffca91 !important;
+}

@@ -20,13 +20,13 @@ This desktop example shows one expanded floor and one collapsed floor. Both use 
 │     [Add space]  [Make VIP]      │     Missed                12    │
 │     [New floor]                  │     Lifetime coins  6,250.00    │
 ├──────────────────────────────────┴─────────────────────────────────┤
-│ 07  ▼ Floor 1 · Mixed · 4 coins/s                                  │
+│ 07  ▼ Floor 1 · Mixed · 4 coins/s · Parked 4/4 bays · 100.0%       │
 │ 08    Waiting 1/8 · Truck 12s                                      │
 │ 09    [Bay 1 · Car]        ↓        [Bay 2 · Taxi]                 │
 │       [Bay 3 · SUV]        ↓        [Bay 4 · Car]                  │
 │ 10    Floor 1 · Bay 1 · Car · 1 bay · 1 coin/s                     │
 ├────────────────────────────────────────────────────────────────────┤
-│ 07  ▶ Floor 2 · Express · 3 coins/s                                │
+│ 07  ▶ Floor 2 · Express · 3 coins/s · Parked 3/4 bays · 75.0%      │
 │ 11    Parked 3 · Car, Taxi, SUV      Waiting 0/8                   │
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -63,7 +63,7 @@ On narrow screens the two management panels stack. Pinning the metrics bar (03) 
 | Area | Visible content and behavior | State and source |
 | --- | --- | --- |
 | Floor list | Cards follow the selected order. A new floor starts open. | Saved order, [floors.js](../floors.js) |
-| **07** Floor summary | Number, specialty, optional variant and coins/s. Select to collapse or expand. | Saved specialty and collapse state, [floors.js](../floors.js) |
+| **07** Floor summary | Number, specialty, variant, coins/s and occupied bays with percentage. Green starts at 95%. Select to collapse or expand. | Saved specialty and collapse state, [floors.js](../floors.js) |
 | **11** Compact traffic | Parked shows each vehicle once. Waiting shows queued vehicles in order. | Live when collapsed, [paint.js](../paint.js) |
 | **08** Waiting queue | Expanded view shows each visitor and remaining patience. | Saved queue, [traffic.js](../traffic.js) |
 | **09** Parking layout | Two banks of bay buttons flank the lane. A star marks a VIP bay. Long vehicles span several bays. | Saved occupants and upgrades, [paint.js](../paint.js) |

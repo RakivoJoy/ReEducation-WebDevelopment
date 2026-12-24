@@ -43,6 +43,9 @@ export function floors(root, g, paint = () => {}, save = () => {}) {
           ' · ' + info.name + ' · ',
           document.createElement('span'),
         )
+        const badge = document.createElement('span')
+        badge.className = 'occupancy'
+        el.querySelector('summary').append(badge)
         const description = document.createElement('p')
         description.textContent = info.description
         el.querySelector('summary').after(description)
@@ -55,6 +58,16 @@ export function floors(root, g, paint = () => {}, save = () => {}) {
       const amount = el.querySelector('summary span')
       const label = floorIncome(f) + ' coins/s'
       if (amount.textContent !== label) amount.textContent = label
+      const used = f.parked.reduce((n, v) => n + v.size, 0),
+        ratio = used / f.capacity
+      const badge = el.querySelector('.occupancy')
+      const value =
+        'Parked ' + used + '/' + f.capacity + ' bays · ' + (100 * ratio).toFixed(1) + '%'
+      if (badge.textContent !== value) {
+        badge.dataset.level =
+          ratio >= 0.95 ? 'green' : ratio >= 0.8 ? 'yellow' : ratio >= 0.6 ? 'orange' : 'red'
+        badge.textContent = value
+      }
       const buttons = [...lot.querySelectorAll('button')]
       while (buttons.length < f.capacity) {
         const b = buttons.length,

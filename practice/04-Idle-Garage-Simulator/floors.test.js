@@ -36,3 +36,19 @@ test('collapsed income follows multi-bay VIP payouts', () => {
   draw()
   expect(el.textContent).toContain('0 coins/s')
 })
+test('occupancy counts bays across collapse and expansion', () => {
+  const root = document.createElement('div'),
+    g = create(),
+    f = g.floors[0],
+    draw = floors(root, g)
+  draw()
+  expect(root.textContent).toContain('Parked 0/4 bays')
+  root.querySelector('summary').click()
+  f.parked = [{ size: 2, rate: 2, bays: [0, 2] }]
+  draw()
+  expect(root.textContent).toContain('Parked 2/4 bays · 50.0%')
+  f.capacity = 20
+  f.parked = Array.from({ length: 19 }, () => ({ size: 1, rate: 1 }))
+  draw()
+  expect(root.querySelector('.occupancy').dataset.level).toBe('green')
+})

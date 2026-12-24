@@ -32,7 +32,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-49 | Reproduce demand and measure crowding | 10 | 10 | 8 | 800 | Done |
 | IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | Done |
 | IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Done |
-| IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Ready |
+| IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Done |
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Ready |
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Ready |
 | IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Ready |
@@ -73,8 +73,10 @@ Five control and journey tests passed with manual Access upgrades and effect pre
 
 ## IGS-52 | Show occupancy in every floor summary
 
-- [ ] In areas 07 and 11 show occupied bays, capacity and percentage whether expanded or collapsed. Use **Parked 23/24 bays · 95.8%** and keep **17 vehicles** as a separate count. A bus spanning two bays counts twice for occupancy and once for vehicles.
-- [ ] Use green at 95–100%, yellow at 80–under 95%, orange at 60–under 80% and red below 60%. Use the unrounded ratio for thresholds. Preserve readable text and contrast. Test empty, boundary, full, arrival, departure and expansion cases alongside income, icons and queue order.
+- [x] In areas 07 and 11 show occupied bays, capacity and percentage whether expanded or collapsed. Use **Parked 23/24 bays · 95.8%** and keep **17 vehicles** as a separate count. A bus spanning two bays counts twice for occupancy and once for vehicles.
+- [x] Use green at 95–100%, yellow at 80–under 95%, orange at 60–under 80% and red below 60%. Use the unrounded ratio for thresholds. Preserve readable text and contrast. Test empty, boundary, full, arrival, departure and expansion cases alongside income, icons and queue order.
+
+Initial zero occupancy was missing. Thirteen tests passed for multi-bay vehicles, the green threshold, sorting, collapse and live updates.
 
 ## IGS-53 | Group toolbar actions and restore full metrics at the top
 
