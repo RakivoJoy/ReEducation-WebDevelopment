@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Done |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Done |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Done |
-| IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | In progress |
+| IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Done |
 | IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Blocked |
 
 ## IGS-39 | Stabilize changing numbers
@@ -91,10 +91,12 @@ Mid and Advanced journeys passed twice with the real controls, owner lifecycle, 
 
 Requires the UI changes in IGS-39–42. Include relevant documentation with each independently delivered PR before handoff.
 
-- [ ] Create `practice/04-Idle-Garage-Simulator/docs/UI-Reference.md` for players and maintainers. Map stable names to visible labels, purpose, controls, saved state and source locations. Include the header, About, warnings, return report, metrics, toolbar, pinned area, upgrades, traffic report, floor list, summary, queue, parking layout, inspector and effects.
-- [ ] Link from the [player README](../../practice/04-Idle-Garage-Simulator/README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
+- [x] Create `practice/04-Idle-Garage-Simulator/docs/UI-Reference.md` for players and maintainers. Map stable names to visible labels, purpose, controls, saved state and source locations. Include the header, About, warnings, return report, metrics, toolbar, pinned area, upgrades, traffic report, floor list, summary, queue, parking layout, inspector and effects.
+- [x] Link from the [player README](../../practice/04-Idle-Garage-Simulator/README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
 
 Linked the area reference from the player README. Compared the names with markup and dynamic controls and verified 49 relative links.
+
+Updated design and systems tables to match the JSON profiles. All 51 relative targets resolved. DocFX passed with zero warnings and errors. The local game returned HTTP 200 with Settings.
 
 ## IGS-45 | Playtest the updated garage
 

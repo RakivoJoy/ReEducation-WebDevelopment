@@ -16,7 +16,7 @@ A colorful idle tycoon for long browser sessions. Leave the garage open on a sec
 
 Keep Garage upgrades and Traffic report above the floors on every screen. Each can collapse or stay pinned. Show the specialty and current rate even when a floor is closed. New floors follow the chosen order. Preserve the layout on reload.
 
-Mixed starts the garage. Express has quicker turnover, Premium trades fewer arrivals for more VIPs and Freight pays larger fares per vehicle at the cost of space. These three specialties repeat. Auto-buy lets the player leave a visible garage running while saving toward expansion.
+Mixed starts the garage. Express has quicker turnover, Premium trades fewer arrivals for more VIPs and Freight pays larger fares per vehicle at the cost of space. Commuter attracts frequent short stops, Overnight keeps bays occupied longer and Festival draws crowds. New Premium and Festival floors roll their own variant when purchased. See the [interface reference](UI-Reference.md) for dashboard, Settings and floor controls. Auto-buy lets the player leave a visible garage running while saving toward expansion.
 
 - Borrow large emoji, playful color and rounded tiles from the [Flexbox garage](../../../exercises/01-garage-flexbox/render-garage-flex.png).
 - Borrow opposing banks, lane markings and the spanning bus from the [Grid garage](../../../exercises/02-garage-grid/render-garage-grid.png).
