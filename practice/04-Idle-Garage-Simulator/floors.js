@@ -38,7 +38,7 @@ export function floors(root, g, paint = () => {}, save = () => {}) {
           '<summary>Floor ' +
           (i + 1) +
           '</summary><div class="queue"></div><div class="lot"><div aria-hidden="true" class="lane">↓</div></div><p class="inspection"></p>'
-        const info = profile(i)
+        const info = profile(i, f)
         el.querySelector('summary').append(
           ' · ' + info.name + ' · ',
           document.createElement('span'),

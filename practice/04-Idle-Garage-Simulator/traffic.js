@@ -5,7 +5,7 @@ import { fit } from './bays.js'
 const large = fleet.filter((v) => v.size >= 2)
 /** Queue an arrival or report overflow. */
 export function arrive(g, f, emit) {
-  const config = profile(g.floors.indexOf(f))
+  const config = profile(g.floors.indexOf(f), f)
   const freight = config.largePercent > 0 && random(g) * 100 < config.largePercent
   const v = {
     ...(freight ? large[Math.floor(random(g) * large.length)] : pick(random(g), random(g))),
@@ -28,7 +28,7 @@ export function admit(g, f, emit) {
     const bays = fit(f, v.size, v.vip)
     if (!bays) return true
     v.bays = bays
-    v.exit = g.time + delay(g, profile(g.floors.indexOf(f)).staySeconds)
+    v.exit = g.time + delay(g, profile(g.floors.indexOf(f), f).staySeconds)
     f.parked.push(v)
     emit('park', f, v)
     return false
