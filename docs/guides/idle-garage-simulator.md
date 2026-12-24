@@ -118,3 +118,29 @@ Before floor specialties and rounded pricing, seeds 42 through 61 gave median fi
 Offline comparisons always use one hour. Signed error is estimate minus full simulation. Mean absolute error ignores direction. Busy garages averaged +994 coins of bias and 2,427 coins of absolute error. Empty garages averaged −9,707 coins of bias. The synthetic zero sample missed 15,365 coins on average and a rare VIP start overestimated by 19,223. Treat the return report as an estimate.
 
 The stress command samples invariants hourly and at completion. Seed 42 took about 0.16, 0.88 and 3.63 seconds for one, seven and thirty days on the development machine. Heap deltas were +0.88, +1.62 and −1.09 MB. Garbage collection affects these readings. The separate 100-floor minute took 0.29 seconds and added 1.10 MB. DOM tests cap effects at eight and verify removal. Browser heap retention was not profiled.
+
+## Compare demand and performance
+
+From `practice/`, use Node 24.9 or later in the Node 24 line with dependencies installed. The demand command writes one JSON record per scenario to standard output. It tests seeds 42–44 against fixed, linear and adaptive demand, including live expansion. Occupancy weights elapsed time by occupied bays. Check queue time, overflow and expiry alongside income. A full floor can still lose most arrivals.
+
+```sh
+node 04-Idle-Garage-Simulator/demand.js
+npm run build:project -- garage
+node 04-Idle-Garage-Simulator/benchmark.js
+node 04-Idle-Garage-Simulator/dashboard.js
+```
+
+The benchmark uses a disposable Chrome profile and the production build on loopback. Obtain applicable browser permission before running. Set `CHROME_PATH` to an installed Chrome executable if the Windows default or Linux command is unavailable. No gameplay save or screenshot is collected. Run the build again after code changes. Use a clean revision so its ID identifies the code.
+
+Open `artifacts/idle-garage/index.html` at the repository root. Choose the environment, floor and bay counts, then a metric. The graph shows successive medians. Each workload warms up and repeats three times with effects on, all floors initially open, a bay selection, scrolling and bulk collapse and expansion. A local headless example follows.
+
+| Floors × bays | Update p95 | Draw p95 | Frame p95 | Estimated FPS |
+| --- | ---: | ---: | ---: | ---: |
+| 5 × 12 | 0.30 ms | 0.40 ms | 8.40 ms | 119.01 |
+| 100 × 24 | 54.90 ms | 4.20 ms | 8.50 ms | 99.59 |
+
+Inspect gaps above 18 ms as well as p95. A few stutters can hide behind a fast median. JavaScript timings exclude deferred paint. Observed Hz estimates callback cadence in headless Chrome. It cannot certify the physical display. Compare the 16.67 ms budget for 60 FPS with active frames. The dashboard updates every 250 ms. Save and load timings cover serialization and validation with memory storage. Node and browser heap deltas include garbage collection noise. Missing samples appear as unavailable.
+
+The Garage benchmark workflow supports manual runs on main, selected merged PRs labelled `benchmark` and a nightly check at 02:43 UTC. Matching inputs skip automatic runs. The job summary shows Markdown. Download the garage artifact from the completed run and extract its JSON. Import it in the local viewer or keep the file in the ignored directory and regenerate the viewer. Archive desired reports before the requested 90-day retention expires. Remove unwanted local JSON and Markdown and regenerate HTML to discard embedded history.
+
+CI reads recent successful artifacts with read-only permissions. Version and environment must match. Two of three measurements worsening by at least 20% against the median of five comparable runs trigger a warning. A new Chrome or runner image can mean insufficient history. Benchmark warnings are advisory. Investigate actual workflow errors separately.
