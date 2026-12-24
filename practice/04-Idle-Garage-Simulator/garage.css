@@ -497,3 +497,23 @@ nav button,
   color: #a02438;
   font-weight: 700;
 }
+.debug {
+  margin-top: 20px;
+  border-top: 2px solid #dfe4ea;
+  padding-top: 12px;
+}
+.debug label,
+.debug output {
+  display: block;
+  margin: 10px 0;
+}
+.debug input,
+.debug select {
+  font: inherit;
+  padding: 8px;
+  max-width: 100%;
+}
+.debug output {
+  font-weight: bold;
+  color: var(--teal);
+}

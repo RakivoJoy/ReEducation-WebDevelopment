@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Done |
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Done |
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Done |
-| IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Blocked |
+| IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Done |
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Ready |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Blocked |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Blocked |
@@ -62,7 +62,9 @@ The missing Settings action failed first. Eight tests passed for navigation, can
 
 ## IGS-47 | Local development tools
 
-- [ ] After IGS-46 expose coin grants and targeted spawns in local development Settings only. Check invalid inputs, save integrity and production exclusion.
+- [x] After IGS-46 expose coin grants and targeted spawns in local development Settings only. Check invalid inputs, save integrity and production exclusion.
+
+Missing debug module reproduced first. Four focused tests passed for grants, chosen floor, vehicle, VIP status and save round trip. Fresh isolated production output contained About and Settings and no developer control markers.
 
 ## IGS-48 | Additional specialties and variation
 

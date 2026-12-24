@@ -70,6 +70,12 @@ function start() {
         ['Pin metrics', root.querySelector('#pinMetrics')],
       ],
     })
+    if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      const settings = root.querySelector('#settings')
+      import('./debug.js').then(({ debug }) => {
+        if (settings.isConnected) debug(settings, g, save)
+      })
+    }
     if (demo) preview(root, fx)
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
