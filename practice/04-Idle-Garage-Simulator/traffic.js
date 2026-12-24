@@ -3,6 +3,23 @@ import { random, delay, profile } from './model.js'
 import { pick, fleet } from './vehicles.js'
 import { fit } from './bays.js'
 const large = fleet.filter((v) => v.size >= 2)
+/** Adjust once per arrival, using expected turnover and bounded queue feedback. */
+function interval(g, f, p) {
+  const raw = delay(g, p.arrivalSeconds)
+  if (f.policy === 'fixed') return raw
+  if (f.policy === 'linear') return Math.max(1, Math.round((raw * 4) / f.capacity))
+  const [low, high] = p.queueBand
+  const q = f.queue.length
+  const stay = (p.staySeconds[0] + p.staySeconds[1]) / 2
+  const gap = (p.arrivalSeconds[0] + p.arrivalSeconds[1]) / 2
+  const used = f.parked.reduce((n, v) => n + v.size, 0) / f.capacity
+  const pressure = q >= high ? 1.65 : q < low || used < 0.9 ? 0.48 : 0.93
+  const turnover = stay / f.capacity
+  return Math.max(
+    100,
+    Math.round((raw / gap) * Math.min(q >= high ? 10 : 5, turnover * pressure * (0.9 + gap / 50))),
+  )
+}
 /** Queue an arrival or report overflow. */
 export function arrive(g, f, emit) {
   const config = profile(g.floors.indexOf(f), f)
@@ -13,7 +30,7 @@ export function arrive(g, f, emit) {
     key: ++g.serial,
     expiry: g.time + delay(g, traffic.patienceSeconds),
   }
-  f.next = g.time + delay(g, config.arrivalSeconds)
+  f.next = g.time + interval(g, f, config)
   emit('arrival', f, v)
   if (f.queue.length === 8) emit('lost', f, v)
   else f.queue.push(v)

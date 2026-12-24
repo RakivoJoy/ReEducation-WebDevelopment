@@ -30,7 +30,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-49 | Reproduce demand and measure crowding | 10 | 10 | 8 | 800 | Done |
-| IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | In progress |
+| IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | Done |
 | IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Blocked |
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Ready |
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Ready |
@@ -52,11 +52,13 @@ Missing sampler failed first. Hand-counted bay-time fixture and simulation invar
 
 Requires IGS-49. Aim for roughly 95% average occupancy on each specialty after warm-up, without requiring purchases. Treat this as a sustained target. A four-bay floor can only show 0%, 25%, 50%, 75% or 100% at an instant.
 
-- [ ] Start with capacity-based demand tuned by specialty. Add bounded feedback that speeds arrivals when occupancy and queues are low and eases off when lines back up. Use simulation time, positive intervals and a cooldown. Preserve seed replay, frame independence, offline bounds, save continuity, normal visitors and specialty differences.
-- [ ] Proposed initial waiting bands are 1–2 for Premium and Overnight, 2–4 for Mixed and Freight, and 3–5 for Express, Commuter and Festival. Configure them in traffic JSON. Measure against a starting goal of a nonempty queue in at least 75% of samples. Report misses and sustained full queues. Do not invent waiting vehicles or delay eligible parking.
-- [ ] Compare fixed, proportional and adaptive rules across IGS-49 cases. Flag specialty averages below 93%, repeated saturation, excessive losses or runaway income for tuning. Include 100-floor stress cost and an auto-buy run.
+- [x] Start with capacity-based demand tuned by specialty. Add bounded feedback that speeds arrivals when occupancy and queues are low and eases off when lines back up. Use simulation time, positive intervals and a cooldown. Preserve seed replay, frame independence, offline bounds, save continuity, normal visitors and specialty differences.
+- [x] Proposed initial waiting bands are 1–2 for Premium and Overnight, 2–4 for Mixed and Freight, and 3–5 for Express, Commuter and Festival. Configure them in traffic JSON. Measure against a starting goal of a nonempty queue in at least 75% of samples. Report misses and sustained full queues. Do not invent waiting vehicles or delay eligible parking.
+- [x] Compare fixed, proportional and adaptive rules across IGS-49 cases. Flag specialty averages below 93%, repeated saturation, excessive losses or runaway income for tuning. Include 100-floor stress cost and an auto-buy run.
 
 Gala initially measured 36.2% at 24 bays. Added validated queue bands by specialty.
+
+Eleven focused tests passed. Seed 42 at 24 bays reached 95–98% across named variants. Gala at four bays dipped to 92%, Overnight lost 75% there. Flag small-floor losses for playtest. One simulated hour of auto-buy reached three floors. A 100-floor minute took 157 ms locally.
 
 ## IGS-51 | Offer infrastructure upgrades
 
