@@ -26,7 +26,9 @@ export function compare(run, history) {
       const base = percentile(previous.map((r) => percentile(r[key])))
       if (
         base > 0 &&
-        values.filter((n) => (key === 'throughput' ? n <= base * 0.8 : n >= base * 1.2)).length >= 2
+        values.filter((n) =>
+          ['throughput', 'fps', 'observedHz'].includes(key) ? n <= base * 0.8 : n >= base * 1.2,
+        ).length >= 2
       )
         notes.push('Warning ' + row.scenario + ' ' + key + ' vs ' + base.toFixed(2))
     }

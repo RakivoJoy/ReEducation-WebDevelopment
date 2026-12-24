@@ -9,3 +9,4 @@ coverage/
 !.env.example
 npm-debug.log*
 debug.log
+/artifacts/idle-garage/

@@ -35,7 +35,7 @@ export function stress(ms, count = 1, capacity = 4) {
     ms,
     count,
     events,
-    runtime: Math.round(performance.now() - start),
+    runtime: performance.now() - start,
     heapDelta: process.memoryUsage().heapUsed - heap,
   }
 }
