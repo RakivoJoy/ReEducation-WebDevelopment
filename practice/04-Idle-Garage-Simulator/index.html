@@ -18,19 +18,33 @@
     <main>
       <p role="status"></p>
       <div id="metrics"></div>
-      <div class="columns">
-        <section aria-label="Parking floors" id="floors"></section>
-        <aside aria-label="Management">
-          <section class="panel">
-            <h2>Garage upgrades</h2>
+      <aside aria-label="Management">
+        <label
+          >Floor order
+          <select id="order">
+            <option value="low">Lowest first</option>
+            <option value="high">Highest first</option>
+          </select></label
+        >
+      </aside>
+      <div id="pinned" class="columns"></div>
+      <div id="panels" class="columns">
+        <section class="panel">
+          <button id="pinUpgrades" aria-label="Pin garage upgrades">Pin</button>
+          <details id="upgrades" open>
+            <summary>Garage upgrades</summary>
             <div id="shop"></div>
-          </section>
-          <section class="panel">
-            <h2>Traffic report</h2>
+          </details>
+        </section>
+        <section class="panel">
+          <button id="pinTraffic" aria-label="Pin traffic report">Pin</button>
+          <details id="traffic" open>
+            <summary>Traffic report</summary>
             <div id="stats"></div>
-          </section>
-        </aside>
+          </details>
+        </section>
       </div>
+      <section aria-label="Parking floors" id="floors"></section>
     </main>
   </body>
 </html>

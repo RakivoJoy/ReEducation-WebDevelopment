@@ -1,0 +1,34 @@
+// @vitest-environment jsdom
+import { test, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { create, floor } from './model.js'
+import { store, load } from './save.js'
+import { layout } from './layout.js'
+import { floors } from './floors.js'
+test('pin, collapse and reverse floors across reloads without changing simulation order', async () => {
+  let g = create()
+  g.layout = { pinTraffic: 42 }
+  g.floors.push(floor(g))
+  const mount = () => {
+    document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+    const save = () => store(localStorage, g)
+    layout(document, g, save)
+    floors(document.querySelector('#floors'), g, undefined, save)()
+  }
+  mount()
+  const q = (s) => document.querySelector(s)
+  expect(q('#pinned').children.length).toBe(0)
+  q('#pinUpgrades').click()
+  q('#traffic summary').click()
+  q('#floors summary').click()
+  q('#order').value = 'high'
+  q('#order').dispatchEvent(new Event('change'))
+  await new Promise((resolve) => setTimeout(resolve, 10))
+  expect(g.floors[0].collapsed).toBe(true)
+  g = load(localStorage)
+  mount()
+  expect(q('#pinned #upgrades')).toBeTruthy()
+  expect(q('#traffic').open).toBe(false)
+  expect(q('#floors summary').textContent).toContain('Floor 2')
+  expect(q('#floors details:last-child').open).toBe(false)
+})

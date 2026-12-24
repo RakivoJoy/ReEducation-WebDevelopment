@@ -1,3 +1,4 @@
+import { layout } from './layout.js'
 import { owner } from './owner.js'
 import { play } from './play.js'
 import { floors } from './floors.js'
@@ -21,6 +22,7 @@ function start() {
     storage = null
   }
   const stop = play(root, storage, (g, save, report) => {
+    layout(root, g, save)
     summary(root, report)
     const fx = motion(root, g)
     const toggle = document.createElement('button')
@@ -40,7 +42,7 @@ function start() {
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
     const shop = controls(root.querySelector('#shop'), g, save, party)
-    const draw = floors(root.querySelector('#floors'), g, paint(g))
+    const draw = floors(root.querySelector('#floors'), g, paint(g), save)
     return {
       event(...args) {
         fx.event(...args)
