@@ -56,13 +56,18 @@ function session(root, storage, mount, restart) {
   function tick(live = true) {
     if (!active) return
     const now = Math.max(last, Date.now())
+    const reportTiming = globalThis.garageTiming
+    const start = reportTiming && performance.now()
     const before = g.total
     advance(g, now - last, view.event)
     last = now
     const purchase = live && !document.hidden && decide(g.total - before)
     if (purchase) view.event?.(purchase)
     save(now, Boolean(purchase))
+    const drawStart = reportTiming && performance.now()
     view.draw?.()
+    if (typeof reportTiming === 'function')
+      reportTiming(drawStart - start, performance.now() - drawStart)
   }
   tick()
   const timer = setInterval(tick, 250)

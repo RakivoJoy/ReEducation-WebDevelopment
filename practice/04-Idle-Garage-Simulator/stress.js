@@ -1,8 +1,10 @@
-﻿import { create, floor } from './model.js'
+import { create, floor } from './model.js'
 import { advance } from './simulation.js'
-export function stress(ms, count = 1) {
+/** Time a fixed simulation workload, optionally with expanded floors. */
+export function stress(ms, count = 1, capacity = 4) {
   const g = create(42, () => 0)
   while (g.floors.length < count) g.floors.push(floor(g))
+  for (const f of g.floors) f.capacity = capacity
   let events = 0
   const heap = process.memoryUsage().heapUsed,
     start = performance.now()

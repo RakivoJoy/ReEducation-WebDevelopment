@@ -35,7 +35,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Done |
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Done |
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Done |
-| IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Ready |
+| IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | In progress |
 | IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Blocked |
 | IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Blocked |
 | IGS-58 | Document player controls and benchmark comparisons | 8 | 9 | 8 | 576 | Blocked |
@@ -100,6 +100,8 @@ The player's 120 Hz display has an 8.33 ms refresh interval. The local 60 FPS mi
 - [ ] Measure simulation throughput, time spent in the 250 ms update and draw callbacks, save/load duration, DOM count and comparable heap samples over time. Distinguish Node heap from browser memory. Report missing metrics explicitly. Heap growth alone cannot establish a leak.
 - [ ] During visible animation and interaction sample frame intervals at normal display cadence. Report median, p95, long gaps, observed refresh rate and estimated FPS. Budget 16.67 ms per frame for the player's 60 FPS target. Allow timestamp jitter. Exclude hidden periods and flag low refresh or headless results. No busy loop or uncapped rendering. Run any browser automation only with applicable explicit permission.
 - [ ] Record revision, scenario version, OS, runtime, browser, runner image, hardware class and repetitions without personal identifiers. Keep local and CI baselines separate. Compare matching runs only. Initially warn on a repeatable 20% slowdown against the median of five comparable runs. Mark insufficient history. Never block a merge on these numbers.
+
+The missing comparator failed first. Timing hooks and configurable stress capacity passed focused tests. Repeated slowdowns require five comparable earlier runs.
 
 ## IGS-56 | Read benchmark history in a local dashboard
 
