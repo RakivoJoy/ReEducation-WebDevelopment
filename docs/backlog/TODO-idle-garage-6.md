@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Done |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Done |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Done |
-| IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Blocked |
+| IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | In progress |
 | IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Blocked |
 | IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | Blocked |
 
@@ -81,6 +81,8 @@ Requires IGS-31–35. Prefer a short deterministic rule over an optimizer.
 - [ ] At each configured interval buy at most once. Buy the next floor when fully reserved or when all upgrades are exhausted and funds suffice. Reset the reserve after expansion. Otherwise spend only unreserved coins.
 - [ ] Rotate among floors with affordable upgrades. On a busy floor with a queue prefer space, otherwise prefer a VIP conversion on an occupied bay. Fall back to the cheapest legal option on that floor. Use stable ties and the manual purchase validation path.
 - [ ] Keep the decision function separate from execution so future profiles can replace it. Test configurable savings, fair rotation, newly unlocked floors, capped upgrades, toggle changes, reload, tab transfers and zero offline purchases. Compare seeded expansion times with automation off and on.
+
+Auto-buy tests failed on the missing module. Five tests now pass for purchase validation, fractional savings, rotation, caps and expansion.
 
 ## IGS-37 | Document play and tuning
 

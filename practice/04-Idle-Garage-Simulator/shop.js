@@ -23,10 +23,17 @@ export function price(g, type, i = 0, b = 0) {
   const amount = Math.ceil(cost) * 1000
   return Number.isSafeInteger(amount) ? amount : Infinity
 }
+/** Charge a legal purchase and reconcile any reserved coins. */
 export function buy(g, type, i = 0, b = 0) {
   const amount = price(g, type, i, b)
   if (!Number.isSafeInteger(g.coins) || g.coins < amount) return false
   g.coins -= amount
+  if (g.auto) {
+    if (type === 'floor') {
+      g.auto.reserve = 0
+      g.auto.fraction = 0
+    } else g.auto.reserve = Math.min(g.auto.reserve, g.coins)
+  }
   if (type === 'floor') g.floors.push(floor(g))
   else if (type === 'vip') g.floors[i].vip.push(b)
   else g.floors[i].capacity++
