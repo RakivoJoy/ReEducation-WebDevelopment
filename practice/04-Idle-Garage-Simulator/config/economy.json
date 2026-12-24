@@ -1,0 +1,33 @@
+{
+  "spaceCoins": 100,
+  "spaceGrowth": 1.35,
+  "vipCoins": 750,
+  "vipGrowth": 1.65,
+  "floorCoins": 5000,
+  "floorGrowth": 3.5,
+  "firstThreeGrowth": 1,
+  "middleGrowth": 1.5,
+  "upperGrowth": 1.65,
+  "rounding": [
+    {
+      "fromCoins": 0,
+      "step": 25
+    },
+    {
+      "fromCoins": 500,
+      "step": 50
+    },
+    {
+      "fromCoins": 1000,
+      "step": 100
+    },
+    {
+      "fromCoins": 10000,
+      "step": 1000
+    }
+  ],
+  "vipVisitorMultiplier": 3,
+  "vipBayMultiplier": 2,
+  "reservePercent": 25,
+  "decisionSeconds": 2
+}
