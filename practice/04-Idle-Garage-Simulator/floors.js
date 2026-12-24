@@ -1,3 +1,4 @@
+import { floorIncome } from './income.js'
 import { profile } from './model.js'
 import { inspect } from './inspect.js'
 /** Maintain stable floor controls through simulation updates. */
@@ -14,7 +15,10 @@ export function floors(root, g, paint = () => {}) {
           (i + 1) +
           '</summary><div class="queue"></div><div class="lot"><div aria-hidden="true" class="lane">↓</div></div><p class="inspection"></p>'
         const info = profile(i)
-        el.querySelector('summary').append(' · ' + info.name)
+        el.querySelector('summary').append(
+          ' · ' + info.name + ' · ',
+          document.createElement('span'),
+        )
         const description = document.createElement('p')
         description.textContent = info.description
         el.querySelector('summary').after(description)
@@ -23,6 +27,9 @@ export function floors(root, g, paint = () => {}) {
       }
       const el = cards[i],
         lot = el.querySelector('.lot')
+      const amount = el.querySelector('summary span')
+      const label = floorIncome(f) + ' coins/s'
+      if (amount.textContent !== label) amount.textContent = label
       const buttons = [...lot.querySelectorAll('button')]
       while (buttons.length < f.capacity) {
         const b = buttons.length,

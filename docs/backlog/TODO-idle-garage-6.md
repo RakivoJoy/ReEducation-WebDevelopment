@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-31 | Expose editable game settings | 10 | 9 | 7 | 630 | Done |
 | IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Done |
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Done |
-| IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Ready |
+| IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Done |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Blocked |
 | IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Blocked |
 | IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Blocked |
@@ -55,8 +55,10 @@ The floor DOM test passed with the profile name, description and retained focus.
 
 ## IGS-34 | Show live income on every floor
 
-- [ ] Show coins per second in each expanded or collapsed floor heading. Use the same parked vehicle rates as the garage total, including both VIP bonuses. Count multi-bay vehicles once.
-- [ ] Verify zero income, arrivals, departures and conversions. Sum unrounded floor rates to the dashboard total. Refresh without moving focus or reopening floors.
+- [x] Show coins per second in each expanded or collapsed floor heading. Use the same parked vehicle rates as the garage total, including both VIP bonuses. Count multi-bay vehicles once.
+- [x] Verify zero income, arrivals, departures and conversions. Sum unrounded floor rates to the dashboard total. Refresh without moving focus or reopening floors.
+
+The heading initially lacked the zero rate. Four tests passed for headings, shared rates, bonuses and departures.
 
 ## IGS-35 | Save dashboard layout and floor order
 

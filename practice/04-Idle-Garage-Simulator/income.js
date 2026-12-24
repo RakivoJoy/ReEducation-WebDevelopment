@@ -8,8 +8,13 @@ export function rate(f, v) {
     (v.bays?.some((b) => f.vip.includes(b)) ? economy.vipBayMultiplier : 1)
   )
 }
+/** Count each parked vehicle once, even across several bays. */
+export function floorIncome(f) {
+  return f.parked.reduce((n, v) => n + rate(f, v), 0)
+}
+/** Sum the same rates shown in floor headings. */
 export function income(g) {
-  return g.floors.reduce((sum, f) => f.parked.reduce((n, v) => n + rate(f, v), sum), 0)
+  return g.floors.reduce((sum, f) => sum + floorIncome(f), 0)
 }
 // Integer millicoins keep fractional payouts independent of frame rate.
 export function earn(g, ms) {
