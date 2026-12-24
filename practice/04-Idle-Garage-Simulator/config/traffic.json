@@ -9,7 +9,8 @@
       "arrivalSeconds": [2, 5],
       "staySeconds": [15, 60],
       "vipPercent": 5,
-      "largePercent": 0
+      "largePercent": 0,
+      "queueBand": [2, 4]
     },
     {
       "name": "Express",
@@ -17,7 +18,8 @@
       "arrivalSeconds": [1, 3],
       "staySeconds": [10, 35],
       "vipPercent": 5,
-      "largePercent": 0
+      "largePercent": 0,
+      "queueBand": [3, 5]
     },
     {
       "name": "Premium",
@@ -42,7 +44,8 @@
           "vipPercent": 22,
           "arrivalSeconds": [4, 7]
         }
-      ]
+      ],
+      "queueBand": [1, 2]
     },
     {
       "name": "Freight",
@@ -50,7 +53,8 @@
       "arrivalSeconds": [2, 5],
       "staySeconds": [15, 60],
       "vipPercent": 5,
-      "largePercent": 50
+      "largePercent": 50,
+      "queueBand": [2, 4]
     },
     {
       "name": "Commuter",
@@ -58,7 +62,8 @@
       "arrivalSeconds": [1, 2],
       "staySeconds": [6, 18],
       "vipPercent": 2,
-      "largePercent": 0
+      "largePercent": 0,
+      "queueBand": [3, 5]
     },
     {
       "name": "Overnight",
@@ -66,7 +71,8 @@
       "arrivalSeconds": [6, 11],
       "staySeconds": [75, 150],
       "vipPercent": 9,
-      "largePercent": 10
+      "largePercent": 10,
+      "queueBand": [1, 2]
     },
     {
       "name": "Festival",
@@ -86,7 +92,8 @@
           "vipPercent": 18,
           "arrivalSeconds": [2, 4]
         }
-      ]
+      ],
+      "queueBand": [3, 5]
     }
   ]
 }

@@ -50,6 +50,7 @@ export function validate(e, t, s) {
   )
   check(Array.isArray(t.profiles) && t.profiles.length >= 2, 'profiles')
   t.profiles.forEach((p, i) => {
+    check(range(p?.queueBand) && p.queueBand[1] <= 8, 'queueBand')
     for (const k of ['name', 'description'])
       check(typeof p?.[k] === 'string' && p[k].trim(), 'profiles ' + i + ' ' + k)
     for (const k of ['arrivalSeconds', 'staySeconds']) check(range(p[k]), 'profiles ' + i + ' ' + k)
