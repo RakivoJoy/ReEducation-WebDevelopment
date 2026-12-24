@@ -306,11 +306,8 @@ aside {
   align-items: center;
   margin-bottom: 18px;
 }
-aside label {
+#order {
   margin-right: auto;
-  font-weight: 700;
-}
-aside select {
   background: white;
 }
 #pinned:not(:empty) {

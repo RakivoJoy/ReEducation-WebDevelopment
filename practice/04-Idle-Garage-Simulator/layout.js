@@ -36,9 +36,17 @@ export function layout(root, g, save) {
   }
   g.layout = state
   const order = find('order')
-  order.value = state.highestFirst ? 'high' : 'low'
-  order.onchange = () => {
-    state.highestFirst = order.value === 'high'
+  function showOrder() {
+    order.textContent = state.highestFirst ? 'Floor ↓' : 'Floor ↑'
+    order.title = state.highestFirst
+      ? 'Highest first. Show lowest first'
+      : 'Lowest first. Show highest first'
+    order.setAttribute('aria-label', 'Floor order. ' + order.title)
+  }
+  showOrder()
+  order.onclick = () => {
+    state.highestFirst = !state.highestFirst
+    showOrder()
     const list = find('floors')
     const cards = [...list.children]
     cards.sort((a, b) => (a.dataset.floor - b.dataset.floor) * (state.highestFirst ? -1 : 1))
