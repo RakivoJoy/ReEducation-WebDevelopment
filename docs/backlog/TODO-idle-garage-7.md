@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Done |
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Done |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Done |
-| IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Ready |
+| IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | In progress |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Blocked |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Blocked |
 | IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Blocked |
@@ -69,6 +69,8 @@ Missing debug module reproduced first. Four focused tests passed for grants, cho
 ## IGS-48 | Additional specialties and variation
 
 - [ ] Add distinct traffic types with configurable random variation. Keep each roll stable across reloads, retain legacy floor types and test seeded replay.
+
+Original traffic tests failed to find Commuter and any seeded variation. Added validation for optional variant names, ranges and odds. Both configuration tests passed.
 
 ## IGS-43 | Automate three player journeys
 

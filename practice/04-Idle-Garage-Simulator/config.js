@@ -55,6 +55,24 @@ export function validate(e, t, s) {
     for (const k of ['arrivalSeconds', 'staySeconds']) check(range(p[k]), 'profiles ' + i + ' ' + k)
     for (const k of ['vipPercent', 'largePercent']) check(percent(p[k]), 'profiles ' + i + ' ' + k)
   })
+  const unique = (names) => new Set(names).size === names.length
+  check(unique(t.profiles.map((p) => p.name)), 'profile names')
+  for (const p of t.profiles) {
+    if (p.variants === undefined) continue
+    check(
+      Array.isArray(p.variants) &&
+        p.variants.length &&
+        p.variants.every(
+          (v) =>
+            typeof v?.label === 'string' &&
+            v.label.trim() &&
+            range(v.arrivalSeconds) &&
+            percent(v.vipPercent),
+        ) &&
+        unique(p.variants.map((v) => v.label)),
+      p.name + ' variants',
+    )
+  }
   file = 'settings'
   for (const k of [
     'effects',
