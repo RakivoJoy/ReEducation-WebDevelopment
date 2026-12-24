@@ -31,7 +31,7 @@ This desktop example shows one expanded floor and one collapsed floor. Both use 
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-On narrow screens the two management panels stack. Pinning the metrics bar (03) moves it below the toolbar (04), above any pinned panels.
+On narrow screens the two management panels stack. Pinned metrics (03) use full cards at the top and shrink on scroll. The two floor actions stay together in toolbar 04.
 
 ## Navigation and feedback
 
@@ -51,7 +51,7 @@ On narrow screens the two management panels stack. Pinning the metrics bar (03) 
 
 | Area | Controls and contents | State and source |
 | --- | --- | --- |
-| **03** Metrics bar | Coins, Coins / sec, Bays used and Floors. Pin shrinks the cards and keeps them above pinned panels. | Live values and saved pin, [metrics.js](../metrics.js) |
+| **03** Metrics bar | Coins, Coins / sec, Bays used and Floors. Pin shrinks the cards on scroll and keeps them above pinned panels. | Live values and saved pin, [metrics.js](../metrics.js) |
 | **04** Management toolbar | Floor ↑ or Floor ↓ reverses order. Collapse all or Expand all changes every floor. Effects and Auto-buy show their current states. | Saved, [layout.js](../layout.js) and [main.js](../main.js) |
 | Expansion reserve | Beside Auto-buy, the note shows the minimum wallet share and current savings. | Saved within the balance, [autobuy.js](../autobuy.js) |
 | Pinned area | Holds compact metrics and either management panel. Scroll within it if both panels are tall. | Independent saved pins, [layout.js](../layout.js) |

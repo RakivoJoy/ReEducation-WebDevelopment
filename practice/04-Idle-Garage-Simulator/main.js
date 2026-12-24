@@ -24,7 +24,7 @@ function start() {
     storage = null
   }
   const stop = play(root, storage, (g, save, report, reset) => {
-    layout(root, g, save)
+    const releaseLayout = layout(root, g, save)
     summary(root.querySelector('#garage'), report)
     const fx = motion(root, g)
     const toggle = document.createElement('button')
@@ -86,7 +86,10 @@ function start() {
         fx.event(...args)
         party(...args)
       },
-      dispose: fx.dispose,
+      dispose() {
+        releaseLayout()
+        fx.dispose()
+      },
       draw() {
         showAutomation()
         draw()

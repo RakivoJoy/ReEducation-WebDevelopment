@@ -33,7 +33,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-50 | Scale arrivals and adjust queue pressure | 10 | 8 | 5 | 400 | Done |
 | IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Done |
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Done |
-| IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Ready |
+| IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Done |
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Ready |
 | IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Ready |
 | IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Blocked |
@@ -80,8 +80,10 @@ Initial zero occupancy was missing. Thirteen tests passed for multi-bay vehicles
 
 ## IGS-53 | Group toolbar actions and restore full metrics at the top
 
-- [ ] Keep Floor order and Collapse all or Expand all adjacent in area 04. Move the flexible gap after the pair and keep them together when wrapping.
-- [ ] In area 03 display full cards at their natural position. With pinning enabled, switch to compact sticky metrics only after scrolling past that position. Restore full cards on return while remembering the pin preference. Test reverse scrolling, reload, unpinning, both management panels, mobile wrapping, focus and layout jumps.
+- [x] Keep Floor order and Collapse all or Expand all adjacent in area 04. Move the flexible gap after the pair and keep them together when wrapping.
+- [x] In area 03 display full cards at their natural position. With pinning enabled, switch to compact sticky metrics only after scrolling past that position. Restore full cards on return while remembering the pin preference. Test reverse scrolling, reload, unpinning, both management panels, mobile wrapping, focus and layout jumps.
+
+The restored bar stayed compact at the top. After grouping controls, a positional journey selector hit the wrong button. Scoped it to the toolbar. Six tests passed.
 
 ## IGS-54 | Select the inspected bay in Garage upgrades
 

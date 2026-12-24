@@ -63,13 +63,17 @@
           <button aria-controls="about">About</button
           ><button aria-controls="settings">Settings</button>
         </nav>
-        <section id="dashboard" aria-label="Garage metrics">
-          <div id="metrics"></div>
-          <button id="pinMetrics" aria-label="Pin metrics">Pin</button>
-        </section>
+        <div id="metricsHome">
+          <section id="dashboard" aria-label="Garage metrics">
+            <div id="metrics"></div>
+            <button id="pinMetrics" aria-label="Pin metrics">Pin</button>
+          </section>
+        </div>
         <aside aria-label="Management">
-          <button id="order" type="button" aria-controls="floors">Floor ↑</button>
-          <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
+          <div class="floorActions">
+            <button id="order" type="button" aria-controls="floors">Floor ↑</button>
+            <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
+          </div>
         </aside>
         <div id="dock"><div id="pinned" class="columns"></div></div>
         <div id="panels" class="columns">

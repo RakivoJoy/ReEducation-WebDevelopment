@@ -7,14 +7,28 @@ export function layout(root, g, save) {
   const state = { highestFirst: read('highestFirst') }
   state.pinMetrics = read('pinMetrics')
   const pinMetrics = find('pinMetrics')
+  const home = find('metricsHome')
   function placeMetrics() {
     const dashboard = find('dashboard')
-    if (state.pinMetrics) find('dock').prepend(dashboard)
-    else root.querySelector('aside').before(dashboard)
+    const compact = state.pinMetrics && home.getBoundingClientRect().top < 0
+    if (compact && home.contains(dashboard)) {
+      const height = home.offsetHeight
+      find('dock').prepend(dashboard)
+      home.style.height = Math.max(0, height - dashboard.offsetHeight) + 'px'
+    } else if (!compact && !home.contains(dashboard)) {
+      home.append(dashboard)
+      home.style.height = ''
+    }
+    if (pinMetrics.getAttribute('aria-pressed') === String(state.pinMetrics)) return
     pinMetrics.textContent = state.pinMetrics ? 'Unpin' : 'Pin'
     pinMetrics.setAttribute('aria-pressed', state.pinMetrics)
   }
   placeMetrics()
+  const observer =
+    typeof IntersectionObserver === 'function'
+      ? new IntersectionObserver(placeMetrics, { threshold: [0, 1] })
+      : null
+  observer?.observe(home)
   pinMetrics.onclick = () => {
     state.pinMetrics = !state.pinMetrics
     placeMetrics()
@@ -69,4 +83,5 @@ export function layout(root, g, save) {
     list.append(...cards)
     save()
   }
+  return () => observer?.disconnect()
 }

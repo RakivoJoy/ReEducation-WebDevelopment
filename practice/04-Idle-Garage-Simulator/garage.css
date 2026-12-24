@@ -306,8 +306,16 @@ aside {
   align-items: center;
   margin-bottom: 18px;
 }
-#order {
+.floorActions {
+  display: flex;
+  gap: 8px;
   margin-right: auto;
+  max-width: 100%;
+}
+#metricsHome {
+  display: flow-root;
+}
+#order {
   background: white;
 }
 #dock {
