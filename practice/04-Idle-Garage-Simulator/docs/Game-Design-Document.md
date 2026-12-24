@@ -14,22 +14,9 @@ A colorful idle tycoon for long browser sessions. Leave the garage open on a sec
 
 ## A floor at a glance
 
-Proposed desktop composition, with illustrative numbers. On narrow screens keep the lane readable and move shop controls below the floor.
+Keep Garage upgrades and Traffic report above the floors on every screen. Each can collapse or stay pinned. Show the specialty and current rate even when a floor is closed. New floors follow the chosen order. Preserve the layout on reload.
 
-```text
-🪙 12,450    +87/s    🅿️ 5/6    🏢 1 floor
-Floor 1 ▾                             Shop
-🚦 🚕 🛵 🚓 🚜   waiting               + Space      🪙 183
-                                      ⭐ VIP bay    🪙 750
-┌────────┐  ┆ ↑ ┆  ┌────────┐          🏢 Floor    🪙 5,000
-│   🚗   │  ┆   ┆  │ ⭐ 🚕  │
-└────────┘  ┆   ┆  └────────┘          Statistics
-┌────────┐  ┆   ┆  ┌────────┐          Parked / lost
-│        │  ┆   ┆  │   🛵   │          VIP / rare
-│   🚌   │  ┆   ┆  └────────┘
-│        │  ┆ ↓ ┆  │  Free  │
-└────────┘         └────────┘
-```
+Mixed starts the garage. Express has quicker turnover, Premium trades fewer arrivals for more VIPs and Freight pays larger fares per vehicle at the cost of space. These three specialties repeat. Auto-buy lets the player leave a visible garage running while saving toward expansion.
 
 - Borrow large emoji, playful color and rounded tiles from the [Flexbox garage](../../../exercises/01-garage-flexbox/render-garage-flex.png).
 - Borrow opposing banks, lane markings and the spanning bus from the [Grid garage](../../../exercises/02-garage-grid/render-garage-grid.png).
@@ -57,7 +44,7 @@ Show elapsed time, credited time, estimated coins and a clear 24-hour cap notice
 
 Keep these ideas outside the initial five phases. Revisit after playing the base game.
 
-- Arrival frequency, customer patience, rates, VIP odds, managers and automation.
+- Managers with different investment strategies.
 - Collections, achievements, prestige resets and permanent bonuses.
 - Car wash, repairs, EV charging, fuel stations, locations, weather and special events.
 - Music and sound effects. The early speaker icon was illustrative.
