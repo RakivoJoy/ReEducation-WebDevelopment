@@ -34,7 +34,7 @@ Spaces and VIP conversions share the same base prices on floors 1–3. Multiply 
 
 ## Automatic purchases
 
-Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. Buy a floor at the savings target or earlier if all upgrades are exhausted and cash covers it. Reset savings on expansion. Manual purchases can draw down savings.
+Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. On each enabled live tick, raise savings to at least 25% of the current wallet. This includes earlier and offline earnings without counting savings twice. Buy a floor at the savings target or earlier if all upgrades are exhausted and cash covers it. Reset savings on expansion. Manual purchases can draw down savings.
 
 Rotate through affordable floors. Prefer space for a queue, then a VIP conversion that boosts a parked vehicle, then the cheaper eligible upgrade. Skip hidden time and start a fresh decision clock on resume. Version 1 saves retain progress. Missing preferences take their defaults and automation starts off.
 

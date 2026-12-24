@@ -109,4 +109,6 @@ Requires IGS-37. Keep In progress once started until explicit player acceptance.
 
 **Playtest feedback** — With four floors and 3,961,734.38 coins, the old rule counted only 1,237.46 toward expansion. The regression test reproduced the shortfall. Six focused tests passed after using the configured share of current cash as a minimum on enabled live ticks. Keep larger accrued savings and buy at most once per interval.
 
+Updated the displayed reserve rule and player documentation. All 51 garage tests, scoped lint, formatting, relative links and the isolated production build passed.
+
 **Completion evidence** — The local game page, main module, auto-buy module and economy settings returned HTTP 200 with the new controls and configuration. Automatic approval review blocked headless browser measurements. During the playtest check that both pinned panels remain usable at 320px and desktop widths with Tab, Enter and Space. Awaiting the player's prediction, feedback and explicit acceptance. IGS-30 remains separate.

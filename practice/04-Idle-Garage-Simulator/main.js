@@ -50,7 +50,7 @@ function start() {
       }
       const note = g.auto.enabled
         ? economy.reservePercent +
-          '% of online income for expansion · ' +
+          '% of balance minimum for expansion · ' +
           coins(g.auto.reserve) +
           ' coins reserved'
         : ''
