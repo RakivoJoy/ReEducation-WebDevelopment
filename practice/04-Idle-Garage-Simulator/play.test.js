@@ -21,7 +21,7 @@ test('only live decisions spend, even across shutdown and reload', () => {
   vi.useFakeTimers()
   try {
     const g = create()
-    g.coins = g.total = 100000
+    g.coins = g.total = 200000
     g.auto = { enabled: true }
     store(localStorage, g)
     const stop = play(document.body, localStorage, () => ({}))

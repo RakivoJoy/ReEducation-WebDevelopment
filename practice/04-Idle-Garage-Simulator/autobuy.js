@@ -26,7 +26,16 @@ function choose(g) {
   if (exhausted && g.coins >= expansion) return ['floor']
 }
 
-/** Start a fresh decision clock after resume. Only supply live earnings. */
+/** Split before multiplying to keep large wallets within safe integer precision. */
+function share(amount, percent, carry = 0) {
+  const remainder = (amount % 100) * percent + carry
+  return {
+    whole: Math.floor(amount / 100) * percent + Math.floor(remainder / 100),
+    fraction: remainder % 100,
+  }
+}
+
+/** Count existing cash on live ticks without adding the same savings twice. */
 export function automation(g, percent = economy.reservePercent) {
   const old = g.auto
   const bounded = (n, max) => (Number.isSafeInteger(n) && n >= 0 && n <= max ? n : 0)
@@ -42,12 +51,11 @@ export function automation(g, percent = economy.reservePercent) {
       last = g.time
       return
     }
-    const remainder = (earned % 100) * percent + a.fraction
-    a.reserve = Math.min(
-      g.coins,
-      a.reserve + Math.floor(earned / 100) * percent + Math.floor(remainder / 100),
-    )
-    a.fraction = remainder % 100
+    const income = share(earned, percent, a.fraction)
+    const wallet = share(g.coins, percent)
+    const saved = a.reserve + income.whole
+    a.reserve = Math.min(g.coins, Math.max(saved, wallet.whole))
+    a.fraction = wallet.whole > saved ? wallet.fraction : income.fraction
     if (g.time - last < economy.decisionSeconds * 1000) return
     last = g.time
     const action = choose(g)
