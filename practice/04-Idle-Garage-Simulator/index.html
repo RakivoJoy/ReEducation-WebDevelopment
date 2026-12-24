@@ -41,8 +41,28 @@
         </p>
         <button class="back">Back to garage</button>
       </section>
+      <section class="panel page" id="settings" hidden aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle" tabindex="-1">Settings</h2>
+        <div id="preferences"></div>
+        <h3>Start over</h3>
+        <p>
+          Reset clears this garage's coins, floors, upgrades and statistics. Auto-buy turns off.
+          Your display preferences stay saved.
+        </p>
+        <button id="reset">Reset progress…</button>
+        <div id="confirmation" hidden>
+          <p>This cannot be undone. Start again with four empty bays?</p>
+          <button id="cancelReset">Cancel</button>
+          <button id="confirmReset">Erase progress and restart</button>
+        </div>
+        <p role="alert"></p>
+        <button class="back">Back to garage</button>
+      </section>
       <div id="garage">
-        <nav aria-label="Garage pages"><button aria-controls="about">About</button></nav>
+        <nav aria-label="Garage pages">
+          <button aria-controls="about">About</button
+          ><button aria-controls="settings">Settings</button>
+        </nav>
         <section id="dashboard" aria-label="Garage metrics">
           <div id="metrics"></div>
           <button id="pinMetrics" aria-label="Pin metrics">Pin</button>

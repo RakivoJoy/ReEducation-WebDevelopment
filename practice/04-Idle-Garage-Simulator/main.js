@@ -23,8 +23,7 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, (g, save, report) => {
-    pages(root)
+  const stop = play(root, storage, (g, save, report, reset) => {
     layout(root, g, save)
     summary(root.querySelector('#garage'), report)
     const fx = motion(root, g)
@@ -63,6 +62,14 @@ function start() {
       showAutomation()
       save()
     }
+    pages(root, {
+      reset,
+      preferences: [
+        ['Show effects', toggle],
+        ['Enable auto-buy', auto],
+        ['Pin metrics', root.querySelector('#pinMetrics')],
+      ],
+    })
     if (demo) preview(root, fx)
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
