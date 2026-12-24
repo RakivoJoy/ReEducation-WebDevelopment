@@ -310,14 +310,69 @@ aside {
   margin-right: auto;
   background: white;
 }
-#pinned:not(:empty) {
+#dock {
   position: sticky;
   top: 0;
   max-height: 46dvh;
   overflow: auto;
   z-index: 5;
   background: #f6f3eb;
+}
+#pinned:not(:empty) {
   padding: 8px 0;
+}
+#dashboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#dashboard #metrics {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#dock #dashboard {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f3eb;
+  padding: 4px 0;
+  margin: 0;
+}
+#dock #metrics {
+  gap: 4px;
+}
+#dock #metrics div {
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  box-shadow: none;
+}
+#dock #metrics strong {
+  font-size: 0.92rem;
+  line-height: 1.2;
+  min-height: 0;
+}
+@media (max-width: 780px) {
+  #dashboard #metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dashboard {
+    flex-wrap: wrap;
+  }
+  #dashboard:not(#dock #dashboard) #metrics {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 440px) {
+  #dock #metrics strong {
+    font-size: 0.78rem;
+  }
+}
+#dock:has(#dashboard) #pinned :focus-visible {
+  scroll-margin-top: 8rem;
 }
 .columns .panel {
   min-width: 0;
@@ -366,4 +421,99 @@ aside {
 }
 #floors details[open] summary small {
   display: none;
+}
+main,
+button,
+select {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#metrics strong,
+#stats strong,
+.fx,
+aside small,
+#floors summary span {
+  font-family: ui-monospace, Consolas, monospace;
+}
+#metrics strong {
+  min-height: 1.45em;
+  font-size: clamp(1rem, 2.1vw, 1.42rem);
+}
+#shop button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+nav button,
+.back {
+  background: white;
+}
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 36px);
+  line-height: 1.6;
+}
+.page h2 {
+  font-size: 1.75rem;
+}
+.page h3 {
+  margin-top: 1.25rem;
+  color: var(--teal);
+}
+.page p {
+  margin-block: 0.5rem 1rem;
+}
+.page .back {
+  margin-top: 1.25rem;
+}
+[hidden] {
+  display: none !important;
+}
+#preferences label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-bottom: 1px solid #dfe4ea;
+  font-weight: 600;
+  cursor: pointer;
+}
+#preferences input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--teal);
+}
+#confirmReset {
+  background: #a02438;
+  color: white;
+  margin-top: 8px;
+}
+#settings [role='alert'] {
+  color: #a02438;
+  font-weight: 700;
+}
+.debug {
+  margin-top: 20px;
+  border-top: 2px solid #dfe4ea;
+  padding-top: 12px;
+}
+.debug label,
+.debug output {
+  display: block;
+  margin: 10px 0;
+}
+.debug input,
+.debug select {
+  font: inherit;
+  padding: 8px;
+  max-width: 100%;
+}
+.debug output {
+  font-weight: bold;
+  color: var(--teal);
 }

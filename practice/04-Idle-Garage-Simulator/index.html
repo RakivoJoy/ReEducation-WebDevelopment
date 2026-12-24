@@ -17,28 +17,79 @@
     </header>
     <main>
       <p role="status"></p>
-      <div id="metrics"></div>
-      <aside aria-label="Management">
-        <button id="order" type="button" aria-controls="floors">Floor ↑</button>
-      </aside>
-      <div id="pinned" class="columns"></div>
-      <div id="panels" class="columns">
-        <section class="panel">
-          <button id="pinUpgrades" aria-label="Pin garage upgrades">Pin</button>
-          <details id="upgrades" open>
-            <summary>Garage upgrades</summary>
-            <div id="shop"></div>
-          </details>
+      <section class="panel page" id="about" hidden aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle" tabindex="-1">About the garage</h2>
+        <p>
+          Your first four bays are open for business. Watch the queue and select a parked vehicle to
+          see what it earns each second.
+        </p>
+        <h3>Make room</h3>
+        <p>
+          Long vehicles need several spaces on the same side of the lane. Smaller visitors can slip
+          past while they wait. Add space before impatient drivers leave.
+        </p>
+        <h3>Choose your next upgrade</h3>
+        <p>
+          VIP visitors pay more. A starred bay boosts the fare of anyone who parks there. Open new
+          floors to discover different traffic patterns.
+        </p>
+        <h3>Leave it running</h3>
+        <p>
+          Auto-buy shares upgrades between floors and sets money aside for expansion while you play.
+          Progress saves in this browser. Come back later for a report on what you earned while
+          away.
+        </p>
+        <button class="back">Back to garage</button>
+      </section>
+      <section class="panel page" id="settings" hidden aria-labelledby="settingsTitle">
+        <h2 id="settingsTitle" tabindex="-1">Settings</h2>
+        <div id="preferences"></div>
+        <h3>Start over</h3>
+        <p>
+          Reset clears this garage's coins, floors, upgrades and statistics. Auto-buy turns off.
+          Your display preferences stay saved.
+        </p>
+        <button id="reset">Reset progress…</button>
+        <div id="confirmation" hidden>
+          <p>This cannot be undone. Start again with four empty bays?</p>
+          <button id="cancelReset">Cancel</button>
+          <button id="confirmReset">Erase progress and restart</button>
+        </div>
+        <p role="alert"></p>
+        <button class="back">Back to garage</button>
+      </section>
+      <div id="garage">
+        <nav aria-label="Garage pages">
+          <button aria-controls="about">About</button
+          ><button aria-controls="settings">Settings</button>
+        </nav>
+        <section id="dashboard" aria-label="Garage metrics">
+          <div id="metrics"></div>
+          <button id="pinMetrics" aria-label="Pin metrics">Pin</button>
         </section>
-        <section class="panel">
-          <button id="pinTraffic" aria-label="Pin traffic report">Pin</button>
-          <details id="traffic" open>
-            <summary>Traffic report</summary>
-            <div id="stats"></div>
-          </details>
-        </section>
+        <aside aria-label="Management">
+          <button id="order" type="button" aria-controls="floors">Floor ↑</button>
+          <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
+        </aside>
+        <div id="dock"><div id="pinned" class="columns"></div></div>
+        <div id="panels" class="columns">
+          <section class="panel">
+            <button id="pinUpgrades" aria-label="Pin garage upgrades">Pin</button>
+            <details id="upgrades" open>
+              <summary>Garage upgrades</summary>
+              <div id="shop"></div>
+            </details>
+          </section>
+          <section class="panel">
+            <button id="pinTraffic" aria-label="Pin traffic report">Pin</button>
+            <details id="traffic" open>
+              <summary>Traffic report</summary>
+              <div id="stats"></div>
+            </details>
+          </section>
+        </div>
+        <section aria-label="Parking floors" id="floors"></section>
       </div>
-      <section aria-label="Parking floors" id="floors"></section>
     </main>
   </body>
 </html>

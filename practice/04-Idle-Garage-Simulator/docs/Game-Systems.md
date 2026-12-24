@@ -4,7 +4,7 @@ Read the [decision log](Game-Design-Decisions.md) for what the player chose. The
 
 ## Vehicle data
 
-On Freight, half the rolls select uniformly from vehicles needing at least two bays. For all other rolls pick a tier first, then a vehicle within it. Roll VIP independently. Store a stable ID, display glyph, accessible name, tier, size and base coins per second. The table shows the default tier distribution.
+The large-vehicle roll selects uniformly from vehicles needing at least two bays. Its probability is 50% on Freight, 40% on Festival, 10% on Overnight and zero elsewhere. For all other rolls pick a tier first, then a vehicle within it. Roll VIP independently. Store a stable ID, display glyph, accessible name, tier, size and base coins per second. The table shows the default tier distribution.
 
 | Tier           | One bay                    | Two bays                | Three bays                       | Four bays |
 | -------------- | -------------------------- | ----------------------- | -------------------------------- | --------- |
@@ -14,11 +14,27 @@ On Freight, half the rolls select uniformly from vehicles needing at least two b
 
 ## From queue to payout
 
-1. Mixed and Freight schedule arrivals every 2–5 seconds, Express every 1–3 and Premium every 4–8. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
+1. Use the arrival range for the floor's specialty and variant. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
 2. Select the oldest vehicle that fits a contiguous free run on one side of the lane. An oversized visitor can wait while smaller ones park. Show one vehicle across its entire footprint.
-3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. Stays last 15–60 seconds except on Express, where they last 10–35. On departure release its entire footprint and retry the queue.
-4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic (20% on Premium and 5% elsewhere) and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
+3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. Stay ranges come from the specialty. On departure release its entire footprint and retry the queue.
+4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
 5. Track occupancy, current rate, lifetime income, admissions, losses, VIPs and rare visitors separately from spendable coins. Milestones trigger cosmetic effects once per threshold.
+
+## Floor specialties
+
+The first floor is Mixed. New floors cycle through Express, Premium, Freight, Commuter, Overnight and Festival. Existing version 1 saves without a specialty retain the original Mixed starter and Express, Premium, Freight sequence. Existing traffic and pending timers stay in place.
+
+In [traffic.json](../config/traffic.json), each profile sets arrival and stay ranges in whole seconds, VIP odds and large-vehicle odds. An optional `variants` list supplies a unique label, arrival range and VIP odds. A seeded draw picks one entry with equal probability on purchase. Reloading uses the saved name and label. Keep these stable when tuning. A removed variant falls back to the base profile.
+
+| Specialty | Arrival interval in seconds | Stay in seconds | VIP probability |
+| --- | --- | --- | --- |
+| Mixed and Freight | 2–5 | 15–60 | 5% |
+| Express | 1–3 | 10–35 | 5% |
+| Premium (legacy) | 4–8 | 15–60 | 20% |
+| Premium Lounge / Gala / Club | 3–6 / 5–9 / 4–7 | 15–60 | 16% / 28% / 22% |
+| Commuter | 1–2 | 6–18 | 2% |
+| Overnight | 6–11 | 75–150 | 9% |
+| Festival Matinee / Premiere | 1–2 / 2–4 | 12–28 | 6% / 18% |
 
 ## Growth
 

@@ -1,3 +1,4 @@
+import { pages } from './pages.js'
 import { economy } from './config.js'
 import { layout } from './layout.js'
 import { owner } from './owner.js'
@@ -22,9 +23,9 @@ function start() {
   } catch {
     storage = null
   }
-  const stop = play(root, storage, (g, save, report) => {
+  const stop = play(root, storage, (g, save, report, reset) => {
     layout(root, g, save)
-    summary(root, report)
+    summary(root.querySelector('#garage'), report)
     const fx = motion(root, g)
     const toggle = document.createElement('button')
     function update() {
@@ -61,6 +62,20 @@ function start() {
       showAutomation()
       save()
     }
+    pages(root, {
+      reset,
+      preferences: [
+        ['Show effects', toggle],
+        ['Enable auto-buy', auto],
+        ['Pin metrics', root.querySelector('#pinMetrics')],
+      ],
+    })
+    if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      const settings = root.querySelector('#settings')
+      import('./debug.js').then(({ debug }) => {
+        if (settings.isConnected) debug(settings, g, save)
+      })
+    }
     if (demo) preview(root, fx)
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
@@ -86,5 +101,7 @@ function start() {
     root.textContent = 'Paused · Waiting for garage access'
   }
 }
-if (navigator.locks) owner(document, navigator.locks, start)
-else root.textContent = 'Open on localhost or HTTPS with Web Locks support.'
+/** Release timers and document listeners when the entry module is unloaded. */
+export const stopGarage = navigator.locks ? owner(document, navigator.locks, start) : undefined
+if (import.meta.hot && stopGarage) import.meta.hot.dispose(stopGarage)
+if (!navigator.locks) root.textContent = 'Open on localhost or HTTPS with Web Locks support.'

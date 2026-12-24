@@ -4,7 +4,24 @@ import { inspect } from './inspect.js'
 /** Maintain stable floor controls through simulation updates. */
 export function floors(root, g, paint = () => {}, save = () => {}) {
   const cards = []
-  return () =>
+  const all = root.parentElement?.querySelector('#allFloors')
+  function updateLabel() {
+    if (!all) return
+    const text = cards.some((card) => card.open) ? 'Collapse all' : 'Expand all'
+    if (all.textContent !== text) all.textContent = text
+  }
+  if (all)
+    all.onclick = () => {
+      const collapse = cards.some((card) => card.open)
+      cards.forEach((card, i) => {
+        g.floors[i].collapsed = collapse
+        card.open = !collapse
+      })
+      render()
+      save()
+    }
+  return render
+  function render() {
     g.floors.forEach((f, i) => {
       if (!cards[i]) {
         const el = document.createElement('details')
@@ -14,13 +31,14 @@ export function floors(root, g, paint = () => {}, save = () => {}) {
         el.ontoggle = () => {
           if (Boolean(f.collapsed) === !el.open) return
           f.collapsed = !el.open
+          updateLabel()
           save()
         }
         el.innerHTML =
           '<summary>Floor ' +
           (i + 1) +
           '</summary><div class="queue"></div><div class="lot"><div aria-hidden="true" class="lane">↓</div></div><p class="inspection"></p>'
-        const info = profile(i)
+        const info = profile(i, f)
         el.querySelector('summary').append(
           ' · ' + info.name + ' · ',
           document.createElement('span'),
@@ -50,4 +68,6 @@ export function floors(root, g, paint = () => {}, save = () => {}) {
       paint(el, f, buttons, i)
       if (el.open) inspect(el, f, buttons, i)
     })
+    updateLabel()
+  }
 }

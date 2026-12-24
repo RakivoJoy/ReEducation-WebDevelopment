@@ -1,10 +1,24 @@
 import { automation } from './autobuy.js'
 import { create } from './model.js'
-import { load, autosave } from './save.js'
+import { load, autosave, store } from './save.js'
 import { advance } from './simulation.js'
 import { resume } from './resume.js'
 /** Resume once and run purchases only on the visible owner's live timer. */
 export function play(root, storage, mount) {
+  const template = root.innerHTML
+  let stop
+  function restart() {
+    root.innerHTML = template
+    stop = session(root, storage, mount, restart)
+    root.querySelector('nav button')?.focus()
+  }
+  stop = session(root, storage, mount, restart)
+  return () => stop()
+}
+
+/** Release the old timer only after a replacement save succeeds. */
+function session(root, storage, mount, restart) {
+  let active = true
   const warn = (text) => {
     root.querySelector('[role=status]')?.replaceChildren(text)
   }
@@ -20,10 +34,27 @@ export function play(root, storage, mount) {
   const report = resume(g, last)
   const decide = automation(g)
   const save = storage ? autosave(g, storage, warn) : () => {}
-  const persist = () => save(last, true)
+  const persist = () => active && save(last, true)
   persist()
-  const view = mount(g, persist, report) ?? {}
+  function reset() {
+    if (!active || !storage) return false
+    const fresh = create(Math.floor(Math.random() * 2 ** 32))
+    fresh.effects = g.effects
+    fresh.layout = g.layout
+    try {
+      store(storage, fresh)
+    } catch {
+      return false
+    }
+    active = false
+    clearInterval(timer)
+    view.dispose?.()
+    restart()
+    return true
+  }
+  const view = mount(g, persist, report, reset) ?? {}
   function tick(live = true) {
+    if (!active) return
     const now = Math.max(last, Date.now())
     const before = g.total
     advance(g, now - last, view.event)
@@ -39,6 +70,7 @@ export function play(root, storage, mount) {
     clearInterval(timer)
     tick(false)
     persist()
+    active = false
     view.dispose?.()
   }
 }

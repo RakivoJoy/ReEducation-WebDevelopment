@@ -6,6 +6,8 @@ From `practice/` with Node 24, run `npm ci` if dependencies are missing, then `n
 
 Run `npm run test:garage` and `npm run build:project -- garage` from `practice/` for garage-only changes. See [folder checks](../../docs/guides/development-workflow.md#verification-scope).
 
+- Open **About** for a short introduction. **Settings** includes display preferences and a confirmed progress reset. See the [interface reference](docs/UI-Reference.md) for all controls and local developer tools.
+- **Pin** on the metrics bar keeps a compact summary visible. **Collapse all** and **Expand all** change the floor cards together.
 - Cars park automatically. Select a bay to inspect it. Tab moves between controls. Enter or Space activates them. Collapse a floor to hide it while it keeps earning.
 - Choose a floor for **Add space** and a bay for **Make VIP**. Stars mark VIP bays. A VIP visitor pays triple, a VIP bay doubles the fare once. A new floor starts with four spaces.
 - Pin or collapse Garage upgrades and Traffic report independently. Select **Floor ↑** (lowest first) or **Floor ↓** (highest first) to reverse the order. The game remembers these choices and collapsed floors. Each heading shows live coins per second. Collapsed floors also show parked vehicles and the waiting queue.

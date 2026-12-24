@@ -1,5 +1,10 @@
-﻿import { income } from './income.js'
-export const coins = (n) => (Math.floor(n / 10) / 100).toLocaleString('en-US')
+import { income } from './income.js'
+const amount = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
+/** Show whole hundredths without overstating spendable millicoins. */
+export const coins = (n) => amount.format(Math.floor(n / 10) / 100)
 function list(el, values) {
   Object.entries(values).forEach(([k, v], i) => {
     if (!el.children[i]) {

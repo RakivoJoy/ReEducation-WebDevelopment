@@ -25,7 +25,24 @@
       "arrivalSeconds": [4, 8],
       "staySeconds": [15, 60],
       "vipPercent": 20,
-      "largePercent": 0
+      "largePercent": 0,
+      "variants": [
+        {
+          "label": "Lounge",
+          "vipPercent": 16,
+          "arrivalSeconds": [3, 6]
+        },
+        {
+          "label": "Gala",
+          "vipPercent": 28,
+          "arrivalSeconds": [5, 9]
+        },
+        {
+          "label": "Club",
+          "vipPercent": 22,
+          "arrivalSeconds": [4, 7]
+        }
+      ]
     },
     {
       "name": "Freight",
@@ -34,6 +51,42 @@
       "staySeconds": [15, 60],
       "vipPercent": 5,
       "largePercent": 50
+    },
+    {
+      "name": "Commuter",
+      "description": "A busy rush of regulars with quick stops and few VIPs.",
+      "arrivalSeconds": [1, 2],
+      "staySeconds": [6, 18],
+      "vipPercent": 2,
+      "largePercent": 0
+    },
+    {
+      "name": "Overnight",
+      "description": "Visitors arrive slowly and keep their bays for long stays.",
+      "arrivalSeconds": [6, 11],
+      "staySeconds": [75, 150],
+      "vipPercent": 9,
+      "largePercent": 10
+    },
+    {
+      "name": "Festival",
+      "description": "Crowds arrive in large vehicles for short visits.",
+      "arrivalSeconds": [1, 4],
+      "staySeconds": [12, 28],
+      "vipPercent": 8,
+      "largePercent": 40,
+      "variants": [
+        {
+          "label": "Matinee",
+          "vipPercent": 6,
+          "arrivalSeconds": [1, 2]
+        },
+        {
+          "label": "Premiere",
+          "vipPercent": 18,
+          "arrivalSeconds": [2, 4]
+        }
+      ]
     }
   ]
 }
