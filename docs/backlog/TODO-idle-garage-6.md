@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Done |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Done |
 | IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Done |
-| IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Blocked |
+| IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | In progress |
 | IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | Blocked |
 
 For each change record the failing test, smallest passing fix and regression evidence under its ticket. Proposed defaults below are tuning starting points. Keep the existing save key and support existing version 1 saves.
@@ -92,6 +92,8 @@ Requires the behavior delivered in IGS-31–36. Include relevant documentation i
 
 - [ ] Update the [player README](../../practice/04-Idle-Garage-Simulator/README.md), project design and systems pages, and [maintainer guide](../guides/idle-garage-simulator.md). Explain floor trade-offs, prices, layout, online savings and old saves. Give non-coders a file map, valid ranges, a 25% to 30% example, rebuild steps and rollback.
 - [ ] From `practice/` run `npm run test:garage`, scoped ESLint and Prettier checks and `npm run build:project -- garage`. TypeScript covers React only. Verify documented examples, links and navigation. Build DocFX for site changes and record warnings and skipped checks.
+
+Player and maintainer instructions updated. DocFX passed with zero warnings and errors. The tuning anchor and navigation entry exist. The 120-second guide example returned 519.836 coins.
 
 ## IGS-38 | Review the growing garage
 
