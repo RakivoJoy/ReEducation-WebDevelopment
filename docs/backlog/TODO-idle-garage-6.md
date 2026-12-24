@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-31 | Expose editable game settings | 10 | 9 | 7 | 630 | Done |
-| IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Blocked |
+| IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Done |
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Blocked |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Ready |
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Blocked |
@@ -35,9 +35,11 @@ Six focused tests passed. The balance CLI engine ran all three strategies. The p
 
 Requires IGS-31. Compare the same number of previous purchases on each floor.
 
-- [ ] Keep the existing within-floor growth for spaces and VIP conversions. Multiply by 1 on floors 1–3, then by 1.5 per additional floor through 6 and 1.65 per floor thereafter, carrying forward the floor 6 multiplier. Keep the separate escalating floor unlock curve configurable.
-- [ ] Round the final price up once. Proposed increments are 25 below 500 coins, 50 below 1,000, 100 below 10,000 and 1,000 thereafter. Exact multiples stay unchanged. Test boundaries and avoid floating-point overcharges.
-- [ ] First extra spaces on floors 1–7 cost 100, 100, 100, 150, 225, 350 and 600 coins. The first VIP conversion costs 750 on floor 3 and 1,200 on floor 4. Check display, charged amount, insufficient funds, full floors and numeric overflow.
+- [x] Keep the existing within-floor growth for spaces and VIP conversions. Multiply by 1 on floors 1–3, then by 1.5 per additional floor through 6 and 1.65 per floor thereafter, carrying forward the floor 6 multiplier. Keep the separate escalating floor unlock curve configurable.
+- [x] Round the final price up once. Proposed increments are 25 below 500 coins, 50 below 1,000, 100 below 10,000 and 1,000 thereafter. Exact multiples stay unchanged. Test boundaries and avoid floating-point overcharges.
+- [x] First extra spaces on floors 1–7 cost 100, 100, 100, 150, 225, 350 and 600 coins. The first VIP conversion costs 750 on floor 3 and 1,200 on floor 4. Check display, charged amount, insufficient funds, full floors and numeric overflow.
+
+The floor test first returned 100 on every floor. All five purchase, control and balance tests passed after scaling and rounding.
 
 ## IGS-33 | Give floors distinct traffic patterns
 
