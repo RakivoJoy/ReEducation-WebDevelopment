@@ -44,9 +44,10 @@ const dir = resolve(import.meta.dirname, '../../artifacts/idle-garage')
 mkdirSync(dir, { recursive: true })
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 const history = []
-for (const name of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+const historyDir = process.env.GITHUB_ACTIONS ? resolve(dir, '../history') : dir
+for (const name of readdirSync(historyDir).filter((n) => n.endsWith('.json'))) {
   try {
-    const run = JSON.parse(readFileSync(join(dir, name)))
+    const run = JSON.parse(readFileSync(join(historyDir, name)))
     if (validReport(run)) history.push(run)
   } catch {
     console.warn('Skipped invalid report')

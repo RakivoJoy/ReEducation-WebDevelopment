@@ -37,7 +37,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Done |
 | IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Done |
 | IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Done |
-| IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Blocked |
+| IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Done |
 | IGS-58 | Document player controls and benchmark comparisons | 8 | 9 | 8 | 576 | Blocked |
 | IGS-59 | Playtest and review evidence | 9 | 9 | 8 | 648 | Blocked |
 
@@ -118,9 +118,11 @@ Missing validation failed first. Invalid imports, incompatible environments, ins
 
 Requires IGS-55. Keep the existing verification workflow independent. Explain shared workflow impact before expanding verification.
 
-- [ ] Offer manual dispatch, selected merged PRs carrying a proposed `benchmark` label and a nightly check. For scheduled runs compare relevant game, benchmark, dependency and build inputs with the last successful measured revision. Skip unchanged inputs and duplicate runs. Measure the first available baseline when history is missing.
-- [ ] Use a consistent hosted runner label and runtime. Compare matched environments only. Prefer measuring the baseline and candidate in the same job for noisy comparisons. Keep benchmark warnings advisory. Identify genuine tool failures separately.
-- [ ] Write a short Markdown job summary and upload compact JSON and Markdown as a uniquely named Actions artifact. Request 90 days or the permitted retention limit. Avoid generated HTML, traces, full saves, repository writes and screenshots. Test changed, unchanged, unmerged, unlabelled, expired-history and warning cases. Obtain separate permission for authenticated GitHub operations and verification.
+- [x] Offer manual dispatch, selected merged PRs carrying a proposed `benchmark` label and a nightly check. For scheduled runs compare relevant game, benchmark, dependency and build inputs with the last successful measured revision. Skip unchanged inputs and duplicate runs. Measure the first available baseline when history is missing.
+- [x] Use a consistent hosted runner label and runtime. Compare matched environments only. Prefer measuring the baseline and candidate in the same job for noisy comparisons. Keep benchmark warnings advisory. Identify genuine tool failures separately.
+- [x] Write a short Markdown job summary and upload compact JSON and Markdown as a uniquely named Actions artifact. Request 90 days or the permitted retention limit. Avoid generated HTML, traces, full saves, repository writes and screenshots. Test changed, unchanged, unmerged, unlabelled, expired-history and warning cases. Obtain separate permission for authenticated GitHub operations and verification.
+
+Missing scheduling module failed first. Three scheduling and comparison tests passed locally. No credentials used. Live triggers, artifact transfers and runner behavior remain unverified pending publication.
 
 ## IGS-58 | Document player controls and benchmark comparisons
 

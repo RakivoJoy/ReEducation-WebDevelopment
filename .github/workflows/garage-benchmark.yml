@@ -1,0 +1,52 @@
+name: Garage benchmark
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 2 * * *'
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: read
+  actions: read
+concurrency: garage-benchmark
+
+jobs:
+  measure:
+    if: >-
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') ||
+      (github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'benchmark'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUTS_HASH: ${{ hashFiles('practice/04-Idle-Garage-Simulator/*.js', 'practice/04-Idle-Garage-Simulator/*.css', 'practice/04-Idle-Garage-Simulator/*.html', 'practice/04-Idle-Garage-Simulator/config/*.json', 'practice/package*.json', 'practice/publishing/*.js', 'practice/projects.js', '.github/workflows/garage-benchmark.yml') }}
+        run: |
+          echo "hash=$INPUTS_HASH" >> "$GITHUB_OUTPUT"
+          node practice/04-Idle-Garage-Simulator/schedule.js
+      - if: steps.plan.outputs.run == 'true'
+        working-directory: practice
+        run: |
+          npm ci
+          npm run build:project -- garage
+          node 04-Idle-Garage-Simulator/benchmark.js
+          cat ../artifacts/idle-garage/*.md >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.plan.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: garage-${{ steps.plan.outputs.hash }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/idle-garage/*.md
+            artifacts/idle-garage/*.json
+          retention-days: 90
+          if-no-files-found: error
