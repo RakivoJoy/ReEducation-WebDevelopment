@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| IGS-31 | Expose editable game settings | 10 | 9 | 7 | 630 | In progress |
+| IGS-31 | Expose editable game settings | 10 | 9 | 7 | 630 | Done |
 | IGS-32 | Scale and round upgrade prices | 9 | 9 | 8 | 648 | Blocked |
 | IGS-33 | Give floors distinct traffic patterns | 9 | 7 | 6 | 378 | Blocked |
 | IGS-34 | Show live income on every floor | 8 | 10 | 9 | 720 | Ready |
@@ -23,11 +23,13 @@ For each change record the failing test, smallest passing fix and regression evi
 
 ## IGS-31 | Expose editable game settings
 
-- [ ] Add plain JSON under the simulator's `config/` folder. Separate economy and auto-buy, floor profiles and traffic, and player defaults. Use explicit units such as seconds, coins and percentages. Keep saved preferences separate from defaults.
-- [ ] Route the game and balance CLI through the same validated settings. Include base costs, growth, rounding, VIP payouts, arrival and stay ranges, vehicle odds, automation cadence and layout defaults. Keep stable vehicle IDs and save invariants intact.
-- [ ] Demonstrate a one-number edit in a test. Reject invalid ranges, missing profiles, inconsistent odds and unsafe values with a useful file and field diagnostic before writing saves. Verify the production build and CLI both read the settings.
+- [x] Add plain JSON under the simulator's `config/` folder. Separate economy and auto-buy, floor profiles and traffic, and player defaults. Use explicit units such as seconds, coins and percentages. Keep saved preferences separate from defaults.
+- [x] Route the game and balance CLI through the same validated settings. Include base costs, growth, rounding, VIP payouts, arrival and stay ranges, vehicle odds, automation cadence and layout defaults. Keep stable vehicle IDs and save invariants intact.
+- [x] Demonstrate a one-number edit in a test. Reject invalid ranges, missing profiles, inconsistent odds and unsafe values with a useful file and field diagnostic before writing saves. Verify the production build and CLI both read the settings.
 
 The configuration test failed on the missing module, then passed with validated JSON. Next connect the existing game and CLI consumers.
+
+Six focused tests passed. The balance CLI engine ran all three strategies. The production builder passed with an isolated output directory after Windows denied the default dist path.
 
 ## IGS-32 | Scale and round upgrade prices
 

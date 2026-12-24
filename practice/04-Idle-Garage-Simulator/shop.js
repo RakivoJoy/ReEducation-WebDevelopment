@@ -1,12 +1,15 @@
+import { economy } from './config.js'
 import { floor } from './model.js'
+/** Quote a purchase in millicoins. */
 export function price(g, type, i = 0, b = 0) {
   const f = g.floors[i]
   if (!f || !Number.isInteger(i)) return Infinity
   if (type === 'vip' && Number.isInteger(b) && b >= 0 && b < f.capacity && !f.vip.includes(b))
-    return Math.ceil(750 * 1.65 ** f.vip.length) * 1000
+    return Math.ceil(economy.vipCoins * economy.vipGrowth ** f.vip.length) * 1000
   let cost = Infinity
-  if (type === 'floor') cost = 5000 * 3.5 ** (g.floors.length - 1)
-  if (type === 'space' && f.capacity < 24) cost = 100 * 1.35 ** (f.capacity - 4)
+  if (type === 'floor') cost = economy.floorCoins * economy.floorGrowth ** (g.floors.length - 1)
+  if (type === 'space' && f.capacity < 24)
+    cost = economy.spaceCoins * economy.spaceGrowth ** (f.capacity - 4)
   const amount = Math.ceil(cost) * 1000
   return Number.isSafeInteger(amount) ? amount : Infinity
 }

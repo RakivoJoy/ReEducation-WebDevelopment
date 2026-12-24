@@ -1,6 +1,12 @@
+import { economy } from './config.js'
 import { release } from './bays.js'
+/** Apply each eligible bonus once per vehicle. */
 export function rate(f, v) {
-  return v.rate * (v.vip ? 3 : 1) * (v.bays?.some((b) => f.vip.includes(b)) ? 2 : 1)
+  return (
+    v.rate *
+    (v.vip ? economy.vipVisitorMultiplier : 1) *
+    (v.bays?.some((b) => f.vip.includes(b)) ? economy.vipBayMultiplier : 1)
+  )
 }
 export function income(g) {
   return g.floors.reduce((sum, f) => f.parked.reduce((n, v) => n + rate(f, v), sum), 0)
