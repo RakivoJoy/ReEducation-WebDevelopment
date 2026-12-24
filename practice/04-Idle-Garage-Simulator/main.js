@@ -80,6 +80,14 @@ function start() {
     const party = (...args) => fx.pop(celebrate(g, ...args))
     const pay = payout(g, fx.pop)
     const shop = controls(root.querySelector('#shop'), g, save, party)
+    root.querySelector('#floors').onclick = (event) => {
+      const button = event.target.closest('.lot button')
+      if (button)
+        shop.select(
+          Number(button.closest('details').dataset.floor),
+          Array.from(button.parentElement.querySelectorAll('button')).indexOf(button),
+        )
+    }
     const draw = floors(root.querySelector('#floors'), g, paint(g), save)
     return {
       event(...args) {

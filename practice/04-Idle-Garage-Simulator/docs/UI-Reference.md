@@ -67,7 +67,7 @@ On narrow screens the two management panels stack. Pinned metrics (03) use full 
 | **11** Compact traffic | Parked shows each vehicle once. Waiting shows queued vehicles in order. | Live when collapsed, [paint.js](../paint.js) |
 | **08** Waiting queue | Expanded view shows each visitor and remaining patience. | Saved queue, [traffic.js](../traffic.js) |
 | **09** Parking layout | Two banks of bay buttons flank the lane. A star marks a VIP bay. Long vehicles span several bays. | Saved occupants and upgrades, [paint.js](../paint.js) |
-| **10** Bay inspector | Select a bay to see its floor, status, vehicle size and rate. Select again to dismiss. | Temporary selection, [inspect.js](../inspect.js) |
+| **10** Bay inspector | Select a bay to see its floor, status, vehicle size and rate. Selection also targets Garage upgrades without spending. Select again to dismiss. | Temporary selection, [inspect.js](../inspect.js) |
 
 ## Testing safely
 

@@ -130,3 +130,19 @@ test('Settings | restart with saved display preferences and no stale progress', 
   expect(saved().total).toBe(0)
   expect(saved().floors).toHaveLength(1)
 })
+test('inspection targets the purchased floor after sorting', async () => {
+  await launch((g) => {
+    g.coins = g.total = 10000000
+  })
+  click('#shop > button:last-of-type')
+  wait(250)
+  click('#order')
+  const button = q('#floors .lot button:nth-of-type(3)')
+  button.focus()
+  button.click()
+  expect(document.activeElement).toBe(button)
+  expect(q('#shop select').value).toBe('1')
+  expect(q('#shop label:nth-child(2) select').value).toBe('2')
+  click('#shop > button:nth-of-type(2)')
+  expect(saved().floors[1].vip).toEqual([2])
+})

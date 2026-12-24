@@ -34,7 +34,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-51 | Offer infrastructure upgrades | 8 | 7 | 5 | 280 | Done |
 | IGS-52 | Show occupancy in every floor summary | 9 | 10 | 8 | 720 | Done |
 | IGS-53 | Group toolbar actions and restore full metrics at the top | 8 | 9 | 7 | 504 | Done |
-| IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Ready |
+| IGS-54 | Select the inspected bay in Garage upgrades | 9 | 9 | 8 | 648 | Done |
 | IGS-55 | Establish repeatable local measurements | 9 | 8 | 6 | 432 | Ready |
 | IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Blocked |
 | IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Blocked |
@@ -87,8 +87,10 @@ The restored bar stayed compact at the top. After grouping controls, a positiona
 
 ## IGS-54 | Select the inspected bay in Garage upgrades
 
-- [ ] Clicking or keyboard-selecting a bay in 09 or 10 sets the floor and bay in 05, refreshes price and availability immediately, and preserves focus. Avoid purchasing or opening a collapsed panel on selection.
-- [ ] Verify a non-first floor after sorting, unequal floor capacities, an already VIP bay and each half of a spanning vehicle. A subsequent explicit purchase must affect only the selected bay.
+- [x] Clicking or keyboard-selecting a bay in 09 or 10 sets the floor and bay in 05, refreshes price and availability immediately, and preserves focus. Avoid purchasing or opening a collapsed panel on selection.
+- [x] Verify a non-first floor after sorting, unequal floor capacities, an already VIP bay and each half of a spanning vehicle. A subsequent explicit purchase must affect only the selected bay.
+
+The shop kept floor 1 after inspection. Five journeys and the shop test passed after synchronizing targets by stable index.
 
 ## IGS-55 | Establish repeatable local measurements
 

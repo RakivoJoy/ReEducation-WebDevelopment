@@ -1,6 +1,7 @@
 import { economy } from './config.js'
 import { price, buy } from './shop.js'
 import { coins } from './metrics.js'
+/** Refresh prices and accept inspection targets without buying. */
 export function controls(el, g, save, celebrate = () => {}) {
   el.innerHTML = '<label>Floor <select></select></label><label>Bay <select></select></label>'
   const [floor, bay] = el.querySelectorAll('select')
@@ -58,5 +59,11 @@ export function controls(el, g, save, celebrate = () => {}) {
     buttons.forEach((update) => update())
   }
   floor.onchange = bay.onchange = draw
+  draw.select = (i, b) => {
+    floor.value = i
+    options(bay, g.floors[i].capacity)
+    bay.value = b
+    draw()
+  }
   return draw
 }
