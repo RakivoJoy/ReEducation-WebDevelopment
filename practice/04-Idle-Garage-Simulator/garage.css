@@ -310,14 +310,69 @@ aside {
   margin-right: auto;
   background: white;
 }
-#pinned:not(:empty) {
+#dock {
   position: sticky;
   top: 0;
   max-height: 46dvh;
   overflow: auto;
   z-index: 5;
   background: #f6f3eb;
+}
+#pinned:not(:empty) {
   padding: 8px 0;
+}
+#dashboard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#dashboard #metrics {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#dock #dashboard {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f6f3eb;
+  padding: 4px 0;
+  margin: 0;
+}
+#dock #metrics {
+  gap: 4px;
+}
+#dock #metrics div {
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  box-shadow: none;
+}
+#dock #metrics strong {
+  font-size: 0.92rem;
+  line-height: 1.2;
+  min-height: 0;
+}
+@media (max-width: 780px) {
+  #dashboard #metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #dashboard {
+    flex-wrap: wrap;
+  }
+  #dashboard:not(#dock #dashboard) #metrics {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 440px) {
+  #dock #metrics strong {
+    font-size: 0.78rem;
+  }
+}
+#dock:has(#dashboard) #pinned :focus-visible {
+  scroll-margin-top: 8rem;
 }
 .columns .panel {
   min-width: 0;

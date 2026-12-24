@@ -5,6 +5,22 @@ export function layout(root, g, save) {
   const find = (id) => root.querySelector('#' + id)
   const read = (k) => (typeof g.layout?.[k] === 'boolean' ? g.layout[k] : settings[k])
   const state = { highestFirst: read('highestFirst') }
+  state.pinMetrics = read('pinMetrics')
+  const pinMetrics = find('pinMetrics')
+  function placeMetrics() {
+    const dashboard = find('dashboard')
+    if (state.pinMetrics) find('dock').prepend(dashboard)
+    else root.querySelector('aside').before(dashboard)
+    pinMetrics.textContent = state.pinMetrics ? 'Unpin' : 'Pin'
+    pinMetrics.setAttribute('aria-pressed', state.pinMetrics)
+  }
+  placeMetrics()
+  pinMetrics.onclick = () => {
+    state.pinMetrics = !state.pinMetrics
+    placeMetrics()
+    pinMetrics.focus()
+    save()
+  }
   for (const name of ['Upgrades', 'Traffic']) {
     const panel = find(name.toLowerCase()),
       pin = find('pin' + name)

@@ -59,6 +59,7 @@ export function validate(e, t, s) {
   for (const k of [
     'effects',
     'highestFirst',
+    'pinMetrics',
     'pinUpgrades',
     'pinTraffic',
     'showUpgrades',

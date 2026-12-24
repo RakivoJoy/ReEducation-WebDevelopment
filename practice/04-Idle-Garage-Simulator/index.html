@@ -17,12 +17,15 @@
     </header>
     <main>
       <p role="status"></p>
-      <div id="metrics"></div>
+      <section id="dashboard" aria-label="Garage metrics">
+        <div id="metrics"></div>
+        <button id="pinMetrics" aria-label="Pin metrics">Pin</button>
+      </section>
       <aside aria-label="Management">
         <button id="order" type="button" aria-controls="floors">Floor ↑</button>
         <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
       </aside>
-      <div id="pinned" class="columns"></div>
+      <div id="dock"><div id="pinned" class="columns"></div></div>
       <div id="panels" class="columns">
         <section class="panel">
           <button id="pinUpgrades" aria-label="Pin garage upgrades">Pin</button>

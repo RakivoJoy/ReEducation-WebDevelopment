@@ -1,5 +1,6 @@
 {
   "effects": true,
+  "pinMetrics": false,
   "highestFirst": false,
   "pinUpgrades": false,
   "pinTraffic": false,

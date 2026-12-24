@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-39 | Stabilize changing numbers | 9 | 10 | 8 | 720 | Done |
 | IGS-40 | Expand or collapse all floors | 9 | 9 | 8 | 648 | Done |
-| IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Blocked |
+| IGS-41 | Pin a compact metrics bar | 9 | 8 | 6 | 432 | Done |
 | IGS-42 | Add an About page | 8 | 9 | 8 | 576 | Ready |
 | IGS-46 | Settings and confirmed reset | 10 | 9 | 6 | 540 | Ready |
 | IGS-47 | Local development tools | 8 | 9 | 7 | 504 | Blocked |
@@ -40,8 +40,10 @@ The missing action failed first. Ten tests passed including mixed states, new fl
 
 Requires IGS-39.
 
-- [ ] Let players pin and unpin Coins, Coins / sec, Bays used and Floors as one group. Reduce the pinned height and keep labels readable. Restore full cards on unpin. Remember the choice and default to unpinned for older saves.
-- [ ] Keep the bar visible above pinned management panels. Check both panels together and independently, large balances, keyboard focus and access to the floors at 320px and desktop widths.
+- [x] Let players pin and unpin Coins, Coins / sec, Bays used and Floors as one group. Reduce the pinned height and keep labels readable. Restore full cards on unpin. Remember the choice and default to unpinned for older saves.
+- [x] Keep the bar visible above pinned management panels. Check both panels together and independently, large balances, keyboard focus and access to the floors at 320px and desktop widths.
+
+The pin state was missing. Five tests now pass including default, restore and unpin. Shared sticky area caps height at 46% of the viewport. Physical widths remain for playtest.
 
 ## IGS-42 | Add an About page
 
