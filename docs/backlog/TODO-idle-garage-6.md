@@ -17,7 +17,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Follow prerequisites bef
 | IGS-35 | Save dashboard layout and floor order | 9 | 9 | 7 | 567 | Done |
 | IGS-36 | Automate online purchases and expansion | 10 | 8 | 5 | 400 | Done |
 | IGS-37 | Document play and tuning | 8 | 9 | 8 | 576 | Done |
-| IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | Blocked |
+| IGS-38 | Review the growing garage | 10 | 9 | 8 | 720 | In progress |
 
 For each change record the failing test, smallest passing fix and regression evidence under its ticket. Proposed defaults below are tuning starting points. Keep the existing save key and support existing version 1 saves.
 
@@ -107,4 +107,4 @@ Requires IGS-37. Keep In progress once started until explicit player acceptance.
 4. Reload and verify layout and balance continuity. Hide the tab for 30 seconds. On return check the offline report and automated purchase evidence for the hidden interval. Disable auto-buy and confirm manual upgrades still work.
 5. Close the private window and stop the server with Ctrl+C. Record pacing, readability, unexpected purchases and reproducible issues. Pause for player feedback and explicit acceptance. Keep PR review separate.
 
-**Completion evidence** — Pending implementation, scoped checks and player feedback.
+**Completion evidence** — The local game page, main module, auto-buy module and economy settings returned HTTP 200 with the new controls and configuration. Automatic approval review blocked headless browser measurements. During the playtest check that both pinned panels remain usable at 320px and desktop widths with Tab, Enter and Space. Awaiting the player's prediction, feedback and explicit acceptance. IGS-30 remains separate.
