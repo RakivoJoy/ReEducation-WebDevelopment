@@ -19,8 +19,8 @@
     "vitest": "^5.1.2"
   },
   "scripts": {
-    "garage:balance": "node 04-Idle-Garage-Simulator/report.js",
-    "garage:demo": "node 04-Idle-Garage-Simulator/demo.js",
+    "garage:balance": "node 04-Idle-Garage-Simulator/tools/report.js",
+    "garage:demo": "node 04-Idle-Garage-Simulator/tools/demo.js",
     "test": "vitest run",
     "test:html": "vitest run --project html",
     "test:basic": "vitest run --project basic",

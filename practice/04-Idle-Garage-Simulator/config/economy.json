@@ -1,4 +1,8 @@
 {
+  "signsCoins": 400,
+  "coverCoins": 600,
+  "quietGapPercent": 65,
+  "extraPatienceSeconds": 15,
   "spaceCoins": 100,
   "spaceGrowth": 1.35,
   "vipCoins": 750,

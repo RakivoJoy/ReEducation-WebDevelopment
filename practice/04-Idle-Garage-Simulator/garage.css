@@ -306,8 +306,16 @@ aside {
   align-items: center;
   margin-bottom: 18px;
 }
-#order {
+.floorActions {
+  display: flex;
+  gap: 8px;
   margin-right: auto;
+  max-width: 100%;
+}
+#metricsHome {
+  display: flow-root;
+}
+#order {
   background: white;
 }
 #dock {
@@ -516,4 +524,55 @@ nav button,
 .debug output {
   font-weight: bold;
   color: var(--teal);
+}
+#shop details button {
+  width: 100%;
+  margin-top: 8px;
+}
+#shop summary {
+  font-size: 1rem;
+}
+#floors .occupancy {
+  display: inline-block;
+  margin: 4px 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #ffd8db;
+}
+.occupancy[data-level='green'] {
+  background: #adead6 !important;
+}
+.occupancy[data-level='yellow'] {
+  background: #ffed93 !important;
+}
+.occupancy[data-level='orange'] {
+  background: #ffca91 !important;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px max(4%, calc(50% - 530px));
+  gap: 12px;
+}
+header h1 {
+  margin: 0;
+  padding: 0;
+}
+header nav {
+  color: var(--ink);
+  margin: 0 0 0 auto;
+}
+header nav[hidden] {
+  display: none;
+}
+#upgrades details button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  white-space: normal;
 }

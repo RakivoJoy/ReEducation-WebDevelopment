@@ -9,11 +9,19 @@
       content="Run an idle emoji garage, welcome rare vehicles and grow your parking empire."
     />
     <link rel="stylesheet" href="./garage.css" />
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./src/main.js"></script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='85' font-size='85'%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E"
+    />
   </head>
   <body>
     <header>
       <h1><span aria-hidden="true">P</span> Idle Garage Simulator</h1>
+      <nav aria-label="Garage pages">
+        <button aria-controls="about">About</button
+        ><button aria-controls="settings">Settings</button>
+      </nav>
     </header>
     <main>
       <p role="status"></p>
@@ -35,9 +43,10 @@
         </p>
         <h3>Leave it running</h3>
         <p>
-          Auto-buy shares upgrades between floors and sets money aside for expansion while you play.
-          Progress saves in this browser. Come back later for a report on what you earned while
-          away.
+          Each floor earns higher fares. Open Access upgrades for three levels of signs, covered
+          lanes, services and a specialty bonus. Auto-buy shares upgrades between floors and sets
+          money aside for expansion while you play. Progress saves in this browser. Come back later
+          for a report on what you earned while away.
         </p>
         <button class="back">Back to garage</button>
       </section>
@@ -59,17 +68,16 @@
         <button class="back">Back to garage</button>
       </section>
       <div id="garage">
-        <nav aria-label="Garage pages">
-          <button aria-controls="about">About</button
-          ><button aria-controls="settings">Settings</button>
-        </nav>
-        <section id="dashboard" aria-label="Garage metrics">
-          <div id="metrics"></div>
-          <button id="pinMetrics" aria-label="Pin metrics">Pin</button>
-        </section>
+        <div id="metricsHome">
+          <section id="dashboard" aria-label="Garage metrics">
+            <div id="metrics"></div>
+          </section>
+        </div>
         <aside aria-label="Management">
-          <button id="order" type="button" aria-controls="floors">Floor ↑</button>
-          <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
+          <div class="floorActions">
+            <button id="order" type="button" aria-controls="floors">Floor ↑</button>
+            <button id="allFloors" type="button" aria-controls="floors">Collapse all</button>
+          </div>
         </aside>
         <div id="dock"><div id="pinned" class="columns"></div></div>
         <div id="panels" class="columns">
