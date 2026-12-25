@@ -166,6 +166,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **catalogues/ at 747ad42** — Compared eight views with baseline/. All titles and exercise descriptions fit. Both catalogues now follow system dark mode. Chrome logged a widget diagnostic during capture. All eight PNGs decoded and showed the expected views.
 
+**maintenance/ at 5287a13** — Eight guide and diagram captures. Desktop comparison works, but mobile table cells break words into single letters despite no page overflow. Revisit table layout and the comparison before final pairing. Diagrams pan within their own bounds.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
