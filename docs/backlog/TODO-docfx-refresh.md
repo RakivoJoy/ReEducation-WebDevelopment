@@ -18,7 +18,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
-| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | In progress |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
@@ -97,9 +97,9 @@ Six menu destinations and five sidebar groups expose both ADRs and contributor r
 
 Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) as a starting point.
 
-- [ ] Apply warm backgrounds, green accents, serif headings and readable body text. Use a common style for most projects. Agree exceptions for distinctive experiences before changing project styles. Preserve exercise requirements.
-- [ ] Check narrow and wide layouts, contrast, keyboard focus, tables, code and diagrams. Keep GitHub Markdown usable independently.
-- [ ] Keep live listings driven by `publish.json`. Check enabled and disabled entries and avoid duplicate lists. Start publishing behavior changes with a failing regression test.
+- [x] Apply warm backgrounds, green accents, serif headings and readable body text. Use a common style for most projects. Agree exceptions for distinctive experiences before changing project styles. Preserve exercise requirements.
+- [x] Check narrow and wide layouts, contrast, keyboard focus, tables, code and diagrams. Keep GitHub Markdown usable independently.
+- [x] Keep live listings driven by `publish.json`. Check enabled and disabled entries and avoid duplicate lists. Start publishing behavior changes with a failing regression test.
 
 Red — one failure at pages.test.js:38 because the invitation remained. Green — 27 publishing tests passed after replacing the invitation at assembly time. Combined HTML places enabled lists before Quick start.
 
@@ -108,6 +108,8 @@ Extended the modern theme through public/main.css. DocFX built without warnings 
 Styled the Projects summaries as a responsive grid and selected demos as individual links. No Markdown duplication. DocFX built without warnings.
 
 Chrome confirmed a 3px keyboard outline, no page overflow and verification 99–126px below the viewport top. Mobile diagrams and wide tables scroll inside their containers. Home has no misleading breadcrumb. Build had zero warnings.
+
+Shared launcher and catalogues now follow system theme. Kept project styles intact. Practice passed 147 tests, lint, typecheck and build. Prettier initially flagged styles.css and passed after formatting. Chrome Tab showed 3px focus rings. Link contrast on cards exceeds 6:1 in both themes. Real homepage builds with Garage disabled and with empty settings passed route and href checks after excluding a local path in code text.
 
 ### DFX-06 Document the publishing workflow for maintainers
 
