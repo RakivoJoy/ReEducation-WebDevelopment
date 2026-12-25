@@ -142,6 +142,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **navigation/ and anchor/ at 5f121da** — Reviewed home, EALC and verification. The sidebar groups fit on mobile and desktop. Repeat fragment navigation retained the previous theme, so use the four fresh anchor/ captures for verification. The mobile heading needs extra clearance.
 
+**listings/ at 36fee53** — Reviewed four views against navigation/. Both catalogues now precede setup. Repeated bullets make guides and demos difficult to distinguish. Separate them visually in the theme.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
