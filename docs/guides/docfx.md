@@ -12,7 +12,17 @@ dotnet docfx docfx.json
 dotnet docfx serve docs/_site
 ```
 
-Check the build output for warnings and errors. Open [the local site](http://localhost:8080), follow **Guides** to the EALC cycle and check the diagrams, links and sidebar. Stop the server with Ctrl+C. A successful build verifies page generation. The browser renders Mermaid separately.
+Check the build output for warnings and errors. Open [the local site](http://localhost:8080), open **Learning with AI - EALC** and check the diagrams, links and sidebar. Stop the server with Ctrl+C. A successful build verifies page generation. The browser renders Mermaid separately.
+
+## One introduction, three reading experiences
+
+| Reader | What produces the page | Where demos come from |
+| --- | --- | --- |
+| GitHub | GitHub renders the root README as Markdown. | A link opens the published site. |
+| Standalone DocFX | DocFX expands the README include in `docs/index.md` and applies the modern template and local CSS. | The same link opens the deployed version, even in a local preview. |
+| Combined Pages | `practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. | Enabled practice and exercise entries replace the published-site link. Empty categories disappear. |
+
+The browser applies CSS, responds to theme changes and renders Mermaid. Changing a publication flag requires a rebuild. Refreshing a running browser alone cannot add a project.
 
 ## Publish practice examples
 
@@ -56,7 +66,7 @@ The builder copies only those two files per exercise. PDFs, previews and READMEs
 
 The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The homepage heading opens this catalogue. Direct links still open individual exercises. Every link is relative so the same output works under the repository path.
 
-README links to GitHub Pages are maintained by hand. When disabling an exercise, remove its **Live demo** link in the same change. If no exercises remain enabled, also remove the catalogue links from the root and exercise READMEs. Restore the links when re-enabling those routes.
+Exercise README links to live demos and catalogues are maintained by hand. Remove them when their routes are disabled and restore them when re-enabled. Keep the root README invitation in its own paragraph. If the deployment URL changes, update the matcher in `pages.js` and its test together. Without a matching paragraph the builder appends listings at the end of the article.
 
 Keep a **Concepts learned** section in each exercise README. Connect each [Mermaid diagram](mermaid.md) to actual selectors and HTML order, describe what changes during a reversible DevTools experiment and identify any differences from the assignment. Keep the PDF link and rendered example alongside these notes.
 
@@ -72,7 +82,7 @@ node practice/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/). The example configuration lists React under **Live examples** and both garages under **Exercises**. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
+Open [the preview](http://localhost:8080/). Compare **Live examples** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
 
 Use the `gen-docfx` label to check the combined build on a PR and `run-tests` to run Vitest. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Each push to `main` rebuilds the combined site and runs Vitest. Deployment requires both steps to pass and `PUBLISH_DOCFX` to be `true`. Manual runs and PRs never deploy.
 
@@ -83,7 +93,9 @@ The build replaces the generated `dist/pages` directory. Keep source files elsew
 1. Put new guides under `docs/guides/` and register each page in `docs/guides/toc.yml`. Use `docs/toc.yml` for top navigation.
 2. Link to source Markdown with relative paths. The content list in `docfx.json` includes the README, working agreement and ICE template so their links resolve. Review that list before publishing. Backlogs are excluded by default.
 3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The Pages build adds **Live examples** and **Exercises** independently.
-4. Rebuild and record the result in the documentation ticket. Edit the sources only. The generated `docs/_site/` directory is ignored by Git.
+4. Edit `docs/theme/public/main.css` for DocFX. Keep the overlay last in `docfx.json`. Check the heading selectors when renaming Projects or the main title. The local launcher and generated catalogues use `practice/styles.css` and follow the system theme independently of the DocFX switcher.
+5. From `practice/`, run `npm run test:publishing`. Rebuild both outputs and check the actual homepage under the repository path. Expect each enabled listing once before Quick start. Check **Contributing** lands at [Verification scope](development-workflow.md#verification-scope). Check Tab focus, narrow tables and the eight-step diagram in both themes.
+6. Rebuild and record the result in the documentation ticket. Edit the sources only. The generated `docs/_site/` directory is ignored by Git.
 
 ## Add an image to a guide
 

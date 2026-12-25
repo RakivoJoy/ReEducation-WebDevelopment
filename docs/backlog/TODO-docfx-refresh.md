@@ -19,7 +19,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
-| DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
+| DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | In progress |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
 | DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | In progress |
@@ -117,6 +117,8 @@ Requires DFX-05. Include relevant documentation in each independently delivered 
 
 - [ ] Update the [DocFX guide](../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
 - [ ] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../guides/mermaid.md) rendering checks.
+
+Updated the maintainer guide for the three outputs, source files, fallback placement, theme controls and verification destination. DocFX built with zero warnings.
 
 ### DFX-07 Verify the reader experience
 
