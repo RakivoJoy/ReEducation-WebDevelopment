@@ -13,7 +13,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Done |
 | NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | In progress |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
-| NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Blocked |
+| NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Done |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
 | NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Blocked |
 
@@ -83,10 +83,10 @@ Depends on NV-03 for visual tuning. Proposed slots are 3–5.
 
 **Acceptance criteria**
 
-- [ ] Provide fallback looks only for empty approved slots. Try a sparse, crisp ice field, a luminous drifting reef and a fast amber debris field. Vary density, glow and motion as well as color. Respect reduced motion.
-- [ ] Verify recall by digit, user overwrite and reload in a disposable profile. Preserve existing slots, A/B, startup and quality choices. Update empty-slot expectations for the new review.
+- [x] Provide fallback looks only for empty approved slots. Try a sparse, crisp ice field, a luminous drifting reef and a fast amber debris field. Vary density, glow and motion as well as color. Respect reduced motion.
+- [x] Verify recall by digit, user overwrite and reload in a disposable profile. Preserve existing slots, A/B, startup and quality choices. Update empty-slot expectations for the new review.
 
-**Completion** — Pending checks.
+**Completion** — Load 3 initially stayed in Travel. Chrome verified 3–5 at Ultra, captured NV-Look3 through NV-Look5 and recalled a custom Ember belt in slot 3 after reload. Fallbacks never write storage. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-07 Document controls and visual tuning
 
