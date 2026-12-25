@@ -74,3 +74,24 @@ test('use existing cash for expansion on successive live decisions without doubl
   g.time += 2000
   expect(tick(0)).toBe('floor')
 })
+
+test.each(['signs', 'cover', 'meters', 'service', 'special'])(
+  'buy the remaining %s level',
+  (type) => {
+    const g = create()
+    g.floors.push(floor(g))
+    const f = g.floors[0]
+    Object.assign(f, { capacity: 24, signs: 3, cover: 3, meters: 3, service: 3, special: 3 })
+    f.vip = Array.from({ length: 24 }, (_, i) => i)
+    f[type] = 2
+    g.floors.push(floor(g))
+    g.coins = g.total = 52000000
+    const tick = automation(g)
+    g.auto.enabled = true
+
+    g.time = 2000
+    expect(tick(0)).toBe(type)
+    expect(f[type]).toBe(3)
+    expect(g.auto.cursor).toBe(1)
+  },
+)
