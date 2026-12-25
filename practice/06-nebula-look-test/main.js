@@ -17,5 +17,6 @@ import './hole.js'
 import './flight.js'
 import './throttle.js'
 import './avoid.js'
+import './hud.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)

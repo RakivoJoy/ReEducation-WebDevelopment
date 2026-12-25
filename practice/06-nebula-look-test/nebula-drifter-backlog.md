@@ -78,6 +78,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-18 — Reduce closing speed and divert inward motion at solid surfaces.
 
+- DR-19 — Show flight instruments steering cue and fading input guide.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

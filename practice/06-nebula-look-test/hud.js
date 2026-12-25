@@ -1,0 +1,43 @@
+﻿import { flight, updates, camera } from './engine.js'
+import { environment } from './space.js'
+import { visible } from './population.js'
+import { $, g, panel } from './lab.js'
+import './hud.css'
+const hud = document.createElement('section')
+hud.id = 'hud'
+hud.setAttribute('aria-label', 'Flight instruments')
+hud.innerHTML = `<header><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor"><path d="M20 2Q21 20 38 22Q21 24 20 42Q19 24 2 22Q19 20 20 2Z"/><ellipse cx="20" cy="22" rx="8" ry="19" transform="rotate(42 20 22)"/></svg><div><strong>NEBULA DRIFTER</strong><small id="region"></small></div></header>
+<div id="reticle"></div><div id="course"></div><div id="target"></div>
+<div id="instrument"><small id="mode"></small><span id="velocity"></span> MACH<div id="meter"><div></div></div></div>
+<div id="hint">Point to steer　 ·　 Scroll for speed　 ·　 Hold to boost　 ·　 P to pause</div>`
+$('main').append(hud)
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyH' && panel.hidden) hud.hidden = !hud.hidden
+})
+updates.push(() => {
+  const aim = flight.aim.clone().applyQuaternion(camera.quaternion.clone().invert())
+  const size = (innerHeight * 0.5) / Math.tan((camera.fov * Math.PI) / 360)
+  const distance = Math.min(size * 0.4, (size * Math.hypot(aim.x, aim.y)) / Math.max(0.1, -aim.z))
+  $('#course').style.cssText =
+    'width:' +
+    distance +
+    'px;transform:rotate(' +
+    Math.atan2(-aim.y, aim.x) +
+    'rad);opacity:' +
+    (distance > 8 ? 1 : 0)
+  $('#region').textContent = environment.name
+  $('#velocity').textContent = flight.mach.toFixed(2)
+  $('#mode').textContent = g.freeze
+    ? 'Frozen'
+    : flight.paused
+      ? 'Paused'
+      : flight.boost
+        ? 'Boost'
+        : g.range
+  $('#meter div').style.width =
+    Math.min(100, (flight.mach * 100) / (g.range === 'Cruise' ? 1 : 10)) + '%'
+  $('#target').textContent =
+    g.gallery !== 'Flight'
+      ? g.gallery
+      : flight.target || visible.find((o) => o.facing > 0.998 && o.fade > 0.5)?.type || ''
+})
