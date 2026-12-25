@@ -17,6 +17,12 @@ window.addEventListener('keydown', (e) => {
     $('#open').hidden = $('#help').hidden = hud.hidden
   }
 })
+/** Show rounded surface clearance in scene units for the current visible target. */
+export function targetLabel(object) {
+  return object
+    ? object.type + ' · D: ' + Math.max(0, Math.round(object.distance - object.radius))
+    : ''
+}
 updates.push(() => {
   $('#instrument').hidden = g.gallery !== 'Flight'
   const aim = flight.aim.clone().applyQuaternion(camera.quaternion.clone().invert())
@@ -45,5 +51,8 @@ updates.push(() => {
   $('#target').textContent =
     g.gallery !== 'Flight'
       ? g.gallery
-      : flight.target || visible.find((o) => o.facing > 0.998 && o.fade > 0.5)?.type || ''
+      : targetLabel(
+          visible.find((o) => o.id === flight.target) ??
+            visible.find((o) => o.facing > 0.998 && o.fade > 0.5),
+        )
 })

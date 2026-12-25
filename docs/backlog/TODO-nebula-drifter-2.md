@@ -12,7 +12,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Blocked |
 | NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Blocked |
 | NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | In progress |
-| NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Blocked |
+| NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Blocked |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
 | NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Blocked |
@@ -72,10 +72,10 @@ Depends on NV-04. Proposed reference is the named HUD target.
 
 **Acceptance criteria**
 
-- [ ] Display D: XX in rounded scene units using target distance minus radius, clamped to zero. Test 25 units to center and radius 4 gives D: 21. Clear the reading when the target is lost.
-- [ ] Check target switching and keep autopilot route distance distinct.
+- [x] Display D: XX in rounded scene units using target distance minus radius, clamped to zero. Test 25 units to center and radius 4 gives D: 21. Clear the reading when the target is lost.
+- [x] Check target switching and keep autopilot route distance distinct.
 
-**Completion** — Pending checks.
+**Completion** — Missing formatter failed first. Verified 25 minus 4, overlap and loss. HUD resolves the current visible ID each frame. Autopilot retains its own route display. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-06 Supply contrasting starter looks
 

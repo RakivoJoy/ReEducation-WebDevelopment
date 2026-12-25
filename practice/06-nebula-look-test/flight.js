@@ -60,7 +60,7 @@ updates.unshift((dt) => {
   }
   const target = visible.find((o) => o.id === lock)
   if (target) aim.copy(target.position).normalize()
-  flight.target = target?.type
+  flight.target = target?.id
   const local = aim.clone().applyQuaternion(camera.quaternion.clone().invert())
   flight.bank = g.reduced
     ? 0

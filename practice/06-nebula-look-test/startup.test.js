@@ -42,6 +42,11 @@ test('flight instruments and touch controls initialize together', async () => {
   expect(g.bloom).toBe(0)
   const { areas } = await import('./lab.js')
   expect(areas).toHaveLength(5)
+  const { targetLabel } = await import('./hud.js')
+  const orb = { type: 'Orb', radius: 4, distance: 25 }
+  expect(targetLabel(orb)).toBe('Orb · D: 21')
+  expect(targetLabel({ ...orb, distance: 2 })).toBe('Orb · D: 0')
+  expect(targetLabel()).toBe('')
   const press = (code) => window.dispatchEvent(new KeyboardEvent('keydown', { code }))
   press('KeyR')
   expect(g.range).toBe('Sprint')
