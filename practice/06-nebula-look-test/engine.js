@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { g, $, action, refresh } from './lab.js'
 export const canvas = $('canvas'),
   renderer = new T.WebGLRenderer({ canvas, antialias: true }),
@@ -27,7 +27,7 @@ let last = 0,
 export function frame(now) {
   const elapsed = (now - last) / 1000
   last = now
-  const dt = Math.min(0.06, elapsed)
+  const dt = flight.paused || g.freeze ? 0 : Math.min(0.06, elapsed)
   flight.fps += (1 / Math.max(0.001, elapsed) - flight.fps) * 0.06
   camera.aspect = innerWidth / innerHeight
   const ratio = Math.min(1.5, devicePixelRatio) * g.renderScale * flight.scale
@@ -44,7 +44,7 @@ export function frame(now) {
   camera.updateMatrixWorld()
   renderer.info.reset()
   renderer.clear()
-  for (const scene of Object.values(layers)) renderer.render(scene, camera)
+  for (const [name, scene] of Object.entries(layers)) if (g[name]) renderer.render(scene, camera)
   for (const fn of after) fn()
   if (now - stamp > 300) {
     stamp = now

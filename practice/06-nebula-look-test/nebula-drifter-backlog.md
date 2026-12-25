@@ -18,6 +18,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-07 — Expose flight telemetry and seed controls.
 
+- DR-47 — Gate individual scenes and freeze the simulation clock.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
