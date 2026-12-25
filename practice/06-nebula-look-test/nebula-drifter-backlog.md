@@ -64,6 +64,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-56 — Tune contrast and inspect four areas at 390 by 740 in Chrome.
 
+- DR-55 — Create gaseous puffs spiral galaxies and luminous navigation beacons.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
