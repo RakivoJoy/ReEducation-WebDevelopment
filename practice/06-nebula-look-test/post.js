@@ -30,6 +30,7 @@ void main(){
  float r=dot(p,p);
  vec2 uv=.5+p*(1.+warp*(r-.5));
  vec3 c=texture2D(image,uv).rgb;
+ if(bloom>0.){
  vec3 blur=vec3(0.);
  vec2 texel=1./vec2(textureSize(image,0));
  for(int i=0;i<8;i++){
@@ -38,6 +39,7 @@ void main(){
    blur+=(textureLod(image,uv+offset*6.,3.).rgb*.6+textureLod(image,uv+offset*15.,4.).rgb*.4)/8.;
  }
  c+=max(vec3(0.),blur-.028)*bloom*lens;
+ }
  c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,saturation);
  c=max(vec3(.0),c*exposure*max(.15,1.-vignette*r*3.));
  c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);

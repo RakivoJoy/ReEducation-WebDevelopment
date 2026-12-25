@@ -28,7 +28,7 @@ export const types = [
 const sizes = Object.fromEntries(types.map((t) => [t.toLowerCase() + 'Size', 1]))
 export const defaults = {
   version: 3,
-  global: { ...base.global, ...sizes, ...overrides.global },
+  global: { ultra: false, ...base.global, ...sizes, ...overrides.global },
   areas: base.areas,
 }
 for (const key of Object.keys(defaults.global))
@@ -139,7 +139,10 @@ function group(title, obj, keys, area) {
     }
     input.oninput = () => {
       obj[key] = clean(input.type === 'checkbox' ? input.checked : input.value)
-      sync()
+      if (key === 'ultra' && g.ultra) g.autoScale = false
+      if (key === 'renderScale' || (key === 'autoScale' && g.autoScale)) g.ultra = false
+      if (['ultra', 'renderScale', 'autoScale'].includes(key)) refresh()
+      else sync()
     }
     fields.push({ key, original, obj, area, clean, sync, input, row })
     section.append(row)
@@ -154,7 +157,7 @@ const sections = {
   Landmarks:
     'midMotion midSize midGlow midCount midSpread showPuff showPlanet showBeacon showSpiral showHole showSun',
   Space: 'cloudThick cloudSpacing cloudRadius swirl cloudScale areaSize blend bgVoid bgBright',
-  Optics: 'lens bloom renderScale steps autoScale fullClouds',
+  Optics: 'lens bloom renderScale steps autoScale fullClouds ultra',
 }
 for (const [title, keys] of Object.entries(sections)) group(title, g, keys.split(' '))
 group('Gallery sizes', g, Object.keys(sizes))

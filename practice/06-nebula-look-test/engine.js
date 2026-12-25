@@ -25,6 +25,11 @@ action('Stats', () => (debug.hidden = !debug.hidden))
 export function fpsBand(fps) {
   return fps >= 55 ? 'smooth' : fps >= 30 ? 'slow' : 'low'
 }
+/** Keep the viewport aspect ratio within a UHD pixel budget and GPU limits. */
+export function ultraRatio(width, height, limit) {
+  return Math.min(Math.sqrt((3840 * 2160) / (width * height)), limit / Math.max(width, height))
+}
+let limit
 const costs = {}
 let frames = 0,
   last = 0,
@@ -36,11 +41,21 @@ export function frame(now) {
   const dt = flight.paused || g.freeze ? 0 : Math.min(0.06, elapsed)
   frames++
   camera.aspect = innerWidth / innerHeight
-  const ratio = Math.min(
-    2,
-    devicePixelRatio * g.renderScale * flight.scale,
-    Math.max(1, Math.sqrt(9000000 / (innerWidth * innerHeight))),
-  )
+  if (g.ultra && !limit) {
+    const gl = renderer.getContext()
+    limit = Math.min(
+      renderer.capabilities.maxTextureSize,
+      gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),
+      ...gl.getParameter(gl.MAX_VIEWPORT_DIMS),
+    )
+  }
+  const ratio = g.ultra
+    ? ultraRatio(innerWidth, innerHeight, limit)
+    : Math.min(
+        2,
+        devicePixelRatio * g.renderScale * flight.scale,
+        Math.max(1, Math.sqrt(9000000 / (innerWidth * innerHeight))),
+      )
   if (
     canvas.width !== Math.floor(innerWidth * ratio) ||
     canvas.height !== Math.floor(innerHeight * ratio)
@@ -81,7 +96,10 @@ export function frame(now) {
     const fps = Math.round(flight.fps)
     const counter = $('#fps')
     counter.dataset.band = debug.dataset.band = fpsBand(fps)
-    counter.textContent = fps + ' FPS'
+    counter.textContent =
+      fps +
+      ' FPS' +
+      (g.ultra && ratio < ultraRatio(innerWidth, innerHeight, Infinity) ? ' · Ultra limited' : '')
     debug.textContent = [
       canvas.width + ' × ' + canvas.height + ' · ' + (flight.steps ?? 0) + ' cloud steps',
       'CPU submission',

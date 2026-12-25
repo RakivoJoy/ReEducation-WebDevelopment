@@ -9,7 +9,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | NV-01 | Default bloom to zero | 10 | 9 | 8 | 720 | Done |
-| NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Blocked |
+| NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Done |
 | NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Blocked |
 | NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | In progress |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
@@ -40,11 +40,11 @@ Depends on NV-01. High remains available and startup stays unchanged.
 
 **Acceptance criteria**
 
-- [ ] Offer fixed Ultra with full-resolution clouds. Target a 3840×2160 buffer at 16:9 on supported hardware, preserving other aspect ratios within the same pixel budget. Verify actual buffer and exported PNG dimensions, including at a 1280×720 CSS viewport.
-- [ ] Support 4096-pixel texture maps where applicable. Record actual source sizes and hardware limits. For procedural materials evaluate shader sampling separately. Report fallback when limits prevent Ultra and verify High still works.
-- [ ] Check resize, settings round trip, legacy settings and frame interval against High at the same pose. Record any memory or stability concerns.
+- [x] Offer fixed Ultra with full-resolution clouds. Target a 3840×2160 buffer at 16:9 on supported hardware, preserving other aspect ratios within the same pixel budget. Verify actual buffer and exported PNG dimensions, including at a 1280×720 CSS viewport.
+- [x] Support 4096-pixel texture maps where applicable. Record actual source sizes and hardware limits. For procedural materials evaluate shader sampling separately. Report fallback when limits prevent Ultra and verify High still works.
+- [x] Check resize, settings round trip, legacy settings and frame interval against High at the same pose. Record any memory or stability concerns.
 
-**Completion** — Pending measurements.
+**Completion** — Missing Ultra button failed first. Verified 48 steps, settings round trip and simulated 2048 limit. Chrome at 1280×720 produced NV-High-1798241082664.png at 1920×1080 and NV-Ultra-1798241083232.png at 3840×2160. Resizing to 1920×1080 retained UHD. Texture and renderbuffer limits were 16384. Both frozen samples averaged 8.28 ms over 30 frames. This does not measure GPU headroom. No external texture maps. Ultra multiplies pixel storage fourfold over Full HD. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-03 Thicken Inside a nebula clouds
 

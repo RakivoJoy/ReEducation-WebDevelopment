@@ -5,15 +5,22 @@ for (const [name, scale, steps] of [
   ['Low', 0.55, 6],
   ['Medium', 0.8, 12],
   ['High', 1.5, 40],
+  ['Ultra', 1.5, 48],
 ]) {
   action(name, () => {
-    Object.assign(g, { renderScale: scale, steps, fullClouds: name === 'High', autoScale: false })
+    Object.assign(g, {
+      renderScale: scale,
+      steps,
+      ultra: name === 'Ultra',
+      fullClouds: name === 'High' || name === 'Ultra',
+      autoScale: false,
+    })
     flight.scale = flight.stepScale = 1
     refresh()
   })
 }
 updates.push(() => {
-  if (!g.autoScale) {
+  if (g.ultra || !g.autoScale) {
     flight.scale = flight.stepScale = 1
     return
   }
