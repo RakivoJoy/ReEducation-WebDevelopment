@@ -36,7 +36,7 @@ block-beta
 3. **Plan together.** Rank the work using the [ICE template](../templates/ICE-BACKLOG.md). Include prerequisites, observable acceptance criteria, a documentation ticket and any manual checkpoint.
 4. **Approve the plan.** Decide which part you will implement, what the agent can do and where it must pause. For example, write the filter yourself and delegate a review of edge cases.
 5. **Test the prediction.** Reproduce the failure first when practical. Make one small change and rerun the check. For a static page, a repeatable keyboard check can demonstrate the behavior. For React, a component test can exercise typing and clearing.
-6. **Record each step.** Review the staged diff and [verification results](../../README.md#verification). Keep personal and agent changes in separate [atomic commits](../../AGENTS.md#atomic-commits-for-backlog-work).
+6. **Record each step.** Review the staged diff and [verification results](development-workflow.md#full-verification). Keep personal and agent changes in separate [atomic commits](../../AGENTS.md#atomic-commits-for-backlog-work).
 7. **Try it yourself.** Follow the [checkpoint](agentic-ai-demo.md) without relying on chat history. Compare the normal path with an empty result or error and test recovery.
 8. **Give feedback.** Explain any difference between prediction and observation. Record evidence and approval in the ticket. Use the [session log](agentic-ai-session-log.md) for a longer reflection. Turn a remaining gap into the next question.
 
@@ -54,7 +54,7 @@ flowchart TD
     Ticket --> Tests["AGENTS.md<br/>Choose the test coverage"]
     Ticket --> Demo["agentic-ai-demo.md<br/>Prepare the manual checkpoint"]
     Ticket --> Docs["docfx.md<br/>Build and check the guides"]
-    Tests --> Run["README.md<br/>Run the verification steps"]
+    Tests --> Run["development-workflow.md<br/>Run the verification steps"]
     Run --> Evidence
     Demo --> Evidence
     Docs --> Evidence

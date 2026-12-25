@@ -1,8 +1,25 @@
-# ReEducation-WebDevelopment
+# Frontend field notes
 
-This repository uses the [Educational AI Development Lifecycle (EALC)](docs/guides/ealc.md) to practise frontend engineering. Each exercise pairs an observable result with a decision the developer should be able to explain.
+I’m relearning frontend development by enrolling a fullstack course and doing various own practie experiments.
 
-[Play Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/) · [Browse practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/) · [Browse exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+> ![EALC](docs/guides/images/ealc.svg)
+>
+> I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
+
+## Highlights
+
+- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
+- **[Web technology comparison](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
+- **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
+
+## Catalogue
+
+- **[Practice experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Browse my frontend experiments.
+- **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Explore the course assignments.
+
+## Learning with AI - EALC
+
+What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
 
 ```mermaid
 block-beta
@@ -28,55 +45,33 @@ block-beta
     class test,record agent
     style core fill:#172554,stroke:#172554,color:#ffffff,font-weight:bold
 ```
+1. Choose a learning goal.
+2. Predict and investigate.
+3. Plan the work.
+4. Approve the plan.
+5. Test the prediction with TDD.
+6. Make atomic commits.
+7. Try the result yourself.
+8. Give feedback.
 
-## Repository layout
+## Quick start
 
-- `practice/` holds personal experiments.
-- `exercises/` holds course submissions. Start with a descriptive folder such as `exercises/01-semantic-html/`.
-- `apps/` holds larger projects that evolve across lessons. Keep each project's dependencies and run instructions together.
-- `docs/` holds the shared guides, backlog and templates. Run DocFX from the repository root.
+Open `practice/02-javascript-basic/index.html` directly, or use Node 24 from the repository root. Stop Vite first because `npm ci` replaces installed packages.
 
-## Start here
+```powershell
+npm ci --prefix practice
+npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
+```
 
-Follow [the setup and first site guide](docs/guides/getting-started.md) to connect GitHub, run checks and build one catalogue four ways.
-
-1. Read the [working agreement](AGENTS.md). Use the current setup branch while the repository is local. Once the remote exists, follow the [branch policy](AGENTS.md#git-branch-policy).
-2. Choose an exercise and write your prediction. For a new backlog, copy the [ICE template](docs/templates/ICE-BACKLOG.md) to `docs/backlog/TODO-topic.md`, creating the directory as needed. Replace the placeholders and agree on the plan.
-3. Use the [checkpoint example](docs/guides/agentic-ai-demo.md), capture [session notes](docs/guides/agentic-ai-session-log.md) when useful and prepare the [pull request](docs/guides/agentic-ai-pull-request.md).
-
-## Course progression
-
-| Topic | Question to investigate |
-| --- | --- |
-| Semantic HTML, accessibility, SEO and responsive CSS | What can I navigate with a keyboard before adding JavaScript? How do Grid and Flexbox behave as the viewport narrows? |
-| JavaScript, TypeScript and Fetch | What happens when a server returns a 404 or unexpected JSON? |
-| React, JSX, Vite and npm | Which values need state and which can I calculate from props and state? |
-| JWT, testing and deployment | How does the UI recover from a rejected request? What changes in a production build? |
+Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See [Getting started](docs/guides/getting-started.md) for a walkthrough.
 
 ## Verification
 
-For a server-free example, open `practice/02-javascript-basic/index.html` directly. See the [garage guide](docs/guides/idle-garage-simulator.md) for the simulator.
+From `practice/`, run `npm run test:garage` and `npm run build:project -- garage`. Replace `garage` with `html`, `basic`, `javascript` or `react` for another project. Use `npm run test:publishing` for Pages. See [verification scope](docs/guides/development-workflow.md#verification-scope) for folder checks.
 
-Use Node 24. From the repository root run the following in PowerShell.
-
-```powershell
-Set-Location practice
-npm ci
-npm run test:garage
-npm run build:project -- garage
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See the [comparison guide](docs/guides/catalogue-comparison.md) for production preview.
-
-Replace `garage` with `html`, `basic`, `javascript` or `react` for another project. Use `npm run test:publishing` for Pages. See [verification scope](docs/guides/development-workflow.md#verification-scope) for folder checks.
-
-For repository-wide checks and before merge, run `npm test`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from `practice/`.
-
-From the repository root run `./scripts/verify.ps1 -Mode Test` and `./scripts/verify.ps1 -Mode Build` for clean installs across projects. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts.
+Before merging, follow [full verification](docs/guides/development-workflow.md#full-verification).
 
 ## Documentation
-
 
 Use the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md) for source documentation and editor hints.
 

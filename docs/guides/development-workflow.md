@@ -13,7 +13,28 @@ npm run build:project -- garage
 
 The test alias is equivalent to `npm test -- --project garage`. Substitute the project name and folder from `practice/projects.js`. Include JSX and TypeScript extensions where used. Type checking currently covers only React. The isolated build writes to the selected folder under `practice/dist/`.
 
-For shared changes, explain which consumers are affected and run their checks. Validate publication settings with `npm run test:publishing` and the [combined Pages build](docfx.md). For documentation alone, check affected links and examples and follow the DocFX guide. Run [full verification](../../README.md#verification) for repository-wide or uncertain impact, before merging or on request. Record scope and any gaps.
+For shared changes, explain which consumers are affected and run their checks. Validate publication settings with `npm run test:publishing` and the [combined Pages build](docfx.md). For documentation alone, check affected links and examples and follow the DocFX guide. Run [full verification](#full-verification) for repository-wide or uncertain impact, before merging or on request. Record scope and any gaps.
+
+## Full verification
+
+Use Node 24. From `practice/`, run each check and inspect its output before continuing.
+
+```powershell
+npm test
+npm run lint
+npm run format:check
+npm run typecheck
+npm run build
+```
+
+For clean installs across projects, stop Vite and return to the repository root. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts for skipped projects.
+
+```powershell
+./scripts/verify.ps1 -Mode Test
+./scripts/verify.ps1 -Mode Build
+```
+
+For publication changes, also [preview the combined site](docfx.md#preview-the-combined-site). Visit a selected route, then check that a disabled route returns 404.
 
 ## Git branch policy
 

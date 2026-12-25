@@ -6,7 +6,6 @@ I can do a manual check at the end. Take screenshot after all the changes or at 
 # General
 
 # Game
-- [x] Let auto-buy buy Access, generic and specialty upgrades too.
 
 # UI/UX
 

@@ -1,3 +1,3 @@
 # 02-javascript
 
-See the [practice instructions](../../README.md#verification).
+See the [practice instructions](../../docs/guides/getting-started.md#start-the-launcher).

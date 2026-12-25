@@ -1,12 +1,12 @@
-/* Include padding in the declared width. A 320px card with 24px
-   padding on each side has 272px left before borders. */
+/* Include padding in the declared width. At a 16px root size a 320px
+   link with 1.25rem on each side has 280px available for text. */
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f7f5ee;
-  color: #172f30;
+  background: #f9f7ef;
+  color: #19332f;
   font:
     1.05rem/1.6 system-ui,
     sans-serif;
@@ -14,7 +14,7 @@ body {
 }
 main {
   width: min(1120px, 90%);
-  margin: 5rem auto;
+  margin: clamp(2rem, 7vw, 5rem) auto;
 }
 small {
   color: #116452;
@@ -23,13 +23,14 @@ small {
   letter-spacing: 0.12em;
 }
 h1,
+h2,
 h3 {
   font-family: Georgia, serif;
   line-height: 1;
   margin: 0.4em 0;
 }
 h1 {
-  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  font-size: clamp(2.6rem, 6vw, 5rem);
   letter-spacing: -0.05em;
 }
 h3 {
@@ -40,7 +41,8 @@ section {
   border-top: 2px solid;
 }
 a {
-  color: #115446;
+  color: #096259;
+  text-underline-offset: 0.18em;
 }
 .skip {
   position: absolute;
@@ -52,7 +54,7 @@ a {
 }
 /* Keep keyboard focus distinct on both light cards and the page. */
 :focus-visible {
-  outline: 3px solid #99330b;
+  outline: 3px solid #963f12;
   outline-offset: 4px;
 }
 
@@ -78,13 +80,40 @@ ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 li {
-  padding: 24px;
-  background: #d3eee2;
-  border-radius: 1rem;
+  background: #e2eee5;
+  border-top: 3px solid #096259;
+  border-radius: 0 0 0.5rem 0.5rem;
 }
-li:nth-child(2) {
-  background: #ffe3b0;
+li:first-child {
+  border-color: #963f12;
 }
-li:nth-child(3) {
-  background: #dedffa;
+li a {
+  display: block;
+  padding: 1.25rem;
+  font:
+    bold 1.35rem/1.3 Georgia,
+    serif;
+}
+li p {
+  margin: 0 1.25rem 1.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #112522;
+    color: #e6efe7;
+  }
+  a,
+  small {
+    color: #8cdecb;
+  }
+  li {
+    background: #1c3b35;
+    border-color: #8cdecb;
+  }
+  li:first-child {
+    border-color: #ffc07f;
+  }
+  :focus-visible {
+    outline-color: #ffc07f;
+  }
 }

@@ -1,10 +1,12 @@
 - name: Home
   href: index.md
-- name: Guides
-  href: guides/
-- name: Verification
-  href: ../README.md
-- name: Working agreement
-  href: ../AGENTS.md
-- name: ICE template
-  href: templates/ICE-BACKLOG.md
+- name: Projects
+  href: index.md#highlights
+- name: Learning
+  href: guides/getting-started.md
+- name: Engineering
+  href: guides/garage-case-study.md
+- name: Learning with AI - EALC
+  href: guides/ealc.md
+- name: Contributing
+  href: guides/development-workflow.md#verification-scope

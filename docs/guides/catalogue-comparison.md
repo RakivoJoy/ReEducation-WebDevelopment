@@ -2,7 +2,7 @@
 
 ## Run the comparison
 
-Follow the [setup commands](../../README.md#verification) from the root with Node 24. With Vite running, open [the launcher](http://127.0.0.1:5173/) or visit the four paths directly.
+Follow the [setup commands](getting-started.md#start-the-launcher) from the root with Node 24. With Vite running, open [the launcher](http://127.0.0.1:5173/) or visit the four paths directly.
 
 | Path | Entry files |
 | --- | --- |

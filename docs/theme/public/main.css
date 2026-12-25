@@ -1,0 +1,105 @@
+/* Extend the modern template and follow its light, dark and automatic theme control. */
+:root, [data-bs-theme="light"] {
+  --paper: #f9f7ef;
+  --ink: #19332f;
+  --pine: #104c40;
+  --teal: #096259;
+  --wash: #e2eee5;
+  --ochre: #963f12;
+  --rule: #bfcec3;
+}
+[data-bs-theme="dark"] {
+  --paper: #112522;
+  --ink: #e6efe7;
+  --pine: #d7f6de;
+  --teal: #8cdecb;
+  --wash: #1c3b35;
+  --ochre: #ffc07f;
+  --rule: #44645b;
+}
+html[data-bs-theme] {
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-border-color: var(--rule);
+  --bs-heading-color: var(--pine);
+  --bs-code-color: var(--ochre);
+  --bs-body-line-height: 1.65;
+}
+body, body > header.bg-body { background: var(--paper) !important; color: var(--ink); }
+body a { color: var(--teal); text-underline-offset: .18em; }
+body a:hover, body .nav-link.active, body .toc a.active { color: var(--ochre); }
+body :focus-visible { outline: 3px solid var(--ochre) !important; outline-offset: 3px; }
+.navbar-brand { font: bold 1.35rem system-ui, sans-serif; color: var(--pine); }
+.navbar-brand #logo { display: none; }
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: .75em;
+  height: .85em;
+  background: var(--teal);
+  border-left: .2em solid var(--ochre);
+  margin-right: .4em;
+  transform: skew(-12deg);
+}
+article { overflow-wrap: anywhere; }
+article :is(h1,h2,h3,h4,h5,h6) {
+  font-family: system-ui, sans-serif;
+  font-weight: bold;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--pine);
+  text-wrap: balance;
+  scroll-margin-top: 6rem;
+}
+article h1 { font-size: clamp(2.15rem, 4vw, 3.5rem); margin-block: .45em; }
+article h2 { font-size: clamp(1.55rem, 2.4vw, 2.1rem); margin-block: 1.25em .5em; }
+article p { max-width: 72ch; }
+article pre, article .mermaid { max-width: 100%; overflow-x: auto; }
+article table {
+  display: block;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+article table :is(th, td) { min-width: 9rem; }
+article th { background: var(--wash); }
+/* Allow horizontal exploration instead of shrinking diagram labels on phones. */
+article .mermaid svg { min-width: 34rem; }
+
+/* Markdown headings identify the shared introduction and its project lists. */
+main:has(#frontend-field-notes) #breadcrumb { display: none; }
+#frontend-field-notes {
+  font-size: clamp(2.6rem, 5.7vw, 5rem);
+  letter-spacing: -.03em;
+  margin-bottom: .2em;
+}
+#frontend-field-notes + p { font-size: 1.15rem; max-width: 64ch; }
+#highlights + ul, #catalogue + ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+#highlights + ul li {
+  border-top: 3px solid var(--teal);
+  padding-top: .8rem;
+  line-height: 1.55;
+}
+#highlights + ul li:first-child { border-color: var(--ochre); }
+#highlights + ul strong { font-size: 1.1rem; }
+#catalogue + ul li { background: var(--wash); padding: 1rem; border-radius: .4rem; }
+#catalogue + ul p { margin: 0; }
+
+article blockquote:has(img[src$="/ealc.svg"]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--wash);
+  border-left: .25rem solid var(--teal);
+  color: var(--ink);
+}
+article blockquote:has(img[src$="/ealc.svg"]) p { margin: 0; }
+article blockquote:has(img[src$="/ealc.svg"]) p:last-child { flex: 1 1 22rem; }
