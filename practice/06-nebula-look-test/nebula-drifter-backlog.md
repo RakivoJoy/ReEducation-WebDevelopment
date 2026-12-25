@@ -68,6 +68,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-11 — Keep two distinct starting landmarks in the streamed world.
 
+- DR-12 — Shade gas ocean lava and rocky worlds with rings and moons.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
