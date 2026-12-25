@@ -1,5 +1,7 @@
 # Idle Garage Simulator | Prototype wrap-up
 
+> **Done · 2026-12-26** — The developer waived the remaining IGS-69 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
+
 Approved for implementation. Keep the [previous playtest](TODO-idle-garage-8.md#igs-59--playtest-and-review-evidence) open. Combine outstanding observations into one final session, with separate acceptance decisions.
 
 **Learning goal** — Explain how fare growth, spending and time away affect the wait for the next floor. Save one prediction for IGS-69.
@@ -25,14 +27,14 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 | IGS-66 | Automate metrics and align navigation | 8 | 9 | 8 | 576 | Done |
 | IGS-67 | Diagnose Lighthouse failures | 7 | 8 | 8 | 448 | Done |
 | IGS-68 | Publish lessons and system diagrams in DocFX locally | 9 | 9 | 7 | 567 | Done |
-| IGS-69 | Run one final player review | 10 | 9 | 8 | 720 | In progress |
+| IGS-69 | Run one final player review | 10 | 9 | 8 | 720 | Done |
 
 ## Verification record
 
 - IGS-60. Baseline seed 42, four bays each, averaged 25 coins/s across six floors. The prior 2,626,094 coin quote took 29.22 hours at that rate. The reported billion-coin display was not reproduced. The current six-floor browser fixture shows 933,120.00 coins.
-- IGS-61 and IGS-62. See [module decision](../ADR/002-garage-modules.md). Moved related modules and their callers together. Generated the viewer with empty history, then copied two existing reports without removing the originals. Chrome opened the file directly and displayed two comparable rows. Hosted jobs were not run.
+- IGS-61 and IGS-62. See [module decision](../../../ADR/002-garage-modules.md). Moved related modules and their callers together. Generated the viewer with empty history, then copied two existing reports without removing the originals. Chrome opened the file directly and displayed two comparable rows. Hosted jobs were not run.
 - IGS-63 and IGS-64. First failures showed equal 400 coin sign quotes and equal 4 coin/s rates on adjacent floors. Tests cover 100 floors, all seven specialties, limits, reload and legacy saves. Chrome retained Concierge level 1 on floor 3 after reload.
-- IGS-65. See [measurements and formula](../guides/garage-case-study.md). Ran four modes for seeds 42–51. Hold the comparison for the prediction. The approved offline-first sample replaces a hard hourly guarantee. At 98 floors, the first signs on the new floor cost 39,200 coins against roughly 14,425 coins/s. Small choices can be exhausted early. No claim of an hourly purchase for every save.
+- IGS-65. See [measurements and formula](../../../guides/garage-case-study.md). Ran four modes for seeds 42–51. Hold the comparison for the prediction. The approved offline-first sample replaces a hard hourly guarantee. At 98 floors, the first signs on the new floor cost 39,200 coins against roughly 14,425 coins/s. Small choices can be exhausted early. No claim of an hourly purchase for every save.
 - IGS-66. Red test found no automatically docked metrics. Chrome 159 checked 1280 and 390 CSS pixels wide, scroll 0 → 550 → 0. Metrics reached top 0 and returned. Corrected white-on-white navigation after visual inspection. Five synthetic screenshots are in the garage screenshots folder.
 - IGS-67. Lighthouse 13.9.1 on the isolated build at http://127.0.0.1:54979/ scored 100 for performance, accessibility, best practices and SEO. Console audit passed. Robots returned 404 and the audit was not applicable. Original error source unconfirmed. No deployed audit.
 - IGS-68. Garage 86 tests passed. Shared publishing paths prompted 25 publishing tests, all passed. Scoped ESLint, Prettier and production build passed. No React type check applies. DocFX produced zero warnings and errors. Chrome rendered four SVG diagrams. Relative links checked.

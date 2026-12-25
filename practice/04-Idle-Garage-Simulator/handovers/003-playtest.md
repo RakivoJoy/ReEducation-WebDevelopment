@@ -1,6 +1,6 @@
 ﻿# 003 | Player acceptance pending
 
-Stop at [IGS-30](../../../docs/backlog/TODO-idle-garage-5.md). The player approved all five phases on 2026-12-23. IGS-00 through IGS-29 are complete on `feature/idle-garage-simulator`. The last verified game and documentation revision was `28ecc05`. The checkpoint opened at `c44901f`. Do not infer acceptance from tests. Human PR review is separate. No publication or GitHub credential permission.
+Stop at [IGS-30](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-5.md). The player approved all five phases on 2026-12-23. IGS-00 through IGS-29 are complete on `feature/idle-garage-simulator`. The last verified game and documentation revision was `28ecc05`. The checkpoint opened at `c44901f`. Do not infer acceptance from tests. Human PR review is separate. No publication or GitHub credential permission.
 
 Start with the [player README](../README.md), [guide](../../../docs/guides/idle-garage-simulator.md) and [design](../docs/Game-Design-Document.md). Use the five manual steps in IGS-30. Ask for pacing, readability, repeatable issues and acceptance. Keep the ticket open until the player accepts.
 

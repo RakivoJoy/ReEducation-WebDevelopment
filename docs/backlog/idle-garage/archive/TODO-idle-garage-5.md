@@ -1,5 +1,7 @@
 # Idle Garage Simulator | Phase 5 of 5 | Stability and delivery
 
+> **Done · 2026-12-26** — The developer waived the remaining IGS-30 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
+
 [Simulation](TODO-idle-garage-1.md) · [Economy](TODO-idle-garage-2.md) · [Interface](TODO-idle-garage-3.md) · [Effects](TODO-idle-garage-4.md) · Delivery
 
 Requires IGS-25. Establish a baseline with the playable game before proposing balance changes. Keep serious tuning for a later decision.
@@ -14,7 +16,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect prerequisites before sc
 | IGS-27 | Build balance tools | 10 | 9 | 6 | 540 | Done |
 | IGS-28 | Verify the game | 10 | 9 | 7 | 630 | Done |
 | IGS-29 | Document play and architecture | 10 | 9 | 7 | 630 | Done |
-| IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | In progress |
+| IGS-30 | Accept the playable garage | 10 | 10 | 9 | 900 | Done |
 
 ## Acceptance criteria
 

@@ -16,11 +16,11 @@ Local branch `feature/idle-garage-simulator` started at `9448539`. Five local pl
 
 | Phase                                                                                            | Tickets   | Planning commit |
 | ------------------------------------------------------------------------------------------------ | --------- | --------------- |
-| [Simulation](../../../docs/backlog/TODO-idle-garage-1.md)                                        | IGS-00–07 | 4758e9b         |
-| [Economy and saves](../../../docs/backlog/TODO-idle-garage-2.md)                                 | IGS-08–13 | dd1a618         |
-| [Playable interface](../../../docs/backlog/TODO-idle-garage-3.md)                                | IGS-14–20 | 3e251a2         |
-| [Effects and accessibility](../../../docs/backlog/TODO-idle-garage-4.md)                         | IGS-21–25 | f8a29bc         |
-| [Verification, tools, documentation and acceptance](../../../docs/backlog/TODO-idle-garage-5.md) | IGS-26–30 | a131a40         |
+| [Simulation](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-1.md)                                        | IGS-00–07 | 4758e9b         |
+| [Economy and saves](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-2.md)                                 | IGS-08–13 | dd1a618         |
+| [Playable interface](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-3.md)                                | IGS-14–20 | 3e251a2         |
+| [Effects and accessibility](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-4.md)                         | IGS-21–25 | f8a29bc         |
+| [Verification, tools, documentation and acceptance](../../../docs/backlog/idle-garage/archive/TODO-idle-garage-5.md) | IGS-26–30 | a131a40         |
 
 IGS-00 remains in progress. Planning checks covered ticket order, ICE scores, links, line limits and whitespace. The planned terminal demos and browser checks become available during implementation. Keep each backlog file under 150 lines.
 

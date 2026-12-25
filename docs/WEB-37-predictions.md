@@ -1,6 +1,6 @@
 # Course catalogue prediction quiz
 
-21 December 2026 · [WEB-37](backlog/TODO-frontend.md#web-37)
+21 December 2026 · [WEB-37](backlog/frontend/archive/TODO-frontend.md#web-37)
 
 The answers below preserve the learner's original wording.
 
