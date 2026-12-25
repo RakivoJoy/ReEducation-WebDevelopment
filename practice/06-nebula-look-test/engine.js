@@ -45,6 +45,7 @@ export function frame(now) {
   camera.updateMatrixWorld()
   for (const key in costs) delete costs[key]
   renderer.info.reset()
+  flight.begin()
   renderer.clear()
   for (const [name, scene] of Object.entries(layers))
     if (g.gallery === 'Flight' ? g[name] : name === 'near' || name === 'middle') {
@@ -59,6 +60,7 @@ export function frame(now) {
         (renderer.info.render.calls - calls) +
         ' calls'
     }
+  flight.finish()
   for (const fn of after) fn()
   if (now - stamp > 300) {
     stamp = now

@@ -6,5 +6,6 @@ import './space.js'
 import './population.js'
 import './nebula.js'
 import './sun.js'
+import './post.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)

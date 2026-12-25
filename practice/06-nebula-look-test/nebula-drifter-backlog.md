@@ -50,6 +50,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-13 — Shade a distant sun with moving plasma and radial glare.
 
+- DR-16 — Add HDR bloom with an ACES filmic fit and vignette.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
