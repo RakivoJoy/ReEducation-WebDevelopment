@@ -42,6 +42,10 @@ test('flight instruments and touch controls initialize together', async () => {
   expect(g.bloom).toBe(0)
   const { areas } = await import('./lab.js')
   expect(areas).toHaveLength(5)
+  const { defaults } = await import('./lab.js')
+  const inside = defaults.areas['Inside a nebula']
+  expect(inside.density).toBeGreaterThan(defaults.areas['Soft glow'].density)
+  expect(inside.voidAmount).toBeLessThan(0.35)
   click('Ultra')
   const { ultraRatio } = await import('./engine.js')
   expect(ultraRatio(1280, 720, 8192)).toBe(3)

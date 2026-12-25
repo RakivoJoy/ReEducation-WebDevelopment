@@ -76,7 +76,7 @@ void main(){
  band=mix(band,abs(d.y+.23*d.x+warp*.14)*2.6,regions.w);
  float cloud=field(q*1.6+warp*swirl*2.6);
  float ridge=field(q*3.5+cloud*3.7);
- float mist=exp(-band*(3.+voidAmount))*smoothstep(.21,.76,cloud);
+ float mist=exp(-band*(3.+voidAmount))*smoothstep(.21-.12*regions.z,.76-.05*regions.z,cloud);
  float filament=exp(-abs(ridge-.52)*(12.+detail*8.));
  float light=mist*mist*3.4*density*exp(-max(0.,.49-ridge)*lanes*10.);
  light*=pow(max(.01,cloud*1.8),bgVoid*2.);

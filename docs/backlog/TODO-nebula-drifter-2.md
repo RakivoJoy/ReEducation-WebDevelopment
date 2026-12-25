@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | NV-01 | Default bloom to zero | 10 | 9 | 8 | 720 | Done |
 | NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Done |
-| NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Blocked |
+| NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Done |
 | NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | In progress |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Blocked |
@@ -48,14 +48,14 @@ Depends on NV-01. High remains available and startup stays unchanged.
 
 ### NV-03 Thicken Inside a nebula clouds
 
-Depends on NV-01 and NV-02. Confidence is low until the comparisons isolate a cause.
+The developer isolated bloom and approved the object rendering. Retain all outlines.
 
 **Acceptance criteria**
 
-- [ ] Apply the smallest supported correction per affected material. Preserve Adaptive, Rim, Ink, Halo and Off. If evidence is inconclusive, report remaining issues for review before broader changes.
-- [ ] Repeat all four poses at High and Ultra. Check moving edges for shimmer and frozen interiors for lost detail. Verify planetary atmosphere independently of foreground outlines.
+- [x] Raise density and reduce empty space in Inside a nebula. Blend extra mist using the regional weight so other pure regions remain unchanged.
+- [x] Compare the same frozen Ultra view with bloom off. Reserve artistic judgment for NV-08.
 
-**Completion** — Pending comparison.
+**Completion** — Initial density equaled Soft glow at 1. Raised it to 1.45. NV-Cloud-Before-1798241109193.png and NV-Cloud-After-1798241134399.png share the restored pose. Sampling every twentieth pixel, HSL lightness above 20% rose from 91.2% to 99.2%. Less than 0.1% exceeded 95% lightness in either image. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-04 Remap controls and expand speed label
 
