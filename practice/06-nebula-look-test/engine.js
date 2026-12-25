@@ -39,7 +39,7 @@ export function frame(now) {
     renderer.setPixelRatio(ratio)
     renderer.setSize(innerWidth, innerHeight)
   }
-  flight.time += dt
+  flight.time += dt * (g.reduced ? 0.3 : 1)
   for (const fn of updates) fn(dt)
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
