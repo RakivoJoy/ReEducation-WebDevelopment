@@ -4,7 +4,8 @@
     "02-javascript-basic": true,
     "02-javascript": true,
     "03-react": false,
-    "04-Idle-Garage-Simulator" : true
+    "04-Idle-Garage-Simulator" : true,
+    "06-nebula-look-test": true
   },
   "exercises": {
     "01-garage-flexbox": true,
