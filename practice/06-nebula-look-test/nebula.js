@@ -89,7 +89,7 @@ void main(){
  float f=noiseAt(p*5.*cloudScale+20.)*.7+noiseAt(p*12.+7.)*.3;
  fog+=max(0.,1.-dot(p,p))*smoothstep(.3,.78,f)*stride;
  }
- result+=mix(colorB,colorC,cloud)*fog*cloudThick*1.35;
+ result+=mix(colorB,colorC,cloud)*fog*cloudThick*.63;
  }
  gl_FragColor=vec4(result,1.);
 }`,
@@ -120,6 +120,14 @@ updates.push(() => {
     if (typeof value === 'string') u.value.set(value)
     else if (typeof value === 'number') u.value = value
   }
+  // Fade before the nearest repeating volume changes cells.
+  uniforms.cloudThick.value *=
+    1 -
+    T.MathUtils.smoothstep(
+      Math.max(...environment.offset.toArray().map(Math.abs)) / g.cloudSpacing,
+      0.36,
+      0.5,
+    )
   uniforms.steps.value = Math.max(4, Math.round(g.steps * (flight.stepScale || 1)))
   renderer.setRenderTarget(target)
   renderer.render(pass, camera)

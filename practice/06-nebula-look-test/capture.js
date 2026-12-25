@@ -1,4 +1,4 @@
-﻿import { action, state, apply, $, g } from './lab.js'
+import { action, state, apply, $, g } from './lab.js'
 import { canvas, after, flight, camera } from './engine.js'
 const tag = 'Drifter\0'
 /** Insert a standard PNG text chunk before IEND, including its CRC. */
@@ -26,6 +26,9 @@ after.push(() => {
     position: flight.position.toArray(),
     rotation: camera.quaternion.toArray(),
     time: flight.time,
+    mach: flight.mach,
+    bank: flight.bank || 0,
+    pitchLag: flight.pitchLag || 0,
   })
   canvas.toBlob(async (blob) => {
     const a = document.createElement('a')
@@ -59,6 +62,8 @@ picker.onchange = async () => {
           flight.position.fromArray(data.position)
           camera.quaternion.fromArray(data.rotation).normalize()
           flight.time = data.time
+          for (const k of ['mach', 'bank', 'pitchLag'])
+            flight[k] = Number.isFinite(data[k]) ? data[k] : 0
           flight.restored = true
           return
         }

@@ -32,7 +32,10 @@ updates.unshift((dt) => {
     camera.getWorldDirection(aim)
     flight.restored = false
   }
-  if (!dt || g.gallery !== 'Flight') return
+  if (!dt || g.gallery !== 'Flight') {
+    keys.clear()
+    return
+  }
   const x = Number(keys.has('KeyD')) - Number(keys.has('KeyA')),
     y = Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
   if (x || y) {

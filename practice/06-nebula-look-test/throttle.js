@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { g, refresh, panel, $ } from './lab.js'
 import { flight, camera, canvas, updates } from './engine.js'
 import { command } from './motion.js'
@@ -51,7 +51,7 @@ for (const [name, fn] of [
 }
 $('#hud').append(pad)
 let last
-updates.push(() => {
+updates.unshift(() => {
   if (g.range !== last || g.speed !== command(g.range, g.speed, false)) {
     last = g.range
     tune()

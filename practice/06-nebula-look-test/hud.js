@@ -12,9 +12,13 @@ hud.innerHTML = `<header><svg width="37" height="42" viewBox="0 0 40 44" fill="n
 <div id="hint">Point to steer　 ·　 Scroll for speed　 ·　 M for mode　 ·　 Hold to boost　 ·　 P to pause</div>`
 $('main').append(hud)
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'KeyH' && panel.hidden) hud.hidden = !hud.hidden
+  if (e.code === 'KeyH' && panel.hidden) {
+    hud.hidden = !hud.hidden
+    $('#open').hidden = hud.hidden
+  }
 })
 updates.push(() => {
+  $('#instrument').hidden = g.gallery !== 'Flight'
   const aim = flight.aim.clone().applyQuaternion(camera.quaternion.clone().invert())
   const size = (innerHeight * 0.5) / Math.tan((camera.fov * Math.PI) / 360)
   const distance = Math.min(size * 0.4, (size * Math.hypot(aim.x, aim.y)) / Math.max(0.1, -aim.z))

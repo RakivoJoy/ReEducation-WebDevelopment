@@ -84,7 +84,12 @@ for (const [type, geo] of Object.entries(shapes)) {
         type === 'Jelly' ? 0.16 * Math.sin(a) : a * 0.23,
       )
       edge.visible = ['Adaptive', 'Ink', 'Halo'].includes(g.outline)
-      edge.scale.setScalar(1 + (type === 'Ring' ? 0.027 : 0.06) * g.contrast)
+      edge.scale.setScalar(
+        1 +
+          (type === 'Ring' ? 0.027 : 0.06) *
+            g.contrast *
+            (g.outline === 'Adaptive' ? 1 + palette.exposure * 0.5 : 1),
+      )
     }
     return root
   }

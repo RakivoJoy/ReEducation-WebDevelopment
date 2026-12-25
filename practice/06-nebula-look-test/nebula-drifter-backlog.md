@@ -84,6 +84,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-58 — Limit cruise and sprint speeds and blend boost optics.
 
+- DR-61 — Initialize the HUD before touch controls and verify PNG recovery in Chrome.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
@@ -145,8 +147,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 | DR-18 | Approach speed and soft avoidance | 294 | 7 | 7 | 4 | Arrivals slow down; solid surfaces are skimmed |
 | DR-19 | Minimal HUD | 432 | 6 | 9 | 2 | Speed, steering line, object name and control hint |
 | DR-20 | Pause, settings and reduced motion | 315 | 5 | 9 | 3 | Settings work; no strobing or harsh flashes |
-
 | DR-58 | Mach ranges and speed optics | 432 | 9 | 8 | 4 | 0–1 and 1–10 with adjustable FOV and distortion, including hover |
+| DR-61 | Browser integration | 648 | 9 | 9 | 2 | Load touch controls, verify flight and restore captures in Chrome |
 | DR-59 | Flight guide and publishing | 336 | 7 | 8 | 4 | After flight, document controls and routes in README for testers and check combined Pages output |
 
 ### A6. Sign-off

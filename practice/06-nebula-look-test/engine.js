@@ -19,19 +19,21 @@ if (location.search && new URLSearchParams(location.search).has('seed')) {
 }
 const debug = document.createElement('pre')
 debug.hidden = true
-$('#tools').after(debug)
+debug.id = 'profile'
+$('main').append(debug)
 action('Stats', () => (debug.hidden = !debug.hidden))
 const costs = {}
-let last = 0,
+let frames = 0,
+  last = 0,
   stamp = 0
 /** Advance the simulation separately from the wall clock used for profiling. */
 export function frame(now) {
   const elapsed = (now - last) / 1000
   last = now
   const dt = flight.paused || g.freeze ? 0 : Math.min(0.06, elapsed)
-  flight.fps += (1 / Math.max(0.001, elapsed) - flight.fps) * 0.06
+  frames++
   camera.aspect = innerWidth / innerHeight
-  const ratio = Math.min(1.5, devicePixelRatio) * g.renderScale * flight.scale
+  const ratio = Math.min(1.5, devicePixelRatio * g.renderScale * flight.scale)
   if (
     canvas.width !== Math.floor(innerWidth * ratio) ||
     canvas.height !== Math.floor(innerHeight * ratio)
@@ -51,6 +53,7 @@ export function frame(now) {
     if (g.gallery === 'Flight' ? g[name] : name === 'near' || name === 'middle') {
       const start = performance.now(),
         calls = renderer.info.render.calls
+      if (name === 'near') renderer.clearDepth()
       renderer.render(scene, camera)
       costs[name] =
         name +
@@ -63,6 +66,8 @@ export function frame(now) {
   flight.finish()
   for (const fn of after) fn()
   if (now - stamp > 300) {
+    flight.fps = (frames * 1000) / (now - stamp)
+    frames = 0
     stamp = now
     const { calls, triangles } = renderer.info.render
     debug.textContent = [

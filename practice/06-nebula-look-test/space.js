@@ -6,7 +6,7 @@ export const environment = { cloud: 0, offset: new T.Vector3(), name: areas[0] }
 updates.push(() => {
   const p = flight.position
   const span = g.cloudSpacing
-  environment.offset.copy(p).add(new T.Vector3(-span * 0.07, -span * 0.1, -span * 0.5))
+  environment.offset.copy(p).add(new T.Vector3(-span * 0.04, -span * 0.055, -span * 0.5))
   for (const axis of ['x', 'y', 'z'])
     environment.offset[axis] =
       T.MathUtils.euclideanModulo(environment.offset[axis] + span / 2, span) - span / 2

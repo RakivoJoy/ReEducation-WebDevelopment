@@ -21,6 +21,8 @@ export const defaults = {
   global: { ...base.global, ...sizes, ...overrides.global },
   areas: base.areas,
 }
+for (const key of Object.keys(defaults.global))
+  if (/^show|^freeze/.test(key)) defaults.global[key] = Boolean(defaults.global[key])
 export const state = structuredClone(defaults),
   g = state.global
 export const $ = (s) => document.querySelector(s),
@@ -144,8 +146,7 @@ for (const [title, keys] of Object.entries(sections)) group(title, g, keys.split
 group('Gallery sizes', g, Object.keys(sizes))
 for (const area of areas) group(area, state.areas[area], Object.keys(state.areas[area]), area)
 refresh()
-$('#open').onclick = () => (panel.hidden = false)
-$('#close').onclick = () => (panel.hidden = true)
+
 action('Reset', () => apply(defaults))
 action('Aurora', () => apply({ global: { area: areas[1], bloom: 0.75 } }))
 action('Quiet', () => apply({ global: { area: areas[2], nearCount: 5, reduced: true } }))
