@@ -103,6 +103,8 @@ Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) a
 
 Red — one failure at pages.test.js:38 because the invitation remained. Green — 27 publishing tests passed after replacing the invitation at assembly time. Combined HTML places enabled lists before Quick start.
 
+Extended the modern theme through public/main.css. DocFX built without warnings and emitted the overlay. Retained the native theme switcher and scoped wide content scrolling to the article.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
