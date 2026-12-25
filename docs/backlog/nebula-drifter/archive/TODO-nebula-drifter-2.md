@@ -1,6 +1,6 @@
 # Nebula Drifter look test, revision 2
 
-**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Developer accepted [NL-11](archive/TODO-nebula-drifter-1.md). Keep [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate sign-off. Exclude gameplay, warp, music and publication.
+**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../../../practice/06-nebula-look-test/handover.md). Developer accepted [NL-11](../../archive/TODO-nebula-drifter-1.md). The developer also accepted [DR-57](../../../../practice/06-nebula-look-test/nebula-drifter-backlog.md) separately. Exclude gameplay, warp, music and publication.
 
 ## Prioritization
 
@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. The devel
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Done |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Done |
-| NV-08 | Review the combined result | 10 | 9 | 6 | 540 | In progress |
+| NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Done |
 
 **Ownership** — After approval Codex handles one ticket at a time, with one buildable commit per ticket under the project rules. Developer predicts first and reviews once at NV-08. Stop for scope changes or unresolved decisions. Human PR review remains separate.
 
@@ -94,7 +94,7 @@ Depends on NV-01 through NV-06. Audience is pilots and developers reproducing di
 
 **Acceptance criteria**
 
-- [x] Update the [project README](../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
+- [x] Update the [project README](../../../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
 - [x] Verify links, examples and commands against the running project and scripts. Record evidence before handoff. Build DocFX and record warnings if published pages change.
 
 **Completion** — Updated README, Help and handover. Verified local links and launch commands. DocFX passed with zero warnings and errors. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
@@ -105,7 +105,7 @@ Depends on NV-07. Keep **In progress** once started until explicit developer acc
 
 **Acceptance criteria**
 
-- [ ] Provide matched game-only captures and timings, collect remaining defects and record the developer's decision.
+- [x] Provide matched game-only captures and timings, collect remaining defects and record the developer's decision.
 
 #### Manual checkpoint verification
 
@@ -116,4 +116,4 @@ Depends on NV-07. Keep **In progress** once started until explicit developer acc
 5. Recall 3, 4 and 5 in manual flight. Expect distinct looks. Save a custom look with Set 3, reload and press 3. Restoring the starter over that save fails.
 6. Close the disposable profile and stop the test server with Ctrl+C if started for review. Keep captures. Record preferred look, defects and accept or revise for NV-08. Record DR-57 separately. Pause here for developer approval.
 
-**Completion** — Awaiting developer review. All five destinations matched their labels in isolated Chrome. The five NV-Final PNGs and matching JSON files in artifacts/Nebula-captures/ have Ultra, bloom zero and a frozen pose. Each PNG measured 3840×2160. Across areas, 20-frame moving samples averaged 8.13–8.23 ms per frame on this machine. A pointer lock showed Jelly · D: 42 and moving away cleared the label. Physical phones and other GPUs remain unverified.
+**Completion** — Developer approved NV-08. Gameplay remains on hold. All five destinations matched their labels in isolated Chrome. The five NV-Final PNGs and matching JSON files in artifacts/Nebula-captures/ have Ultra, bloom zero and a frozen pose. Each PNG measured 3840×2160. Across areas, 20-frame moving samples averaged 8.13–8.23 ms per frame on this machine. A pointer lock showed Jelly · D: 42 and moving away cleared the label. Physical phones and other GPUs remain unverified.

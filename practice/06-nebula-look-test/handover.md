@@ -2,7 +2,7 @@
 
 ## Start the next session here
 
-Read the [revision 2 backlog](../../docs/backlog/TODO-nebula-drifter-2.md) and [README](README.md). Stay on `feature/nebula-drifter`. The developer accepted [revision 1](../../docs/backlog/archive/TODO-nebula-drifter-1.md) after testing on a near-4K display. NV-08 awaits the developer's combined review. [DR-57](nebula-drifter-backlog.md) still requires separate sign-off on area settings and reference images. No gameplay, music, warp or publication is authorized.
+Read the [revision 2 backlog](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) and [README](README.md). Stay on `feature/nebula-drifter`. The developer accepted [revision 1](../../docs/backlog/archive/TODO-nebula-drifter-1.md) after testing on a near-4K display. The developer also approved NV-08 and separately accepted [DR-57](nebula-drifter-backlog.md). No gameplay, music, warp or publication is authorized.
 
 ## Current implementation
 
