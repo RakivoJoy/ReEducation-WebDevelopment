@@ -154,6 +154,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **projects/ at 9495511** — Reviewed four views against listings/ and theme/. Three project columns collapse to one. Demo links wrap independently. DocFX labels Home with an extra Projects breadcrumb because both menu links use index.html. Hide that redundant trail only on the shared home.
 
+**home/ after the breadcrumb fix** — Four views show the title first. Kept the article index and all six navigation destinations. Use home/ for the final homepage pairings.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
