@@ -21,6 +21,15 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
+| DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Blocked |
+| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Blocked |
+| DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Blocked |
+
+## Screenshot scope for DFX-08 through DFX-10
+
+Before capture, describe the local Pages views and storage location and obtain explicit permission under [the working agreement](../../AGENTS.md). Propose a local folder outside the repository named `docfx-refresh-screenshots/`. Stay within the approved scope. Exclude browser chrome, other tabs, credentials and personal information.
+
+Use the [combined preview](../guides/docfx.md) at 375 × 812 and 1280 × 800 CSS pixels. Match theme, zoom, scroll position and menu state across comparisons. Record the revision, route, viewport, state and filename for each image. Keep the originals separate from generated build output.
 
 ## Backlog items
 
@@ -29,7 +38,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 - [x] Record audience, single-source constraint, learning goal and scope boundary.
 - [x] Include visual direction, maintenance and reader verification. Check scores, dependencies and links.
 
-**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../practice/publishing/pages.js). Checked seven ICE products, prerequisite order and relative links. The backlog is excluded from DocFX.
+**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../practice/publishing/pages.js). Added three screenshot tickets and checked all ten ICE products, dependencies and relative links. The backlog is excluded from DocFX.
 
 ### DFX-02 Map reader journeys and link targets
 
@@ -40,7 +49,7 @@ Requires implementation agreement after DFX-01.
 
 ### DFX-03 Rewrite the shared introduction and setup
 
-Requires DFX-02.
+Requires DFX-02 and the pre-change baseline in DFX-08.
 
 - [ ] Put project discovery and quick start before detailed guidance. Keep the eight-step cycle and link to [EALC](../guides/ealc.md). Confirm the README and DocFX include show the same core content.
 - [ ] Start [setup](../guides/getting-started.md) from an existing clone. Verify Node 24 commands and the local launcher. Archive the original empty-repository walkthrough with a historical label and repair incoming links.
@@ -69,7 +78,7 @@ Requires DFX-05. Include relevant documentation in each independently delivered 
 
 ### DFX-07 Verify the reader experience
 
-Requires DFX-06. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
+Requires DFX-06 and DFX-10. Review the baseline and final images together. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
 
 #### Manual checkpoint verification
 
@@ -78,3 +87,24 @@ Requires DFX-06. Record builds, link destinations, skipped checks and unresolved
 3. Open `http://localhost:8080/`. Use Tab and Enter to reach a live project, return home and find **Learning with AI - EALC**. Check all eight steps. Follow verification and confirm the instructions are immediately visible.
 4. Compare with Markdown preview and the enabled entries in `publish.json`. With React disabled, expect no live React listing and a 404 at `/practice/03-react/`. Check at 375 and 1280 CSS pixels. Take no screenshots without separate permission.
 5. Stop with Ctrl+C and run `git status --short`. Record expected versus actual destinations, readability and feedback. Keep DFX-07 **In progress** until the developer accepts the checkpoint and approves continuing. Human PR review is separate.
+
+### DFX-08 Capture the original site
+
+Requires implementation agreement and capture permission. Run at the start, before any changes to published content, navigation or styles.
+
+- [ ] Capture the homepage, an EALC guide view with navigation visible and the practice and exercise catalogues at both sizes. Record the original routes so moved pages can be matched later.
+- [ ] Verify each image opens and shows the intended view. Note any existing clipping, wrapping or navigation problems.
+
+### DFX-09 Compare each major visual change
+
+Requires DFX-08. Revisit this ticket after each major change, before starting the next one. Keep it open through the last visual change.
+
+- [ ] Rebuild and capture affected views after changes such as a new homepage layout, navigation structure, theme or catalogue design. Skip edits that leave the rendered view unchanged.
+- [ ] Compare against the baseline and previous milestone. Record improvements, regressions and follow-up work for each revision. Preserve earlier captures.
+
+### DFX-10 Confirm final screenshot coverage
+
+Requires DFX-06 and DFX-09. Complete before DFX-07.
+
+- [ ] Match each baseline view to the latest screenshot that still represents the final build. Reference that file directly, even if the revision changed only in unrelated files.
+- [ ] Capture only missing or changed views. If the last milestone covers the final site, take no additional screenshots. Record the before-and-after pairs and any remaining visual issues for review.
