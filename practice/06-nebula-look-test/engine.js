@@ -21,6 +21,7 @@ const debug = document.createElement('pre')
 debug.hidden = true
 $('#tools').after(debug)
 action('Stats', () => (debug.hidden = !debug.hidden))
+const costs = {}
 let last = 0,
   stamp = 0
 /** Advance the simulation separately from the wall clock used for profiling. */
@@ -42,16 +43,29 @@ export function frame(now) {
   for (const fn of updates) fn(dt)
   camera.updateProjectionMatrix()
   camera.updateMatrixWorld()
+  for (const key in costs) delete costs[key]
   renderer.info.reset()
   renderer.clear()
   for (const [name, scene] of Object.entries(layers))
-    if (g.gallery === 'Flight' ? g[name] : name === 'near' || name === 'middle')
+    if (g.gallery === 'Flight' ? g[name] : name === 'near' || name === 'middle') {
+      const start = performance.now(),
+        calls = renderer.info.render.calls
       renderer.render(scene, camera)
+      costs[name] =
+        name +
+        ' ' +
+        (performance.now() - start).toFixed(2) +
+        ' ms / ' +
+        (renderer.info.render.calls - calls) +
+        ' calls'
+    }
   for (const fn of after) fn()
   if (now - stamp > 300) {
     stamp = now
     const { calls, triangles } = renderer.info.render
     debug.textContent = [
+      'CPU submission',
+      ...Object.values(costs),
       Math.round(flight.fps) + ' fps · ' + (1000 / flight.fps).toFixed(1) + ' ms',
       calls + ' calls · ' + triangles + ' triangles',
       'XYZ ' + flight.position.toArray().map(Math.round).join(' ') + ' · seed ' + g.seed,
