@@ -22,7 +22,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
-| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Blocked |
+| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | In progress |
 | DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Blocked |
 
 ## Screenshot scope for DFX-08 through DFX-10
@@ -127,6 +127,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 - [ ] Rebuild and capture affected views after changes such as a new homepage layout, navigation structure, theme or catalogue design. Skip edits that leave the rendered view unchanged.
 - [ ] Compare against the baseline and previous milestone. Record improvements, regressions and follow-up work for each revision. Preserve earlier captures.
+
+**intro/ at 7c09462** — Reviewed eight home and setup views. Projects and quick start now precede the diagram. Both themes fit at both widths. The published-site link would return to the same page on Pages. Replace that link with enabled listings during assembly.
 
 ### DFX-10 Confirm final screenshot coverage
 
