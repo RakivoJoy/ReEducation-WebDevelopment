@@ -1,0 +1,119 @@
+# Nebula Drifter look test, revision 2
+
+**Proposal awaiting approval.** Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Keep [NL-11](TODO-nebula-drifter-1.md) and [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate decisions. Exclude gameplay, warp, music and publication.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each scored 1–10. All tickets are blocked until plan approval. Start with the visual baseline before changing defaults. Then prioritize independent work by score.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| NV-01 | Isolate grain and blur | 10 | 9 | 8 | 720 | Blocked |
+| NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Blocked |
+| NV-03 | Correct demonstrated object artifacts | 10 | 5 | 5 | 250 | Blocked |
+| NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | Blocked |
+| NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Blocked |
+| NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Blocked |
+| NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
+| NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Blocked |
+
+**Ownership** — After approval Codex handles one ticket at a time, with one buildable commit per ticket under the project rules. Developer predicts first and reviews once at NV-08. Stop for scope changes or unresolved decisions. Human PR review remains separate.
+
+**Verification** — Start behavior changes with a focused failing test where practical. Record failure, fix and rerun in each ticket. From practice/ run `npm run test:nebula`, `npm exec -- eslint 06-nebula-look-test`, `npm exec -- prettier --check "06-nebula-look-test/**/*.{html,css,js}"` and `npm run build:project -- nebula` for code changes. Record warnings and untested hardware.
+
+### NV-01 Isolate grain and blur
+
+**Learning goal** — Distinguish silhouette artifacts from surface detail and image scaling.
+
+**Prediction** — The developer suspects borders and lower resolution. Which change will help each object most?
+
+**Acceptance criteria**
+
+- [ ] At seed 7321 freeze Orb, close Rock, Planet and Jelly individually. Compare Adaptive with Off at constant bloom, then toggle bloom alone. Compare High at 1920×1080 and the available larger viewport. Record viewport, device pixel ratio, buffer and PNG dimensions, inspecting PNGs at 100%.
+- [ ] Identify which materials use generated detail or image textures. Record edge, interior and motion observations separately. Preserve prior evidence. Capture only the game canvas at important comparisons or final review in artifacts/Nebula-captures/ using unique NV filenames.
+
+**Completion** — Pending baseline.
+
+### NV-02 Add Ultra and verify 4K detail
+
+Depends on NV-01. High remains available and startup stays unchanged.
+
+**Acceptance criteria**
+
+- [ ] Offer fixed Ultra with full-resolution clouds. Target a 3840×2160 buffer at 16:9 on supported hardware, preserving other aspect ratios within the same pixel budget. Verify actual buffer and exported PNG dimensions, including at a 1280×720 CSS viewport.
+- [ ] Support 4096-pixel texture maps where applicable. Record actual source sizes and hardware limits. For procedural materials evaluate shader sampling separately. Report fallback when limits prevent Ultra and verify High still works.
+- [ ] Check resize, settings round trip, legacy settings and frame interval against High at the same pose. Record any memory or stability concerns.
+
+**Completion** — Pending measurements.
+
+### NV-03 Correct demonstrated object artifacts
+
+Depends on NV-01 and NV-02. Confidence is low until the comparisons isolate a cause.
+
+**Acceptance criteria**
+
+- [ ] Apply the smallest supported correction per affected material. Preserve Adaptive, Rim, Ink, Halo and Off. If evidence is inconclusive, report remaining issues for review before broader changes.
+- [ ] Repeat all four poses at High and Ultra. Check moving edges for shimmer and frozen interiors for lost detail. Verify planetary atmosphere independently of foreground outlines.
+
+**Completion** — Pending comparison.
+
+### NV-04 Remap controls and expand speed label
+
+**Acceptance criteria**
+
+- [ ] R switches Cruise/Sprint, T toggles Look lab, H opens Help and G toggles instruments. Retain M, P, Escape and ? as proposed aliases. Ensure H performs only Help and editing a field does not trigger flight shortcuts.
+- [ ] Show Sublight Speed with the existing numeric reading. Verify touch controls, narrow layouts, Help and HUD hints agree with the bindings.
+
+**Completion** — Pending checks.
+
+### NV-05 Show target clearance
+
+Depends on NV-04. Proposed reference is the named HUD target.
+
+**Acceptance criteria**
+
+- [ ] Display D: XX in rounded scene units using target distance minus radius, clamped to zero. Test 25 units to center and radius 4 gives D: 21. Clear the reading when the target is lost.
+- [ ] Check target switching and keep autopilot route distance distinct.
+
+**Completion** — Pending checks.
+
+### NV-06 Supply contrasting starter looks
+
+Depends on NV-03 for visual tuning. Proposed slots are 3–5.
+
+**Acceptance criteria**
+
+- [ ] Provide fallback looks only for empty approved slots. Try a sparse, crisp ice field, a luminous drifting reef and a fast amber debris field. Vary density, glow and motion as well as color. Respect reduced motion.
+- [ ] Verify recall by digit, user overwrite and reload in a disposable profile. Preserve existing slots, A/B, startup and quality choices. Update empty-slot expectations for the new review.
+
+**Completion** — Pending checks.
+
+### NV-07 Document controls and visual tuning
+
+Depends on NV-01 through NV-06. Audience is pilots and developers reproducing display issues.
+
+**Acceptance criteria**
+
+- [ ] Update the [project README](../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
+- [ ] Verify links, examples and commands against the running project and scripts. Record evidence before handoff. Build DocFX and record warnings if published pages change.
+
+**Completion** — Pending documentation checks.
+
+### NV-08 Review the combined result
+
+Depends on NV-07. Keep **In progress** once started until explicit developer acceptance.
+
+**Acceptance criteria**
+
+- [ ] Provide matched game-only captures and timings, collect remaining defects and record the developer's decision.
+
+#### Manual checkpoint verification
+
+1. Learn to identify what softens edges. Revisit the prediction about Off versus Ultra before comparing results.
+2. With Node 24 and dependencies installed, run `npm run dev --prefix practice` from the repository root. In a disposable browser profile open http://127.0.0.1:5173/06-nebula-look-test/?seed=7321 using the reported port.
+3. Press T, choose Layers → gallery → Orb and freeze with F in flight. Compare Adaptive and Off, then High and Ultra at the same pose. Repeat for close Rock, Planet and Jelly. Record remaining grain, missing detail, shimmer, dimensions and FPS. Unexpected upscaling or a blank canvas fails.
+4. Return to Flight and unfreeze. Check R changes mode, T opens settings, H shows Help and G hides and restores instruments. Acquire a target, approach it and move aim away. Expect decreasing clearance and no stale reading. Check Sublight Speed remains legible.
+5. Recall 3, 4 and 5 in manual flight. Expect distinct looks. Save a custom look with Set 3, reload and press 3. Restoring the starter over that save fails.
+6. Close the disposable profile and stop the test server with Ctrl+C if started for review. Keep captures. Record preferred look, defects and accept or revise for NV-08. Record NL-11 and DR-57 decisions separately. Pause here for developer approval.
+
+**Completion** — Pending developer review.
