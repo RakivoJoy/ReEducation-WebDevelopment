@@ -59,3 +59,37 @@ article table { display: block; overflow-x: auto; }
 article th { background: var(--wash); }
 /* Allow horizontal exploration instead of shrinking diagram labels on phones. */
 article .mermaid svg { min-width: 34rem; }
+
+/* Markdown headings identify the shared introduction and the two optional Pages lists. */
+#frontend-field-notes {
+  font-size: clamp(2.6rem, 5.7vw, 5rem);
+  letter-spacing: -.05em;
+  margin-bottom: .2em;
+}
+#frontend-field-notes + p { font-size: 1.15rem; max-width: 64ch; }
+#projects + ul, :is(#live-examples, #exercises) + ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+#projects + ul li {
+  border-top: 3px solid var(--teal);
+  padding-top: .8rem;
+  line-height: 1.55;
+}
+#projects + ul li:first-child { border-color: var(--ochre); }
+#projects + ul strong { font: bold 1.15rem Georgia, serif; }
+:is(#live-examples, #exercises) + ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+:is(#live-examples, #exercises) + ul a {
+  display: block;
+  padding: .6rem 1rem;
+  background: var(--wash);
+  border-radius: .4rem;
+  font-weight: 600;
+}

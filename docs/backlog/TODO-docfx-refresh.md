@@ -105,6 +105,8 @@ Red â€” one failure at pages.test.js:38 because the invitation remained. Green â
 
 Extended the modern theme through public/main.css. DocFX built without warnings and emitted the overlay. Retained the native theme switcher and scoped wide content scrolling to the article.
 
+Styled the Projects summaries as a responsive grid and selected demos as individual links. No Markdown duplication. DocFX built without warnings.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
