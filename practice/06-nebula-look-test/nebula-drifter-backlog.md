@@ -90,6 +90,8 @@ Entries record implementation, not human acceptance. The initial registration te
 
 - DR-59 — Document flight controls lab recovery and Pages verification.
 
+- DR-57 — Prepare four local reference pairs for human look review.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
@@ -159,7 +161,16 @@ Entries record implementation, not human acceptance. The initial registration te
 
 | ID | Ticket | ICE | I | C | E | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
-| DR-57 | Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
+| DR-57 | **In progress** — Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
+
+### Human checkpoint
+
+1. Predict how nearby motion and field of view affect the sense of speed. Follow the [launch instructions](README.md#launch) and use only the demo canvas for captures.
+2. With seed 7321, compare Cruise and Sprint using 1 and 2, the wheel and held boost. Toggle reduced motion. Stars should remain distant and outlines should stay readable. Record any drift, clipping or uncomfortable changes.
+3. In Look lab, restore each local `artifacts/Nebula-captures/A6-*-reference.png`. Each has matching JSON and a frozen view. Press Escape and F to resume. Compare Adaptive, Halo, Ink, Rim and Off against all four regions. If a silhouette disappears, record the area, mode and seed and save a PNG.
+4. Save preferred settings, reset the lab and reload to return to the start. The developer chooses references and explicitly accepts or requests changes. Keep Part B on hold. PR approval is separate.
+
+Headless Chrome sampled 120 fps at 1920 × 1080 with 77 calls and 39,608 triangles. A 15-minute 1280 × 720 flight sampled 56–119 calls per minute snapshot and up to 66,266 triangles. Allocated JS heap reached 61 MB at minute six and held through minute fifteen. These samples do not certify GPU memory, frame pacing on integrated graphics, physical phone performance or cross-browser appearance.
 
 ## Part B: Game (on hold until DR-57)
 
