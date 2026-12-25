@@ -89,6 +89,8 @@ Added full verification to the workflow guide. Checked the local section link in
 
 Updated links to link review and coursework checks to full verification. DocFX built without warnings.
 
+Updated links to send first-run readers to launcher instructions. DocFX built without warnings.
+
 ### DFX-05 Style DocFX and the catalogues
 
 Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) as a starting point.
