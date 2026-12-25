@@ -16,11 +16,17 @@ Check the build output for warnings and errors. Open [the local site](http://loc
 
 ## One introduction, three reading experiences
 
-| Reader | What produces the page | Where demos come from |
-| --- | --- | --- |
-| GitHub | GitHub renders the root README as Markdown. | A link opens the published site. |
-| Standalone DocFX | DocFX expands the README include in `docs/index.md` and applies the modern template and local CSS. | The same link opens the deployed version, even in a local preview. |
-| Combined Pages | `practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. | Enabled practice and exercise entries replace the published-site link. Empty categories disappear. |
+### GitHub
+
+GitHub renders the root README as Markdown. Follow the published-site link to try live demos.
+
+### Standalone DocFX
+
+DocFX expands the README include in `docs/index.md` and applies the modern template and local CSS. Even in a local preview, the link opens the deployed version.
+
+### Combined Pages
+
+`practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. Enabled practice and exercise entries replace the published-site link. Empty categories disappear.
 
 The browser applies CSS, responds to theme changes and renders Mermaid. Changing a publication flag requires a rebuild. Refreshing a running browser alone cannot add a project.
 

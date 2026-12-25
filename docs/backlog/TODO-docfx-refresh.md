@@ -126,6 +126,8 @@ Updated the EALC verification diagram. All three SVGs rendered without Mermaid e
 
 Moved active CI guidance from historical setup to the DocFX guide. Compared triggers with both workflows. Standalone and combined builds passed, including 237 and 257 local href and src checks respectively under the repository prefix. Preview checks used temporary loopback servers. No authenticated operations, clean install or deployment.
 
+Follow-up — the three publishing explanations now stack on phones. Rebuilt both outputs with zero warnings and repeated 494 local target checks without failures.
+
 ### DFX-07 Verify the reader experience
 
 Requires DFX-06 and DFX-10. Review the baseline and final images together. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
