@@ -15,5 +15,6 @@ import './landmarks.js'
 import './planets.js'
 import './hole.js'
 import './flight.js'
+import './throttle.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)

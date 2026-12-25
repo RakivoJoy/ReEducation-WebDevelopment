@@ -74,6 +74,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-02 — Lock onto streamed landmarks and steer toward a fixed direction.
 
+- DR-03 — Damp wheel throttle and held pointer boost.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
