@@ -44,7 +44,9 @@ export function frame(now) {
   camera.updateMatrixWorld()
   renderer.info.reset()
   renderer.clear()
-  for (const [name, scene] of Object.entries(layers)) if (g[name]) renderer.render(scene, camera)
+  for (const [name, scene] of Object.entries(layers))
+    if (g.gallery === 'Flight' ? g[name] : name === 'near' || name === 'middle')
+      renderer.render(scene, camera)
   for (const fn of after) fn()
   if (now - stamp > 300) {
     stamp = now

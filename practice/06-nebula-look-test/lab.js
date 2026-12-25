@@ -1,8 +1,25 @@
-﻿import base from './nebula-drifter-look-test-2-settings.json'
+import base from './nebula-drifter-look-test-2-settings.json'
 import overrides from './nebula-drifter-render-settings.json'
 import './style.css'
 export const areas = Object.keys(base.areas)
-export const defaults = { global: { ...base.global, ...overrides.global }, areas: base.areas }
+export const types = [
+  'Rock',
+  'Crystal',
+  'Orb',
+  'Ring',
+  'Jelly',
+  'Planet',
+  'Puff',
+  'Beacon',
+  'Spiral',
+  'Hole',
+  'Sun',
+]
+const sizes = Object.fromEntries(types.map((t) => [t.toLowerCase() + 'Size', 1]))
+export const defaults = {
+  global: { ...base.global, ...sizes, ...overrides.global },
+  areas: base.areas,
+}
 export const state = structuredClone(defaults),
   g = state.global
 export const $ = (s) => document.querySelector(s),
@@ -12,7 +29,7 @@ const fields = [],
     area: ['Travel', ...areas],
     outline: ['Adaptive', 'Rim', 'Ink', 'Halo', 'Off'],
     range: ['Cruise', 'Sprint'],
-    gallery: ['Flight'],
+    gallery: ['Flight', ...types],
   }
 const limits = {
   seed: [0, 99999, 1],
@@ -121,6 +138,7 @@ const sections = {
   Optics: 'lens bloom renderScale steps autoScale',
 }
 for (const [title, keys] of Object.entries(sections)) group(title, g, keys.split(' '))
+group('Gallery sizes', g, Object.keys(sizes))
 for (const area of areas) group(area, state.areas[area], Object.keys(state.areas[area]), area)
 refresh()
 $('#open').onclick = () => (panel.hidden = false)

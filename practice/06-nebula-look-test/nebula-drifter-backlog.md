@@ -24,6 +24,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-49 — Embed settings and camera pose in restorable PNG captures.
 
+- DR-50 — Add isolated gallery selection and per-type sizes.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
