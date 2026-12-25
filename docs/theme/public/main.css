@@ -29,7 +29,7 @@ body, body > header.bg-body { background: var(--paper) !important; color: var(--
 body a { color: var(--teal); text-underline-offset: .18em; }
 body a:hover, body .nav-link.active, body .toc a.active { color: var(--ochre); }
 body :focus-visible { outline: 3px solid var(--ochre) !important; outline-offset: 3px; }
-.navbar-brand { font: bold 1.35rem Georgia, serif; color: var(--pine); }
+.navbar-brand { font: bold 1.35rem system-ui, sans-serif; color: var(--pine); }
 .navbar-brand #logo { display: none; }
 .navbar-brand::before {
   content: "";
@@ -42,11 +42,11 @@ body :focus-visible { outline: 3px solid var(--ochre) !important; outline-offset
   transform: skew(-12deg);
 }
 article { overflow-wrap: anywhere; }
-article :is(h1,h2,h3) {
-  font-family: Georgia, serif;
+article :is(h1,h2,h3,h4,h5,h6) {
+  font-family: system-ui, sans-serif;
   font-weight: bold;
-  line-height: 1.12;
-  letter-spacing: -.025em;
+  line-height: 1.2;
+  letter-spacing: -.015em;
   color: var(--pine);
   text-wrap: balance;
   scroll-margin-top: 6rem;
@@ -69,7 +69,7 @@ article .mermaid svg { min-width: 34rem; }
 main:has(#frontend-field-notes) #breadcrumb { display: none; }
 #frontend-field-notes {
   font-size: clamp(2.6rem, 5.7vw, 5rem);
-  letter-spacing: -.05em;
+  letter-spacing: -.03em;
   margin-bottom: .2em;
 }
 #frontend-field-notes + p { font-size: 1.15rem; max-width: 64ch; }
@@ -86,7 +86,7 @@ main:has(#frontend-field-notes) #breadcrumb { display: none; }
   line-height: 1.55;
 }
 #projects + ul li:first-child { border-color: var(--ochre); }
-#projects + ul strong { font: bold 1.15rem Georgia, serif; }
+#projects + ul strong { font: bold 1.15rem system-ui, sans-serif; }
 :is(#live-examples, #exercises) + ul {
   display: flex;
   flex-wrap: wrap;

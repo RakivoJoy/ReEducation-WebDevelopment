@@ -18,7 +18,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
-| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | In progress |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
@@ -116,6 +116,8 @@ Follow-up from maintenance/ — reproduced single-letter wrapping on a 375px scr
 Reader feedback — support a pair of direct catalogue links. Red: disabled practice remained linked in the exercise-only output. Green: all 27 publishing tests passed with local selection and empty settings. Targeted ESLint and Prettier passed.
 
 Restored both catalogue destinations in README and the included home. Verified two deployed links in standalone HTML and exactly one local heading link per category in combined HTML. DocFX reported zero warnings and both link scans passed.
+
+Reader preference supersedes the original serif direction. DocFX now uses system sans serif for all heading levels, branding and project titles. Confirmed computed fonts in Chrome on home and guide pages at both sizes in both themes. No page overflow. Standalone catalogue CSS unchanged.
 
 ### DFX-06 Document the publishing workflow for maintainers
 
