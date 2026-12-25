@@ -32,7 +32,7 @@ updates.unshift((dt) => {
     camera.getWorldDirection(aim)
     flight.restored = false
   }
-  if (!dt || g.gallery !== 'Flight') {
+  if (!panel.hidden || !dt || g.gallery !== 'Flight') {
     keys.clear()
     return
   }

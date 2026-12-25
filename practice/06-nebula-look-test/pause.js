@@ -6,7 +6,13 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 function toggle() {
   panel.hidden = !panel.hidden
-  flight.paused = !panel.hidden
+  flight.sl = 0
+  flight.restored = true
+  if (panel.hidden) {
+    g.range = 'Cruise'
+    g.speed = 0
+    refresh()
+  }
   flight.boost = false
   if (panel.hidden) $('#open').focus()
   else $('#close').focus()
@@ -23,5 +29,6 @@ window.addEventListener('keydown', (e) => {
     toggle()
 })
 window.addEventListener('visibilitychange', () => {
+  flight.paused = document.hidden
   if (document.hidden && panel.hidden) toggle()
 })

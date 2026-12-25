@@ -42,7 +42,9 @@ for (const [name, fn] of [
 ]) {
   const b = document.createElement('button')
   b.textContent = name
-  b.onclick = fn
+  b.onclick = () => {
+    if (panel.hidden) fn()
+  }
   pad.append(b)
 }
 $('#hud').append(pad)

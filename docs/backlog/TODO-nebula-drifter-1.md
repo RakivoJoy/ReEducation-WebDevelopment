@@ -13,7 +13,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-01 | Show frame time in flight | 9 | 10 | 9 | 810 | Done |
 | NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Done |
 | NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Done |
-| NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Blocked |
+| NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Done |
 | NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Blocked |
 | NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Blocked |
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Blocked |
@@ -55,8 +55,10 @@ Requires NL-01. The cause is unconfirmed.
 
 Requires NL-03.
 
-- [ ] Open P while boosting. Stop translation immediately, cancel boost and suppress flight input. Verify stable coordinates while plasma and scene time advance. Close with Escape at SL 0.
-- [ ] Preserve explicit F freeze across opening and closing. Background tabs must not accumulate a movement jump.
+- [x] Open P while boosting. Stop translation immediately, cancel boost and suppress flight input. Verify stable coordinates while plasma and scene time advance. Close with Escape at SL 0.
+- [x] Preserve explicit F freeze across opening and closing. Background tabs must not accumulate a movement jump.
+
+**Evidence** — Settings smoke test first retained SL 45. Now opening stops boost and velocity, closing resets Cruise to zero. Seven tests and scoped checks passed.
 
 ### NL-05 Recall five looks and discover controls
 
