@@ -6,11 +6,11 @@
 
 ## Prioritization
 
-ICE = impact × confidence × ease, each rated 1–10. Review high scores first. Sequence by dependency, starting with measurement and clarity. All choices below are proposed defaults.
+ICE = impact × confidence × ease, each rated 1–10. Review high scores first. Sequence by dependency, starting with measurement and clarity. The final visual checkpoint remains open.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| NL-01 | Show frame time in flight | 9 | 10 | 9 | 810 | Done |
+| NL-01 | Color FPS in flight | 9 | 10 | 9 | 810 | Done |
 | NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Done |
 | NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Done |
 | NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Done |
@@ -20,13 +20,13 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Done |
 | NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Done |
 | NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Done |
-| NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | Blocked |
+| NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | In progress |
 
 ## Backlog items
 
 Each checklist defines acceptance criteria. For each implementation ticket record the first relevant failing test where practical, passing checks, observations and commit reference before completion. From `practice/` run `npm run test:nebula`, `npm exec -- eslint 06-nebula-look-test`, `npm exec -- prettier --check "06-nebula-look-test/**/*.{html,css,js}"` and `npm run build:project -- nebula`. Preserve existing captures and local looks.
 
-### NL-01 Show frame time in flight
+### NL-01 Color FPS in flight
 
 - [x] Reuse the Stats sampling window. Color FPS green at 55+, amber at 30–54 and red below 30 in the hideable HUD. Verify 60 FPS reads 16.7 ms and 30 reads 33.3 ms. Label layer submission separately from GPU work.
 - [x] Expose actual render dimensions and effective cloud steps in Stats so automatic reductions are traceable.
@@ -35,7 +35,7 @@ Each checklist defines acceptance criteria. For each implementation ticket recor
 
 ### NL-02 Isolate and reduce grain and blur
 
-Requires NL-01. The cause is unconfirmed.
+Requires NL-01. Several independent effects contribute to softness.
 
 - [x] Load `look-json/first.json` with seed 7321. Compare a foreground edge, plasma, stars and clouds at identical pose, viewport and device pixel ratio. Record motion versus frozen observations. Disable auto scaling, then vary bloom, cloud resolution and sample count independently against a fixed baseline. Confirm actual buffer sizes.
 - [x] Compare equal-duration moving runs after warmup. Record hardware, average ms/frame and FPS with quality taking priority over frame rate. Save matching canvas PNGs and settings locally under `artifacts/Nebula-captures/` with unique descriptive names.
@@ -118,15 +118,21 @@ Requires NL-01 through NL-09 for the proposed single PR. Cover each independentl
 
 Requires NL-10. Keep **In progress** once started until explicit developer acceptance.
 
-- [ ] Prepare final canvas-only captures of all five regions and matched clarity comparisons in `artifacts/Nebula-captures/`. Include seed, settings and timing notes. Keep files local.
+- [x] Prepare final canvas-only captures of all five regions and matched clarity comparisons in `artifacts/Nebula-captures/`. Include seed, settings and timing notes. Keep files local.
 
 #### Manual checkpoint verification
 
-1. Predict which rendering change preserves detail best at maximum quality. Compare your prediction with the recorded pairs and explain the tradeoff.
+1. Compare your fixed-resolution and sampling prediction with NL02-original-fixed.png and NL02-new-full.png. Check planet rings, bright halos and cloud edges.
 2. With Node 24 and installed dependencies run `npm run dev --prefix practice` from the root. Use a fresh private window at `http://127.0.0.1:5173/06-nebula-look-test/?seed=7321` using the reported port. Keep that window open during reloads.
-3. Use ? to find controls. Set SL 50, boost to 99 and release. Open P and verify fixed XYZ with live animation. Close at hover. Toggle F twice and compare frozen edges with moving edges. Record frame time and viewport.
+3. Use ? to find controls. Close the guide with Escape, press M for Sprint and scroll to SL 50, boost to 99 and release. Open P and verify fixed XYZ with live animation. Close at hover. Toggle F twice and compare frozen edges with moving edges. Record frame time and viewport.
 4. Recall empty slot 5 and expect no change. Save a distinct look there, recall it, save as startup and reload. Cancel Hard reset, then confirm it. Reload and verify factory startup and preserved slot 5.
 5. Select Neon reef, use Travel, let autopilot steer. Check distance decreases and scenery blends. Cancel, then teleport to each area. Verify immediate arrival at hover and identify each by shape or density. Report any popping or indistinguishable pair.
 6. Close the private session and stop Vite with Ctrl+C. Record preferred sharpness, slowest area, regressions and explicit accept or revise decision. Pause for developer approval. DR-57 sign-off and human PR review remain separate.
 
-**Completion** — Pending prediction, checks, capture references and developer feedback.
+**Local references** — In `artifacts/Nebula-captures/`, open the five `NL11-final-*.png` files through Restore PNG. Each contains the pose and settings, with a matching JSON file. Close the lab and use F to resume. These files are local only.
+
+**Implementation commits** — NL-01 through NL-10 in order: `16596f0`, `1833575`, `e17c5f5`, `3ef477f`, `c644801`, `2123180`, `2af4198`, `4a545ee`, `35de54a`, `fe4ac5c`.
+
+**Completion** — Awaiting developer feedback and acceptance.
+
+**Evidence** — Chrome on RTX 5090, seed 7321, 1280×720 DPR 1 and 1920×1080 render buffer. All five pinned moving views averaged 8.33 ms per frame over 60 frames after 20 warmup frames, consistent with a 120 Hz cap. No GPU headroom inferred. Verified hover with live time, freeze, roll, empty slot, reload, reset cancellation, retained slot, corrupt startup recovery, two autopilot circuits with different area sizes, ten jumps and invalid destination recovery. A 320 px viewport initially expanded to 450 px. After decoupling canvas CSS size from buffer size the viewport remained 320 px and the panel fit. Seven tests, lint, formatting and project build passed. Vite still warns about bundle size. Physical phones and other GPUs remain unverified.

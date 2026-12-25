@@ -46,7 +46,7 @@ export function frame(now) {
     canvas.height !== Math.floor(innerHeight * ratio)
   ) {
     renderer.setPixelRatio(ratio)
-    renderer.setSize(innerWidth, innerHeight)
+    renderer.setSize(innerWidth, innerHeight, false)
   }
   flight.pixelRatio = ratio
   flight.time += dt * (g.reduced ? 0.3 : 1)
