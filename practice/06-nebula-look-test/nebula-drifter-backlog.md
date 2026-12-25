@@ -22,6 +22,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-48 — Store named local looks and switch between snapshots.
 
+- DR-49 — Embed settings and camera pose in restorable PNG captures.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
