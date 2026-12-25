@@ -170,6 +170,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **maintenance/ at 5287a13** — Eight guide and diagram captures. Desktop comparison works, but mobile table cells break words into single letters despite no page overflow. Revisit table layout and the comparison before final pairing. Diagrams pan within their own bounds.
 
+**tables/ at adae403** — Normal word boundaries restored in both themes. A comparison table still requires horizontal scrolling on a phone. Use stacked sections for the short publishing explanation.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
