@@ -11,7 +11,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | NV-01 | Default bloom to zero | 10 | 9 | 8 | 720 | Done |
 | NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Done |
 | NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Done |
-| NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | In progress |
+| NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | Done |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Done |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
@@ -61,10 +61,10 @@ The developer isolated bloom and approved the object rendering. Retain all outli
 
 **Acceptance criteria**
 
-- [ ] R switches Cruise/Sprint, T toggles Look lab, H opens Help and G toggles instruments. Retain M, P, Escape and ? as proposed aliases. Ensure H performs only Help and editing a field does not trigger flight shortcuts.
-- [ ] Show Sublight Speed with the existing numeric reading. Verify touch controls, narrow layouts, Help and HUD hints agree with the bindings.
+- [x] R switches Cruise/Sprint, T toggles Look lab, H opens Help and G toggles instruments. Retain M, P, Escape and ? as proposed aliases. Ensure H performs only Help and editing a field does not trigger flight shortcuts.
+- [x] Show Sublight Speed with the existing numeric reading. Verify touch controls, narrow layouts, Help and HUD hints agree with the bindings.
 
-**Completion** — R initially left Cruise active. The regression now covers R/H/T/G and the speed label. Layout review at NV-08. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
+**Completion** — R initially left Cruise active. Regression covers R/H/T/G and speed. At 320×640 with touch emulation Chrome measured an 8 px gap between instruments and controls. Mode and M switched ranges. P, Escape and ? worked. Typing rhgt in Look name left shortcuts inactive. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-05 Show target clearance
 
