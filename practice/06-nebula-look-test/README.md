@@ -1,6 +1,6 @@
-﻿# Nebula Drifter
+# Nebula Drifter
 
-Fly a plasma entity through four procedural regions. This WebGL2 look test covers Part A of the [backlog](nebula-drifter-backlog.md). The [technical spec](nebula-drifter-tech-spec.md) describes the rendering goals.
+Fly a plasma entity through five procedural regions. This WebGL2 look test covers Part A of the [backlog](nebula-drifter-backlog.md). The [technical spec](nebula-drifter-tech-spec.md) describes the rendering goals.
 
 ## Launch
 
@@ -14,19 +14,26 @@ The [Pages route](https://rakivojoy.github.io/ReEducation-WebDevelopment/practic
 | --- | --- |
 | Move the pointer or tap | Aim at a fixed point or acquire a landmark |
 | A / D and W / S | Turn and climb or dive |
-| 1 / 2 or M | Choose Cruise (Mach 0–1) or Sprint (Mach 1–10), or switch between them |
+| Q / E | Roll left or right |
+| M or touch Mode | Switch between Cruise (SL 0–10) and Sprint (SL 10–99) |
+| 1–5 | Recall a visual preset during manual flight |
+| ? | Open the shortcut guide |
+| X | Cancel autopilot |
 | Wheel or touch − / + | Adjust the commanded speed in the selected range |
 | Hold the primary pointer | Boost to the current range limit |
 | H / F | Hide the HUD or freeze the view |
-| P or Escape | Open or close the Look lab and pause or resume |
+| P or Escape | Toggle Look lab. Animation continues and you return at hover |
 
-Mach is a visual scale. Cruise at zero hovers. Near solids, avoidance can reduce actual speed below the command. Reduced motion disables streaks, banking, lens distortion and speed-dependent FOV.
+Each SL represents 0.01% of light speed. Cruise at zero hovers. Near solids, avoidance can reduce actual speed below the command. Reduced motion disables streaks, banking, lens distortion and speed-dependent FOV.
 
 ## Look lab
 
 - **Layers** pins an area, isolates a gallery object and switches foreground outlines. Select Flight and Travel to return to normal exploration.
-- **Set A** and **Set B** store snapshots in this browser. Recall with A or B and compare with Diff A/B. The extra checkboxes beside sliders and colors lock values during Shuffle.
+- **Destination** offers Travel for autopilot and Teleport for an instant jump. Both return to flight at the selected area and stop at hover on arrival.
+- **Save startup** stores a local default. Reset previews factory settings. Hard reset also clears the saved startup after confirmation. Slots and named looks survive.
+- **Set 1–5** stores looks in this browser. Compare the first two with Diff 1/2. The extra checkboxes beside sliders and colors lock values during Shuffle.
 - **Save PNG** stores the pose and settings in a canvas image. **Restore PNG** reads the original file. Image editors can strip metadata. Transfer settings also accepts the [original JSON](nebula-drifter-look-test-2-settings.json). The [render overrides](nebula-drifter-render-settings.json) are applied on startup.
+- **High** restores fixed high quality. Optics offers optional automatic scaling. FPS is green at 55+, amber at 30–54 and red below 30.
 - **Stats** shows frame rate, position, draw calls and CPU submission times. GPU frame cost requires a hardware profiler.
 
 ## Check

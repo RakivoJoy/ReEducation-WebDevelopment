@@ -2,7 +2,13 @@
 
 A very casual, visually rich take on the endless runner in free 3D space. Related files: `nebula-drifter-tech-spec.md`, `nebula-drifter-backlog.md`.
 
-## Pillars
+## Current look test
+
+For the look test, visual detail takes priority over frame rate. SL 0 hovers and SL 1–99 represents 0.01–0.99% of light speed. M selects Cruise or Sprint, Q/E roll and ? lists controls. Settings stop travel while the scene stays alive. F explicitly freezes the view.
+
+Choose a destination to fly there under autopilot or teleport to a clear landing point. X cancels autopilot. Pinning a look changes the preview in place. The five regions emphasize open space, crystal clusters, jelly forms, dense filaments and rocky debris respectively.
+
+## Pillars for future gameplay
 
 1. **Always moving.** The entity never stops.
 2. **Always something to chase.** At least two interesting objects are visible or hinted at.
@@ -17,7 +23,7 @@ A living energy entity, organic in feel, with no metal or engines: a glowing cor
 
 - **Style:** smooth, luminous nebulae like telescope imagery, with no grain or brush texture.
 - **Space:** mostly black, in three layers: static far nebulae, slowly approaching middle objects and near objects that fly past. Being inside a thick cloud is rare and limited to certain areas.
-- **Areas:** Deep void, Neon reef, Soft glow and Inside a nebula, each with its own colors and settings, blending smoothly.
+- **Areas:** Deep void, Neon reef, Soft glow, Inside a nebula and Ember belt, each with its own colors and settings, blending smoothly.
 - **Glow:** varies by area, from soft to neon.
 - **Music:** gentle and melodic.
 - **Reactive sound:** each pickup plays a note in the music's key, so the flight path composes a melody.

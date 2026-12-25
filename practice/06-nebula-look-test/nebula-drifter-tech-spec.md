@@ -7,15 +7,21 @@ Browser game. See `nebula-drifter-game-spec.md` for design and `nebula-drifter-b
 - JavaScript ES modules, WebGL2, Three.js (`WebGLRenderer`), Vite. Pin current stable versions and check APIs against their documentation.
 - Custom GLSL for stars, planets, atmospheres, nebulae and the entity.
 - No downloaded art or audio. Generate geometry and textures in code, and sound with the Web Audio API (start after the first click).
-- Static build. Current desktop Chrome, Firefox, Edge and Safari. No touch support.
+- Static build. Current desktop Chrome, Firefox, Edge and Safari. The look test includes touch controls.
 
 ## Rendering settings
 
 Every rendering test ships with many live settings: void amount, nebula density, colors and detail, glow style and strength, star density and spikes, entity glow and trail, exposure, bloom, render scale, raymarch steps and speed. Include presets, reset, and copy/paste of settings as JSON.
 
 **Reference code:** `nebula-drifter-look-test.html` is a working look test. Reuse its setting keys and load `nebula-drifter-render-settings.json`. Build the settings panel before polishing visuals.
-**Areas:** the settings JSON has `global` values and one set per area. Blend area values by position, as `weightsAt` does in the look test.
+**Areas:** the settings JSON has `global` values and one set per area. Blend area values by position, using the five weights in `space.js`. Preview pins a region. Travel and Teleport use the same repeating coordinate system.
 **Pace:** flight can be fast, but distant objects must barely move. Only near objects (dust, rocks) rush past. In the look test, far clouds move at `speed × cloudDrift`.
+
+### Look test diagnostics and storage
+
+High selects 1.5 render scale, full-resolution clouds and 40 steps. Compare fixed seed, pose and viewport with automatic scaling off. Change bloom separately. Use the same moving path for timing. Stats reports render dimensions and average frame interval (1000 / FPS). CPU submission excludes GPU completion. Green begins at 55 FPS, amber at 30, red below 30.
+
+Version 3 uses integer SL. Earlier settings with a speed field are converted approximately by multiplying by ten. Missing keys take factory values. Save startup writes local storage without the freeze flag. Hard reset clears that override and retains separate look slots. The seed URL overrides the saved seed. OS reduced motion is honored on startup.
 
 ## Camera and controls
 
@@ -24,10 +30,10 @@ Follow camera just behind and above the entity, with slight lag. Free movement i
 | Input | Action |
 | --- | --- |
 | Point or tap | Turn until that spot is centered, then fly straight; lock on to an object if one is there |
-| Wheel | Throttle, 0.3x to 2x cruise |
-| Hold left button | Boost, up to 4x cruise |
+| Wheel | Adjust SL within Cruise 0–10 or Sprint 10–99 |
+| Hold left button | Boost to the current range maximum |
 | H | Toggle HUD |
-| P or Esc | Pause and settings |
+| P or Esc | Open or close settings at hover. F freezes the scene separately |
 
 - Point-to-steer, not rate steering. Maximum turn about 60°/s.
 - Damping: `value += (target - value) * (1 - exp(-k * dt))`, k about 4.
@@ -56,7 +62,7 @@ Landmarks glow from far beyond their sector. Palettes vary by region.
 - HDR, ACES tone mapping, restrained bloom, slight vignette. FOV 70°, 85° on boost.
 - Floating origin: shift the world back when far from zero; keep sector index plus local offset.
 - Logarithmic depth buffer or split near/far layers; custom shaders must match.
-- Nebulae: raymarched 3D noise at half resolution or lower, dithered; impostors at distance.
+- Nebulae: procedural 3D noise at full or half resolution, with raymarching through local clouds.
 - Planets: layered noise baked to textures, lower detail with distance.
 - Instanced rocks, one points buffer per star layer, dispose resources on unload.
 - HUD: center dot, steering line, speed, object name; control hint fades out.
@@ -68,8 +74,8 @@ Landmarks glow from far beyond their sector. Palettes vary by region.
 
 ## Performance budget
 
-- 60 fps at 1080p on integrated graphics; under 300 draw calls and 1.5M triangles.
-- Pixel ratio capped at 1.5. Auto-lower render scale, then raymarch steps; low/medium/high presets.
+- Future performance goal of 60 fps at 1080p on integrated graphics, under 300 draw calls and 1.5M triangles.
+- Pixel ratio capped at 2 with a nine-megapixel supersampling budget. Optional automatic quality lowers resolution before raymarch steps. The HDR scene requests four MSAA samples. Planet shaders filter subpixel noise and rings.
 - Memory levels off during a 15-minute flight.
 
 ## Milestones

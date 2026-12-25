@@ -19,7 +19,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Done |
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Done |
 | NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Done |
-| NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Blocked |
+| NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Done |
 | NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | Blocked |
 
 ## Backlog items
@@ -109,8 +109,10 @@ Requires NL-08.
 
 Requires NL-01 through NL-09 for the proposed single PR. Cover each independently delivered PR before handoff if split.
 
-- [ ] Update the project README for launch and navigation, the game spec for SL, controls and travel, and the technical spec for diagnostics, settings migration and reset. Explain how to compare looks and interpret timing.
-- [ ] Verify commands, links, navigation and examples against the build. Record checks and DocFX warnings if published pages change.
+- [x] Update the project README for launch and navigation, the game spec for SL, controls and travel, and the technical spec for diagnostics, settings migration and reset. Explain how to compare looks and interpret timing.
+- [x] Verify commands, links, navigation and examples against the build. Record checks and DocFX warnings if published pages change.
+
+**Evidence** — Checked the six relative README paths, controls and scripts against implementation and the Nebula build. DocFX succeeded with zero warnings and errors.
 
 ### NL-11 Review clarity, controls and travel
 
