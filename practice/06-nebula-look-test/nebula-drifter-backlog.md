@@ -92,6 +92,8 @@ Entries record implementation, not human acceptance. The initial registration te
 
 - DR-57 — Prepare four local reference pairs for human look review.
 
+- DR-62 — Keep generated PNG and JSON references local until selected.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
@@ -161,6 +163,7 @@ Entries record implementation, not human acceptance. The initial registration te
 
 | ID | Ticket | ICE | I | C | E | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
+| DR-62 | Local capture retention | 432 | 6 | 9 | 2 | Keep all captures locally and leave image selection to the developer |
 | DR-57 | **In progress** — Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
 
 ### Human checkpoint
