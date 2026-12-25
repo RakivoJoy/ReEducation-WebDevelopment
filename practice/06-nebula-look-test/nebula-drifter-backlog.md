@@ -36,6 +36,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-06 — Use faint short dust lines for speed cues.
 
+- DR-08 — Generate stable sector samples and connect lab tools to the scene.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
