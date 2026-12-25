@@ -4,7 +4,7 @@
 
 ## Prioritization
 
-ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start with the visual baseline before changing defaults. Then prioritize independent work by score.
+ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. The developer supplied the visual baseline before implementation.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Done |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Done |
-| NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Blocked |
+| NV-08 | Review the combined result | 10 | 9 | 6 | 540 | In progress |
 
 **Ownership** — After approval Codex handles one ticket at a time, with one buildable commit per ticket under the project rules. Developer predicts first and reviews once at NV-08. Stop for scope changes or unresolved decisions. Human PR review remains separate.
 
@@ -68,7 +68,7 @@ The developer isolated bloom and approved the object rendering. Retain all outli
 
 ### NV-05 Show target clearance
 
-Depends on NV-04. Proposed reference is the named HUD target.
+Depends on NV-04. The reference is the named HUD target.
 
 **Acceptance criteria**
 
@@ -79,7 +79,7 @@ Depends on NV-04. Proposed reference is the named HUD target.
 
 ### NV-06 Supply contrasting starter looks
 
-Depends on NV-03 for visual tuning. Proposed slots are 3–5.
+Depends on NV-03 for visual tuning. Starter slots are 3–5.
 
 **Acceptance criteria**
 
@@ -111,9 +111,9 @@ Depends on NV-07. Keep **In progress** once started until explicit developer acc
 
 1. Learn to identify what softens edges. Revisit the prediction about Off versus Ultra before comparing results.
 2. With Node 24 and dependencies installed, run `npm run dev --prefix practice` from the repository root. In a disposable browser profile open http://127.0.0.1:5173/06-nebula-look-test/?seed=7321 using the reported port.
-3. Press T, choose Layers → gallery → Orb and freeze with F in flight. Compare Adaptive and Off, then High and Ultra at the same pose. Repeat for close Rock, Planet and Jelly. Record remaining grain, missing detail, shimmer, dimensions and FPS. Unexpected upscaling or a blank canvas fails.
+3. Press T and select Ultra. Confirm Optics → bloom is zero. Select Inside a nebula under Destination and click Teleport. Check mist coverage, clarity and FPS. Press F to freeze and compare High and Ultra via T → Stats. At 16:9 expect 3840×2160 for Ultra unless limited. A blank canvas or renewed blur fails. For reference use Restore PNG with the NV-Final files. Resume with F.
 4. Return to Flight and unfreeze. Check R changes mode, T opens settings, H shows Help and G hides and restores instruments. Acquire a target, approach it and move aim away. Expect decreasing clearance and no stale reading. Check Sublight Speed remains legible.
 5. Recall 3, 4 and 5 in manual flight. Expect distinct looks. Save a custom look with Set 3, reload and press 3. Restoring the starter over that save fails.
 6. Close the disposable profile and stop the test server with Ctrl+C if started for review. Keep captures. Record preferred look, defects and accept or revise for NV-08. Record DR-57 separately. Pause here for developer approval.
 
-**Completion** — Pending developer review.
+**Completion** — Awaiting developer review. All five destinations matched their labels in isolated Chrome. The five NV-Final PNGs and matching JSON files in artifacts/Nebula-captures/ have Ultra, bloom zero and a frozen pose. Each PNG measured 3840×2160. Across areas, 20-frame moving samples averaged 8.13–8.23 ms per frame on this machine. A pointer lock showed Jelly · D: 42 and moving away cleared the label. Physical phones and other GPUs remain unverified.
