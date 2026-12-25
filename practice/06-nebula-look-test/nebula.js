@@ -112,7 +112,8 @@ backdrop.renderOrder = -99
 layers.sky.add(backdrop)
 updates.push(() => {
   if (!g.sky || g.gallery !== 'Flight') return
-  target.setSize(Math.ceil(canvas.width / 2), Math.ceil(canvas.height / 2))
+  const divisor = g.fullClouds ? 1 : 2
+  target.setSize(Math.ceil(canvas.width / divisor), Math.ceil(canvas.height / divisor))
   uniforms.rot.value.setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(camera.quaternion))
   uniforms.screen.value.set(camera.aspect, 1).multiplyScalar(Math.tan((camera.fov * Math.PI) / 360))
   for (const [key, u] of Object.entries(uniforms)) {

@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { factories } from './population.js'
 import { flight } from './engine.js'
 import { g } from './lab.js'
@@ -29,7 +29,10 @@ factories.Planet = () => {
  mix(mix(hash(i+a.yzx),hash(i+a+a.yzx),f.x),mix(hash(i+a.yzx+a.yxz),hash(i+1.),f.x),f.y),f.z);
  }
  float field(vec3 v){
- float f=0.,w=.52;for(int i=0;i<6;i++){f+=noiseAt(v)*w;v=v.yzx*2.15+.81;w*=.5;}return f;
+ // Fade noise octaves smaller than a pixel toward their mean.
+ float footprint=length(fwidth(v));
+ float f=0.,w=.52;for(int i=0;i<6;i++){
+ f+=mix(noiseAt(v),.5,smoothstep(.45,1.6,footprint))*w;footprint*=2.15;v=v.yzx*2.15+.81;w*=.5;}return f;
  }
  void main(){
  vec3 N=normalize(n);float light=dot(N,normalize(vec3(-.84,.5,.18)));
@@ -63,7 +66,8 @@ factories.Planet = () => {
  varying vec3 p;
  void main(){
  float r=length(p);
- float a=.44+.13*sin(r*170.)+.11*sin(41.*r)+.06*sin(311.*r);
+ float width=fwidth(r);
+ float a=.44+.13*sin(r*170.)*exp(-width*85.)+.11*sin(41.*r)*exp(-width*20.)+.06*sin(311.*r)*exp(-width*155.);
  if(r>1.63&&r<1.69)a*=.1;
  gl_FragColor=vec4(mix(vec3(.37,.23,.42),vec3(.98,.7,.53),a),a);
  }`,

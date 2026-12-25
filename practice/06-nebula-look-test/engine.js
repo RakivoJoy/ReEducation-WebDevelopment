@@ -36,7 +36,11 @@ export function frame(now) {
   const dt = flight.paused || g.freeze ? 0 : Math.min(0.06, elapsed)
   frames++
   camera.aspect = innerWidth / innerHeight
-  const ratio = Math.min(1.5, devicePixelRatio * g.renderScale * flight.scale)
+  const ratio = Math.min(
+    2,
+    devicePixelRatio * g.renderScale * flight.scale,
+    Math.max(1, Math.sqrt(9000000 / (innerWidth * innerHeight))),
+  )
   if (
     canvas.width !== Math.floor(innerWidth * ratio) ||
     canvas.height !== Math.floor(innerHeight * ratio)
@@ -44,6 +48,7 @@ export function frame(now) {
     renderer.setPixelRatio(ratio)
     renderer.setSize(innerWidth, innerHeight)
   }
+  flight.pixelRatio = ratio
   flight.time += dt * (g.reduced ? 0.3 : 1)
   for (const fn of updates) fn(dt)
   camera.updateProjectionMatrix()

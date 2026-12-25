@@ -140,7 +140,7 @@ const sections = {
   Landmarks:
     'midMotion midSize midGlow midCount midSpread showPuff showPlanet showBeacon showSpiral showHole showSun',
   Space: 'cloudThick cloudSpacing cloudRadius swirl cloudScale areaSize blend bgVoid bgBright',
-  Optics: 'lens bloom renderScale steps autoScale',
+  Optics: 'lens bloom renderScale steps autoScale fullClouds',
 }
 for (const [title, keys] of Object.entries(sections)) group(title, g, keys.split(' '))
 group('Gallery sizes', g, Object.keys(sizes))

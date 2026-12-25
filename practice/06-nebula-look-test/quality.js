@@ -1,13 +1,13 @@
-﻿import { action, g, refresh } from './lab.js'
+import { action, g, refresh } from './lab.js'
 import { flight, updates } from './engine.js'
 let count = 0
 for (const [name, scale, steps] of [
   ['Low', 0.55, 6],
   ['Medium', 0.8, 12],
-  ['High', 1, 24],
+  ['High', 1.5, 40],
 ]) {
   action(name, () => {
-    Object.assign(g, { renderScale: scale, steps })
+    Object.assign(g, { renderScale: scale, steps, fullClouds: name === 'High', autoScale: false })
     flight.scale = flight.stepScale = 1
     refresh()
   })

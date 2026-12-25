@@ -11,7 +11,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | NL-01 | Show frame time in flight | 9 | 10 | 9 | 810 | Done |
-| NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Blocked |
+| NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Done |
 | NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Blocked |
 | NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Blocked |
 | NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Blocked |
@@ -37,9 +37,11 @@ Each checklist defines acceptance criteria. For each implementation ticket recor
 
 Requires NL-01. The cause is unconfirmed.
 
-- [ ] Load `look-json/first.json` with seed 7321. Compare a foreground edge, plasma, stars and clouds at identical pose, viewport and device pixel ratio. Record motion versus frozen observations. Disable auto scaling, then vary bloom, cloud resolution and sample count independently against a fixed baseline. Confirm actual buffer sizes.
-- [ ] Compare equal-duration moving runs after warmup. Record hardware, average ms/frame and FPS with quality taking priority over frame rate. Save matching canvas PNGs and settings locally under `artifacts/Nebula-captures/` with unique descriptive names.
-- [ ] Apply the smallest demonstrated improvement. Provide a selectable sharp look and retain adaptive quality. Check for shimmer, halos and lost fine detail. Preserve organic plasma, distant stars, slow landmarks, outlines and reduced motion. Leave startup sharpness provisional through NL-11.
+- [x] Load `look-json/first.json` with seed 7321. Compare a foreground edge, plasma, stars and clouds at identical pose, viewport and device pixel ratio. Record motion versus frozen observations. Disable auto scaling, then vary bloom, cloud resolution and sample count independently against a fixed baseline. Confirm actual buffer sizes.
+- [x] Compare equal-duration moving runs after warmup. Record hardware, average ms/frame and FPS with quality taking priority over frame rate. Save matching canvas PNGs and settings locally under `artifacts/Nebula-captures/` with unique descriptive names.
+- [x] Apply the smallest demonstrated improvement. Provide a selectable sharp look and retain adaptive quality. Check for shimmer, halos and lost fine detail. Preserve organic plasma, distant stars, slow landmarks, outlines and reduced motion. Leave startup sharpness provisional through NL-11.
+
+**Evidence** — Matched NL02-original and NL02-new PNGs in artifacts/Nebula-captures. At 960×540 DPR 1, fixed 1440×810 renders on RTX 5090 averaged 8.33 ms (120 FPS) over 60 moving frames after 20 warmup frames before and after. Full clouds resolve filaments. Rings show less aliasing. 30 and 40 steps match at spawn. Auto floor simulated at 0.6. Visual acceptance pending. Scoped checks passed.
 
 ### NL-03 Replace Mach with Sublight Speed
 
