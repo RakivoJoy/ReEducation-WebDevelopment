@@ -17,8 +17,8 @@ function switchRange() {
 }
 $('[aria-label=range]').addEventListener('change', () => tune())
 window.addEventListener('keydown', (e) => {
-  if (flight.route || e.repeat || !panel.hidden) return
-  if (e.code === 'KeyM') switchRange()
+  if (flight.route || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !panel.hidden) return
+  if (e.code === 'KeyR' || e.code === 'KeyM') switchRange()
 })
 canvas.addEventListener(
   'wheel',

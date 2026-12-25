@@ -8,11 +8,11 @@ hud.id = 'hud'
 hud.setAttribute('aria-label', 'Flight instruments')
 hud.innerHTML = `<header><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor"><path d="M20 2Q21 20 38 22Q21 24 20 42Q19 24 2 22Q19 20 20 2Z"/><ellipse cx="20" cy="22" rx="8" ry="19" transform="rotate(42 20 22)"/></svg><div><strong>NEBULA DRIFTER</strong><small id="region"></small><small id="fps"></small></div></header>
 <div id="reticle"></div><div id="course"></div><div id="target"></div>
-<div id="instrument"><small id="mode"></small><span id="velocity"></span> SL<div id="meter"><div></div></div></div>
-<div id="hint">Point to steer　 ·　 Scroll for speed　 ·　 M for mode　 ·　 Hold to boost　 ·　 P for settings</div>`
+<div id="instrument"><small id="mode"></small><span id="velocity"></span> Sublight Speed<div id="meter"><div></div></div></div>
+<div id="hint">Point to steer　 ·　 Scroll for speed　 ·　 R for mode　 ·　 Hold to boost　 ·　 T for settings</div>`
 $('main').append(hud)
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'KeyH' && panel.hidden) {
+  if (e.code === 'KeyG' && panel.hidden && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
     hud.hidden = !hud.hidden
     $('#open').hidden = $('#help').hidden = hud.hidden
   }

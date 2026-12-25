@@ -27,14 +27,15 @@ $('#help').onclick = help
 $('#open').onclick = $('#close').onclick = toggle
 window.addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
-  if (e.key === '?' && !e.target.matches?.('input,textarea,select')) return help()
+  if (e.code === 'Escape') return toggle()
+  if (e.target.matches?.('input,textarea,select')) return
+  if (e.key === '?' || e.code === 'KeyH') return help()
   if (e.code === 'KeyF' && panel.hidden) {
     g.freeze = !g.freeze
     refresh()
     return
   }
-  if (e.code === 'Escape' || (e.code === 'KeyP' && !e.target.matches('input,textarea,select')))
-    toggle()
+  if (e.code === 'KeyT' || e.code === 'KeyP') toggle()
 })
 window.addEventListener('visibilitychange', () => {
   flight.paused = document.hidden
