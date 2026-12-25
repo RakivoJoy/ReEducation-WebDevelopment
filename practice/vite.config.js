@@ -4,6 +4,17 @@ import react from '@vitejs/plugin-react'
 import { configDefaults } from 'vitest/config'
 import { projects } from './projects.js'
 
+// The garage uses native DOM updates and needs only Vite's normal hot reload.
+const reactPlugins = react()
+for (const plugin of reactPlugins) {
+  if (plugin.name !== 'vite:react-refresh') continue
+  const inject = plugin.transformIndexHtml
+  plugin.transformIndexHtml = function (html, context) {
+    if (context.path.startsWith('/' + projects.garage + '/')) return
+    return inject.call(this, html, context)
+  }
+}
+
 // Each HTML file is an entry point so a direct visit also works after build.
 export default defineConfig({
   test: {
@@ -26,7 +37,7 @@ export default defineConfig({
     ],
   },
   plugins: [
-    react(),
+    reactPlugins,
     {
       name: 'classic-catalogue',
       // Preserve relative file URLs and the classic script in the production copy.
