@@ -40,6 +40,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-09 — Subtract the observer before sending coordinates to WebGL.
 
+- DR-10 — Bound streamed sector storage and fade at the outer shell.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
