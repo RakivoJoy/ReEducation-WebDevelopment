@@ -5,20 +5,18 @@ Read from handover.md for previous context.
 
 
 # General
-- Load the 3-4 different unused slots with some values. Try to make good ones and visually and experience wise differnt ones.
+- Let objects only load in outside the view or pop in smothly and never suddenly. Smooth can be a dot/miniature from long distance to be reaveald as an actual object. Dots not to be confused with stars.
+- Some object turn into other objects at times. I guess this due blending between space. Avoid this if possible. Makes for an odd future gaming experience.
+- Implement an Autofly and AutoRandomse Region/Visuals mode (Light,Medium, Heavy). This to be able to give trippy screen saver effect. FPS can be locked to 30 or 60 in this mode.
+- Boost should enable you to temporary reach SL 300 for few secs only for automaticlly go down to 100 SL.
+- Objects should be spread out more as a default. OBjects can sometimes appear in clusters, lines or other patterns. Random pattens instead of set patterns would be great.
 
 # Visuals
-- I suspect it is some sort of border effect on each boject that makes them grainy. Where can I change this effect? I asked for around 4-5 effects plus the ability to turn it off.
-- THings that look blurry: Orbs, Main rock (when close), planets, jelly.
-- They look better in a 1920x1080 window so maybe the pngs or rendering resolution is too low for my almost 4k screen. Insert a "Ultra" quality settings that supporst 4k textures.
+- Inside Nebula only briefly looked cloudy when I was in a cloud...that look should be permeating.
+- Color the same objects differently. Have 3 common colors, 2 uncomon and 1 are color for each object.
 
 # Tech
 
 
 # UI/UX
-- Make R key the key to shift between modes.
-- Make T key show the setting menu.
-- Instead of only SL; type out Sublight Speed.
-- Show the distance to objects. D: XX is enough. 
-- H for help menu.
-- G for hiding GUI/Instruments.
+- Move the object and distance label to be more down from center. Somewhere between center and the entity head.
