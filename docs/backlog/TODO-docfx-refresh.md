@@ -210,3 +210,5 @@ Requires DFX-06 and DFX-09. Complete before DFX-07.
 **Final comparison** — Open `docfx-refresh-screenshots/index.html` outside the repository. Matched all 12 `baseline/` PNGs by identical filename, route, viewport, theme, zoom, scroll and menu state. Use `home/home-{width}-{theme}.png`, `theme/ealc-{width}-{theme}.png` and `catalogues/{practice,exercises}-{width}-light.png` for widths 375 and 1280. Four dark catalogue views are new. Later changes to tables and the lower EALC diagram leave these frames unchanged. The gallery also includes verification and the publishing guide. Verified 36 image references and dimensions. No duplicate final captures needed. Reader acceptance remains open.
 
 **Revised comparison** — The gallery now uses `sans/` for all DocFX frames and retains `catalogues/` for the separate landing pages. Verified 12 pairs and 36 images. Previous gallery preserved as `before-sans.html`.
+
+**EALC revision** — Updated the gallery with `ealc-intro/` for Home and `catalogue-guide/` for publishing guidance. Preserved `before-ealc.html`. Verified all 12 baseline pairs and 36 image references. DFX-07 remains ready for human review.
