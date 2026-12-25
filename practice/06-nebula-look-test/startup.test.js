@@ -39,7 +39,7 @@ test('flight instruments and touch controls initialize together', async () => {
   vi.stubGlobal('confirm', () => true)
   click('Hard reset')
   expect(localStorage.getItem('drifter.startup')).toBeNull()
-  expect(g.bloom).toBe(0.45)
+  expect(g.bloom).toBe(0)
   const { areas } = await import('./lab.js')
   expect(areas).toHaveLength(5)
   document.querySelector('#open').click()

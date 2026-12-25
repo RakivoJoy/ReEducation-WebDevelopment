@@ -1,17 +1,17 @@
 # Nebula Drifter look test, revision 2
 
-**Proposal awaiting approval.** Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Keep [NL-11](TODO-nebula-drifter-1.md) and [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate decisions. Exclude gameplay, warp, music and publication.
+**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Keep [NL-11](TODO-nebula-drifter-1.md) and [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate decisions. Exclude gameplay, warp, music and publication.
 
 ## Prioritization
 
-ICE = Impact × Confidence × Ease, each scored 1–10. All tickets are blocked until plan approval. Start with the visual baseline before changing defaults. Then prioritize independent work by score.
+ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start with the visual baseline before changing defaults. Then prioritize independent work by score.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| NV-01 | Isolate grain and blur | 10 | 9 | 8 | 720 | Blocked |
+| NV-01 | Default bloom to zero | 10 | 9 | 8 | 720 | Done |
 | NV-02 | Add Ultra and verify 4K detail | 10 | 7 | 5 | 350 | Blocked |
-| NV-03 | Correct demonstrated object artifacts | 10 | 5 | 5 | 250 | Blocked |
-| NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | Blocked |
+| NV-03 | Thicken Inside a nebula clouds | 10 | 5 | 5 | 250 | Blocked |
+| NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | Ready |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Blocked |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Blocked |
 | NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
@@ -21,18 +21,18 @@ ICE = Impact × Confidence × Ease, each scored 1–10. All tickets are blocked 
 
 **Verification** — Start behavior changes with a focused failing test where practical. Record failure, fix and rerun in each ticket. From practice/ run `npm run test:nebula`, `npm exec -- eslint 06-nebula-look-test`, `npm exec -- prettier --check "06-nebula-look-test/**/*.{html,css,js}"` and `npm run build:project -- nebula` for code changes. Record warnings and untested hardware.
 
-### NV-01 Isolate grain and blur
+### NV-01 Default bloom to zero
 
 **Learning goal** — Distinguish silhouette artifacts from surface detail and image scaling.
 
-**Prediction** — The developer suspects borders and lower resolution. Which change will help each object most?
+**Prediction** — The developer suspected borders and resolution. With outlines disabled blur persisted. Disabling bloom resolved it.
 
 **Acceptance criteria**
 
-- [ ] At seed 7321 freeze Orb, close Rock, Planet and Jelly individually. Compare Adaptive with Off at constant bloom, then toggle bloom alone. Compare High at 1920×1080 and the available larger viewport. Record viewport, device pixel ratio, buffer and PNG dimensions, inspecting PNGs at 100%.
-- [ ] Identify which materials use generated detail or image textures. Record edge, interior and motion observations separately. Preserve prior evidence. Capture only the game canvas at important comparisons or final review in artifacts/Nebula-captures/ using unique NV filenames.
+- [x] Use zero bloom on fresh startup and factory reset. Preserve explicit saved bloom and the outline options.
+- [x] Confirm that the full-screen HDR pass includes beacons. No per-object bloom exclusion exists. The procedural materials use shaders rather than external 4K image maps.
 
-**Completion** — Pending baseline.
+**Completion** — Hard reset returned 0.45 in the failing test. Updated the startup override. Seven tests, lint, formatting and build passed with a bundle size warning.
 
 ### NV-02 Add Ultra and verify 4K detail
 
@@ -46,7 +46,7 @@ Depends on NV-01. High remains available and startup stays unchanged.
 
 **Completion** — Pending measurements.
 
-### NV-03 Correct demonstrated object artifacts
+### NV-03 Thicken Inside a nebula clouds
 
 Depends on NV-01 and NV-02. Confidence is low until the comparisons isolate a cause.
 
