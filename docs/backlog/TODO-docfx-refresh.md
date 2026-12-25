@@ -6,7 +6,7 @@ Help visitors explore a portfolio and learn how the projects work. Keep [README.
 
 **Prediction** — The developer expects a clean build to be insufficient evidence. Test whether a valid link can still land on the wrong section.
 
-**Ownership** — The developer approved the backlog after DFX-01. Codex handles the reader audit first. Stop before DFX-08 for explicit capture permission. Checkpoint acceptance and human PR approval remain separate.
+**Ownership** — The developer approved work through DFX-10 and permitted local screenshots for this session. Stop for the DFX-07 reader checkpoint. Checkpoint acceptance and human PR approval remain separate.
 
 ## Prioritization
 
@@ -20,10 +20,10 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
-| DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
+| DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
 | DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Done |
-| DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Blocked |
+| DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Done |
 
 ## Screenshot scope for DFX-08 through DFX-10
 
@@ -180,5 +180,7 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
 
-- [ ] Match each baseline view to the latest screenshot that still represents the final build. Reference that file directly, even if the revision changed only in unrelated files.
-- [ ] Capture only missing or changed views. If the last milestone covers the final site, take no additional screenshots. Record the before-and-after pairs and any remaining visual issues for review.
+- [x] Match each baseline view to the latest screenshot that still represents the final build. Reference that file directly, even if the revision changed only in unrelated files.
+- [x] Capture only missing or changed views. If the last milestone covers the final site, take no additional screenshots. Record the before-and-after pairs and any remaining visual issues for review.
+
+**Final comparison** — Open `docfx-refresh-screenshots/index.html` outside the repository. Matched all 12 `baseline/` PNGs by identical filename, route, viewport, theme, zoom, scroll and menu state. Use `home/home-{width}-{theme}.png`, `theme/ealc-{width}-{theme}.png` and `catalogues/{practice,exercises}-{width}-light.png` for widths 375 and 1280. Four dark catalogue views are new. Later changes to tables and the lower EALC diagram leave these frames unchanged. The gallery also includes verification and the publishing guide. Verified 36 image references and dimensions. No duplicate final captures needed. Reader acceptance remains open.
