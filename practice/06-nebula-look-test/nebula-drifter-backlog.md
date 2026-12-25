@@ -62,6 +62,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-04 — Lag the follow view behind the turning plasma core.
 
+- DR-56 — Tune contrast and inspect four areas at 390 by 740 in Chrome.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

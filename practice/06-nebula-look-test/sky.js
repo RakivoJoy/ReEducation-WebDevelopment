@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, flight } from './engine.js'
 import { g, state, areas } from './lab.js'
 export const palette = { ...state.areas[areas[0]] }
@@ -37,7 +37,7 @@ void main(){
  vec3 c=mix(vec3(.32,.54,1.),vec3(1.,.75,.51),v.y);
  float big=pow(v.x,120.);
  float shine=exp(-r*r*(4.+50.*big))+.13*exp(-r*3.)+big*spikes*exp(-min(p.x,p.y)*38.-r*3.);
- gl_FragColor=vec4(c*(.25+v.x*v.x*1.1+big*2.)*shine,1.);
+ gl_FragColor=vec4(c*(.25+v.x*v.x*1.1+big*2.)*shine*(1.-smoothstep(.48,1.,r)),1.);
 }`,
 })
 const stars = new T.Points(geometry, material)

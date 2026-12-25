@@ -92,6 +92,7 @@ function group(title, obj, keys, area) {
     const input = document.createElement(menu ? 'select' : 'input'),
       value = document.createElement('b')
     row.innerHTML = '<span>' + key.replace(/[A-Z]/g, (c) => ' ' + c.toLowerCase()) + '</span>'
+    input.setAttribute('aria-label', key)
     row.append(input)
     const [min, max, step = 0.01] = limits[key] || [0, 3]
     if (menu) for (const v of menu) input.add(new Option(v, v))
