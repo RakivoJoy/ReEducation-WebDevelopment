@@ -5,6 +5,6 @@ import { titles } from './selection.js'
 
 const name = projects[process.argv[2]]
 if (!Object.hasOwn(titles, name)) {
-  throw new Error('Choose a practice project: html, basic, javascript, react or garage')
+  throw new Error('Choose a practice project: html, basic, javascript, react, garage or nebula')
 }
 await buildPage(name, join(import.meta.dirname, '..', 'dist', name))

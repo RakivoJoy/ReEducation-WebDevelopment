@@ -53,6 +53,7 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         'index.html',
+        '06-nebula-look-test/index.html',
         '01-html-css/index.html',
         '02-javascript/index.html',
         '03-react/index.html',

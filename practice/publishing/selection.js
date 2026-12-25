@@ -1,4 +1,5 @@
 export const titles = {
+  '06-nebula-look-test': 'Nebula Drifter',
   '01-html-css': 'HTML and CSS',
   '02-javascript-basic': 'JavaScript Basic',
   '02-javascript': 'JavaScript modules',

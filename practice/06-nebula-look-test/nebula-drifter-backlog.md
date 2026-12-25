@@ -1,0 +1,135 @@
+# Nebula Drifter backlog
+
+Goal now: nail the look. Do not start Part B until the look is signed off.
+
+## Instructions for agents
+
+- The HTML prototype is absent. Use the supplied JSON and specs as references.
+- Original reference: start from `nebula-drifter-look-test-2.html` and its settings JSON. Read the game and tech specs.
+- Delegated through A6. Keep look approval and PR approval with the human.
+- Every visual feature ships with live settings.
+- ICE = Impact × Confidence × (10 − Effort), each scored 1–9 (sign-off impact is 10).
+
+## Implementation log
+
+- DR-01 — Register the Three.js flight view and enable Pages.
+
+## Part A: Look (active)
+
+### A1. Look tools
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-01 |  Project setup and frame loop | 504 | 7 | 9 | 2 | Vite and Three.js app renders and builds to static files |
+| DR-44 | Rendering settings panel, in the first look test | 567 | 9 | 9 | 3 | Built right after setup; live controls, presets, reset and JSON copy/paste; loads nebula-drifter-render-settings.json |
+| DR-07 | Debug panel | 432 | 6 | 9 | 2 | Shows fps, draw calls, position, seed and tuning sliders |
+| DR-47 | Layer and object toggles, freeze motion | 648 | 9 | 9 | 2 | Any layer or type can be isolated and held still |
+| DR-48 | Preset slots and A/B compare | 504 | 9 | 8 | 3 | Save named looks and flip between two in one tap |
+| DR-49 | Screenshot with settings embedded | 448 | 8 | 8 | 3 | A saved image can restore the look that made it |
+| DR-50 | Object gallery | 384 | 8 | 8 | 4 | Each object type viewable alone, with its own controls |
+| DR-51 | Performance overlay per layer | 448 | 8 | 8 | 3 | Shows the frame cost of each layer on phone and desktop |
+| DR-52 | Randomize with locks | 392 | 7 | 8 | 3 | Explores new looks without changing locked values |
+| DR-53 | Settings versioning and diff | 336 | 6 | 8 | 3 | Old JSON still loads; changes between looks are listed |
+
+### A2. Layers and space
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-05 | Distant starfield | 504 | 7 | 9 | 2 | Colored stars and a galactic band surround the player |
+| DR-06 | Space dust and speed streaks | 392 | 7 | 8 | 3 | Speed is readable from particle motion |
+| DR-08 | Seeded sector generation | 360 | 9 | 8 | 5 | Same seed and place always give the same objects |
+| DR-09 | Floating origin and depth precision | 224 | 8 | 7 | 6 | No jitter or depth flicker after 15 minutes |
+| DR-10 | Sector streaming, fade-in and cleanup | 280 | 8 | 7 | 5 | No hitches or pop-in; memory levels off |
+| DR-46 | Three depth layers and rare cloud areas (Look Test 2) | 504 | 9 | 8 | 3 | Background is static, middle approaches slowly, near objects fly past; cloud areas surround the player; WASD works |
+| DR-45 | Areas with their own look, blended in flight | 448 | 8 | 8 | 3 | Four areas with separate colors and settings fade smoothly into each other |
+| DR-14 | Glowing nebulae | 90 | 9 | 5 | 8 | Smooth fly-through clouds with void between, within frame budget |
+| DR-13 | Star shaders | 336 | 7 | 8 | 4 | Animated surface, corona and glare |
+| DR-16 | Post-processing | 448 | 8 | 8 | 3 | HDR, ACES tone mapping, bloom and vignette |
+| DR-21 | Quality presets and auto scaling | 280 | 8 | 7 | 5 | 60 fps at 1080p on integrated graphics |
+
+### A3. Near layer
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-54 | Near object types | 315 | 9 | 7 | 5 | Rocks, crystals, orbs, rings, jelly creatures and more, each distinct at speed |
+| DR-15 | Asteroid fields | 336 | 6 | 8 | 3 | Instanced tumbling rocks |
+| DR-17 | Final entity visuals | 216 | 9 | 6 | 6 | Organic energy body that pulses, stretches and curls |
+| DR-04 | Placeholder entity and follow camera | 384 | 8 | 8 | 4 | Camera trails a glowing entity with slight lag |
+| DR-56 | Readability check across areas | 576 | 9 | 8 | 2 | Near objects stand out against every area on a phone screen |
+
+### A4. Middle layer: waypoints
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-55 | Middle waypoint types | 315 | 9 | 7 | 5 | Puffs, planets, beacons and spirals clearly lead toward interesting areas |
+| DR-11 | Placeholder objects and visible landmarks | 392 | 7 | 8 | 3 | Two or more targets are visible or hinted at |
+| DR-12 | Planet shaders | 224 | 8 | 7 | 6 | Planet types with atmospheres, rings and moons |
+| DR-34 | Black holes | 90 | 6 | 5 | 7 | Lensing and a glowing disk |
+
+### A5. Flight feel
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-02 | Mouse steering | 432 | 9 | 8 | 4 | Flies to the pointed spot and ends with it centered; no drift |
+| DR-03 | Throttle and boost | 504 | 7 | 9 | 2 | Wheel and left button change speed; never stops |
+| DR-18 | Approach speed and soft avoidance | 294 | 7 | 7 | 4 | Arrivals slow down; solid surfaces are skimmed |
+| DR-19 | Minimal HUD | 432 | 6 | 9 | 2 | Speed, steering line, object name and control hint |
+| DR-20 | Pause, settings and reduced motion | 315 | 5 | 9 | 3 | Settings work; no strobing or harsh flashes |
+
+| DR-58 | Mach ranges and speed optics | 432 | 9 | 8 | 4 | 0–1 and 1–10 with adjustable FOV and distortion, including hover |
+| DR-59 | Flight guide and publishing | 336 | 7 | 8 | 4 | After flight, document controls and routes in README for testers and check combined Pages output |
+
+### A6. Sign-off
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-57 | Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
+
+## Part B: Game (on hold until DR-57)
+
+### B1. Core loop
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-22 | 10-minute run loop | 567 | 9 | 9 | 3 | A run starts, counts down and ends |
+| DR-23 | Scanning objects | 432 | 9 | 8 | 4 | Flying close scans an object and records it |
+| DR-24 | Gathering particles | 448 | 8 | 8 | 3 | Flying through particles collects them |
+| DR-25 | Asteroid collisions | 336 | 7 | 8 | 4 | A hit bumps the entity and triggers one setback |
+| DR-26 | Setback: signal scramble | 245 | 5 | 7 | 3 | Latest scan is corrupted until a rescan |
+| DR-27 | Setback: sensor blackout | 320 | 5 | 8 | 2 | HUD and markers hide for a few seconds |
+| DR-33 | End-of-run screen | 343 | 7 | 7 | 3 | Summarizes finds and offers a new run |
+
+### B2. Progression
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-28 | Catalog of finds, saved in browser | 384 | 8 | 8 | 4 | Finds persist between visits |
+| DR-29 | Design progression rules | 336 | 8 | 6 | 3 | Written rules for earning upgrades and unlocks |
+| DR-30 | Entity upgrades | 128 | 8 | 4 | 6 | Upgrades change abilities and appearance |
+| DR-31 | Unlockable regions | 140 | 7 | 5 | 6 | New regions have distinct palettes and objects |
+| DR-32 | Cosmetic trails and colors | 280 | 5 | 8 | 3 | Player can pick unlocked looks |
+
+### B3. Experience
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-35 | Gentle melodic music | 280 | 8 | 7 | 5 | Generated music starts after first click |
+| DR-37 | Flow chains | 448 | 8 | 8 | 3 | Quick pickups brighten the glow and build the music |
+| DR-38 | Reactive pickup notes | 336 | 8 | 7 | 4 | Pickups play notes in the music's key (after DR-35) |
+| DR-39 | Collectible creatures | 192 | 8 | 6 | 6 | Creatures appear, can be scanned and are cataloged |
+| DR-40 | Rare events | 210 | 7 | 6 | 5 | A comet shower, supernova or giant creature about once a run |
+| DR-41 | Gravity slingshots | 294 | 7 | 7 | 4 | A close planet swoop gives a speed burst |
+| DR-42 | Run postcards | 280 | 5 | 8 | 3 | Run end shows a best-view snapshot and seed link |
+
+### Later flight research
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-60 | FTL and warp | 90 | 5 | 6 | 7 | Explore transitions above Mach 10 after slower flight is approved. Preserve distant stars and reduced motion. |
+
+### B4. Later
+
+| ID | Ticket | ICE | I | C | E | Done when |
+| --- | --- | --- | --- | --- | --- | --- |
+| DR-36 | Photo mode | 224 | 4 | 8 | 3 | Player can frame and save a view |
+| DR-43 | Visible evolution | 64 | 8 | 4 | 8 | Collected matter visibly reshapes the entity |

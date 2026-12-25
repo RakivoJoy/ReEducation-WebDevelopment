@@ -35,10 +35,12 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{html,css,js,jsx,ts,tsx}\"",
-    "format:check": "prettier --check \"**/*.{html,css,js,jsx,ts,tsx}\""
+    "format:check": "prettier --check \"**/*.{html,css,js,jsx,ts,tsx}\"",
+    "test:nebula": "vitest run --project nebula"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "0.188.0"
   }
 }
