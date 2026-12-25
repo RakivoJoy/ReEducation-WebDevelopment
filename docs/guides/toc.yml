@@ -1,14 +1,32 @@
-- name: Setup and first site
-  href: getting-started.md
-- name: Development workflow
-  href: development-workflow.md
-- name: Technology conventions
-  href: technology-conventions.md
-- name: Frontend best practices
-  href: frontend-best-practices.md
-- name: Learning with AI
+- name: Projects
   items:
-    - name: EALC overview
+    - name: Idle Garage Simulator
+      href: idle-garage-simulator.md
+    - name: Course catalogues
+      href: catalogue-comparison.md
+    - name: Garage exercises and web quality
+      href: web-quality-checkpoint.md
+- name: Learning
+  items:
+    - name: Getting started
+      href: getting-started.md
+    - name: Frontend best practices
+      href: frontend-best-practices.md
+    - name: Code comments
+      href: frontend-comments.md
+- name: Engineering
+  items:
+    - name: Garage design and balance
+      href: garage-case-study.md
+    - name: ADR 001 · Simulation and ownership
+      href: ../ADR/001-idle-garage.md
+    - name: ADR 002 · Shared garage rules
+      href: ../ADR/002-garage-modules.md
+    - name: Technology conventions
+      href: technology-conventions.md
+- name: Learning with AI - EALC
+  items:
+    - name: Eight-step lifecycle
       href: ealc.md
     - name: React checkpoint
       href: agentic-ai-demo.md
@@ -16,19 +34,17 @@
       href: agentic-ai-session-log.md
     - name: Pull request review
       href: agentic-ai-pull-request.md
-- name: Maintaining the guides
+- name: Contributing
   items:
-    - name: React, JavaScript and TypeScript comments
-      href: frontend-comments.md
+    - name: Verification
+      href: development-workflow.md#verification-scope
+    - name: Development workflow
+      href: development-workflow.md#git-branch-policy
+    - name: Working agreement
+      href: ../../AGENTS.md
+    - name: ICE template
+      href: ../templates/ICE-BACKLOG.md
     - name: DocFX
       href: docfx.md
     - name: Mermaid
       href: mermaid.md
-- name: Comparing the course catalogues
-  href: catalogue-comparison.md
-- name: Exercise 03 web quality checkpoint
-  href: web-quality-checkpoint.md
-- name: Idle Garage Simulator
-  href: idle-garage-simulator.md
-- name: Garage design and balance
-  href: garage-case-study.md
