@@ -5,8 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nebula Drifter</title>
   </head>
-  <body style="margin: 0; background: #030514; color: white">
-    <main><canvas aria-label="Nebula Drifter flight view"></canvas></main>
+  <body>
+    <main>
+      <canvas aria-label="Nebula Drifter flight view"></canvas>
+      <button id="open" aria-controls="panel">☷　Look lab</button>
+      <aside id="panel" hidden>
+        <button id="close" aria-label="Close settings">×</button>
+        <h1>Look lab</h1>
+        <div id="tools"></div>
+        <div id="groups"></div>
+        <details>
+          <summary>Transfer settings</summary>
+          <textarea aria-label="Settings JSON" rows="5"></textarea>
+          <div id="transfer"></div>
+        </details>
+        <output role="status"></output>
+      </aside>
+    </main>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
