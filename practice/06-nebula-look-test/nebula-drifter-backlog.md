@@ -12,6 +12,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 ## Implementation log
 
+Entries record implementation, not human acceptance. The initial registration test failed on an undefined project and passed after registration. The startup regression reproduced the missing HUD parent before the import order was corrected. Full practice verification passed 166 tests plus lint, formatting, type checking and build. DocFX reported zero warnings and errors. The combined preview returned 200 for Nebula and 404 for disabled React. Vite warned about the roughly 606 kB minified JS chunk.
+
 - DR-01 — Register the Three.js flight view and enable Pages.
 
 - DR-44 — Build live controls with presets and portable JSON.
@@ -86,13 +88,15 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-61 — Initialize the HUD before touch controls and verify PNG recovery in Chrome.
 
+- DR-59 — Document flight controls lab recovery and Pages verification.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
 
 | ID | Ticket | ICE | I | C | E | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
-| DR-01 |  Project setup and frame loop | 504 | 7 | 9 | 2 | Vite and Three.js app renders and builds to static files |
+| DR-01 | Project setup and frame loop | 504 | 7 | 9 | 2 | Vite and Three.js app renders and builds to static files |
 | DR-44 | Rendering settings panel, in the first look test | 567 | 9 | 9 | 3 | Built right after setup; live controls, presets, reset and JSON copy/paste; loads nebula-drifter-render-settings.json |
 | DR-07 | Debug panel | 432 | 6 | 9 | 2 | Shows fps, draw calls, position, seed and tuning sliders |
 | DR-47 | Layer and object toggles, freeze motion | 648 | 9 | 9 | 2 | Any layer or type can be isolated and held still |
