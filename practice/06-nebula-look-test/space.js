@@ -1,0 +1,23 @@
+﻿import * as T from 'three'
+import { updates, flight } from './engine.js'
+import { g, state, areas } from './lab.js'
+import { palette } from './sky.js'
+export const environment = { cloud: 0, offset: new T.Vector3(), name: areas[0] }
+updates.push(() => {
+  const p = flight.position
+  const span = g.cloudSpacing
+  environment.offset.copy(p).add(new T.Vector3(-span * 0.07, -span * 0.1, -span * 0.5))
+  for (const axis of ['x', 'y', 'z'])
+    environment.offset[axis] =
+      T.MathUtils.euclideanModulo(environment.offset[axis] + span / 2, span) - span / 2
+  environment.cloud =
+    1 - T.MathUtils.smoothstep(environment.offset.length(), 0, g.cloudRadius * 1.6)
+  const phase =
+    g.area === 'Travel'
+      ? T.MathUtils.euclideanModulo((-p.z + 0.6 * p.x + 0.32 * p.y) / (g.areaSize * 4), 4)
+      : areas.indexOf(g.area)
+  const i = Math.floor(phase),
+    t = T.MathUtils.smoothstep(phase - i, 1 - g.blend, 1)
+  environment.name = areas[(i + (t > 0.5 ? 1 : 0)) % 4]
+  Object.assign(palette, state.areas[environment.name])
+})
