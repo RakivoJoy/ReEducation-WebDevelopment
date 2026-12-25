@@ -20,6 +20,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-47 — Gate individual scenes and freeze the simulation clock.
 
+- DR-48 — Store named local looks and switch between snapshots.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
