@@ -87,6 +87,8 @@ Requires DFX-03.
 
 Added full verification to the workflow guide. Checked the local section link in the DocFX build with zero warnings.
 
+Updated links to link review and coursework checks to full verification. DocFX built without warnings.
+
 ### DFX-05 Style DocFX and the catalogues
 
 Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) as a starting point.

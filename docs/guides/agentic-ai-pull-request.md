@@ -34,7 +34,7 @@ git diff --check origin/main...HEAD
 git diff origin/main...HEAD
 ```
 
-Check uncommitted changes separately. The comparison above covers committed work only. Complete the documentation ticket for this delivery and rerun [verification](../../README.md#verification) at the revision you intend to publish.
+Check uncommitted changes separately. The comparison above covers committed work only. Complete the documentation ticket for this delivery and rerun [verification](development-workflow.md#full-verification) at the revision you intend to publish.
 
 ## PR description
 

@@ -63,9 +63,7 @@ block-beta
 
 From `practice/`, run `npm run test:garage` and `npm run build:project -- garage`. Replace `garage` with `html`, `basic`, `javascript` or `react` for another project. Use `npm run test:publishing` for Pages. See [verification scope](docs/guides/development-workflow.md#verification-scope) for folder checks.
 
-For repository-wide checks and before merge, run `npm test`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from `practice/`.
-
-From the repository root run `./scripts/verify.ps1 -Mode Test` and `./scripts/verify.ps1 -Mode Build` for clean installs across projects. Each mode replaces installed packages with `npm ci`. Check the reported script and test counts.
+Before merging, follow [full verification](docs/guides/development-workflow.md#full-verification).
 
 ## Documentation
 
