@@ -17,7 +17,8 @@ for (const near of [true, false]) {
   const names = near ? types.slice(0, 5) : types.slice(5)
   updates.push(() => {
     for (const entry of pool.values()) entry.used = 0
-    const span = g[layer + 'Spread']
+    const prefix = near ? 'near' : 'mid'
+    const span = g[prefix + 'Spread']
     const factor = near ? 1 : g.midMotion
     const eye = flight.position.clone().multiplyScalar(factor)
     function place(type, p, size, fade, id, phase = 0) {
@@ -27,7 +28,8 @@ for (const near of [true, false]) {
       v.fromArray(p)
       const distance = v.length()
       const radius =
-        (gallery ? 1 : size * g[layer + 'Size'] * (near ? 2 : 2.6)) * g[type.toLowerCase() + 'Size']
+        (gallery ? 1 : size * g[prefix + 'Size'] * (near ? 2 : 2.6)) *
+        g[type.toLowerCase() + 'Size']
       if (!radius || distance < 0.01) return
       const facing = v.dot(view) / distance
       const record = { fade, type, id, distance, radius, position: v.clone(), factor, facing }
@@ -70,7 +72,7 @@ for (const near of [true, false]) {
         g.seed + (near ? 0 : 97),
         eye.toArray(),
         span,
-        g[layer + 'Count'] / (near ? 24 : 16),
+        g[prefix + 'Count'] / (near ? 24 : 16),
         (s, p, fade, id) => {
           const kind = near
             ? Math.floor(s.kind * 5)

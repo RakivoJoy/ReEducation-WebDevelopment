@@ -72,6 +72,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-34 — Refract the nebula around a luminous accretion disk.
 
+- DR-02 — Lock onto streamed landmarks and steer toward a fixed direction.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
