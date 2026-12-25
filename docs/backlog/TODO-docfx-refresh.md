@@ -22,7 +22,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
-| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | In progress |
+| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Done |
 | DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Done |
 
 ## Screenshot scope for DFX-08 through DFX-10
@@ -197,6 +197,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 **catalogue-only/ at 2a7efd2** — Four homepage views retain the two descriptions. The old Projects selector misses Highlights. Restore the three-column layout alongside the EALC introduction.
 
 **ealc-intro/ at c3df837** — Four views show the eight-segment wordmark above the copy on mobile and beside it on desktop. Three Highlights stack on mobile. One Mermaid SVG rendered in each homepage capture.
+
+**catalogue-guide/ at 28a88cb** — Reviewed four views. Updated navigation guidance fits the stacked mobile sections and both desktop themes.
 
 ### DFX-10 Confirm final screenshot coverage
 
