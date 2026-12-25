@@ -18,7 +18,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
-| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | In progress |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
@@ -112,6 +112,8 @@ Chrome confirmed a 3px keyboard outline, no page overflow and verification 99–
 Shared launcher and catalogues now follow system theme. Kept project styles intact. Practice passed 147 tests, lint, typecheck and build. Prettier initially flagged styles.css and passed after formatting. Chrome Tab showed 3px focus rings. Link contrast on cards exceeds 6:1 in both themes. Real homepage builds with Garage disabled and with empty settings passed route and href checks after excluding a local path in code text.
 
 Follow-up from maintenance/ — reproduced single-letter wrapping on a 375px screen. Restored normal word boundaries and a minimum column width. Chrome measured 522px inside a 336px scroll area on mobile and no overflow on desktop. DocFX built without warnings.
+
+Reader feedback — support a pair of direct catalogue links. Red: disabled practice remained linked in the exercise-only output. Green: all 27 publishing tests passed with local selection and empty settings. Targeted ESLint and Prettier passed.
 
 ### DFX-06 Document the publishing workflow for maintainers
 

@@ -55,9 +55,10 @@ export async function assemble(docs, workspace, config) {
     writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
     section += `<h2 id="exercises"><a href="exercises/">Exercises</a></h2><ul>${links.join('')}</ul>`
   }
-  // GitHub and standalone DocFX need a way to reach Pages. On Pages this would link to itself.
-  const invitation =
-    /<p><a href="https:\/\/rakivojoy\.github\.io\/ReEducation-WebDevelopment\/">[^<]*<\/a><\/p>/
+  // Replace the deployed catalogue paragraph with links relative to this build.
+  const deployedLink =
+    /<a href="https:\/\/rakivojoy\.github\.io\/ReEducation-WebDevelopment\/(?:(?:practice|exercises)\/)?">[^<]*<\/a>/
+  const invitation = new RegExp(`<p>${deployedLink.source}(?:[^<]*${deployedLink.source})?</p>`)
   const result = invitation.test(home)
     ? home.replace(invitation, section)
     : home.replace('</article>', section + '</article>')
@@ -73,7 +74,7 @@ async function buildPractice(site, names) {
   const list = (base) =>
     names.map((name) => `<li><a href="${base}/${name}/">${titles[name]}</a></li>`).join('')
   writeCatalogue(practice, 'Live examples', list('.'))
-  return `<h2 id="live-examples"><a href="practice/">Live examples</a></h2><ul>${list('practice')}</ul>`
+  return `<h2 id="live-examples"><a href="practice/">Practice projects</a></h2><ul>${list('practice')}</ul>`
 }
 
 /** Keep each catalogue self-contained under its own relative URL. */

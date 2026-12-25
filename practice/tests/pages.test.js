@@ -24,18 +24,20 @@ function garageFixture(onTestFinished) {
   return { root, docs, source, site, config: { exercises: { [name]: true } } }
 }
 
-test('replaces the published site invitation in place, even with no demos', async ({
+test('replaces both deployed catalogue links with only enabled local catalogues', async ({
   onTestFinished,
 }) => {
   const { docs, root, site, config } = garageFixture(onTestFinished)
   const invitation =
-    '<p><a href="https://rakivojoy.github.io/ReEducation-WebDevelopment/">Live demos</a></p>'
+    '<p><a href="https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/">Practice projects</a> · <a href="https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/">Exercises</a></p>'
   const article = `<article>${invitation}<h2>Quick start</h2></article>`
   writeFileSync(join(docs, 'index.html'), article)
 
   await assemble(docs, root, config)
   const home = readFileSync(join(site, 'index.html'), 'utf8')
-  expect(home).not.toContain(invitation)
+  expect(home).not.toContain('github.io')
+  expect(home).not.toContain('href="practice/"')
+  expect(home.match(/href="exercises\/"/g)).toHaveLength(1)
   expect(home.match(/id="exercises"/g)).toHaveLength(1)
   expect(home.indexOf('id="exercises"')).toBeLessThan(home.indexOf('Quick start'))
 
