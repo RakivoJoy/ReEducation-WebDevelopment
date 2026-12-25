@@ -35,11 +35,13 @@ updates.push(() => {
     ? 'Frozen'
     : !panel.hidden
       ? 'Hover'
-      : flight.boost
-        ? 'Boost'
-        : g.range
+      : flight.route
+        ? 'Autopilot'
+        : flight.boost
+          ? 'Boost'
+          : g.range
   $('#meter div').style.width =
-    Math.min(100, (flight.sl * 100) / (g.range === 'Cruise' ? 10 : 99)) + '%'
+    Math.min(100, (flight.sl * 100) / (!flight.route && g.range === 'Cruise' ? 10 : 99)) + '%'
   $('#target').textContent =
     g.gallery !== 'Flight'
       ? g.gallery

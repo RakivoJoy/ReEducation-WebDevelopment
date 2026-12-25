@@ -17,7 +17,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Done |
 | NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Done |
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Done |
-| NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Blocked |
+| NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Done |
 | NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Blocked |
 | NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Blocked |
 | NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | Blocked |
@@ -91,8 +91,10 @@ Requires NL-02.
 
 Requires NL-03, NL-04 and NL-07.
 
-- [ ] Offer a destination and Travel action for each region. Resolve a reachable point from the existing position-based area function. Exit pinned preview and show direction, distance and arrival. Autopilot handles steering, speed and arrival.
-- [ ] Verify continuous movement and blending, no progress at hover, cancellation without jumping and correct guidance after changing area size.
+- [x] Offer a destination and Travel action for each region. Resolve a reachable point from the existing position-based area function. Exit pinned preview and show direction, distance and arrival. Autopilot handles steering, speed and arrival.
+- [x] Verify continuous movement and blending, no progress at hover, cancellation without jumping and correct guidance after changing area size.
+
+**Evidence** — Initial smoke test lacked destination selection. Travel now creates a forward route and cancellation clears it. Scoped checks passed.
 
 ### NL-09 Teleport to a selected area
 

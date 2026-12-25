@@ -12,9 +12,19 @@
       <button id="open" aria-controls="panel">☷　Look lab</button>
       <button id="help" aria-controls="shortcuts">? Help</button>
       <div id="notice" role="status"></div>
+      <div id="journey" hidden>
+        <span id="remaining"></span> <button id="cancel">Cancel flight</button>
+      </div>
+      <div id="arrival" role="status"></div>
       <aside id="panel" hidden>
         <button id="close" aria-label="Close settings">×</button>
         <h1>Look lab</h1>
+        <div id="navigation">
+          <label
+            >Destination
+            <select id="destination"></select
+          ></label>
+        </div>
         <details id="shortcuts">
           <summary>Flight shortcuts</summary>
           <p>
@@ -25,8 +35,9 @@
             A / D · Turn left / right<br />W / S · Pitch up / down<br />Q / E · Roll left / right
           </p>
           <p>
-            1–5 · Recall a look saved below<br />H · Hide or show instruments<br />F · Freeze or
-            resume in flight<br />P / Esc · Toggle lab, return at hover<br />? · Open this guide
+            X · Cancel autopilot<br />1–5 · Recall a look saved below<br />H · Hide or show
+            instruments<br />F · Freeze or resume in flight<br />P / Esc · Toggle lab, return at
+            hover<br />? · Open this guide
           </p>
         </details>
         <div id="tools"></div>

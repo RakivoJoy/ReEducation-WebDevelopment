@@ -19,5 +19,6 @@ import './hud.js'
 import './throttle.js'
 import './avoid.js'
 import './pause.js'
+import './travel.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)

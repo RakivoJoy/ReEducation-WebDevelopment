@@ -17,19 +17,19 @@ function switchRange() {
 }
 $('[aria-label=range]').addEventListener('change', () => tune())
 window.addEventListener('keydown', (e) => {
-  if (e.repeat || !panel.hidden) return
+  if (flight.route || e.repeat || !panel.hidden) return
   if (e.code === 'KeyM') switchRange()
 })
 canvas.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault()
-    if (panel.hidden) tune(-Math.sign(e.deltaY))
+    if (!flight.route && panel.hidden) tune(-Math.sign(e.deltaY))
   },
   { passive: false },
 )
 canvas.addEventListener('pointerdown', (e) => {
-  if (e.button === 0 && panel.hidden) flight.boost = true
+  if (!flight.route && e.button === 0 && panel.hidden) flight.boost = true
 })
 for (const event of ['pointerup', 'pointercancel', 'blur'])
   window.addEventListener(event, () => (flight.boost = false))
@@ -43,7 +43,7 @@ for (const [name, fn] of [
   const b = document.createElement('button')
   b.textContent = name
   b.onclick = () => {
-    if (panel.hidden) fn()
+    if (!flight.route && panel.hidden) fn()
   }
   pad.append(b)
 }

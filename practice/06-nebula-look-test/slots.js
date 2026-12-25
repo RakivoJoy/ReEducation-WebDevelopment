@@ -1,4 +1,5 @@
 import { fields, action, state, apply, $, g, panel, refresh } from './lab.js'
+import { flight } from './engine.js'
 const name = document.createElement('input'),
   list = document.createElement('select')
 name.type = 'text'
@@ -48,6 +49,7 @@ slots.forEach((slot, index) => {
 })
 window.addEventListener('keydown', (e) => {
   if (
+    flight.route ||
     e.repeat ||
     e.altKey ||
     e.ctrlKey ||

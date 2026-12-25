@@ -8,7 +8,7 @@ const aim = new T.Vector3(0, 0, -1),
 flight.aim = aim
 let lock
 function point(e) {
-  if (!panel.hidden || flight.paused || g.freeze || g.gallery !== 'Flight') return
+  if (flight.route || !panel.hidden || flight.paused || g.freeze || g.gallery !== 'Flight') return
   const ray = new T.Raycaster()
   ray.setFromCamera(
     new T.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2),
@@ -34,6 +34,13 @@ updates.unshift((dt) => {
   }
   if (!panel.hidden || !dt || g.gallery !== 'Flight') {
     keys.clear()
+    return
+  }
+  if (flight.route) {
+    keys.clear()
+    lock = null
+    flight.pilot(dt)
+    steer(camera.quaternion, aim, dt, g.turnRate)
     return
   }
   const x = Number(keys.has('KeyD')) - Number(keys.has('KeyA')),

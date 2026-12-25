@@ -42,5 +42,12 @@ test('flight instruments and touch controls initialize together', async () => {
   expect(g.bloom).toBe(0.45)
   const { areas } = await import('./lab.js')
   expect(areas).toHaveLength(5)
+  document.querySelector('#open').click()
+  document.querySelector('#destination').value = 'Neon reef'
+  click('Travel')
+  expect(flight.route.name).toBe('Neon reef')
+  expect(flight.route.point.z).toBeLessThan(0)
+  click('Cancel flight')
+  expect(flight.route).toBeNull()
   vi.unstubAllGlobals()
 })

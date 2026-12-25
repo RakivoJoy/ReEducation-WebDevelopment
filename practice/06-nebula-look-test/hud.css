@@ -27,6 +27,25 @@
 [data-band='low'] {
   color: #ff767e;
 }
+#journey,
+#arrival {
+  position: fixed;
+  bottom: 15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: #071022ed;
+  border-radius: 10px;
+  width: max-content;
+  max-width: 94vw;
+}
+#journey,
+#arrival:not(:empty) {
+  padding: 8px 12px;
+}
+#navigation select {
+  flex: 1;
+}
 #help {
   position: fixed;
   right: 4vw;
