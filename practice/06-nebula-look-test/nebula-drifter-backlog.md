@@ -38,6 +38,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-08 — Generate stable sector samples and connect lab tools to the scene.
 
+- DR-09 — Subtract the observer before sending coordinates to WebGL.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

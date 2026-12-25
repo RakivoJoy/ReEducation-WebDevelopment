@@ -1,4 +1,8 @@
-﻿/** Hash integer coordinates independently of visitation order. */
+/** Retain small local offsets even at remote sector addresses. */
+export function relative(cell, offset, span, observer) {
+  return cell * span - observer + offset * span
+}
+/** Hash integer coordinates independently of visitation order. */
 export function sector(seed, x, y, z) {
   let n = seed ^ Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)
   function next() {
