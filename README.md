@@ -2,15 +2,16 @@
 
 A portfolio of frontend projects and experiments from ReEducation-WebDevelopment. Explore a working garage simulation, compare four ways to build a course catalogue or try a layout exercise.
 
-## Projects
+## Highlights
 
 - **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Garage with emojis 🚗🚙 Explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
+- **[Web tech comparision](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
+- **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
+
+## Catalogue
 
 - **[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Practice to learn frontend development. 
 - **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Excercises for the course.
-
-- **[Course catalogues](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
-- **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
 ## Learning with AI - EALC
 
