@@ -18,7 +18,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Done |
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Done |
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Done |
-| NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Blocked |
+| NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Done |
 | NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Blocked |
 | NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | Blocked |
 
@@ -100,8 +100,10 @@ Requires NL-03, NL-04 and NL-07.
 
 Requires NL-08.
 
-- [ ] Use the same destinations. Teleport changes coordinates immediately, stops at hover, clears stale targeting and travel guidance, and refreshes nearby objects without intersecting solids. Pinning alone never moves the observer.
-- [ ] Test all five arrivals, repeated jumps, invalid destinations with unchanged pose and normal flight after arrival. Update Help.
+- [x] Use the same destinations. Teleport changes coordinates immediately, stops at hover, clears stale targeting and travel guidance, and refreshes nearby objects without intersecting solids. Pinning alone never moves the observer.
+- [x] Test all five arrivals, repeated jumps, invalid destinations with unchanged pose and normal flight after arrival. Update Help.
+
+**Evidence** — Teleport control absent in first smoke test. Ember belt jump verified at hover. Seven tests and scoped checks passed. Browser circuit through all destinations also passed for autopilot.
 
 ### NL-10 Document the revised controls for pilots
 

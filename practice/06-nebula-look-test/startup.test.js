@@ -49,5 +49,10 @@ test('flight instruments and touch controls initialize together', async () => {
   expect(flight.route.point.z).toBeLessThan(0)
   click('Cancel flight')
   expect(flight.route).toBeNull()
+  document.querySelector('#open').click()
+  document.querySelector('#destination').value = 'Ember belt'
+  click('Teleport')
+  expect(flight.position.z).toBeLessThan(-400)
+  expect(flight.sl).toBe(0)
   vi.unstubAllGlobals()
 })

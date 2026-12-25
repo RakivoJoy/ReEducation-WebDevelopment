@@ -1,6 +1,7 @@
 import { $, areas, g, action, refresh, panel } from './lab.js'
 import { flight, camera, updates } from './engine.js'
-import { phaseAt } from './space.js'
+import { visible, updatePopulation } from './population.js'
+import { phaseAt, updateEnvironment } from './space.js'
 import { MathUtils } from 'three'
 
 const destination = $('#destination')
@@ -16,7 +17,43 @@ function destinationPoint(name) {
   point.z -= (delta < 0.01 ? areas.length : delta) * g.areaSize * 4
   return point
 }
+// Probe the actual seeded population before committing a jump. Each retry
+// advances a full cycle, preserving the destination and current heading.
+function teleport() {
+  const point = destinationPoint(destination.value)
+  const previous = flight.position.clone()
+  const { area, gallery } = g
+  g.area = 'Travel'
+  g.gallery = 'Flight'
+  let clear = false
+  try {
+    for (let i = 0; i < 12; i++) {
+      flight.position.copy(point)
+      updateEnvironment()
+      updatePopulation()
+      clear = !visible.some(
+        (o) =>
+          ['Planet', 'Rock', 'Crystal', 'Hole', 'Sun'].includes(o.type) &&
+          o.distance < o.radius * 2.5 + 2,
+      )
+      if (clear) break
+      point.z -= areas.length * g.areaSize * 4
+    }
+    if (!clear) throw Error('No clear landing. Try another destination.')
+  } finally {
+    if (!clear) {
+      Object.assign(g, { area, gallery })
+      flight.position.copy(previous)
+      updateEnvironment()
+      updatePopulation()
+    }
+  }
+  depart()
+}
 function depart() {
+  flight.route = null
+  $('#journey').hidden = true
+  $('#arrival').textContent = ''
   if (!panel.hidden) $('#close').click()
   Object.assign(g, { area: 'Travel', gallery: 'Flight', freeze: false, range: 'Cruise', speed: 0 })
   Object.assign(flight, { restored: true, boost: false, sl: 0, target: null })
@@ -47,6 +84,7 @@ action(
   },
   $('#navigation'),
 )
+action('Teleport', teleport, $('#navigation'))
 $('#cancel').onclick = () => stop('Flight cancelled')
 $('#open').addEventListener('click', () => stop('Flight cancelled'))
 window.addEventListener('keydown', (e) => {

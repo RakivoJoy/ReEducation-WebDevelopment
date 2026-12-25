@@ -14,7 +14,7 @@ export function phaseAt(p) {
     areas.length,
   )
 }
-updates.push(() => {
+export function updateEnvironment() {
   const p = flight.position
   const span = g.cloudSpacing
   environment.offset.copy(p).add(new T.Vector3(-span * 0.04, -span * 0.055, -span * 0.5))
@@ -37,4 +37,5 @@ updates.push(() => {
       typeof a[key] === 'string'
         ? '#' + new T.Color(a[key]).lerp(new T.Color(b[key]), t).getHexString()
         : T.MathUtils.lerp(a[key], b[key], t)
-})
+}
+updates.push(updateEnvironment)

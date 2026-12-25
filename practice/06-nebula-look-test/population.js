@@ -7,16 +7,19 @@ export const factories = {},
   visible = []
 const view = new T.Vector3(),
   v = new T.Vector3()
-updates.push(() => {
+const populate = []
+export function updatePopulation() {
   visible.length = 0
   camera.getWorldDirection(view)
-})
+  for (const fill of populate) fill()
+}
+updates.push(updatePopulation)
 for (const near of [true, false]) {
   const layer = near ? 'near' : 'middle',
     scan = stream(),
     pool = new Map()
   const names = near ? types.slice(0, 5) : types.slice(5)
-  updates.push(() => {
+  populate.push(() => {
     for (const entry of pool.values()) entry.used = 0
     const prefix = near ? 'near' : 'mid'
     const span = g[prefix + 'Spread']
