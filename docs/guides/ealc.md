@@ -54,7 +54,7 @@ flowchart TD
     Ticket --> Tests["AGENTS.md<br/>Choose the test coverage"]
     Ticket --> Demo["agentic-ai-demo.md<br/>Prepare the manual checkpoint"]
     Ticket --> Docs["docfx.md<br/>Build and check the guides"]
-    Tests --> Run["README.md<br/>Run the verification steps"]
+    Tests --> Run["development-workflow.md<br/>Run the verification steps"]
     Run --> Evidence
     Demo --> Evidence
     Docs --> Evidence

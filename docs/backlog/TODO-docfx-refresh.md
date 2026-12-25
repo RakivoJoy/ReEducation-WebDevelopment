@@ -120,6 +120,8 @@ Requires DFX-05. Include relevant documentation in each independently delivered 
 
 Updated the maintainer guide for the three outputs, source files, fallback placement, theme controls and verification destination. DocFX built with zero warnings.
 
+Updated the EALC verification diagram. All three SVGs rendered without Mermaid error icons at both sizes and themes. Confirmed the second diagram names development-workflow.md. DocFX reported zero warnings or errors.
+
 ### DFX-07 Verify the reader experience
 
 Requires DFX-06 and DFX-10. Review the baseline and final images together. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
