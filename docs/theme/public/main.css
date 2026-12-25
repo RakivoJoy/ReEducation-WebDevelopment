@@ -61,6 +61,7 @@ article th { background: var(--wash); }
 article .mermaid svg { min-width: 34rem; }
 
 /* Markdown headings identify the shared introduction and the two optional Pages lists. */
+main:has(#frontend-field-notes) #breadcrumb { display: none; }
 #frontend-field-notes {
   font-size: clamp(2.6rem, 5.7vw, 5rem);
   letter-spacing: -.05em;

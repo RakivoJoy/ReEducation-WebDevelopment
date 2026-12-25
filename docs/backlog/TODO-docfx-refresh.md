@@ -107,6 +107,8 @@ Extended the modern theme through public/main.css. DocFX built without warnings 
 
 Styled the Projects summaries as a responsive grid and selected demos as individual links. No Markdown duplication. DocFX built without warnings.
 
+Chrome confirmed a 3px keyboard outline, no page overflow and verification 99–126px below the viewport top. Mobile diagrams and wide tables scroll inside their containers. Home has no misleading breadcrumb. Build had zero warnings.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
