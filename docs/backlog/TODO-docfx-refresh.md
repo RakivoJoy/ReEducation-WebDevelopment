@@ -16,7 +16,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | DFX-01 | Record the refresh plan | 9 | 10 | 10 | 900 | Done |
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
-| DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Blocked |
+| DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | In progress |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Blocked |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
@@ -71,6 +71,8 @@ Requires DFX-02 and the pre-change baseline in DFX-08.
 
 - [ ] Put project discovery and quick start before detailed guidance. Keep the eight-step cycle and link to [EALC](../guides/ealc.md). Confirm the README and DocFX include show the same core content.
 - [ ] Start [setup](../guides/getting-started.md) from an existing clone. Verify Node 24 commands and the local launcher. Archive the original empty-repository walkthrough with a historical label and repair incoming links.
+
+Archived the original first-branch instructions outside the published guides. Checked both archive links against the guide sources.
 
 ### DFX-04 Reorganise navigation and verification links
 
