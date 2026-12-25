@@ -18,15 +18,15 @@ Check the build output for warnings and errors. Open [the local site](http://loc
 
 ### GitHub
 
-GitHub renders the root README as Markdown. Follow the published-site link to try live demos.
+GitHub renders the root README as Markdown. Open **Practice projects** or **Exercises** to browse the deployed catalogues.
 
 ### Standalone DocFX
 
-DocFX expands the README include in `docs/index.md` and applies the modern template and local CSS. Even in a local preview, the link opens the deployed version.
+DocFX expands the README include in `docs/index.md` and applies the modern template and local CSS. Even in a local preview, both catalogue links open the deployed versions.
 
 ### Combined Pages
 
-`practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. Enabled practice and exercise entries replace the published-site link. Empty categories disappear.
+`practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. Enabled practice and exercise entries replace the deployed links with local catalogue headings and demo links. Empty categories disappear.
 
 The browser applies CSS, responds to theme changes and renders Mermaid. Changing a publication flag requires a rebuild. Refreshing a running browser alone cannot add a project.
 
@@ -72,7 +72,7 @@ The builder copies only those two files per exercise. PDFs, previews and READMEs
 
 The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The homepage heading opens this catalogue. Direct links still open individual exercises. Every link is relative so the same output works under the repository path.
 
-Exercise README links to live demos and catalogues are maintained by hand. Remove them when their routes are disabled and restore them when re-enabled. Keep the root README invitation in its own paragraph. If the deployment URL changes, update the matcher in `pages.js` and its test together. Without a matching paragraph the builder appends listings at the end of the article.
+Exercise README links to live demos and catalogues are maintained by hand. Remove them when their routes are disabled and restore them when re-enabled. Keep the root README catalogue links together in their own paragraph. Remove a link when its last demo is disabled and restore it when re-enabled. If the deployment URL changes, update the matcher in `pages.js` and its test together. Without a matching paragraph the builder appends listings at the end of the article.
 
 Keep a **Concepts learned** section in each exercise README. Connect each [Mermaid diagram](mermaid.md) to actual selectors and HTML order, describe what changes during a reversible DevTools experiment and identify any differences from the assignment. Keep the PDF link and rendered example alongside these notes.
 
@@ -88,7 +88,7 @@ node practice/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/). Compare **Live examples** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
+Open [the preview](http://localhost:8080/). Compare **Practice projects** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
 
 ## GitHub Actions
 

@@ -115,6 +115,8 @@ Follow-up from maintenance/ — reproduced single-letter wrapping on a 375px scr
 
 Reader feedback — support a pair of direct catalogue links. Red: disabled practice remained linked in the exercise-only output. Green: all 27 publishing tests passed with local selection and empty settings. Targeted ESLint and Prettier passed.
 
+Restored both catalogue destinations in README and the included home. Verified two deployed links in standalone HTML and exactly one local heading link per category in combined HTML. DocFX reported zero warnings and both link scans passed.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.

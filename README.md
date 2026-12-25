@@ -8,7 +8,7 @@ A portfolio of frontend projects and experiments from ReEducation-WebDevelopment
 - **[Course catalogues](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
 - **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
-[Open the published site for live demos](https://rakivojoy.github.io/ReEducation-WebDevelopment/)
+[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/) · [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
 
 ## Quick start
 
