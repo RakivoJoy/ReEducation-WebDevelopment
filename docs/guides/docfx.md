@@ -84,7 +84,15 @@ dotnet docfx serve dist/pages
 
 Open [the preview](http://localhost:8080/). Compare **Live examples** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Open the Exercises heading, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Each section disappears when its last entry is disabled.
 
-Use the `gen-docfx` label to check the combined build on a PR and `run-tests` to run Vitest. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Each push to `main` rebuilds the combined site and runs Vitest. Deployment requires both steps to pass and `PUBLISH_DOCFX` to be `true`. Manual runs and PRs never deploy.
+## GitHub Actions
+
+| Workflow | Trigger | Evidence |
+| --- | --- | --- |
+| Verify | PR opened, reopened, updated or labelled | Available lint, typecheck and build scripts |
+| Verify | PR with `run-tests`, manual run or nightly on the default branch | Vitest output for each project with a test script |
+| DocFX | PR with `gen-docfx`, manual run or push to main | Combined build and downloadable `webdevelopment-docfx` documentation artifact |
+
+Adding a label reruns the checks selected by the current labels. Removing one does not start a run. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Each push to `main` rebuilds the combined site and runs Vitest. Deployment requires both steps to pass, GitHub Actions as the Pages source and `PUBLISH_DOCFX` set to `true`. Manual runs and PRs never deploy.
 
 The build replaces the generated `dist/pages` directory. Keep source files elsewhere. The local Vite launcher still shows every example. Never put secrets in frontend files.
 

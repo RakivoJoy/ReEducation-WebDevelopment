@@ -19,7 +19,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
-| DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | In progress |
+| DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
 | DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | In progress |
@@ -115,12 +115,14 @@ Shared launcher and catalogues now follow system theme. Kept project styles inta
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
 
-- [ ] Update the [DocFX guide](../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
-- [ ] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../guides/mermaid.md) rendering checks.
+- [x] Update the [DocFX guide](../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
+- [x] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../guides/mermaid.md) rendering checks.
 
 Updated the maintainer guide for the three outputs, source files, fallback placement, theme controls and verification destination. DocFX built with zero warnings.
 
 Updated the EALC verification diagram. All three SVGs rendered without Mermaid error icons at both sizes and themes. Confirmed the second diagram names development-workflow.md. DocFX reported zero warnings or errors.
+
+Moved active CI guidance from historical setup to the DocFX guide. Compared triggers with both workflows. Standalone and combined builds passed, including 237 and 257 local href and src checks respectively under the repository prefix. Preview checks used temporary loopback servers. No authenticated operations, clean install or deployment.
 
 ### DFX-07 Verify the reader experience
 
