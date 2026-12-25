@@ -19,6 +19,7 @@ noise.wrapS = noise.wrapT = noise.wrapR = T.RepeatWrapping
 noise.needsUpdate = true
 export const target = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, type: T.HalfFloatType })
 const uniforms = {
+  regions: { value: new T.Vector4() },
   tex: { value: noise },
   rot: { value: new T.Matrix3() },
   screen: { value: new T.Vector2() },
@@ -51,6 +52,7 @@ const shader = new T.ShaderMaterial({
   depthWrite: false,
   fragmentShader: `
 precision highp sampler3D;
+uniform vec4 regions;
 uniform sampler3D tex; uniform mat3 rot;uniform vec2 screen;
 uniform vec3 colorA,colorB,colorC,neonA,neonB,localEye;
 uniform float seed,bgBright,bgVoid,swirl,steps,cloudThick,cloudRadius,cloudScale,density,detail,voidAmount,neon,lanes,edgeSharp;
@@ -67,6 +69,11 @@ void main(){
  vec3 q=d*3.1+vec3(fract(seed*.017)*14.,4.7,1.9);
  float warp=field(q*.83)-.5;
  float band=abs(d.y-.34*d.x+.06+warp*.85*swirl);
+ // Reef arcs, diffuse strata, turbulent filaments and a narrow debris plane.
+ band=mix(band,abs(length(d.xy)-.56+warp*.45),regions.x);
+ band=mix(band,abs(d.y+warp*.28)*.52,regions.y);
+ band=mix(band,abs(warp)*.45,regions.z);
+ band=mix(band,abs(d.y+.23*d.x+warp*.14)*2.6,regions.w);
  float cloud=field(q*1.6+warp*swirl*2.6);
  float ridge=field(q*3.5+cloud*3.7);
  float mist=exp(-band*(3.+voidAmount))*smoothstep(.21,.76,cloud);
@@ -77,6 +84,8 @@ void main(){
  col=mix(col,colorC,clamp(filament*cloud*.85+light*.13,0.,.95));
  vec3 result=vec3(.0015,.002,.009)+bgBright*(col*light*.54+colorA*mist*.085);
  result+=mix(neonA,neonB,cloud)*neon*mist*exp(-abs(ridge-.52)*edgeSharp);
+ result*=.23+.77*dot(regions,vec4(1.,.9,1.35,1.));
+ result+=colorC*regions.z*filament*mist*.38*bgBright;
  float radius=max(1.,cloudRadius);
  vec3 eye=localEye/radius;
  float b=dot(eye,d),disc=b*b-dot(eye,eye)+1.;
@@ -112,6 +121,7 @@ backdrop.renderOrder = -99
 layers.sky.add(backdrop)
 updates.push(() => {
   if (!g.sky || g.gallery !== 'Flight') return
+  uniforms.regions.value.fromArray(environment.weights, 1)
   const divisor = g.fullClouds ? 1 : 2
   target.setSize(Math.ceil(canvas.width / divisor), Math.ceil(canvas.height / divisor))
   uniforms.rot.value.setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(camera.quaternion))

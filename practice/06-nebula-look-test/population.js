@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { layers, updates, flight, camera } from './engine.js'
 import { g, types } from './lab.js'
+import { environment } from './space.js'
 import { stream } from './world.js'
 export const factories = {},
   visible = []
@@ -32,7 +33,16 @@ for (const near of [true, false]) {
         g[type.toLowerCase() + 'Size']
       if (!radius || distance < 0.01) return
       const facing = v.dot(view) / distance
-      const record = { fade, type, id, distance, radius, position: v.clone(), factor, facing }
+      const record = {
+        fade,
+        type,
+        id,
+        distance,
+        radius: radius * fade,
+        position: v.clone(),
+        factor,
+        facing,
+      }
       visible.push(record)
       if (
         facing <
@@ -64,7 +74,7 @@ for (const near of [true, false]) {
           ['Spiral', -34, -9, -64, 1.2],
         ]) {
           const p = new T.Vector3(x, y, z).sub(eye)
-          const fade = T.MathUtils.clamp((130 - p.length()) / 25, 0, 1)
+          const fade = T.MathUtils.clamp((130 - p.length()) / 25, 0, 1) * environment.weights[0]
           if (fade) place(type, p.toArray(), size, fade, 'home' + type)
         }
       }
@@ -79,7 +89,28 @@ for (const near of [true, false]) {
             : s.kind < 0.04
               ? 4
               : Math.floor((s.kind - 0.04) * 4.16)
-          place(names[kind], p, s.size, fade, layer + id, s.kind * 100)
+          // Crossfade local populations as the observer crosses a boundary.
+          const [voidWeight, reef, soft, fog, belt] = environment.weights
+          const common =
+            (s.weight < 0.09 ? 1 : 0) * voidWeight + (s.kind > 0.76 ? reef + soft + fog + belt : 0)
+          const spawn = (type, scale, tag, offset = p) => {
+            if (scale > 0.015)
+              place(type, offset, s.size, fade * scale, layer + id + tag, s.kind * 100)
+          }
+          spawn(names[kind], common, '')
+          if (s.kind > 0.76) return
+          if (near) {
+            spawn('Crystal', reef, 'reef')
+            if (reef > 0.03 && s.kind < 0.55)
+              spawn('Crystal', reef * 0.6, 'shard', [p[0] + 0.72, p[1] - 0.3, p[2]])
+            spawn('Jelly', soft * 1.35, 'soft')
+            spawn('Ring', fog * 0.7, 'fog')
+            spawn('Rock', belt * 1.3, 'belt')
+          } else {
+            spawn('Beacon', reef * 0.8, 'reef')
+            spawn('Puff', soft * 1.55 + fog * 0.65, 'mist')
+            if (s.kind < 0.16) spawn('Sun', belt * 0.85, 'belt')
+          }
         },
       )
     }

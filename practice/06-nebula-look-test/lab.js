@@ -1,6 +1,16 @@
 import base from './nebula-drifter-look-test-2-settings.json'
 import overrides from './nebula-drifter-render-settings.json'
 import './style.css'
+base.areas['Ember belt'] = {
+  ...base.areas['Deep void'],
+  colorA: '#641e19',
+  colorB: '#c04512',
+  colorC: '#ffd287',
+  neonA: '#fe7245',
+  neonB: '#ffcc67',
+  stars: 0.65,
+  neon: 0.09,
+}
 export const areas = Object.keys(base.areas)
 export const types = [
   'Rock',

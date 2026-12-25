@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, flight } from './engine.js'
 import { visible } from './population.js'
 import { g } from './lab.js'
@@ -23,9 +23,9 @@ updates.push(() => {
         const angle = k * 2.4 + s.radius * 7
         dummy.position
           .set(Math.sin(angle) * 2, Math.cos(angle) * 1.6, Math.sin(k * 7))
-          .multiplyScalar(s.radius * s.fade)
+          .multiplyScalar(s.radius)
           .add(s.position)
-        dummy.scale.setScalar(s.radius * s.fade * (0.13 + 0.14 * Math.abs(Math.sin(k * 8))))
+        dummy.scale.setScalar(s.radius * (0.13 + 0.14 * Math.abs(Math.sin(k * 8))))
         dummy.rotation.set(angle, angle + flight.time * g.nearSpin, angle * 2)
         dummy.updateMatrix()
         rocks.setMatrixAt(i, dummy.matrix)
