@@ -76,6 +76,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-03 — Damp wheel throttle and held pointer boost.
 
+- DR-18 — Reduce closing speed and divert inward motion at solid surfaces.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

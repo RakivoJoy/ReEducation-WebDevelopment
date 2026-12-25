@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { canvas, camera, updates, flight } from './engine.js'
 import { g, panel } from './lab.js'
 import { visible } from './population.js'
@@ -41,6 +41,10 @@ updates.unshift((dt) => {
       .set(x * 0.26, y * 0.26, -1)
       .normalize()
       .applyQuaternion(camera.quaternion)
+  }
+  if (flight.release) {
+    lock = null
+    flight.release = false
   }
   const target = visible.find((o) => o.id === lock)
   if (target) aim.copy(target.position).normalize()
