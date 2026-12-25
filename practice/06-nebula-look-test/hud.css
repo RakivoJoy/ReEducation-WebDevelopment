@@ -15,6 +15,18 @@
     min-width: 44px;
   }
 }
+#fps {
+  font-variant-numeric: tabular-nums;
+}
+[data-band='smooth'] {
+  color: #74ffbf;
+}
+[data-band='slow'] {
+  color: #ffce68;
+}
+[data-band='low'] {
+  color: #ff767e;
+}
 #profile {
   position: fixed;
   top: 15vh;

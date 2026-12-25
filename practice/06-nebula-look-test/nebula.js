@@ -128,7 +128,7 @@ updates.push(() => {
       0.36,
       0.5,
     )
-  uniforms.steps.value = Math.max(4, Math.round(g.steps * (flight.stepScale || 1)))
+  flight.steps = uniforms.steps.value = Math.max(4, Math.round(g.steps * (flight.stepScale || 1)))
   renderer.setRenderTarget(target)
   renderer.render(pass, camera)
   renderer.setRenderTarget(null)

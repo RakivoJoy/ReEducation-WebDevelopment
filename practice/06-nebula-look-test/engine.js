@@ -22,6 +22,9 @@ debug.hidden = true
 debug.id = 'profile'
 $('main').append(debug)
 action('Stats', () => (debug.hidden = !debug.hidden))
+export function fpsBand(fps) {
+  return fps >= 55 ? 'smooth' : fps >= 30 ? 'slow' : 'low'
+}
 const costs = {}
 let frames = 0,
   last = 0,
@@ -70,7 +73,12 @@ export function frame(now) {
     frames = 0
     stamp = now
     const { calls, triangles } = renderer.info.render
+    const fps = Math.round(flight.fps)
+    const counter = $('#fps')
+    counter.dataset.band = debug.dataset.band = fpsBand(fps)
+    counter.textContent = fps + ' FPS'
     debug.textContent = [
+      canvas.width + ' × ' + canvas.height + ' · ' + (flight.steps ?? 0) + ' cloud steps',
       'CPU submission',
       ...Object.values(costs),
       Math.round(flight.fps) + ' fps · ' + (1000 / flight.fps).toFixed(1) + ' ms',

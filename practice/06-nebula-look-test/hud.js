@@ -6,7 +6,7 @@ import './hud.css'
 const hud = document.createElement('section')
 hud.id = 'hud'
 hud.setAttribute('aria-label', 'Flight instruments')
-hud.innerHTML = `<header><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor"><path d="M20 2Q21 20 38 22Q21 24 20 42Q19 24 2 22Q19 20 20 2Z"/><ellipse cx="20" cy="22" rx="8" ry="19" transform="rotate(42 20 22)"/></svg><div><strong>NEBULA DRIFTER</strong><small id="region"></small></div></header>
+hud.innerHTML = `<header><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor"><path d="M20 2Q21 20 38 22Q21 24 20 42Q19 24 2 22Q19 20 20 2Z"/><ellipse cx="20" cy="22" rx="8" ry="19" transform="rotate(42 20 22)"/></svg><div><strong>NEBULA DRIFTER</strong><small id="region"></small><small id="fps"></small></div></header>
 <div id="reticle"></div><div id="course"></div><div id="target"></div>
 <div id="instrument"><small id="mode"></small><span id="velocity"></span> MACH<div id="meter"><div></div></div></div>
 <div id="hint">Point to steer　 ·　 Scroll for speed　 ·　 M for mode　 ·　 Hold to boost　 ·　 P to pause</div>`
