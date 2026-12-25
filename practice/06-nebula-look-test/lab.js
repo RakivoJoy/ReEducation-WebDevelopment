@@ -24,7 +24,7 @@ export const state = structuredClone(defaults),
   g = state.global
 export const $ = (s) => document.querySelector(s),
   panel = $('#panel')
-const fields = [],
+export const fields = [],
   menus = {
     area: ['Travel', ...areas],
     outline: ['Adaptive', 'Rim', 'Ink', 'Halo', 'Off'],

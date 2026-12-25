@@ -28,6 +28,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-51 — Measure per-layer CPU submission time and draw counts.
 
+- DR-52 — Randomize unlocked visual settings.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
