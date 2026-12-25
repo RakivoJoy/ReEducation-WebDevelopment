@@ -58,6 +58,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-15 — Instance tumbling satellite rocks around streamed asteroids.
 
+- DR-17 — Animate a plasma heart with curling filament trails.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

@@ -10,5 +10,6 @@ import './post.js'
 import './quality.js'
 import './near.js'
 import './rocks.js'
+import './entity.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)
