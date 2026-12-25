@@ -21,7 +21,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
-| DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Blocked |
+| DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
 | DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Blocked |
 | DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Blocked |
 
@@ -110,8 +110,10 @@ Requires DFX-06 and DFX-10. Review the baseline and final images together. Recor
 
 Requires implementation agreement and capture permission. Run at the start, before any changes to published content, navigation or styles.
 
-- [ ] Capture the homepage, an EALC guide view with navigation visible and the practice and exercise catalogues at both sizes. Record the original routes so moved pages can be matched later.
-- [ ] Verify each image opens and shows the intended view. Note any existing clipping, wrapping or navigation problems.
+- [x] Capture the homepage, an EALC guide view with navigation visible and the practice and exercise catalogues at both sizes. Record the original routes so moved pages can be matched later.
+- [x] Verify each image opens and shows the intended view. Note any existing clipping, wrapping or navigation problems.
+
+**Baseline** — Session permission covers local rendered views through final comparison. At 3c234fa DocFX built with zero warnings or errors and Node 24.24 assembled Pages. Opened all 12 PNGs in `baseline/` under the approved external folder. Each stage has a `manifest.jsonl` with routes, sizes, themes and menu state. Both catalogues were light only. The mobile title wraps and diagram labels are tiny. No page-wide overflow. The mobile EALC sidebar opens over the article.
 
 ### DFX-09 Compare each major visual change
 
