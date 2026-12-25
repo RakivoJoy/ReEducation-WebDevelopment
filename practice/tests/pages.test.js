@@ -125,6 +125,12 @@ test('rebuilding replaces public routes and their links, including the last one'
     const assets = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)]
     expect(assets.length).toBeGreaterThan(0)
     for (const [, path] of assets) {
+      // Inline SVG icons have no separate file to resolve under the Pages subpath.
+      if (path.startsWith('data:image/svg+xml,')) {
+        const svg = decodeURIComponent(path.slice(path.indexOf(',') + 1))
+        expect(svg).toMatch(/^<svg\b[^>]*>.+<\/svg>$/s)
+        continue
+      }
       expect(path).toMatch(/^\.\//)
       expect(existsSync(join(folder, path))).toBe(true)
     }

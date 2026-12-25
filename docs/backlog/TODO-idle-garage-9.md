@@ -77,6 +77,8 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 
 ### IGS-67 | Diagnose Lighthouse failures
 
+The combined publication test failed on the inline garage icon. Verify embedded SVG content separately and keep checking relative paths and file existence for all linked assets. The earlier publishing result preceded the favicon change.
+
 Follow-up baseline on 070ef09. The player reported 81 on the Vite development route. Lighthouse 13.9.1 scored 84 there with 4.6 s LCP and a 119,262 byte React refresh request. Saved the four-scenario dashboard benchmark. At 100 floors with 24 bays each, median draw p95 was 5.0 ms and frame p95 was 16.7 ms. Verify the shared plugin scope, then reduce redundant bay updates and remeasure.
 
 - [x] After IGS-66 and IGS-65, record the tested build, URL, failed requests, console errors and audit results. Check a clean production preview and the development game. Fix underlying errors and retain useful diagnostics. If the icon is missing, use a local car emoji SVG and verify the deployment path.
