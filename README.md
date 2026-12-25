@@ -4,35 +4,17 @@ A portfolio of frontend projects and experiments from ReEducation-WebDevelopment
 
 ## Projects
 
-- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Run a workshop and explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
+- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Garage with emojis 🚗🚙 Explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
+
+- **[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Practice to learn frontend development. 
+- **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Excercises for the course.
+
 - **[Course catalogues](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
 - **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
-[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/) · [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
-
-## Quick start
-
-Open `practice/02-javascript-basic/index.html` directly, or use Node 24 from the repository root. Stop Vite first because `npm ci` replaces installed packages.
-
-```powershell
-npm ci --prefix practice
-npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See [Getting started](docs/guides/getting-started.md) for a walkthrough.
-
 ## Learning with AI - EALC
 
-Before changing a filter, predict what clearing the search should restore. Try the change and explain the result. The [Educational AI Development Lifecycle](docs/guides/ealc.md) follows eight steps.
-
-1. Choose a learning goal.
-2. Predict and investigate.
-3. Plan the work.
-4. Approve the plan.
-5. Test the prediction with TDD.
-6. Make atomic commits.
-7. Try the result yourself.
-8. Give feedback.
+The [Educational AI Development Lifecycle](docs/guides/ealc.md) follows eight steps. It has been invented during the course as a way to learn with agentic AI.
 
 ```mermaid
 block-beta
@@ -58,6 +40,25 @@ block-beta
     class test,record agent
     style core fill:#172554,stroke:#172554,color:#ffffff,font-weight:bold
 ```
+1. Choose a learning goal.
+2. Predict and investigate.
+3. Plan the work.
+4. Approve the plan.
+5. Test the prediction with TDD.
+6. Make atomic commits.
+7. Try the result yourself.
+8. Give feedback.
+
+## Quick start
+
+Open `practice/02-javascript-basic/index.html` directly, or use Node 24 from the repository root. Stop Vite first because `npm ci` replaces installed packages.
+
+```powershell
+npm ci --prefix practice
+npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See [Getting started](docs/guides/getting-started.md) for a walkthrough.
 
 ## Verification
 
