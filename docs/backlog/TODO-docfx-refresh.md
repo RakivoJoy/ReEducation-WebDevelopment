@@ -22,7 +22,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
-| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Done |
+| DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | In progress |
 | DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Done |
 
 ## Screenshot scope for DFX-08 through DFX-10
@@ -179,6 +179,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 **tables/ at adae403** — Normal word boundaries restored in both themes. A comparison table still requires horizontal scrolling on a phone. Use stacked sections for the short publishing explanation.
 
 **reading/ at 0585680** — Four final guide views replace the narrow comparison with stacked explanations. All three are legible in both themes. No further visual changes planned.
+
+**direct/ at c2c2ae4** — Checked four views. Practice projects and Exercises now label the linked catalogue headings. No duplicate listings. Typography review follows.
 
 ### DFX-10 Confirm final screenshot coverage
 
