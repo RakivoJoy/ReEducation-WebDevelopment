@@ -158,6 +158,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **home/ after the breadcrumb fix** — Four views show the title first. Kept the article index and all six navigation destinations. Use home/ for the final homepage pairings.
 
+**catalogues/ at 747ad42** — Compared eight views with baseline/. All titles and exercise descriptions fit. Both catalogues now follow system dark mode. Chrome logged a widget diagnostic during capture. All eight PNGs decoded and showed the expected views.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
