@@ -6,7 +6,7 @@ Help visitors explore a portfolio and learn how the projects work. Keep [README.
 
 **Prediction** — The developer expects a clean build to be insufficient evidence. Test whether a valid link can still land on the wrong section.
 
-**Ownership** — Codex owns backlog preparation only. Stop after DFX-01 for agreement on implementation, delegation and checkpoints. Checkpoint acceptance and human PR approval remain separate.
+**Ownership** — The developer approved the backlog after DFX-01. Codex handles the reader audit first. Stop before DFX-08 for explicit capture permission. Checkpoint acceptance and human PR approval remain separate.
 
 ## Prioritization
 
@@ -15,7 +15,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | DFX-01 | Record the refresh plan | 9 | 10 | 10 | 900 | Done |
-| DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Blocked |
+| DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Blocked |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Blocked |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
@@ -44,8 +44,26 @@ Use the [combined preview](../guides/docfx.md) at 375 × 812 and 1280 × 800 CSS
 
 Requires implementation agreement after DFX-01.
 
-- [ ] Trace project discovery, first run, verification and EALC from each entry point. Record current and intended destinations, including sidebar and generated catalogue links.
-- [ ] Inventory incoming links to `README.md#verification` including AGENTS.md and archived notes. Classify links to keep, retarget or remove. Identify historical setup material and project style exceptions for review.
+- [x] Trace project discovery, first run, verification and EALC from each entry point. Record current and intended destinations, including sidebar and generated catalogue links.
+- [x] Inventory incoming links to `README.md#verification` including AGENTS.md and archived notes. Classify links to keep, retarget or remove. Identify historical setup material and project style exceptions for review.
+
+#### Reader audit at d6384d5
+
+| Journey | GitHub README and included home | Standalone DocFX and combined Pages | Intended destination |
+| --- | --- | --- | --- |
+| Discover | Three absolute links open deployed Garage, practice and exercises even in local previews. | Guides lists project articles. Only Pages appends enabled lists and links their headings to `practice/` and `exercises/`. Each catalogue links home via `../`. | Projects leads to stable guides and case studies. Offer enabled demos near the introduction on Pages. Keep GitHub useful through guide links and a published site entry. |
+| First run | Start here opens empty-repository setup. Launcher commands sit under Verification. | Guides opens setup first. Pages catalogues omit disabled projects while local Vite includes React. | Learning opens clone-based setup and the local launcher. Archive Connect the first branch, including its mixed reset. Replace stale setup-branch advice in README. |
+| Verify | Verification mixes launch and full checks. | Top menu opens the README title. Guides leads to workflow scope, which links back to README. | Contributing opens workflow verification instructions directly. Preserve a brief README Verification section for existing bookmarks. |
+| Learn with AI | Introduction links to the EALC guide above the eight-step diagram. | Guides groups the overview, checkpoint, log and review under Learning with AI. | Learning with AI - EALC opens the cycle and retains the three examples in the sidebar. |
+
+**Incoming links** — Case-insensitive tracked Markdown and YAML search found ten callers. No archived caller or redundant link needs removal. This ticket mentions the anchor as text.
+
+- Retarget AGENTS.md, TODO-frontend.md, agentic-ai-pull-request.md and ealc.md to full checks in the workflow guide. Replace the workflow guide's return link with a local section link.
+- Point catalogue-comparison.md and the practice READMEs for 01-html-css, 02-javascript and 03-react to clone-based setup. Replace the getting-started.md setup backlink with the instructions themselves.
+
+**Scope for review** — Share styling across DocFX, the local launcher and both generated catalogues. Preserve Idle Garage Simulator and the assigned Flexbox, Grid and Web Quality layouts. Surface both garage ADRs under Engineering. Test the real included homepage with Garage disabled and with empty categories. The minimal article fixture cannot detect absolute links carried over from Markdown.
+
+**Evidence** — DocFX 2.78.5 built with zero warnings and errors. Generated toc.html links Verification to `README.html` without the existing `#verification` fragment. Traced Pages through selection.js, pages.js and publishing tests. Node was unavailable on PATH, so combined output and browser behavior remain unverified.
 
 ### DFX-03 Rewrite the shared introduction and setup
 
