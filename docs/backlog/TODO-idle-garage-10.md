@@ -1,4 +1,4 @@
-﻿# Idle Garage Simulator | Auto-buy
+# Idle Garage Simulator | Auto-buy
 
 ICE multiplies impact, confidence and ease on a 1–10 scale. Work in dependency order.
 
@@ -6,7 +6,7 @@ ICE multiplies impact, confidence and ease on a 1–10 scale. Work in dependency
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | IGS-70 | Buy all five leveled upgrades alongside bays and VIP | 9 | 9 | 8 | 648 | Done |
 | IGS-71 | Verify priorities, caps and savings after IGS-70 | 9 | 9 | 9 | 729 | Done |
-| IGS-72 | Explain purchase order to players in Game Systems and close the TODO after IGS-71 | 6 | 9 | 9 | 486 | Ready |
+| IGS-72 | Explain purchase order to players in Game Systems and close the TODO after IGS-71 | 6 | 9 | 9 | 486 | In progress |
 
 ## Evidence
 
