@@ -95,3 +95,38 @@ test.each(['signs', 'cover', 'meters', 'service', 'special'])(
     expect(g.auto.cursor).toBe(1)
   },
 )
+
+test.each([
+  [0, false, 'signs'],
+  [1, false, 'space'],
+  [0, true, 'vip'],
+  [1, true, 'space'],
+])('choose with %i queued and occupied=%s', (queued, occupied, expected) => {
+  const g = create()
+  const f = g.floors[0]
+  f.capacity = 10
+  if (queued) f.queue.push({})
+  if (occupied) f.parked.push({ bays: [0] })
+  g.coins = g.total = 2000000
+  const tick = automation(g)
+  g.auto.enabled = true
+
+  g.time = 2000
+  expect(tick(0)).toBe(expected)
+})
+
+test('only buy signs when the full quote fits outside savings', () => {
+  const g = create()
+  g.floors[0].capacity = 10
+  g.coins = g.total = 599999
+  g.auto = { enabled: true, reserve: 200000 }
+  const tick = automation(g)
+
+  g.time = 2000
+  expect(tick(0)).toBeUndefined()
+  g.coins++
+  g.time += 2000
+  expect(tick(1)).toBe('signs')
+  expect(g.coins).toBe(200000)
+  expect(g.auto.reserve).toBe(200000)
+})
