@@ -1,6 +1,6 @@
 # Nebula Drifter look test revisions
 
-**Approved with adjustments.** Developer predicts fixed resolution and cloud sampling will help most, possibly edge smoothing. Foreground and planets remain grainy when frozen. Prioritize quality over FPS. Lightweight tests. Codex implements and verifies one ticket at a time, the developer predicts the result and reviews the visuals once at the end. No changes to the [original record](../../practice/06-nebula-look-test/nebula-drifter-backlog.md). DR-57 remains in progress. Exclude gameplay, collision physics, warp, music and publication.
+**Approved with adjustments.** Developer predicts fixed resolution and cloud sampling will help most, possibly edge smoothing. Foreground and planets remain grainy when frozen. Prioritize quality over FPS. Lightweight tests. Codex implements and verifies one ticket at a time, the developer predicts the result and reviews the visuals once at the end. No changes to the [original record](../../../practice/06-nebula-look-test/nebula-drifter-backlog.md). DR-57 remains in progress. Exclude gameplay, collision physics, warp, music and publication.
 
 **Learning goal** — Explain how resolution, sampling and glow affect perceived sharpness and frame time. Before testing, predict which change will help most and whether freezing motion will remove the grain.
 
@@ -20,7 +20,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Done |
 | NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Done |
 | NL-10 | Document the revised controls for pilots | 7 | 10 | 8 | 560 | Done |
-| NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | In progress |
+| NL-11 | Review clarity, controls and travel | 10 | 9 | 6 | 540 | Done |
 
 ## Backlog items
 
@@ -133,6 +133,6 @@ Requires NL-10. Keep **In progress** once started until explicit developer accep
 
 **Implementation commits** — NL-01 through NL-10 in order: `16596f0`, `1833575`, `e17c5f5`, `3ef477f`, `c644801`, `2123180`, `2af4198`, `4a545ee`, `35de54a`, `fe4ac5c`.
 
-**Completion** — Awaiting developer feedback and acceptance.
+**Completion** — Developer accepted revision 1 after confirming controls and travel work and disabling bloom resolves blur. Further improvements belong to revision 2. DR-57 remains separate.
 
 **Evidence** — Chrome on RTX 5090, seed 7321, 1280×720 DPR 1 and 1920×1080 render buffer. All five pinned moving views averaged 8.33 ms per frame over 60 frames after 20 warmup frames, consistent with a 120 Hz cap. No GPU headroom inferred. Verified hover with live time, freeze, roll, empty slot, reload, reset cancellation, retained slot, corrupt startup recovery, two autopilot circuits with different area sizes, ten jumps and invalid destination recovery. A 320 px viewport initially expanded to 450 px. After decoupling canvas CSS size from buffer size the viewport remained 320 px and the panel fit. Seven tests, lint, formatting and project build passed. Vite still warns about bundle size. Physical phones and other GPUs remain unverified.

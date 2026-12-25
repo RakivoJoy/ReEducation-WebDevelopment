@@ -6,7 +6,7 @@ Read the developer's latest [TODOs](TODOs.md) first. They contain **new feedback
 
 Run `git status -sb`. Stay on `feature/nebula-drifter`. Revision 1 implementation ends at `d1d77e0`. Later commits and local edits include developer feedback. Read [repository rules](../../AGENTS.md), [project rules](AGENTS.md), [development workflow](../../docs/guides/development-workflow.md) and [README](README.md). Use the ICE template under `docs/backlog/` for the next proposal. Keep tests lightweight and plan one manual review at the end.
 
-**Acceptance is still open.** [Revision 1](../../docs/backlog/TODO-nebula-drifter-1.md) has NL-01 through NL-10 done and NL-11 in progress. The [original backlog](nebula-drifter-backlog.md) still has DR-57 in progress. Record the developer's decision separately for each. Passing checks and new feedback do not imply acceptance. Part B gameplay, music and DR-60 warp remain outside the approved work.
+**Revision 1 accepted.** [NL-11](../../docs/backlog/archive/TODO-nebula-drifter-1.md) closed after developer review with bloom off. The [original backlog](nebula-drifter-backlog.md) still has DR-57 in progress. Record the developer's decision separately for each. Passing checks and new feedback do not imply acceptance. Part B gameplay, music and DR-60 warp remain outside the approved work.
 
 ## New feedback to investigate
 

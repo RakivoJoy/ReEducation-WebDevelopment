@@ -1,6 +1,6 @@
 # Nebula Drifter look test, revision 2
 
-**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Keep [NL-11](TODO-nebula-drifter-1.md) and [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate decisions. Exclude gameplay, warp, music and publication.
+**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../practice/06-nebula-look-test/handover.md). Developer accepted [NL-11](archive/TODO-nebula-drifter-1.md). Keep [DR-57](../../practice/06-nebula-look-test/nebula-drifter-backlog.md) open for separate sign-off. Exclude gameplay, warp, music and publication.
 
 ## Prioritization
 
@@ -114,6 +114,6 @@ Depends on NV-07. Keep **In progress** once started until explicit developer acc
 3. Press T, choose Layers → gallery → Orb and freeze with F in flight. Compare Adaptive and Off, then High and Ultra at the same pose. Repeat for close Rock, Planet and Jelly. Record remaining grain, missing detail, shimmer, dimensions and FPS. Unexpected upscaling or a blank canvas fails.
 4. Return to Flight and unfreeze. Check R changes mode, T opens settings, H shows Help and G hides and restores instruments. Acquire a target, approach it and move aim away. Expect decreasing clearance and no stale reading. Check Sublight Speed remains legible.
 5. Recall 3, 4 and 5 in manual flight. Expect distinct looks. Save a custom look with Set 3, reload and press 3. Restoring the starter over that save fails.
-6. Close the disposable profile and stop the test server with Ctrl+C if started for review. Keep captures. Record preferred look, defects and accept or revise for NV-08. Record NL-11 and DR-57 decisions separately. Pause here for developer approval.
+6. Close the disposable profile and stop the test server with Ctrl+C if started for review. Keep captures. Record preferred look, defects and accept or revise for NV-08. Record DR-57 separately. Pause here for developer approval.
 
 **Completion** — Pending developer review.
