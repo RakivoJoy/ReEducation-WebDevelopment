@@ -1,0 +1,58 @@
+﻿import * as T from 'three'
+import { g, $, action, refresh } from './lab.js'
+export const canvas = $('canvas'),
+  renderer = new T.WebGLRenderer({ canvas, antialias: true }),
+  camera = new T.PerspectiveCamera(70, 1, 0.03, 5000)
+export const layers = {},
+  updates = [],
+  after = [],
+  flight = { position: new T.Vector3(), time: 0, mach: 0, paused: false, fps: 60, scale: 1 }
+for (const name of ['sky', 'middle', 'near', 'entity']) layers[name] = new T.Scene()
+renderer.autoClear = false
+renderer.info.autoReset = false
+if (location.search && new URLSearchParams(location.search).has('seed')) {
+  const s = new URLSearchParams(location.search).get('seed')
+  g.seed = Number.isFinite(+s)
+    ? +s
+    : [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 100000, 0)
+  refresh()
+}
+const debug = document.createElement('pre')
+debug.hidden = true
+$('#tools').after(debug)
+action('Stats', () => (debug.hidden = !debug.hidden))
+let last = 0,
+  stamp = 0
+/** Advance the simulation separately from the wall clock used for profiling. */
+export function frame(now) {
+  const elapsed = (now - last) / 1000
+  last = now
+  const dt = Math.min(0.06, elapsed)
+  flight.fps += (1 / Math.max(0.001, elapsed) - flight.fps) * 0.06
+  camera.aspect = innerWidth / innerHeight
+  const ratio = Math.min(1.5, devicePixelRatio) * g.renderScale * flight.scale
+  if (
+    canvas.width !== Math.floor(innerWidth * ratio) ||
+    canvas.height !== Math.floor(innerHeight * ratio)
+  ) {
+    renderer.setPixelRatio(ratio)
+    renderer.setSize(innerWidth, innerHeight)
+  }
+  flight.time += dt
+  for (const fn of updates) fn(dt)
+  camera.updateProjectionMatrix()
+  camera.updateMatrixWorld()
+  renderer.info.reset()
+  renderer.clear()
+  for (const scene of Object.values(layers)) renderer.render(scene, camera)
+  for (const fn of after) fn()
+  if (now - stamp > 300) {
+    stamp = now
+    const { calls, triangles } = renderer.info.render
+    debug.textContent = [
+      Math.round(flight.fps) + ' fps · ' + (1000 / flight.fps).toFixed(1) + ' ms',
+      calls + ' calls · ' + triangles + ' triangles',
+      'XYZ ' + flight.position.toArray().map(Math.round).join(' ') + ' · seed ' + g.seed,
+    ].join('\n')
+  }
+}
