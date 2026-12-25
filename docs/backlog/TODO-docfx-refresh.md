@@ -111,6 +111,8 @@ Chrome confirmed a 3px keyboard outline, no page overflow and verification 99–
 
 Shared launcher and catalogues now follow system theme. Kept project styles intact. Practice passed 147 tests, lint, typecheck and build. Prettier initially flagged styles.css and passed after formatting. Chrome Tab showed 3px focus rings. Link contrast on cards exceeds 6:1 in both themes. Real homepage builds with Garage disabled and with empty settings passed route and href checks after excluding a local path in code text.
 
+Follow-up from maintenance/ — reproduced single-letter wrapping on a 375px screen. Restored normal word boundaries and a minimum column width. Chrome measured 522px inside a 336px scroll area on mobile and no overflow on desktop. DocFX built without warnings.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
