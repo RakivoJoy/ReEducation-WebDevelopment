@@ -550,3 +550,29 @@ nav button,
 .occupancy[data-level='orange'] {
   background: #ffca91 !important;
 }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px max(4%, calc(50% - 530px));
+  gap: 12px;
+}
+header h1 {
+  margin: 0;
+  padding: 0;
+}
+header nav {
+  color: var(--ink);
+  margin: 0 0 0 auto;
+}
+header nav[hidden] {
+  display: none;
+}
+#upgrades details button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  white-space: normal;
+}

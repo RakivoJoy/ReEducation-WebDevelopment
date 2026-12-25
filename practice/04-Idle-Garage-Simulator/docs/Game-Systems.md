@@ -17,7 +17,7 @@ The large-vehicle roll selects uniformly from vehicles needing at least two bays
 1. Use the arrival range for the floor's specialty and variant. Up to eight customers wait with 10–30 seconds of patience. Count overflow and expired customers as lost.
 2. Select the oldest vehicle that fits a contiguous free run on one side of the lane. An oversized visitor can wait while smaller ones park. Show one vehicle across its entire footprint.
 3. Prefer VIP bays for VIP arrivals. Ordinary vehicles may use them. Stay ranges come from the specialty. On departure release its entire footprint and retry the queue.
-4. Pay for elapsed parked time only. Larger vehicles pay more. Multiply the vehicle rate by 3 for VIP traffic and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
+4. Pay for elapsed parked time only. Larger vehicles pay more. Add half the base rate times the zero-based floor index, rounded up, plus the index times vehicle tier and any service fees. Multiply the resulting rate by 3 for VIP traffic and by 2 once if any occupied bay is VIP. A VIP bus spanning two VIP bays earns six times its base rate.
 5. Track occupancy, current rate, lifetime income, admissions, losses, VIPs and rare visitors separately from spendable coins. Milestones trigger cosmetic effects once per threshold.
 
 ## Floor specialties
@@ -40,7 +40,7 @@ In [traffic.json](../config/traffic.json), each profile sets arrival and stay ra
 
 After the first scheduled visitor, the next arrival interval uses the configured random gap relative to its mean. The base interval follows average parking time divided by capacity. Queue length and occupancy adjust it at each arrival. The minimum interval is 100 ms. The queue still holds eight and vehicles still need a contiguous fit. The table above gives the input ranges before adaptive scaling.
 
-The target is around 95% occupied bay time. Each specialty has a configurable queue band. Below the band, signs reduce arrival gaps to 65% of normal. Covered waiting lanes add 15 seconds to new visitors' patience. Both apply once per floor and use the shop's floor multiplier and rounding bands. Old saves start without them. Reset clears them. Auto-buy leaves these decisions to the player.
+The target is around 95% occupied bay time. Each specialty has a configurable queue band. Below the band, signs reduce arrival gaps to 65% of normal. Covered waiting lanes add 15 seconds to new visitors' patience. Each has three levels. Multiply the gap by 0.65 per level and add 15 seconds per cover level. Existing installations count as level one. Each next level costs four times as much. Multiply the base cost by the floor number. Kiosks, detailing and specialty upgrades follow the same pricing rule. Reset clears them. Auto-buy leaves these decisions to the player.
 
 ## Growth
 
@@ -50,13 +50,13 @@ Start with zero coins and one floor with four spaces. Each new floor starts with
 | -------------- | -------------------- | ---------------------------------------------------------------- |
 | Space          | `100 × 1.35^n` | Extra spaces already bought on that floor, up to 24 total spaces |
 | VIP conversion | `750 × 1.65^n` | Previous conversions on that floor                               |
-| Floor          | `ceil(5000 × 3.5^n)` | Floors already purchased, excluding the starting floor           |
+| Floor | Opening curve through floor 4, then income × target seconds | See the [balance model](../../../docs/guides/garage-case-study.md) |
 
-Spaces and VIP conversions share the same base prices on floors 1–3. Multiply the previous floor's unrounded cost by 1.5 on floors 4–6 and by 1.65 thereafter. Round up to a multiple of 25 below 500, 50 below 1,000, 100 below 10,000 and 1,000 above that threshold, including 10,000. Floor unlocks use their own curve.
+Spaces and VIP conversions share the same base prices on floors 1–3. Multiply the previous floor's unrounded cost by 1.5 on floors 4–6 and by 1.65 on floor 7. Above that multiply the floor 7 amount by the floor number minus six. Round up to a multiple of 25 below 500, 50 below 1,000, 100 below 10,000 and 1,000 above that threshold, including 10,000. Floor unlocks use their own curve.
 
 ## Automatic purchases
 
-Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. On each enabled live tick, raise savings to at least 25% of the current wallet. This includes earlier and offline earnings without counting savings twice. Buy a floor at the savings target or earlier if all upgrades are exhausted and cash covers it. Reset savings on expansion. Manual purchases can draw down savings.
+Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. On each enabled live tick, raise savings to at least 25% of the current wallet. This includes earlier and offline earnings without counting savings twice. Buy a floor as soon as the wallet covers it on a live decision. Reset savings on expansion. Manual purchases can draw down savings.
 
 Rotate through affordable floors. Prefer space for a queue, then a VIP conversion that boosts a parked vehicle, then the cheaper eligible upgrade. Skip hidden time and start a fresh decision clock on resume. Version 1 saves retain progress. Missing preferences take their defaults and automation starts off.
 

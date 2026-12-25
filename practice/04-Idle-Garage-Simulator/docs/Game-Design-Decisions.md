@@ -2,6 +2,10 @@
 
 This is a record of the design conversation, including its revisions. Use [the design document](Game-Design-Document.md) for the experience and [game systems](Game-Systems.md) for mechanics. A design choice does not grant implementation, checkpoint or PR approval.
 
+## Prototype closeout
+
+The player chose offline income only. Visible automation protects savings and prioritizes affordable expansion. Aim for roughly daily late-game expansion through floor 99, with a longer final goal. Higher floors raise vehicle value and offer manual three-level services. Automatic metrics docking replaces the old preference. These decisions supersede conflicting earlier entries.
+
 ## Confirmed direction
 
 | ID  | Choice                                                    | Reason and consequence                                                                                                                                                                                 |
