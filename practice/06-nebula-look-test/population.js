@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, flight, camera } from './engine.js'
 import { g, types } from './lab.js'
 import { stream } from './world.js'
@@ -30,7 +30,7 @@ for (const near of [true, false]) {
         (gallery ? 1 : size * g[layer + 'Size'] * (near ? 2 : 2.6)) * g[type.toLowerCase() + 'Size']
       if (!radius || distance < 0.01) return
       const facing = v.dot(view) / distance
-      const record = { type, id, distance, radius, position: v.clone(), factor, facing }
+      const record = { fade, type, id, distance, radius, position: v.clone(), factor, facing }
       visible.push(record)
       if (
         facing <

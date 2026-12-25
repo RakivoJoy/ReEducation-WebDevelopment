@@ -56,6 +56,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-54 — Model five foreground species with selectable silhouette treatments.
 
+- DR-15 — Instance tumbling satellite rocks around streamed asteroids.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

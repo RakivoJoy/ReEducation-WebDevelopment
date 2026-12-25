@@ -1,11 +1,11 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { factories } from './population.js'
 import { flight, updates } from './engine.js'
 import { g } from './lab.js'
 import { palette } from './sky.js'
 const uniforms = { rim: { value: 1 }, power: { value: 1 }, clock: { value: 0 } }
-const border = new T.MeshBasicMaterial({ side: T.BackSide })
-const sphere = new T.SphereGeometry(1, 32, 24),
+export const border = new T.MeshBasicMaterial({ side: T.BackSide })
+export const sphere = new T.SphereGeometry(1, 32, 24),
   stone = new T.IcosahedronGeometry(1, 1)
 const pos = stone.attributes.position
 for (let i = 0; i < pos.count; i++) {

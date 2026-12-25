@@ -9,5 +9,6 @@ import './sun.js'
 import './post.js'
 import './quality.js'
 import './near.js'
+import './rocks.js'
 import { renderer, frame } from './engine.js'
 renderer.setAnimationLoop(frame)
