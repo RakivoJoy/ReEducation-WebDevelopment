@@ -38,6 +38,8 @@ updates.unshift((dt) => {
   }
   const x = Number(keys.has('KeyD')) - Number(keys.has('KeyA')),
     y = Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
+  const roll = Number(keys.has('KeyQ')) - Number(keys.has('KeyE'))
+  if (roll) camera.rotateZ(roll * dt * (g.reduced ? 0.6 : 1.4))
   if (x || y) {
     lock = null
     aim

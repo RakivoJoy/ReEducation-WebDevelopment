@@ -3,10 +3,10 @@ import { Vector3, Quaternion } from 'three'
 import { steer, command } from './motion.js'
 test('hover, cruise and sprint have explicit bounds', () => {
   expect(command('Cruise', 0, false)).toBe(0)
-  expect(command('Cruise', 0.42, true)).toBe(1)
-  expect(command('Sprint', 0, false)).toBe(1)
-  expect(command('Sprint', 4, true)).toBe(10)
-  expect(command('Sprint', 11, false)).toBe(10)
+  expect(command('Cruise', 4, true)).toBe(10)
+  expect(command('Sprint', 0, false)).toBe(10)
+  expect(command('Sprint', 40, true)).toBe(99)
+  expect(command('Sprint', 110, false)).toBe(99)
 })
 test('a point converges without continuous rotation', () => {
   const direction = new Vector3(1, 0.25, -1).normalize()

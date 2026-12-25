@@ -55,6 +55,6 @@ flight.finish = () => {
   for (const key of ['exposure', 'vignette', 'saturation']) uniforms[key].value = palette[key]
   uniforms.bloom.value = g.bloom
   uniforms.lens.value = g.lens
-  uniforms.warp.value = g.reduced ? 0 : g.distortion * Math.min(1, flight.mach / 4)
+  uniforms.warp.value = g.reduced ? 0 : g.distortion * Math.min(1, flight.sl / 40)
   renderer.render(quad, camera)
 }

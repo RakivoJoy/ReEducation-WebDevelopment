@@ -17,7 +17,7 @@ export const types = [
 ]
 const sizes = Object.fromEntries(types.map((t) => [t.toLowerCase() + 'Size', 1]))
 export const defaults = {
-  version: 2,
+  version: 3,
   global: { ...base.global, ...sizes, ...overrides.global },
   areas: base.areas,
 }
@@ -36,7 +36,7 @@ export const fields = [],
   }
 const limits = {
   seed: [0, 99999, 1],
-  speed: [0, 10],
+  speed: [0, 99, 1],
   distortion: [0, 0.16, 0.001],
   boostFov: [0, 35, 1],
   renderScale: [0.4, 1.5],
@@ -76,10 +76,14 @@ export function refresh() {
 }
 /** Replace known fields while preserving references used by the renderer. */
 export function apply(data) {
-  if (!data?.global || data.version > 2) throw Error('Expected legacy or v2 settings')
+  if (!data?.global || data.version > 3) throw Error('Unsupported settings')
   for (const f of fields) {
     const value = (f.area ? data.areas?.[f.area] : data.global)?.[f.key] ?? f.original
-    f.obj[f.key] = f.clean(value)
+    f.obj[f.key] = f.clean(
+      f.key === 'speed' && data.version !== 3 && data.global.speed != null
+        ? Math.round(value * 10)
+        : value,
+    )
   }
   refresh()
 }

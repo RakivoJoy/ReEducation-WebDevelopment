@@ -1,9 +1,9 @@
 import { Vector3, Quaternion } from 'three'
-/** Mach is an artistic scale. Avoidance can reduce the actual speed below the command. */
+/** One SL is 0.01% of light speed. Scene distances remain artistic. Avoidance can reduce the actual speed below the command. */
 export function command(range, speed, boost) {
   const cruise = range === 'Cruise'
-  const max = cruise ? 1 : 10
-  return boost ? max : Math.max(cruise ? 0 : 1, Math.min(max, speed))
+  const max = cruise ? 10 : 99
+  return boost ? max : Math.max(cruise ? 0 : 10, Math.min(max, Math.round(speed)))
 }
 /** Apply the shortest rotation toward a fixed ray with a 60 degree per second limit. */
 export function steer(q, direction, dt, rate) {

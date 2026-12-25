@@ -12,7 +12,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | NL-01 | Show frame time in flight | 9 | 10 | 9 | 810 | Done |
 | NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Done |
-| NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Blocked |
+| NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Done |
 | NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Blocked |
 | NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Blocked |
 | NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Blocked |
@@ -45,9 +45,11 @@ Requires NL-01. The cause is unconfirmed.
 
 ### NL-03 Replace Mach with Sublight Speed
 
-- [ ] SL 0 hovers. Integer SL 1–99 corresponds to SL × 0.01% of c. Show only SL. Cruise 0–10 and Sprint 10–99 share a boundary. Keep world distances artistic.
-- [ ] Keep M and touch mode switching. Hold primary for range maximum. Use Q/E for roll. Free digits. Verify avoidance can still reduce actual speed.
-- [ ] Support historical JSON on a best-effort basis.
+- [x] SL 0 hovers. Integer SL 1–99 corresponds to SL × 0.01% of c. Show only SL. Cruise 0–10 and Sprint 10–99 share a boundary. Keep world distances artistic.
+- [x] Keep M and touch mode switching. Hold primary for range maximum. Use Q/E for roll. Free digits. Verify avoidance can still reduce actual speed.
+- [x] Support historical JSON on a best-effort basis.
+
+**Evidence** — Old range limits failed the updated bounds test. Seven tests and scoped checks passed. Q/E roll is slower with reduced motion.
 
 ### NL-04 Keep the scene alive in settings
 

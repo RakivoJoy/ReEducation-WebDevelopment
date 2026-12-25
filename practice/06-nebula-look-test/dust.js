@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, flight, camera } from './engine.js'
 import { palette } from './sky.js'
 import { g } from './lab.js'
@@ -13,9 +13,9 @@ dust.frustumCulled = false
 layers.near.add(dust)
 const forward = new T.Vector3()
 updates.push(() => {
-  dust.visible = !g.reduced && g.gallery === 'Flight' && flight.mach > 0.04 && g.dustSpeed > 0
+  dust.visible = !g.reduced && g.gallery === 'Flight' && flight.sl > 0.4 && g.dustSpeed > 0
   if (!dust.visible) return
-  camera.getWorldDirection(forward).multiplyScalar(Math.min(1.7, flight.mach * 0.45) * g.dustSpeed)
+  camera.getWorldDirection(forward).multiplyScalar(Math.min(1.7, flight.sl * 0.045) * g.dustSpeed)
   const { x, y, z } = flight.position
   const wrap = (n) => T.MathUtils.euclideanModulo(n, 24) - 12
   for (let i = 0; i < 300; i++) {

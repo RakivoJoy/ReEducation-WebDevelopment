@@ -6,9 +6,9 @@ const direction = new T.Vector3(),
   slider = $('[aria-label=speed]')
 function tune(delta = 0) {
   const low = g.range === 'Cruise'
-  slider.min = low ? 0 : 1
-  slider.max = low ? 1 : 10
-  g.speed = command(g.range, +(g.speed + delta * (low ? 0.05 : 0.5)).toFixed(2), false)
+  slider.min = low ? 0 : 10
+  slider.max = low ? 10 : 99
+  g.speed = command(g.range, g.speed + delta, false)
   refresh()
 }
 function switchRange() {
@@ -19,10 +19,6 @@ $('[aria-label=range]').addEventListener('change', () => tune())
 window.addEventListener('keydown', (e) => {
   if (e.repeat || !panel.hidden) return
   if (e.code === 'KeyM') switchRange()
-  if (e.code === 'Digit1' || e.code === 'Digit2') {
-    g.range = e.code === 'Digit1' ? 'Cruise' : 'Sprint'
-    tune()
-  }
 })
 canvas.addEventListener(
   'wheel',
@@ -56,13 +52,13 @@ updates.unshift(() => {
     last = g.range
     tune()
   }
-  camera.fov = g.reduced ? 70 : 70 + g.boostFov * Math.min(1, Math.sqrt(flight.mach / 10))
+  camera.fov = g.reduced ? 70 : 70 + g.boostFov * Math.min(1, Math.sqrt(flight.sl / 99))
 })
 flight.advance = (dt) => {
   const speed = command(g.range, g.speed, flight.boost)
   camera.getWorldDirection(direction)
   const factor = flight.approach?.(direction) ?? 1
-  flight.mach = T.MathUtils.damp(flight.mach, speed * factor, 4, dt)
-  if (flight.mach < 0.001) flight.mach = 0
-  flight.position.addScaledVector(direction, flight.mach * dt * 9)
+  flight.sl = T.MathUtils.damp(flight.sl, speed * factor, 4, dt)
+  if (flight.sl < 0.001) flight.sl = 0
+  flight.position.addScaledVector(direction, flight.sl * dt * 0.9)
 }
