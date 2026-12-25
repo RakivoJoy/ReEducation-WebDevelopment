@@ -77,6 +77,8 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 
 ### IGS-67 | Diagnose Lighthouse failures
 
+Bay inspection emitted two DOM mutations for an unchanged single bay. The regression test now observes zero writes on repeated draws before and after selection. Garage tests passed (87), along with scoped lint and build. Repeat the performance measurements on the committed revision.
+
 The Vite regression test initially found React refresh on both pages. Scoped the injection away from the garage while retaining the React page preamble. The same development audit reached 87 with 4.1 s LCP. All 145 practice tests, lint, formatting, type checking and build passed.
 
 The combined publication test failed on the inline garage icon. Verify embedded SVG content separately and keep checking relative paths and file existence for all linked assets. The earlier publishing result preceded the favicon change.
