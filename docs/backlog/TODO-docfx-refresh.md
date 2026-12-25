@@ -194,6 +194,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **catalogue-only/ at 2a7efd2** — Four homepage views retain the two descriptions. The old Projects selector misses Highlights. Restore the three-column layout alongside the EALC introduction.
 
+**ealc-intro/ at c3df837** — Four views show the eight-segment wordmark above the copy on mobile and beside it on desktop. Three Highlights stack on mobile. One Mermaid SVG rendered in each homepage capture.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
