@@ -121,6 +121,8 @@ Reader preference supersedes the original serif direction. DocFX now uses system
 
 Catalogue-only navigation — reproduced appended project links and changed the tests to check the catalogues themselves. Fixed the parameterized test cleanup and used the existing jsdom parser to localize enabled links or unwrap disabled ones. All 149 practice tests, lint, formatting, typecheck and build passed.
 
+Registered one static eight-segment EALC SVG and corrected the Projects menu fragment to #highlights. DocFX copied the asset and emitted the corrected target with zero warnings.
+
 ### DFX-06 Document the publishing workflow for maintainers
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.

@@ -6,7 +6,7 @@
         "files": ["README.md", "AGENTS.md", "docs/guides/*.md", "docs/guides/toc.yml", "docs/templates/ICE-BACKLOG.md", "docs/ADR/*.md"]
       }
     ],
-    "resource": [{ "files": ["docs/guides/images/**/*.png", "docs/guides/images/**/*.jpg", "docs/guides/images/**/*.jpeg", "docs/guides/images/**/*.webp", "docs/guides/images/**/*.gif"] }],
+    "resource": [{ "files": ["docs/guides/images/ealc.svg", "docs/guides/images/**/*.png", "docs/guides/images/**/*.jpg", "docs/guides/images/**/*.jpeg", "docs/guides/images/**/*.webp", "docs/guides/images/**/*.gif"] }],
     "output": "docs/_site",
     "disableGitFeatures": true,
     "template": ["default", "modern", "docs/theme"],
