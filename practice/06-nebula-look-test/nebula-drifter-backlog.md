@@ -34,6 +34,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-05 — Anchor colored stars and a galactic band to view direction.
 
+- DR-06 — Use faint short dust lines for speed cues.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
