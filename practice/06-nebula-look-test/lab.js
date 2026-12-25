@@ -151,7 +151,29 @@ group('Gallery sizes', g, Object.keys(sizes))
 for (const area of areas) group(area, state.areas[area], Object.keys(state.areas[area]), area)
 refresh()
 
+const startup = 'drifter.startup'
+try {
+  const saved = localStorage.getItem(startup)
+  if (saved) apply(JSON.parse(saved))
+} catch {
+  $('output').textContent = 'Could not load startup settings. Using factory settings.'
+}
+action('Save startup', () => {
+  localStorage.setItem(startup, JSON.stringify({ ...state, global: { ...g, freeze: false } }))
+  $('output').textContent = 'Startup settings saved in this browser.'
+})
 action('Reset', () => apply(defaults))
+action('Hard reset', () => {
+  if (
+    !window.confirm(
+      'Restore factory settings and clear saved startup? Your five slots and named looks will stay.',
+    )
+  )
+    return
+  apply(defaults)
+  localStorage.removeItem(startup)
+  $('output').textContent = 'Factory settings restored.'
+})
 action('Aurora', () => apply({ global: { area: areas[1], bloom: 0.75 } }))
 action('Quiet', () => apply({ global: { area: areas[2], nearCount: 5, reduced: true } }))
 action(

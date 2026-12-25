@@ -15,7 +15,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Done |
 | NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Done |
 | NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Done |
-| NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Blocked |
+| NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Done |
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Blocked |
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Blocked |
 | NL-09 | Teleport to a selected area | 8 | 8 | 7 | 448 | Blocked |
@@ -73,8 +73,10 @@ Requires NL-03 and NL-04.
 
 Requires NL-05.
 
-- [ ] Save current settings locally as startup defaults. Reload to verify. Keep temporary boost, panel state and frozen review pose out of startup.
-- [ ] Confirm Hard reset before clearing the startup override and reapplying shipped settings including render overrides and reduced motion preferences. Cancel changes nothing. Preserve slots and exports. Test corrupt data and unavailable storage with visible recovery feedback.
+- [x] Save current settings locally as startup defaults. Reload to verify. Keep temporary boost, panel state and frozen review pose out of startup.
+- [x] Confirm Hard reset before clearing the startup override and reapplying shipped settings including render overrides and reduced motion preferences. Cancel changes nothing. Preserve slots and exports. Test corrupt data and unavailable storage with visible recovery feedback.
+
+**Evidence** — Save startup was missing before implementation. Smoke test verifies stored bloom and factory reset. Seven tests and scoped checks passed.
 
 ### NL-07 Give five areas distinct silhouettes
 

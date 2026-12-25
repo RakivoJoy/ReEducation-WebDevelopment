@@ -69,8 +69,8 @@ action('Diff 1/2', () => {
   if (!A || !B) throw Error('Set both slots first')
   const differences = []
   for (const { key, area } of fields) {
-    const a = (area ? A.areas[area] : A.global)[key],
-      b = (area ? B.areas[area] : B.global)[key]
+    const a = (area ? A.areas?.[area] : A.global)?.[key],
+      b = (area ? B.areas?.[area] : B.global)?.[key]
     if (a !== b) differences.push((area || 'Global') + ' ' + key + ' ' + a + ' → ' + b)
   }
   $('output').style.whiteSpace = 'pre-line'
