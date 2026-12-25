@@ -82,6 +82,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-20 — Pause flight while tuning and honor reduced motion preferences.
 
+- DR-58 — Limit cruise and sprint speeds and blend boost optics.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

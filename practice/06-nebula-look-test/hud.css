@@ -1,4 +1,21 @@
-﻿#hud {
+#pad {
+  display: none;
+  pointer-events: auto;
+  position: absolute;
+  bottom: 6vh;
+  right: 4vw;
+}
+@media (pointer: coarse) {
+  #pad {
+    display: flex;
+    gap: 4px;
+  }
+  #pad button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+#hud {
   position: fixed;
   inset: 0;
   pointer-events: none;
