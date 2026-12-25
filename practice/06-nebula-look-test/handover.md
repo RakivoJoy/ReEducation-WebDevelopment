@@ -2,31 +2,20 @@
 
 ## Start the next session here
 
-Read the developer's latest [TODOs](TODOs.md) first. They contain **new feedback after the first revision** and were modified locally at handover. Preserve those edits and check for newer ones. The requested next deliverable is a new backlog proposal. Answer the questions, group the open decisions into one short quiz and wait for approval before implementation.
-
-Run `git status -sb`. Stay on `feature/nebula-drifter`. Revision 1 implementation ends at `d1d77e0`. Later commits and local edits include developer feedback. Read [repository rules](../../AGENTS.md), [project rules](AGENTS.md), [development workflow](../../docs/guides/development-workflow.md) and [README](README.md). Use the ICE template under `docs/backlog/` for the next proposal. Keep tests lightweight and plan one manual review at the end.
-
-**Revision 1 accepted.** [NL-11](../../docs/backlog/archive/TODO-nebula-drifter-1.md) closed after developer review with bloom off. The [original backlog](nebula-drifter-backlog.md) still has DR-57 in progress. Record the developer's decision separately for each. Passing checks and new feedback do not imply acceptance. Part B gameplay, music and DR-60 warp remain outside the approved work.
-
-## New feedback to investigate
-
-- **Blur and grain.** The developer suspects object borders and specifically mentions orbs, the main rock up close, planets and jelly. In Look lab → Layers → outline, choose Adaptive, Rim, Ink, Halo or Off. Compare the same frozen gallery pose with Adaptive and Off before changing bloom separately. Ask which edges the developer expects to improve. [near.js](near.js) controls foreground rims and shells, [rocks.js](rocks.js) handles satellite rocks, and [planets.js](planets.js) uses its own atmosphere and ring shaders. Off does not disable planetary glow or [post-processing bloom](post.js).
-- **Presets.** The developer wants visually distinct looks in unused slots. [slots.js](slots.js) stores five user looks locally, with A/B backing slots 1/2. Preserve saved looks. Empty-slot behavior is part of the old manual checklist, so update expectations if seeding is approved.
-- **Requested controls, still pending.** R for mode, T for settings, H for Help and G for instruments. H currently hides instruments. Retain M, P, Escape and ? as aliases. Update actual bindings, guide, HUD hints, README and manual checks together.
-- **Requested HUD, still pending.** Spell out Sublight Speed and show object distance as `D: XX`. Clarify which object to use. Measure to surface clearance. [population.js](population.js) provides distance, radius and parallax factor. [hud.js](hud.js) currently shows a target name. Autopilot already shows remaining route distance.
+Read the [revision 2 backlog](../../docs/backlog/TODO-nebula-drifter-2.md) and [README](README.md). Stay on `feature/nebula-drifter`. The developer accepted [revision 1](../../docs/backlog/archive/TODO-nebula-drifter-1.md) after testing on a near-4K display. NV-08 awaits the developer's combined review. [DR-57](nebula-drifter-backlog.md) still requires separate sign-off on area settings and reference images. No gameplay, music, warp or publication is authorized.
 
 ## Current implementation
 
-- M toggles Cruise SL 0–10 and Sprint SL 10–99. One SL represents 0.01% of light speed. Wheel adjusts speed, hold primary to boost, Q/E roll, W/S pitch and A/D turn. [avoid.js](avoid.js) slows and deflects flight near solids without a rigid-body solver.
-- P or Escape opens settings at hover while animation continues. Closing returns to Cruise at zero. F explicitly freezes the view. ? opens Help. H hides instruments. Digits 1–5 recall saved looks. Save startup persists local defaults. Hard reset clears that override and preserves slots. Version 3 supports older JSON on a best-effort basis.
-- [travel.js](travel.js) handles autopilot, X cancellation and instant jumps with landing checks. [space.js](space.js) blends Deep void, Neon reef, Soft glow, Inside a nebula and Ember belt. Pinning an area previews it in place.
-- Quality takes priority. High uses fixed 1.5 render scale, full-resolution clouds and 40 steps. Automatic scaling is optional. The HDR target requests four MSAA samples. FPS is green at 55+, amber at 30–54 and red below 30. Stats includes average frame interval and CPU submission times.
+- Outlines did not resolve blur. Disabling global bloom did. Factory bloom is zero. Saved startup and user looks retain their chosen values. Use Reset to preview factory defaults. Inside a nebula has denser mist.
+- R toggles Cruise and Sprint, T opens settings, H opens Help and G hides instruments. M, P, Escape and ? still work. D measures surface clearance in scene units. Route distance remains separate.
+- Empty slots 3–5 provide Frozen Silence, Bioluminescent Reef and Ember Storm. Return to Layers → area → Travel for normal exploration.
+- High remains the default. Ultra targets 3840×2160 at 16:9 with 48 cloud steps. Stats reports the actual buffer. Check PNGs at 100% zoom.
 
 ## Screenshots and evidence
 
 The local screenshot folder is `D:\Dev\repos\ReEducation-WebDevelopment\artifacts\Nebula-captures\`. The five **NL11-final-*.png** files are 1920×1080 canvas captures with embedded settings and pose, plus matching JSON files. Use Look lab → Restore PNG, close the panel and press F to resume. Preserve all captures. For new screenshots follow the repository permission rules and capture only the game canvas.
 
-The developer predicted fixed resolution and cloud sampling would help, possibly antialiasing. Compare `NL02-original-fixed.png` with `NL02-new-full.png`. Full-resolution clouds improved filament detail and planet filtering reduced ring aliasing. At spawn, 30 and 40 steps gave identical images. The remaining object blur needs separate investigation.
+The Full HD captures came from agent testing. Compare the NV-High and NV-Ultra pair for resolution, NV-Cloud-Before and NV-Cloud-After for the same pose, and NV-Look3 through NV-Look5 for the new presets.
 
 ## Run and verify
 

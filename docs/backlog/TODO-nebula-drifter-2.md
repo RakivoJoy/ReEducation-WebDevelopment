@@ -14,7 +14,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Plan approved. Start wit
 | NV-04 | Remap controls and expand speed label | 8 | 10 | 9 | 720 | Done |
 | NV-05 | Show target clearance | 8 | 8 | 8 | 512 | Done |
 | NV-06 | Supply contrasting starter looks | 8 | 9 | 7 | 504 | Done |
-| NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Blocked |
+| NV-07 | Document controls and visual tuning | 7 | 9 | 9 | 567 | Done |
 | NV-08 | Review the combined result | 10 | 9 | 6 | 540 | Blocked |
 
 **Ownership** — After approval Codex handles one ticket at a time, with one buildable commit per ticket under the project rules. Developer predicts first and reviews once at NV-08. Stop for scope changes or unresolved decisions. Human PR review remains separate.
@@ -94,10 +94,10 @@ Depends on NV-01 through NV-06. Audience is pilots and developers reproducing di
 
 **Acceptance criteria**
 
-- [ ] Update the [project README](../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
-- [ ] Verify links, examples and commands against the running project and scripts. Record evidence before handoff. Build DocFX and record warnings if published pages change.
+- [x] Update the [project README](../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
+- [x] Verify links, examples and commands against the running project and scripts. Record evidence before handoff. Build DocFX and record warnings if published pages change.
 
-**Completion** — Pending documentation checks.
+**Completion** — Updated README, Help and handover. Verified local links and launch commands. DocFX passed with zero warnings and errors. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.
 
 ### NV-08 Review the combined result
 

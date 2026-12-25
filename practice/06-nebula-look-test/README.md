@@ -15,18 +15,24 @@ The [Pages route](https://rakivojoy.github.io/ReEducation-WebDevelopment/practic
 | Move the pointer or tap | Aim at a fixed point or acquire a landmark |
 | A / D and W / S | Turn and climb or dive |
 | Q / E | Roll left or right |
-| M or touch Mode | Switch between Cruise (SL 0–10) and Sprint (SL 10–99) |
+| R, M or touch Mode | Switch between Cruise (SL 0–10) and Sprint (SL 10–99) |
 | 1–5 | Recall a visual preset during manual flight |
-| ? | Open the shortcut guide |
+| H or ? | Open the shortcut guide |
 | X | Cancel autopilot |
 | Wheel or touch − / + | Adjust the commanded speed in the selected range |
 | Hold the primary pointer | Boost to the current range limit |
-| H / F | Hide the HUD or freeze the view |
-| P or Escape | Toggle Look lab. Animation continues and you return at hover |
+| G / F | Hide the HUD or freeze the view |
+| T, P or Escape | Toggle Look lab. Animation continues and you return at hover |
 
-Each SL represents 0.01% of light speed. Cruise at zero hovers. Near solids, avoidance can reduce actual speed below the command. Reduced motion disables streaks, banking, lens distortion and speed-dependent FOV.
+Sublight Speed is shown in SL. Each SL represents 0.01% of light speed. Cruise at zero hovers. Near solids, avoidance can reduce actual speed below the command. Reduced motion disables streaks, banking, lens distortion and speed-dependent FOV.
+
+The target label shows rounded surface clearance in scene units. For example, an orb 25 units away with radius 4 reads `Orb · D: 21`. Autopilot shows remaining route distance separately.
 
 ## Look lab
+
+- **Optics → bloom** defaults to zero. Bloom affects the whole image, including beacons. Layers → outline controls foreground edges separately. Reset previews factory settings without deleting saved looks.
+- **Ultra** uses full-resolution clouds and 48 steps. It targets 3840×2160 at 16:9 and preserves other aspect ratios with the same pixel budget. GPU limits can reduce the size. Check Stats for actual dimensions and inspect Save PNG exports at 100%. Changing render scale or enabling automatic scaling exits Ultra.
+- **Starter looks** fill empty slots 3 (Frozen Silence), 4 (Bioluminescent Reef) and 5 (Ember Storm). Each pins an area and keeps your current quality and reduced motion. User saves take priority. Select Travel under Layers → area to resume blending. Inside a nebula has denser mist.
 
 - **Layers** pins an area, isolates a gallery object and switches foreground outlines. Select Flight and Travel to return to normal exploration.
 - **Destination** offers Travel for autopilot and Teleport for an instant jump. Both return to flight at the selected area and stop at hover on arrival.
