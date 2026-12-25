@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, renderer, canvas, camera, flight } from './engine.js'
 import { g } from './lab.js'
 import { palette } from './sky.js'
@@ -17,7 +17,7 @@ noise.format = T.RedFormat
 noise.minFilter = noise.magFilter = T.LinearFilter
 noise.wrapS = noise.wrapT = noise.wrapR = T.RepeatWrapping
 noise.needsUpdate = true
-const target = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, type: T.HalfFloatType })
+export const target = new T.WebGLRenderTarget(1, 1, { depthBuffer: false, type: T.HalfFloatType })
 const uniforms = {
   tex: { value: noise },
   rot: { value: new T.Matrix3() },

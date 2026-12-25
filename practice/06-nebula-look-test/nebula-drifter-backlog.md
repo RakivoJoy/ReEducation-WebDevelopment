@@ -70,6 +70,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-12 — Shade gas ocean lava and rocky worlds with rings and moons.
 
+- DR-34 — Refract the nebula around a luminous accretion disk.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
