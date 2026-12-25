@@ -17,7 +17,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-01 | Record the refresh plan | 9 | 10 | 10 | 900 | Done |
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
-| DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | In progress |
+| DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
@@ -82,14 +82,16 @@ Shared home now leads with projects and setup, then the eight-step cycle. DocFX 
 
 Requires DFX-03.
 
-- [ ] Group projects, learning, engineering and contributing by reader task. Use **Learning with AI - EALC** in shared and navigation headings. Surface both garage decisions and move the working agreement and ICE template under contributing.
-- [ ] Give verification one authoritative destination. Reuse the workflow guide where practical. Update all affected callers together or retain a useful summary at the old anchor. Confirm the menu lands on instructions instead of the README title.
+- [x] Group projects, learning, engineering and contributing by reader task. Use **Learning with AI - EALC** in shared and navigation headings. Surface both garage decisions and move the working agreement and ICE template under contributing.
+- [x] Give verification one authoritative destination. Reuse the workflow guide where practical. Update all affected callers together or retain a useful summary at the old anchor. Confirm the menu lands on instructions instead of the README title.
 
 Added full verification to the workflow guide. Checked the local section link in the DocFX build with zero warnings.
 
 Updated links to link review and coursework checks to full verification. DocFX built without warnings.
 
 Updated links to send first-run readers to launcher instructions. DocFX built without warnings.
+
+Six menu destinations and five sidebar groups expose both ADRs and contributor resources. Generated Contributing and Verification links target the existing verification-scope heading. DocFX reported zero warnings or errors.
 
 ### DFX-05 Style DocFX and the catalogues
 
