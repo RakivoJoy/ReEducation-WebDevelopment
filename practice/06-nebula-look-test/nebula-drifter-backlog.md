@@ -60,6 +60,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-17 — Animate a plasma heart with curling filament trails.
 
+- DR-04 — Lag the follow view behind the turning plasma core.
+
 ## Part A: Look (active)
 
 ### A1. Look tools

@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { layers, updates, flight, camera } from './engine.js'
 import { g } from './lab.js'
 export const body = new T.Group()
@@ -87,6 +87,9 @@ updates.push(() => {
   const pulse = 1 + Math.min(0.3, g.pulse) * Math.sin(t * 3)
   heart.scale.set(pulse, pulse + 0.08 * uniforms.speed.value, pulse)
   body.quaternion.copy(camera.quaternion)
-  body.position.set(0, -0.8, -3).applyQuaternion(camera.quaternion)
+  body.rotateZ(flight.bank || 0)
+  body.position
+    .set((flight.bank || 0) * 0.55, -0.8 + (flight.pitchLag || 0), -3)
+    .applyQuaternion(camera.quaternion)
   body.scale.setScalar(0.115)
 })
