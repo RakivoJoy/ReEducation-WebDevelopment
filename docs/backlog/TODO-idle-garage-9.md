@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 | IGS-64 | Give each specialty a distinct purchase | 9 | 7 | 5 | 315 | Done |
 | IGS-65 | Tune hourly choices and daily expansion | 10 | 7 | 5 | 350 | Done |
 | IGS-66 | Automate metrics and align navigation | 8 | 9 | 8 | 576 | Done |
-| IGS-67 | Diagnose Lighthouse failures | 7 | 8 | 8 | 448 | In progress |
+| IGS-67 | Diagnose Lighthouse failures | 7 | 8 | 8 | 448 | Done |
 | IGS-68 | Publish lessons and system diagrams in DocFX locally | 9 | 9 | 7 | 567 | Done |
 | IGS-69 | Run one final player review | 10 | 9 | 8 | 720 | In progress |
 
@@ -76,6 +76,8 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 - [x] Move UI-02 About and Settings to the right of the blue header above the yellow line. Test narrow and wide layouts, scrolling both ways, keyboard focus, zoom and overlap. Update the interface reference in each UI change.
 
 ### IGS-67 | Diagnose Lighthouse failures
+
+Final check on 650aa40. Lighthouse Performance reached 88 with 3.9 s LCP on http://127.0.0.1:5173/04-Idle-Garage-Simulator/. All 146 practice tests and formatting passed. The local dashboard showed 070ef0980f and 650aa40525 as comparable runs. At 100 × 24, frame p95 stayed at 16.7 ms and estimated FPS stayed at 96.2. Draw p95 moved from 5.0 to 5.1 ms and update p95 from 57.4 to 62.7 ms. Two runs cannot establish a trend.
 
 Bay inspection emitted two DOM mutations for an unchanged single bay. The regression test now observes zero writes on repeated draws before and after selection. Garage tests passed (87), along with scoped lint and build. Repeat the performance measurements on the committed revision.
 
