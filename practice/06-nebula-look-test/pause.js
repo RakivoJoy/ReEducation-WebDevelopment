@@ -17,9 +17,17 @@ function toggle() {
   if (panel.hidden) $('#open').focus()
   else $('#close').focus()
 }
+function help() {
+  if (panel.hidden) toggle()
+  $('#shortcuts').open = true
+  panel.scrollTop = 0
+  $('#shortcuts summary').focus()
+}
+$('#help').onclick = help
 $('#open').onclick = $('#close').onclick = toggle
 window.addEventListener('keydown', (e) => {
-  if (e.repeat) return
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.key === '?' && !e.target.matches?.('input,textarea,select')) return help()
   if (e.code === 'KeyF' && panel.hidden) {
     g.freeze = !g.freeze
     refresh()

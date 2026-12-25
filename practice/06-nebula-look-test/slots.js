@@ -1,4 +1,4 @@
-import { fields, action, state, apply, $ } from './lab.js'
+import { fields, action, state, apply, $, g, panel, refresh } from './lab.js'
 const name = document.createElement('input'),
   list = document.createElement('select')
 name.type = 'text'
@@ -24,14 +24,47 @@ $('#tools').append(list)
 action('Recall', () => {
   if (list.value) apply(read()[list.value])
 })
-for (const n of ['A', 'B']) {
-  action('Set ' + n, () => save(n))
-  action(n, () => {
-    if (!read()[n]) throw Error('Set ' + n + ' first')
-    apply(read()[n])
-  })
+const slots = ['A', 'B', '3', '4', '5']
+let timer
+function notice(text) {
+  $('#notice').textContent = text
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    $('#notice').textContent = ''
+  }, 2500)
 }
-action('Diff A/B', () => {
+function recall(i) {
+  const look = read()[slots[i - 1]]
+  if (!look) throw Error('Empty slot. Use Look lab → Set ' + i)
+  const { speed, range, freeze, seed, reduced, turnRate } = g
+  apply(look)
+  Object.assign(g, { speed, range, freeze, seed, reduced, turnRate })
+  refresh()
+}
+slots.forEach((slot, index) => {
+  const i = index + 1
+  action('Set ' + i, () => save(slot))
+  action('Load ' + i, () => recall(i))
+})
+window.addEventListener('keydown', (e) => {
+  if (
+    e.repeat ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    !panel.hidden ||
+    !/^Digit[1-5]$/.test(e.code)
+  )
+    return
+  const i = Number(e.code.at(-1))
+  try {
+    recall(i)
+    notice('Look ' + i)
+  } catch (error) {
+    notice(error.message)
+  }
+})
+action('Diff 1/2', () => {
   const { A, B } = read()
   if (!A || !B) throw Error('Set both slots first')
   const differences = []

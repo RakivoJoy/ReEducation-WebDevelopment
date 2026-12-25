@@ -14,7 +14,7 @@ ICE = impact × confidence × ease, each rated 1–10. Review high scores first.
 | NL-02 | Isolate and reduce grain and blur | 10 | 6 | 5 | 300 | Done |
 | NL-03 | Replace Mach with Sublight Speed | 9 | 9 | 6 | 486 | Done |
 | NL-04 | Keep the scene alive in settings | 9 | 9 | 8 | 648 | Done |
-| NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Blocked |
+| NL-05 | Recall five looks and discover controls | 8 | 9 | 7 | 504 | Done |
 | NL-06 | Save startup settings and restore factory settings | 8 | 9 | 7 | 504 | Blocked |
 | NL-07 | Give five areas distinct silhouettes | 9 | 7 | 5 | 315 | Blocked |
 | NL-08 | Fly to a selected area | 8 | 7 | 5 | 280 | Blocked |
@@ -64,8 +64,10 @@ Requires NL-03.
 
 Requires NL-03 and NL-04.
 
-- [ ] Save and recall slots 1–5 across reloads. Map existing A/B to 1/2 and preserve comparison. Empty slots explain how to save and leave the scene unchanged.
-- [ ] Add a visible Help button and ? shortcut listing every keyboard, pointer and touch action. Test narrow screens, keyboard dismissal, typing digits in fields and held keys.
+- [x] Save and recall slots 1–5 across reloads. Map existing A/B to 1/2 and preserve comparison. Empty slots explain how to save and leave the scene unchanged.
+- [x] Add a visible Help button and ? shortcut listing every keyboard, pointer and touch action. Test narrow screens, keyboard dismissal, typing digits in fields and held keys.
+
+**Evidence** — Set 5 was missing in the initial smoke test. Recall now restores bloom while retaining the current speed. Seven tests and scoped checks passed.
 
 ### NL-06 Save startup settings and restore factory settings
 

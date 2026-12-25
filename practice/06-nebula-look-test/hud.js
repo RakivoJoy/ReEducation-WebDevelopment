@@ -14,7 +14,7 @@ $('main').append(hud)
 window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyH' && panel.hidden) {
     hud.hidden = !hud.hidden
-    $('#open').hidden = hud.hidden
+    $('#open').hidden = $('#help').hidden = hud.hidden
   }
 })
 updates.push(() => {

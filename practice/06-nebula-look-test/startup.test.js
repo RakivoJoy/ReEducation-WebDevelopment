@@ -25,5 +25,14 @@ test('flight instruments and touch controls initialize together', async () => {
   expect(flight.paused).toBe(false)
   document.querySelector('#close').click()
   expect(g.speed).toBe(0)
+  const click = (label) =>
+    [...document.querySelectorAll('button')].find((b) => b.textContent === label).click()
+  g.bloom = 1.2
+  click('Set 5')
+  g.bloom = 0
+  g.speed = 6
+  window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit5' }))
+  expect(g.bloom).toBe(1.2)
+  expect(g.speed).toBe(6)
   vi.unstubAllGlobals()
 })
