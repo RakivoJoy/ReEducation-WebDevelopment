@@ -1,6 +1,6 @@
 # Frontend field notes
 
-I’m relearning frontend development by building a garage simulator, comparing four ways to render a course catalogue and testing layouts with a keyboard.
+I’m relearning frontend development by enrolling a fullstack course and doing various own practie experiments.
 
 > ![EALC](docs/guides/images/ealc.svg)
 >
@@ -14,7 +14,7 @@ I’m relearning frontend development by building a garage simulator, comparing 
 
 ## Catalogue
 
-- **[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Browse my frontend experiments.
+- **[Practice experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Browse my frontend experiments.
 - **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Explore the course assignments.
 
 ## Learning with AI - EALC
