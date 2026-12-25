@@ -56,6 +56,16 @@ for (const near of [true, false]) {
       if (names.includes(g.gallery))
         place(g.gallery, view.clone().multiplyScalar(5).toArray(), 1, 1, 'gallery')
     } else if (g[layer]) {
+      if (!near && g.midCount >= 2) {
+        for (const [type, x, y, z, size] of [
+          ['Planet', 25, 11, -52, 1.55],
+          ['Spiral', -34, -9, -64, 1.2],
+        ]) {
+          const p = new T.Vector3(x, y, z).sub(eye)
+          const fade = T.MathUtils.clamp((130 - p.length()) / 25, 0, 1)
+          if (fade) place(type, p.toArray(), size, fade, 'home' + type)
+        }
+      }
       scan(
         g.seed + (near ? 0 : 97),
         eye.toArray(),
