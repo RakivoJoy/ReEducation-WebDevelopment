@@ -1,5 +1,8 @@
 import { economy } from './config.js'
+import { costs } from './upgrades.js'
 import { price, buy } from './shop.js'
+
+const upgrades = ['signs', 'cover', ...Object.keys(costs)]
 
 /** Rotate through affordable floors and prefer upgrades with immediate use. */
 function choose(g) {
@@ -17,10 +20,19 @@ function choose(g) {
       Array.from({ length: f.capacity }, (_, b) => b).find((b) => !f.vip.includes(b))
     const space = price(g, 'space', i)
     const vip = bay === undefined ? Infinity : price(g, 'vip', i, bay)
-    if (Math.min(space, vip) > budget) continue
     if (f.queue.length && space <= budget) return ['space', i]
-    if (vip <= budget && (occupied || vip < space)) return ['vip', i, bay]
-    return ['space', i]
+    if (occupied && vip <= budget) return ['vip', i, bay]
+
+    let cheapest = Math.min(space, vip)
+    let action = vip < space ? ['vip', i, bay] : ['space', i]
+    for (const type of upgrades) {
+      const quote = price(g, type, i)
+      if (quote < cheapest) {
+        cheapest = quote
+        action = [type, i]
+      }
+    }
+    if (cheapest <= budget) return action
   }
 }
 

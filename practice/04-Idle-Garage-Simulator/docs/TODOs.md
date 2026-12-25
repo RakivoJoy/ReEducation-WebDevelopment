@@ -6,7 +6,6 @@ I can do a manual check at the end. Take screenshot after all the changes or at 
 # General
 
 # Game
-- Let auto-buy also buy Access Upgrades.
 
 # UI/UX
 

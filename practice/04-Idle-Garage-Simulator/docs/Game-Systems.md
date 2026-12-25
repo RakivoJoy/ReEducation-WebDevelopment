@@ -40,7 +40,7 @@ In [traffic.json](../config/traffic.json), each profile sets arrival and stay ra
 
 After the first scheduled visitor, the next arrival interval uses the configured random gap relative to its mean. The base interval follows average parking time divided by capacity. Queue length and occupancy adjust it at each arrival. The minimum interval is 100 ms. The queue still holds eight and vehicles still need a contiguous fit. The table above gives the input ranges before adaptive scaling.
 
-The target is around 95% occupied bay time. Each specialty has a configurable queue band. Below the band, signs reduce arrival gaps to 65% of normal. Covered waiting lanes add 15 seconds to new visitors' patience. Each has three levels. Multiply the gap by 0.65 per level and add 15 seconds per cover level. Existing installations count as level one. Each next level costs four times as much. Multiply the base cost by the floor number. Kiosks, detailing and specialty upgrades follow the same pricing rule. Reset clears them. Auto-buy leaves these decisions to the player.
+The target is around 95% occupied bay time. Each specialty has a configurable queue band. Below the band, signs reduce arrival gaps to 65% of normal. Covered waiting lanes add 15 seconds to new visitors' patience. Each has three levels. Multiply the gap by 0.65 per level and add 15 seconds per cover level. Existing installations count as level one. Each next level costs four times as much. Multiply the base cost by the floor number. Kiosks, detailing and specialty upgrades follow the same pricing rule. Reset clears them.
 
 ## Growth
 
@@ -58,7 +58,7 @@ Spaces and VIP conversions share the same base prices on floors 1–3. Multiply 
 
 Every two seconds of visible play, try one purchase. Reserve 25% of new earnings within the wallet, carrying fractional millicoins forward. On each enabled live tick, raise savings to at least 25% of the current wallet. This includes earlier and offline earnings without counting savings twice. Buy a floor as soon as the wallet covers it on a live decision. Reset savings on expansion. Manual purchases can draw down savings.
 
-Rotate through affordable floors. Prefer space for a queue, then a VIP conversion that boosts a parked vehicle, then the cheaper eligible upgrade. Skip hidden time and start a fresh decision clock on resume. Version 1 saves retain progress. Missing preferences take their defaults and automation starts off.
+Rotate through affordable floors. Prefer space for a queue, then a VIP conversion that boosts a parked vehicle, then the cheapest available option on that floor. Compare a new bay, VIP conversion, signs, covered lanes, kiosks, detailing and the floor specialty. Skip maxed upgrades and spend only the balance above the reserve. Skip hidden time and start a fresh decision clock on resume. Version 1 saves retain progress. Missing preferences take their defaults and automation starts off.
 
 ## Live time, saves and absence
 
