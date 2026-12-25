@@ -14,17 +14,22 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| DFX-01 | Record the refresh plan | 9 | 10 | 10 | 900 | In progress |
+| DFX-01 | Record the refresh plan | 9 | 10 | 10 | 900 | Done |
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Blocked |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Blocked |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Blocked |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
+| DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
+| DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
+
+## Backlog items
 
 ### DFX-01 Record the refresh plan
 
 - [x] Record audience, single-source constraint, learning goal and scope boundary.
-- [ ] Include visual direction, maintenance and reader verification. Check scores, dependencies and links.
+- [x] Include visual direction, maintenance and reader verification. Check scores, dependencies and links.
 
-**Progress** — Confirmed the homepage include and the separate listing step in [pages.js](../../practice/publishing/pages.js).
+**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../practice/publishing/pages.js). Checked seven ICE products, prerequisite order and relative links. The backlog is excluded from DocFX.
 
 ### DFX-02 Map reader journeys and link targets
 
@@ -46,3 +51,30 @@ Requires DFX-03.
 
 - [ ] Group projects, learning, engineering and contributing by reader task. Use **Learning with AI - EALC** in shared and navigation headings. Surface both garage decisions and move the working agreement and ICE template under contributing.
 - [ ] Give verification one authoritative destination. Reuse the workflow guide where practical. Update all affected callers together or retain a useful summary at the old anchor. Confirm the menu lands on instructions instead of the README title.
+
+### DFX-05 Style DocFX and the catalogues
+
+Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) as a starting point.
+
+- [ ] Apply warm backgrounds, green accents, serif headings and readable body text. Use a common style for most projects. Agree exceptions for distinctive experiences before changing project styles. Preserve exercise requirements.
+- [ ] Check narrow and wide layouts, contrast, keyboard focus, tables, code and diagrams. Keep GitHub Markdown usable independently.
+- [ ] Keep live listings driven by `publish.json`. Check enabled and disabled entries and avoid duplicate lists. Start publishing behavior changes with a failing regression test.
+
+### DFX-06 Document the publishing workflow for maintainers
+
+Requires DFX-05. Include relevant documentation in each independently delivered PR.
+
+- [ ] Update the [DocFX guide](../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
+- [ ] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../guides/mermaid.md) rendering checks.
+
+### DFX-07 Verify the reader experience
+
+Requires DFX-06. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
+
+#### Manual checkpoint verification
+
+1. Predict which links will appear only on Pages. Explain how a successful build could miss a misleading destination.
+2. With Node 24, .NET 10 and Vite stopped, use a clean checkout. From the root run `dotnet tool restore`, `npm ci --prefix practice` (replaces installed packages), `dotnet docfx docfx.json`, `node practice/publishing/build.js` (replaces generated Pages output), then `dotnet docfx serve dist/pages`.
+3. Open `http://localhost:8080/`. Use Tab and Enter to reach a live project, return home and find **Learning with AI - EALC**. Check all eight steps. Follow verification and confirm the instructions are immediately visible.
+4. Compare with Markdown preview and the enabled entries in `publish.json`. With React disabled, expect no live React listing and a 404 at `/practice/03-react/`. Check at 375 and 1280 CSS pixels. Take no screenshots without separate permission.
+5. Stop with Ctrl+C and run `git status --short`. Record expected versus actual destinations, readability and feedback. Keep DFX-07 **In progress** until the developer accepts the checkpoint and approves continuing. Human PR review is separate.
