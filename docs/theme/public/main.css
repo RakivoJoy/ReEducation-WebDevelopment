@@ -65,7 +65,7 @@ article th { background: var(--wash); }
 /* Allow horizontal exploration instead of shrinking diagram labels on phones. */
 article .mermaid svg { min-width: 34rem; }
 
-/* Markdown headings identify the shared introduction and the two optional Pages lists. */
+/* Markdown headings identify the shared introduction and its project lists. */
 main:has(#frontend-field-notes) #breadcrumb { display: none; }
 #frontend-field-notes {
   font-size: clamp(2.6rem, 5.7vw, 5rem);
@@ -73,29 +73,33 @@ main:has(#frontend-field-notes) #breadcrumb { display: none; }
   margin-bottom: .2em;
 }
 #frontend-field-notes + p { font-size: 1.15rem; max-width: 64ch; }
-#projects + ul, :is(#live-examples, #exercises) + ul {
+#highlights + ul, #catalogue + ul {
   padding: 0;
   list-style: none;
   display: grid;
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
-#projects + ul li {
+#highlights + ul li {
   border-top: 3px solid var(--teal);
   padding-top: .8rem;
   line-height: 1.55;
 }
-#projects + ul li:first-child { border-color: var(--ochre); }
-#projects + ul strong { font: bold 1.15rem system-ui, sans-serif; }
-:is(#live-examples, #exercises) + ul {
+#highlights + ul li:first-child { border-color: var(--ochre); }
+#highlights + ul strong { font-size: 1.1rem; }
+#catalogue + ul li { background: var(--wash); padding: 1rem; border-radius: .4rem; }
+#catalogue + ul p { margin: 0; }
+
+article blockquote:has(img[src$="/ealc.svg"]) {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: .65rem;
-}
-:is(#live-examples, #exercises) + ul a {
-  display: block;
-  padding: .6rem 1rem;
+  gap: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
   background: var(--wash);
-  border-radius: .4rem;
-  font-weight: 600;
+  border-left: .25rem solid var(--teal);
+  color: var(--ink);
 }
+article blockquote:has(img[src$="/ealc.svg"]) p { margin: 0; }
+article blockquote:has(img[src$="/ealc.svg"]) p:last-child { flex: 1 1 22rem; }

@@ -1,21 +1,25 @@
 # Frontend field notes
 
-A portfolio of frontend projects and experiments from ReEducation-WebDevelopment. Explore a working garage simulation, compare four ways to build a course catalogue or try a layout exercise.
+I’m relearning frontend development by building a garage simulator, comparing four ways to render a course catalogue and testing layouts with a keyboard.
+
+> ![EALC](docs/guides/images/ealc.svg)
+>
+> I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
 ## Highlights
 
-- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Garage with emojis 🚗🚙 Explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
-- **[Web tech comparision](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
+- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
+- **[Web technology comparison](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
 - **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
 ## Catalogue
 
-- **[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Practice to learn frontend development. 
-- **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Excercises for the course.
+- **[Practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Browse my frontend experiments.
+- **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Explore the course assignments.
 
 ## Learning with AI - EALC
 
-The [Educational AI Development Lifecycle](docs/guides/ealc.md) follows eight steps. It has been invented during the course as a way to learn with agentic AI.
+What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
 
 ```mermaid
 block-beta

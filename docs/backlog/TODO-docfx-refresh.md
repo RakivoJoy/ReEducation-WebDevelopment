@@ -18,7 +18,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
-| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | In progress |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
@@ -122,6 +122,8 @@ Reader preference supersedes the original serif direction. DocFX now uses system
 Catalogue-only navigation — reproduced appended project links and changed the tests to check the catalogues themselves. Fixed the parameterized test cleanup and used the existing jsdom parser to localize enabled links or unwrap disabled ones. All 149 practice tests, lint, formatting, typecheck and build passed.
 
 Registered one static eight-segment EALC SVG and corrected the Projects menu fragment to #highlights. DocFX copied the asset and emitted the corrected target with zero warnings.
+
+Added a first-person introduction with the static EALC mark above three Highlights. Kept the full eight-step Mermaid diagram and text. Verified the fragment, both deployed destinations and corresponding relative links. DocFX reported zero warnings. Both scans passed (241 and 254 references).
 
 ### DFX-06 Document the publishing workflow for maintainers
 
