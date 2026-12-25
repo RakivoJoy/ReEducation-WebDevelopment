@@ -52,6 +52,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-16 — Add HDR bloom with an ACES filmic fit and vignette.
 
+- DR-21 — Offer quality presets and adaptive resolution before reducing ray steps.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
