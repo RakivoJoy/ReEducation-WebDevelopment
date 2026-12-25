@@ -1,4 +1,4 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { updates, flight } from './engine.js'
 import { g, state, areas } from './lab.js'
 import { palette } from './sky.js'
@@ -19,5 +19,11 @@ updates.push(() => {
   const i = Math.floor(phase),
     t = T.MathUtils.smoothstep(phase - i, 1 - g.blend, 1)
   environment.name = areas[(i + (t > 0.5 ? 1 : 0)) % 4]
-  Object.assign(palette, state.areas[environment.name])
+  const a = state.areas[areas[i]],
+    b = state.areas[areas[(i + 1) % 4]]
+  for (const key of Object.keys(a))
+    palette[key] =
+      typeof a[key] === 'string'
+        ? '#' + new T.Color(a[key]).lerp(new T.Color(b[key]), t).getHexString()
+        : T.MathUtils.lerp(a[key], b[key], t)
 })

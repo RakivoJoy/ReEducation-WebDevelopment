@@ -44,6 +44,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-46 — Separate near and slow landmark motion with local cloud volumes.
 
+- DR-45 — Blend area colors in linear light and interpolate regional controls.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
