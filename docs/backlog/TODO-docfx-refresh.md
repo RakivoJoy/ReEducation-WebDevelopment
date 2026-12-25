@@ -150,6 +150,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **theme/ at 5f16635** — Reviewed twelve views. Anchored verification has more space above it. The mobile sidebar remains readable and both palettes preserve the diagram role colors. Separate guide summaries from links next.
 
+**projects/ at 9495511** — Reviewed four views against listings/ and theme/. Three project columns collapse to one. Demo links wrap independently. DocFX labels Home with an extra Projects breadcrumb because both menu links use index.html. Hide that redundant trail only on the shared home.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
