@@ -146,6 +146,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **listings/ at 36fee53** — Reviewed four views against navigation/. Both catalogues now precede setup. Repeated bullets make guides and demos difficult to distinguish. Separate them visually in the theme.
 
+**theme/ at 5f16635** — Reviewed twelve views. Anchored verification has more space above it. The mobile sidebar remains readable and both palettes preserve the diagram role colors. Separate guide summaries from links next.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
