@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 | IGS-64 | Give each specialty a distinct purchase | 9 | 7 | 5 | 315 | Done |
 | IGS-65 | Tune hourly choices and daily expansion | 10 | 7 | 5 | 350 | Done |
 | IGS-66 | Automate metrics and align navigation | 8 | 9 | 8 | 576 | Done |
-| IGS-67 | Diagnose Lighthouse failures | 7 | 8 | 8 | 448 | Done |
+| IGS-67 | Diagnose Lighthouse failures | 7 | 8 | 8 | 448 | In progress |
 | IGS-68 | Publish lessons and system diagrams in DocFX locally | 9 | 9 | 7 | 567 | Done |
 | IGS-69 | Run one final player review | 10 | 9 | 8 | 720 | In progress |
 
@@ -36,7 +36,7 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 - IGS-66. Red test found no automatically docked metrics. Chrome 159 checked 1280 and 390 CSS pixels wide, scroll 0 → 550 → 0. Metrics reached top 0 and returned. Corrected white-on-white navigation after visual inspection. Five synthetic screenshots are in the garage screenshots folder.
 - IGS-67. Lighthouse 13.9.1 on the isolated build at http://127.0.0.1:54979/ scored 100 for performance, accessibility, best practices and SEO. Console audit passed. Robots returned 404 and the audit was not applicable. Original error source unconfirmed. No deployed audit.
 - IGS-68. Garage 86 tests passed. Shared publishing paths prompted 25 publishing tests, all passed. Scoped ESLint, Prettier and production build passed. No React type check applies. DocFX produced zero warnings and errors. Chrome rendered four SVG diagrams. Relative links checked.
-- IGS-69. Player prediction, manual feedback and acceptance pending. All changes remain uncommitted.
+- IGS-69. Player prediction, manual feedback and acceptance pending. The initial wrap-up is recorded through 070ef09.
 
 ## Backlog items
 
@@ -76,6 +76,8 @@ ICE = Impact × Confidence × Ease, each 1–10. After approval, respect depende
 - [x] Move UI-02 About and Settings to the right of the blue header above the yellow line. Test narrow and wide layouts, scrolling both ways, keyboard focus, zoom and overlap. Update the interface reference in each UI change.
 
 ### IGS-67 | Diagnose Lighthouse failures
+
+Follow-up baseline on 070ef09. The player reported 81 on the Vite development route. Lighthouse 13.9.1 scored 84 there with 4.6 s LCP and a 119,262 byte React refresh request. Saved the four-scenario dashboard benchmark. At 100 floors with 24 bays each, median draw p95 was 5.0 ms and frame p95 was 16.7 ms. Verify the shared plugin scope, then reduce redundant bay updates and remeasure.
 
 - [x] After IGS-66 and IGS-65, record the tested build, URL, failed requests, console errors and audit results. Check a clean production preview and the development game. Fix underlying errors and retain useful diagnostics. If the icon is missing, use a local car emoji SVG and verify the deployment path.
 - [x] Check the origin's /robots.txt status and content. A 404 is acceptable. Identify any host-level issue separately. Run the local audit and record remaining findings without promising a perfect score.
