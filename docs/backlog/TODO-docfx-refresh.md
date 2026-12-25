@@ -18,7 +18,7 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-02 | Map reader journeys and link targets | 9 | 10 | 9 | 810 | Done |
 | DFX-03 | Rewrite the shared introduction and setup | 10 | 9 | 8 | 720 | Done |
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
-| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Blocked |
+| DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | In progress |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Blocked |
 | DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Blocked |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
@@ -100,6 +100,8 @@ Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) a
 - [ ] Apply warm backgrounds, green accents, serif headings and readable body text. Use a common style for most projects. Agree exceptions for distinctive experiences before changing project styles. Preserve exercise requirements.
 - [ ] Check narrow and wide layouts, contrast, keyboard focus, tables, code and diagrams. Keep GitHub Markdown usable independently.
 - [ ] Keep live listings driven by `publish.json`. Check enabled and disabled entries and avoid duplicate lists. Start publishing behavior changes with a failing regression test.
+
+Red — one failure at pages.test.js:38 because the invitation remained. Green — 27 publishing tests passed after replacing the invitation at assembly time. Combined HTML places enabled lists before Quick start.
 
 ### DFX-06 Document the publishing workflow for maintainers
 

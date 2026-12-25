@@ -34,8 +34,9 @@ export async function assemble(docs, workspace, config) {
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
   const exerciseNames = selectedExercises(config)
-  if (!names.length && !exerciseNames.length) return
-  if (!home.includes('</article>')) throw new Error('Missing DocFX homepage article')
+  if ((names.length || exerciseNames.length) && !home.includes('</article>')) {
+    throw new Error('Missing DocFX homepage article')
+  }
   let section = names.length ? await buildPractice(site, names) : ''
   const links = []
   const entries = []
@@ -54,7 +55,13 @@ export async function assemble(docs, workspace, config) {
     writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
     section += `<h2 id="exercises"><a href="exercises/">Exercises</a></h2><ul>${links.join('')}</ul>`
   }
-  writeFileSync(join(site, 'index.html'), home.replace('</article>', section + '</article>'))
+  // GitHub and standalone DocFX need a way to reach Pages. On Pages this would link to itself.
+  const invitation =
+    /<p><a href="https:\/\/rakivojoy\.github\.io\/ReEducation-WebDevelopment\/">[^<]*<\/a><\/p>/
+  const result = invitation.test(home)
+    ? home.replace(invitation, section)
+    : home.replace('</article>', section + '</article>')
+  writeFileSync(join(site, 'index.html'), result)
 }
 
 /** Build the practice launcher and return its homepage section. */
