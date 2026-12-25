@@ -74,6 +74,8 @@ Requires DFX-02 and the pre-change baseline in DFX-08.
 
 Archived the original first-branch instructions outside the published guides. Checked both archive links against the guide sources.
 
+Replaced initial Git setup with clone instructions. Port 5173 was occupied, so tested the Vite launcher on 5174 using installed dependencies. Left the existing listener alone. Publishing tests passed 26/26.
+
 ### DFX-04 Reorganise navigation and verification links
 
 Requires DFX-03.
