@@ -54,6 +54,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-21 — Offer quality presets and adaptive resolution before reducing ray steps.
 
+- DR-54 — Model five foreground species with selectable silhouette treatments.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
