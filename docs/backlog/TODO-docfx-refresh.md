@@ -138,6 +138,8 @@ Requires DFX-08. Revisit this ticket after each major change, before starting th
 
 **intro/ at 7c09462** — Reviewed eight home and setup views. Projects and quick start now precede the diagram. Both themes fit at both widths. The published-site link would return to the same page on Pages. Replace that link with enabled listings during assembly.
 
+**navigation/ and anchor/ at 5f121da** — Reviewed home, EALC and verification. The sidebar groups fit on mobile and desktop. Repeat fragment navigation retained the previous theme, so use the four fresh anchor/ captures for verification. The mobile heading needs extra clearance.
+
 ### DFX-10 Confirm final screenshot coverage
 
 Requires DFX-06 and DFX-09. Complete before DFX-07.
