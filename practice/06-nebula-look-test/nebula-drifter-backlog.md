@@ -48,6 +48,8 @@ Goal now: nail the look. Do not start Part B until the look is signed off.
 
 - DR-14 — Render nebular filaments and half-resolution volume clouds.
 
+- DR-13 — Shade a distant sun with moving plasma and radial glare.
+
 ## Part A: Look (active)
 
 ### A1. Look tools
