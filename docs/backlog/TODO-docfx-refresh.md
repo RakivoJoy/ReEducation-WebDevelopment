@@ -140,6 +140,8 @@ Moved active CI guidance from historical setup to the DocFX guide. Compared trig
 
 Follow-up — the three publishing explanations now stack on phones. Rebuilt both outputs with zero warnings and repeated 494 local target checks without failures.
 
+Documented destination matching, disabled link text, the EALC asset and heading dependencies. Both previews returned HTTP 200 for the mark. Build and 495 reference checks passed.
+
 ### DFX-07 Verify the reader experience
 
 Requires DFX-06 and DFX-10. Review the baseline and final images together. Record builds, link destinations, skipped checks and unresolved issues. Run publishing checks for shared listing changes and full verification before merge.
