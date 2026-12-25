@@ -1,4 +1,4 @@
-﻿import { action, state, apply, $ } from './lab.js'
+import { fields, action, state, apply, $ } from './lab.js'
 const name = document.createElement('input'),
   list = document.createElement('select')
 name.type = 'text'
@@ -31,6 +31,18 @@ for (const n of ['A', 'B']) {
     apply(read()[n])
   })
 }
+action('Diff A/B', () => {
+  const { A, B } = read()
+  if (!A || !B) throw Error('Set both slots first')
+  const differences = []
+  for (const { key, area } of fields) {
+    const a = (area ? A.areas[area] : A.global)[key],
+      b = (area ? B.areas[area] : B.global)[key]
+    if (a !== b) differences.push((area || 'Global') + ' ' + key + ' ' + a + ' → ' + b)
+  }
+  $('output').style.whiteSpace = 'pre-line'
+  $('output').textContent = differences.join('\n') || 'Identical'
+})
 try {
   options()
 } catch {

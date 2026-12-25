@@ -17,6 +17,7 @@ export const types = [
 ]
 const sizes = Object.fromEntries(types.map((t) => [t.toLowerCase() + 'Size', 1]))
 export const defaults = {
+  version: 2,
   global: { ...base.global, ...sizes, ...overrides.global },
   areas: base.areas,
 }
@@ -73,6 +74,7 @@ export function refresh() {
 }
 /** Replace known fields while preserving references used by the renderer. */
 export function apply(data) {
+  if (!data?.global || data.version > 2) throw Error('Expected legacy or v2 settings')
   for (const f of fields) {
     const value = (f.area ? data.areas?.[f.area] : data.global)?.[f.key] ?? f.original
     f.obj[f.key] = f.clean(value)
