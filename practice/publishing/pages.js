@@ -1,5 +1,6 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
 import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
@@ -34,11 +35,7 @@ export async function assemble(docs, workspace, config) {
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
   const exerciseNames = selectedExercises(config)
-  if ((names.length || exerciseNames.length) && !home.includes('</article>')) {
-    throw new Error('Missing DocFX homepage article')
-  }
-  let section = names.length ? await buildPractice(site, names) : ''
-  const links = []
+  if (names.length) await buildPractice(site, names)
   const entries = []
   for (const name of exerciseNames) {
     const { html, stylesheet, title, description } = exercises[name]
@@ -47,34 +44,38 @@ export async function assemble(docs, workspace, config) {
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
     copyFileSync(join(source, stylesheet), join(output, stylesheet))
-    links.push(`<li><a href="exercises/${name}/">${title}</a></li>`)
     const number = name.split('-')[0]
     entries.push(`<li><a href="./${name}/">${number} — ${title}</a><p>${description}</p></li>`)
   }
-  if (links.length) {
+  if (entries.length) {
     writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
-    section += `<h2 id="exercises"><a href="exercises/">Exercises</a></h2><ul>${links.join('')}</ul>`
   }
-  // Replace the deployed catalogue paragraph with links relative to this build.
-  const deployedLink =
-    /<a href="https:\/\/rakivojoy\.github\.io\/ReEducation-WebDevelopment\/(?:(?:practice|exercises)\/)?">[^<]*<\/a>/
-  const invitation = new RegExp(`<p>${deployedLink.source}(?:[^<]*${deployedLink.source})?</p>`)
-  const result = invitation.test(home)
-    ? home.replace(invitation, section)
-    : home.replace('</article>', section + '</article>')
-  writeFileSync(join(site, 'index.html'), result)
+  const dom = new JSDOM(home)
+  const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
+  let changed = false
+  for (const [path, enabled] of [
+    ['practice/', names.length],
+    ['exercises/', exerciseNames.length],
+  ]) {
+    const anchors = dom.window.document.querySelectorAll(`article a[href="${deployed}${path}"]`)
+    for (const anchor of anchors) {
+      if (enabled) anchor.setAttribute('href', path)
+      else anchor.replaceWith(...anchor.childNodes)
+      changed = true
+    }
+  }
+  if (changed) writeFileSync(join(site, 'index.html'), dom.serialize())
+  dom.window.close()
 }
 
-/** Build the practice launcher and return its homepage section. */
+/** Build only the selected projects and their catalogue. */
 async function buildPractice(site, names) {
   const practice = join(site, 'practice')
   for (const name of names) {
     await buildPage(name, join(practice, name))
   }
-  const list = (base) =>
-    names.map((name) => `<li><a href="${base}/${name}/">${titles[name]}</a></li>`).join('')
-  writeCatalogue(practice, 'Live examples', list('.'))
-  return `<h2 id="live-examples"><a href="practice/">Practice projects</a></h2><ul>${list('practice')}</ul>`
+  const entries = names.map((name) => `<li><a href="./${name}/">${titles[name]}</a></li>`)
+  writeCatalogue(practice, 'Live examples', entries.join(''))
 }
 
 /** Keep each catalogue self-contained under its own relative URL. */

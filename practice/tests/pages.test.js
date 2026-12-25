@@ -2,8 +2,12 @@ import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync
 import { readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { test, expect } from 'vitest'
+import { test, expect, onTestFinished as cleanup } from 'vitest'
 import { assemble } from '../publishing/pages.js'
+
+const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
+const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`
+const originalHome = `<article>${links}</article>`
 
 /** Create a disposable repository with only the files needed for a garage build. */
 function garageFixture(onTestFinished) {
@@ -15,7 +19,7 @@ function garageFixture(onTestFinished) {
   const site = join(root, 'dist', 'pages')
   mkdirSync(docs)
   mkdirSync(source, { recursive: true })
-  writeFileSync(join(docs, 'index.html'), '<article>Docs</article>')
+  writeFileSync(join(docs, 'index.html'), originalHome)
   writeFileSync(join(source, 'övning1.html'), '<link rel="stylesheet" href="garage-flex.css">')
   writeFileSync(join(source, 'garage-flex.css'), '.garage {}')
   for (const file of ['README.md', 'assignment.pdf', 'render.png']) {
@@ -24,25 +28,19 @@ function garageFixture(onTestFinished) {
   return { root, docs, source, site, config: { exercises: { [name]: true } } }
 }
 
-test('replaces both deployed catalogue links with only enabled local catalogues', async ({
-  onTestFinished,
-}) => {
-  const { docs, root, site, config } = garageFixture(onTestFinished)
-  const invitation =
-    '<p><a href="https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/">Practice projects</a> · <a href="https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/">Exercises</a></p>'
-  const article = `<article>${invitation}<h2>Quick start</h2></article>`
+test.each([
+  `<p>${links}</p>`,
+  `<ul><li><strong><a href="${deployed}practice/">Practice</a></strong> — Learn</li><li><a href="${deployed}exercises/"><em>Exercises</em></a></li></ul>`,
+  `<table><tbody><tr><td>${links}</td></tr></tbody></table>`,
+])('preserves catalogue markup and unrelated links in %s', async (markup) => {
+  const { docs, root, site, config } = garageFixture(cleanup)
+  const article = `<article>${markup}<a href="https://example.org/">Other</a></article>`
   writeFileSync(join(docs, 'index.html'), article)
-
   await assemble(docs, root, config)
   const home = readFileSync(join(site, 'index.html'), 'utf8')
-  expect(home).not.toContain('github.io')
-  expect(home).not.toContain('href="practice/"')
-  expect(home.match(/href="exercises\/"/g)).toHaveLength(1)
-  expect(home.match(/id="exercises"/g)).toHaveLength(1)
-  expect(home.indexOf('id="exercises"')).toBeLessThan(home.indexOf('Quick start'))
-
-  await assemble(docs, root, {})
-  expect(readFileSync(join(site, 'index.html'), 'utf8')).toBe(article.replace(invitation, ''))
+  const expected = article.replace(`<a href="${deployed}practice/">Practice</a>`, 'Practice')
+  expect(home).toContain(expected.replace(deployed, ''))
+  expect(home).not.toContain('01-garage-flexbox')
   expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe(article)
 })
 
@@ -53,10 +51,10 @@ test('links the garage under a project subpath with or without practice', async 
   for (const enabled of [true, false]) {
     await assemble(docs, root, { ...config, practice: { '02-javascript-basic': enabled } })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
-    expect(home).toContain('href="exercises/">Exercises</a></h2>')
-    expect(home.includes('href="practice/02-javascript-basic/"')).toBe(enabled)
+    expect(home).toContain('href="exercises/">Exercises</a>')
+    expect(home.includes('href="practice/"')).toBe(enabled)
     const route = 'exercises/01-garage-flexbox/'
-    expect(home).toContain(`href="${route}">Flexbox Garage</a>`)
+    expect(home).not.toContain(route)
     const page = new URL(route, 'https://example.org/course/')
     const html = readFileSync(join(site, route, 'index.html'), 'utf8')
     const css = new URL(html.match(/href="([^"]+)"/)[1], page)
@@ -101,8 +99,8 @@ test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => 
     'styles.css',
   ])
   expect(readdirSync(join(site, route)).sort()).toEqual(['garage-grid.css', 'index.html'])
-  expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
-    `href="${route}/">CSS Grid Garage</a>`,
+  expect(readFileSync(join(site, 'exercises', 'index.html'), 'utf8')).toContain(
+    'href="./02-garage-grid/">02 — CSS Grid Garage</a>',
   )
 })
 
@@ -112,10 +110,12 @@ test('copies only the registered garage files', async ({ onTestFinished }) => {
   const output = join(site, 'exercises', '01-garage-flexbox')
   expect(existsSync(join(output, 'index.html'))).toBe(true)
   expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
-  expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
+  expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe(originalHome)
   await assemble(docs, root, { exercises: { '01-garage-flexbox': false } })
   expect(readdirSync(site)).toEqual(['index.html'])
-  expect(readFileSync(join(site, 'index.html'), 'utf8')).toBe('<article>Docs</article>')
+  expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
+    '<article>Practice Exercises</article>',
+  )
 })
 
 test('rebuilding replaces public routes and their links, including the last one', async ({
@@ -142,7 +142,9 @@ test('rebuilding replaces public routes and their links, including the last one'
   )
   for (const name of names) {
     const folder = join(site, 'practice', name)
-    expect(home()).toContain(`href="practice/${name}/"`)
+    expect(readFileSync(join(site, 'practice', 'index.html'), 'utf8')).toContain(
+      `href="./${name}/"`,
+    )
     const html = readFileSync(join(folder, 'index.html'), 'utf8')
     const assets = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)]
     expect(assets.length).toBeGreaterThan(0)
@@ -166,7 +168,7 @@ test('rebuilding replaces public routes and their links, including the last one'
   expect(launcher).toContain('href="./01-html-css/"')
   expect(launcher).not.toContain('03-react')
   expect(existsSync(join(site, 'practice', '03-react'))).toBe(false)
-  expect(home()).toContain('01-html-css')
+  expect(home()).toBe(original)
   await assemble(docs, temp, {})
   expect(home()).toBe(original)
   expect(existsSync(join(site, 'practice'))).toBe(false)
@@ -194,7 +196,7 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
     })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
     expect(home).toContain('href="practice/"')
-    expect(home.includes('id="exercises"')).toBe(flex || gridEnabled)
+    expect(home.includes('href="exercises/"')).toBe(flex || gridEnabled)
     expect(existsSync(folder)).toBe(flex || gridEnabled)
     const page = flex || gridEnabled ? readFileSync(join(folder, 'index.html'), 'utf8') : ''
     if (page) {
@@ -209,7 +211,7 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
       ['01-garage-flexbox', flex, '01 — Flexbox Garage', 'wrap'],
       ['02-garage-grid', gridEnabled, '02 — CSS Grid Garage', 'span'],
     ]) {
-      expect(home.includes('exercises/' + name + '/')).toBe(enabled)
+      expect(home).not.toContain('exercises/' + name + '/')
       expect(page.includes('href="./' + name + '/"')).toBe(enabled)
       expect(page.includes(label)).toBe(enabled)
       expect(page.includes(concept)).toBe(enabled)
