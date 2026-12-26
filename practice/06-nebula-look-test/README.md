@@ -1,6 +1,11 @@
 # Nebula Drifter
 
-Fly a plasma entity through five procedural regions. This WebGL2 look test covers Part A of the [backlog](nebula-drifter-backlog.md). The [technical spec](nebula-drifter-tech-spec.md) describes the rendering goals.
+Fly a plasma entity through five procedural regions. Part A of the [backlog](nebula-drifter-backlog.md) is accepted. Gameplay remains on hold.
+
+- [Gameplay proposal for review](nebula-drifter-game-spec.md)
+- [Art direction and region references](nebula-drifter-art-spec.md)
+- [Technical specification](nebula-drifter-tech-spec.md)
+- [Handover and outstanding feedback](handover.md)
 
 ## Launch
 

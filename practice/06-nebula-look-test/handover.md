@@ -2,7 +2,19 @@
 
 ## Start the next session here
 
-Read the [revision 2 backlog](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) and [README](README.md). Stay on `feature/nebula-drifter`. The developer accepted [revision 1](../../docs/backlog/archive/TODO-nebula-drifter-1.md) after testing on a near-4K display. The developer also approved NV-08 and separately accepted [DR-57](nebula-drifter-backlog.md). No gameplay, music, warp or publication is authorized.
+**Stop point** — The developer approved [NL-11](../../docs/backlog/archive/TODO-nebula-drifter-1.md), [NV-08](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) and [DR-57](nebula-drifter-backlog.md) separately. Part A is complete. Part B remains on hold by explicit request. No gameplay, music, warp, publication or PR approval follows from visual acceptance.
+
+1. Run `git status -sb` and stay on `feature/nebula-drifter`. Read the repository and [project rules](AGENTS.md), then the [README](README.md) and current [TODOs](TODOs.md). Preserve any newer developer edits.
+2. The [gameplay proposal](nebula-drifter-game-spec.md) awaits developer review. Its first table covers run format, scanning, setbacks, progression and the run ending. Record feedback before planning gameplay. Keep free flight usable independently.
+3. For look-test work, compare the [technical spec](nebula-drifter-tech-spec.md) with the [art spec](nebula-drifter-art-spec.md). Revision 2 implementation and evidence end at `6d7097e`. New feedback arrived in `99bc824`. The two acceptance commits are `14f3d7a` and `7cfec39`.
+
+## Next look-test proposal
+
+The latest TODOs request a new backlog and a short decision quiz before implementation. Use the [ICE template](../../docs/templates/ICE-BACKLOG.md) under `docs/backlog/nebula-drifter/`. No further implementation is approved. Keep the following separate from gameplay.
+
+- **Object continuity.** Reproduce popping and apparent type changes while crossing a boundary at seed 7321. Compare a moving pass with a pinned region. Inspect regional substitutions in population.js. Consider wider spacing, varied groups, distinct distant silhouettes and six color choices per type.
+- **Cloud coverage.** The previous change increased sky mist. The developer wants the feeling of flying through a cloud across the entire Inside a nebula region. Compare a cloud center with the gap between two volumes.
+- **Flight and display.** Clarify how a temporary SL 300 boost should settle at SL 100 given today's maximum of 99. Define the Light, Medium and Heavy settings for randomized visuals and autoflight, the 30/60 FPS options and how to exit. Move the target label toward the entity in the next approved UI pass.
 
 ## Current implementation
 
@@ -13,7 +25,7 @@ Read the [revision 2 backlog](../../docs/backlog/nebula-drifter/archive/TODO-neb
 
 ## Screenshots and evidence
 
-The local screenshot folder is `D:\Dev\repos\ReEducation-WebDevelopment\artifacts\Nebula-captures\`. The five **NL11-final-*.png** files are 1920×1080 canvas captures with embedded settings and pose, plus matching JSON files. Use Look lab → Restore PNG, close the panel and press F to resume. Preserve all captures. For new screenshots follow the repository permission rules and capture only the game canvas.
+The local screenshot folder is `D:\Dev\repos\ReEducation-WebDevelopment\artifacts\Nebula-captures\`. Use the five `NV-Final-*.png` files and matching JSON as the accepted references. Each is a frozen 3840×2160 Ultra canvas view with bloom zero. The earlier `NL11-final-*.png` files are Full HD comparisons. Use Look lab → Restore PNG, close the panel and press F to resume. Preserve all captures. For new screenshots follow the repository permission rules and capture only the game canvas.
 
 The Full HD captures came from agent testing. Compare the NV-High and NV-Ultra pair for resolution, NV-Cloud-Before and NV-Cloud-After for the same pose, and NV-Look3 through NV-Look5 for the new presets.
 
@@ -28,7 +40,7 @@ npm exec -- prettier --check "06-nebula-look-test/**/*.{html,css,js}"
 npm run build:project -- nebula
 ```
 
-Revision 1 passed seven tests, lint, formatting and build. Vite warned about bundle size. DocFX reported zero warnings and errors. Chrome on an RTX 5090 averaged 8.33 ms per frame in short samples at a 1280×720 viewport with a 1920×1080 buffer. This is consistent with a 120 Hz cap. Other GPUs, physical phones and other browsers remain unverified. NL-11 records browser checks and the mobile sizing fix.
+Revision 2 passed seven tests, lint, formatting and build. Vite warned about bundle size. DocFX reported zero warnings and errors. Chrome averaged 8.13–8.23 ms per frame in short Ultra samples. Touch emulation passed at 320×640. Other GPUs, physical phones and other browsers remain unverified.
 
 ## Publication boundary
 

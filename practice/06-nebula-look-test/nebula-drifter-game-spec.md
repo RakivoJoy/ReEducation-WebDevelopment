@@ -1,67 +1,33 @@
-# Nebula Drifter: game spec
+# Nebula Drifter gameplay proposal
 
-A very casual, visually rich take on the endless runner in free 3D space. Related files: `nebula-drifter-tech-spec.md`, `nebula-drifter-backlog.md`.
+**Draft for developer review. Part B is on hold.** The look test remains available for free flight. This proposal describes a possible game mode. Approval of the artwork does not authorize implementation.
 
-## Current look test
+## Review decisions
 
-For the look test, visual detail takes priority over frame rate. SL 0 hovers and SL 1–99 represents 0.01–0.99% of light speed. M selects Cruise or Sprint, Q/E roll and ? lists controls. Settings stop travel while the scene stays alive. F explicitly freezes the view.
+| Decision | Existing proposal | Question for the developer |
+| --- | --- | --- |
+| Run format | Ten minutes of continuous flight through an endless world | Keep the timer, offer untimed exploration, or support both? |
+| Discovery | Fly close to scan objects and catalog creatures | Should a pass be enough, or should the player hold a target in view? |
+| Risk | An asteroid impact briefly disrupts scanning or instruments | Keep both setbacks, use a harmless bump, or retain automatic avoidance? |
+| Progression | Persist discoveries, upgrades, region unlocks and cosmetics | What should earn an unlock? Should upgrades change flight or only appearance? |
+| Run ending | Summarize discoveries and offer a postcard and seed | Which moment earns the postcard, and what else should the summary show? |
 
-Choose a destination to fly there under autopilot or teleport to a clear landing point. X cancels autopilot. Pinning a look changes the preview in place. The five regions emphasize open space, crystal clusters, jelly forms, dense filaments and rocky debris respectively.
+## A proposed run
 
-## Pillars for future gameplay
+The player guides a living energy entity. At least two visible objects or distant cues give the player a choice of where to fly next. The aim is relaxed discovery. Missing an opportunity carries no penalty.
 
-1. **Always moving.** The entity never stops.
-2. **Always something to chase.** At least two interesting objects are visible or hinted at.
-3. **Spectacle over realism.**
-4. **Smooth first.** Frame rate beats any single effect.
+1. **Choose a landmark.** Steer toward a planet or a distant beacon. A close pass around a planet can give a gravity slingshot.
+2. **Discover objects.** Scan nearby objects, collect floating particles and add creatures to a catalog. Creatures are harmless.
+3. **Build a chain.** Quick successive pickups brighten the entity. Gentle melodic music builds as pickups play notes in its key. Breaking the chain simply ends the effect.
+4. **Encounter a surprise.** A comet shower, supernova or giant creature appears roughly once per run.
+5. **Finish and return.** Show discoveries, a snapshot of the best view, a shareable universe seed and an option to fly again. Save the catalog and earned progression in the browser.
 
-## The player
+## Proposed setbacks
 
-A living energy entity, organic in feel, with no metal or engines: a glowing core, flowing tendrils and a light trail. It pulses, stretches when boosting and curls into turns.
+An asteroid hit bumps the entity and randomly triggers one temporary effect. A signal scramble corrupts the latest scan until the player scans again. A sensor blackout hides markers and instruments for a few seconds. Neither ends the run.
 
-## Art and audio
+## Scope still to settle
 
-- **Style:** smooth, luminous nebulae like telescope imagery, with no grain or brush texture.
-- **Space:** mostly black, in three layers: static far nebulae, slowly approaching middle objects and near objects that fly past. Being inside a thick cloud is rare and limited to certain areas.
-- **Areas:** Deep void, Neon reef, Soft glow, Inside a nebula and Ember belt, each with its own colors and settings, blending smoothly.
-- **Glow:** varies by area, from soft to neon.
-- **Music:** gentle and melodic.
-- **Reactive sound:** each pickup plays a note in the music's key, so the flight path composes a melody.
+The original design favors smooth frame pacing during play. The accepted look test prioritizes detail and permits hovering. Decide how settings, pausing and assisted flight interact with a run before defining a timer. Decide whether all five current regions remain accessible in game mode. Photo mode and visible evolution from collected matter remain later ideas.
 
-## Three layers
-
-- **Background:** static nebulae that never get closer.
-- **Middle:** waypoints that approach slowly and guide the player to interesting areas, such as nebula puffs, ringed planets, beacons and spirals.
-- **Near:** objects that fly past and that the player mostly interacts with, such as rocks, ice crystals, energy orbs, light rings and jelly creatures.
-
-## Core loop
-
-- A run lasts 10 minutes. The world itself is endless.
-- Scan objects by flying close; gather floating particles.
-- **Creatures** are collectible discoveries, added to the catalog. They are not dangers.
-- **Flow chains:** quick successive pickups brighten the glow and build the music. Breaking a chain has no penalty.
-- **Gravity slingshots:** swoop close to a planet for a burst of speed.
-- **Rare events:** a comet shower, supernova or giant creature, about once per run.
-
-## Danger
-
-Mild only, no game over. Hitting an asteroid bumps the entity and causes one of these at random:
-
-- **Signal scramble:** the latest scan is corrupted until the player rescans an object.
-- **Sensor blackout:** HUD and markers hide for a few seconds.
-
-## Between runs
-
-Saved in the browser: catalog of finds, entity upgrades, unlocked regions, cosmetic trails and colors.
-
-Each run ends with a **postcard**: a snapshot of the best view and a shareable universe seed.
-
-## Later
-
-- **Visible evolution:** collected matter reshapes the entity. Deferred because it is hard to build and playtest.
-
-## Open questions
-
-- How are upgrades and unlocks earned?
-- What do upgrades do?
-- What else appears on the end-of-run screen?
+See the [art direction](nebula-drifter-art-spec.md), [implemented flight and rendering](nebula-drifter-tech-spec.md) and [Part B ticket list](nebula-drifter-backlog.md#part-b-game-on-hold-by-developer-decision). Review comments belong here before any gameplay backlog is approved.

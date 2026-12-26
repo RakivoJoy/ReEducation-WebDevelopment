@@ -1,107 +1,56 @@
-# Nebula Drifter: technical spec
+# Nebula Drifter technical specification
 
-Browser game. See `nebula-drifter-game-spec.md` for design and `nebula-drifter-backlog.md` for tickets.
+**Implemented scope** — Part A through revision 2. Start with the [README](README.md) for launch instructions and key bindings. The [art spec](nebula-drifter-art-spec.md) describes the visual targets. The [gameplay proposal](nebula-drifter-game-spec.md) awaits review.
 
-## Stack
+## Runtime and frame pipeline
 
-- JavaScript ES modules, WebGL2, Three.js (`WebGLRenderer`), Vite. Pin current stable versions and check APIs against their documentation.
-- Custom GLSL for stars, planets, atmospheres, nebulae and the entity.
-- No downloaded art or audio. Generate geometry and textures in code, and sound with the Web Audio API (start after the first click).
-- Static build. Current desktop Chrome, Firefox, Edge and Safari. The look test includes touch controls.
+The static Vite project uses JavaScript modules, Three.js 0.188.0, WebGL2 and custom GLSL. Use Node 24 and the dependencies locked under `practice/`. [index.html](index.html) supplies the canvas and Look lab. [main.js](main.js) loads modules that register frame callbacks before starting the renderer.
 
-## Rendering settings
+1. [engine.js](engine.js) computes elapsed time, caps the simulation step at 60 ms and passes zero time while frozen or paused. Rendering continues so settings changes are visible.
+2. Flight, environment and population updates establish the camera, regional weights and visible objects. [nebula.js](nebula.js) renders the directional background and samples the local cloud volume into a separate target.
+3. Draw sky, middle, near and entity scenes into a half-float HDR target. Clear depth before the near layer. The target requests four MSAA samples.
+4. [post.js](post.js) applies lens distortion, optional full-frame bloom, saturation, exposure, vignette and tone mapping. At zero bloom it skips the blur samples. Beacons share this pass. Foreground outline selection and planetary atmospheres are independent.
+5. [capture.js](capture.js) exports the canvas after rendering. PNG metadata holds the settings, position, orientation and animation state. Restore the original PNG to reproduce a view. An editor may remove the metadata.
 
-Every rendering test ships with many live settings: void amount, nebula density, colors and detail, glow style and strength, star density and spikes, entity glow and trail, exposure, bloom, render scale, raymarch steps and speed. Include presets, reset, and copy/paste of settings as JSON.
+## Resolution and diagnostics
 
-**Reference code:** `nebula-drifter-look-test.html` is a working look test. Reuse its setting keys and load `nebula-drifter-render-settings.json`. Build the settings panel before polishing visuals.
-**Areas:** the settings JSON has `global` values and one set per area. Blend area values by position, using the five weights in `space.js`. Preview pins a region. Travel and Teleport use the same repeating coordinate system.
-**Pace:** flight can be fast, but distant objects must barely move. Only near objects (dust, rocks) rush past. In the look test, far clouds move at `speed × cloudDrift`.
+| Preset | Resolution policy | Cloud resolution | Steps |
+| --- | --- | --- | ---: |
+| Low | 0.55 scale | Half per axis | 6 |
+| Medium | 0.8 scale | Half per axis | 12 |
+| High (factory) | 1.5 scale | Full | 40 |
+| Ultra | Fixed UHD pixel budget | Full | 48 |
 
-### Look test diagnostics and storage
+For Low through High, multiply device pixel ratio by render scale and the adaptive factor. Cap the ratio at 2 and constrain supersampling to about nine million pixels. That budget does not force the cap below a ratio of 1. Optional automatic quality reduces scale first, then cloud steps.
 
-High selects 1.5 render scale, full-resolution clouds and 40 steps. Compare fixed seed, pose and viewport with automatic scaling off. Change bloom separately. Use the same moving path for timing. Stats reports render dimensions and average frame interval (1000 / FPS). CPU submission excludes GPU completion. Green begins at 55 FPS, amber at 30, red below 30.
+Ultra uses the square root of 8,294,400 divided by viewport area as its pixel ratio, limited by texture, renderbuffer and viewport dimensions. At 16:9 this targets 3840×2160 even from a 1280×720 viewport. Other aspect ratios keep their shape. The HUD reports “Ultra limited” when hardware bounds apply. Changing render scale or enabling automatic scaling exits Ultra. Procedural materials generate detail in shaders. A UHD frame does not imply a set of 4096-pixel image maps.
 
-Version 3 uses integer SL. Earlier settings with a speed field are converted approximately by multiplying by ten. Missing keys take factory values. Save startup writes local storage without the freeze flag. Hard reset clears that override and retains separate look slots. The seed URL overrides the saved seed. OS reduced motion is honored on startup.
+Stats reports buffer size, cloud steps, draw calls, triangles, coordinates, seed and average frame interval. CPU submission time excludes GPU completion. FPS is green at 55 or above, amber at 30–54 and red below 30. Compare identical seed, pose, viewport and motion before attributing a change to quality.
 
-## Camera and controls
+## Flight and instruments
 
-Follow camera just behind and above the entity, with slight lag. Free movement in any direction. All values are adjustable in the debug panel.
+- [flight.js](flight.js) converts a pointer or tap to a direction and can lock onto a visible object. Quaternion steering turns toward that direction at up to 60° per second at the default turn rate. A/D turn, W/S pitch and Q/E roll.
+- [throttle.js](throttle.js) selects Cruise 0–10 or Sprint 10–99 with R, M or Mode. Wheel and touch buttons adjust the command. Holding the primary pointer requests the range maximum. One SL represents 0.01% of light speed. Scene units are artistic. [avoid.js](avoid.js) slows and deflects the entity near solid objects.
+- [hud.js](hud.js) displays actual Sublight Speed. For the locked object or a centered visible candidate, D is the rounded center distance minus the displayed radius, clamped to zero. A center distance of 25 and radius of 4 give D: 21. Autopilot route distance is separate.
+- T, P or Escape toggles Look lab. Opening stops movement while animation continues. Closing returns to Cruise at zero. F freezes the view, H or ? opens Help, and G toggles instruments. Reduced motion suppresses speed-dependent FOV, distortion, bank and streaks.
+- [travel.js](travel.js) supports autopilot and instant teleport with landing checks. X cancels autopilot. Pinning a region previews it at the current position.
 
-| Input | Action |
-| --- | --- |
-| Point or tap | Turn until that spot is centered, then fly straight; lock on to an object if one is there |
-| Wheel | Adjust SL within Cruise 0–10 or Sprint 10–99 |
-| Hold left button | Boost to the current range maximum |
-| H | Toggle HUD |
-| P or Esc | Open or close settings at hover. F freezes the scene separately |
+## World and continuity
 
-- Point-to-steer, not rate steering. Maximum turn about 60°/s.
-- Damping: `value += (target - value) * (1 - exp(-k * dt))`, k about 4.
-- Bank up to 25°, visual only. Quaternions, no pole lock. Keep the last target if the pointer leaves.
-- Scale speed by distance to the nearest surface, clamped so movement never stops.
-- Softly steer away from solid surfaces. Asteroids can be hit once the game layer exists. Nebulae are fly-through.
+[space.js](space.js) maps position to a repeating sequence of five areas. Smooth weights interpolate neighboring palette values. Inside a nebula also lowers the background mist threshold. Local volumetric fog depends on distance from a repeating cloud center, so the surrounding fog can still weaken between volumes.
 
-## World
+[world.js](world.js) supplies seeded spatial samples. [population.js](population.js) pools meshes by type and uses full movement for near objects and a scaled position for middle objects. Regional weights can scale different types at the same sample position. This is a plausible explanation for the reported object changes. Reproduce the transition at a fixed seed before choosing a fix.
 
-Endless and procedural. Cubic sectors are generated from a hash of seed and coordinates; `?seed=` picks the universe. Stream over several frames, fade objects in, never pop.
+## Settings and persistence
 
-| Object | Look | Frequency |
-| --- | --- | --- |
-| Starfield | Colored points, galactic band | Always |
-| Space dust | Streaks with speed | Always |
-| Nebula | Smooth glowing clouds, dark lanes, void between | Common landmark |
-| Star | Animated surface, corona | Common |
-| Planet | Rocky, ocean, lava, gas; atmosphere, rings, moons | Common |
-| Asteroid field | Instanced tumbling rocks | Occasional |
-| Black hole | Lensing, glowing disk | Rare, stretch |
+[lab.js](lab.js) combines [base settings](nebula-drifter-look-test-2-settings.json), generated size fields, the Ember belt palette and [render overrides](nebula-drifter-render-settings.json). Version 3 uses integer SL. Imports fill missing fields from defaults and convert older speed values approximately by multiplying by ten.
 
-Landmarks glow from far beyond their sector. Palettes vary by region.
+Save startup stores a browser-local override with freeze disabled. A URL seed supersedes the saved seed. The OS reduced-motion preference is honored at startup. Reset previews factory values. Hard reset clears the startup override after confirmation and preserves named looks and slots.
 
-## Rendering and HUD
+[slots.js](slots.js) maps 1 and 2 to A and B. Empty slots 3–5 fall back to starter looks without writing storage. Starters preserve quality, flight settings and reduced motion. A saved look takes precedence.
 
-- HDR, ACES tone mapping, restrained bloom, slight vignette. FOV 70°, 85° on boost.
-- Floating origin: shift the world back when far from zero; keep sector index plus local offset.
-- Logarithmic depth buffer or split near/far layers; custom shaders must match.
-- Nebulae: procedural 3D noise at full or half resolution, with raymarching through local clouds.
-- Planets: layered noise baked to textures, lower detail with distance.
-- Instanced rocks, one points buffer per star layer, dispose resources on unload.
-- HUD: center dot, steering line, speed, object name; control hint fades out.
-- Reduced motion disables banking, FOV change and streaks. No strobing or full-screen flashes.
+## Evidence and limits
 
-## Structure
+The [revision 2 record](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) documents five UHD exports and short Chrome samples of 8.13–8.23 ms per frame. These timings do not establish GPU headroom. The earlier targets of 60 FPS at 1080p on integrated graphics, fewer than 300 draw calls, fewer than 1.5 million triangles and stable memory over 15 minutes remain evaluation goals. Physical phones and cross-browser performance need separate verification.
 
-`main.js`, `input.js`, `flight.js`, `world/`, `objects/`, `shaders/`, `render/`, `audio/`, `game/`, `ui/`
-
-## Performance budget
-
-- Future performance goal of 60 fps at 1080p on integrated graphics, under 300 draw calls and 1.5M triangles.
-- Pixel ratio capped at 2 with a nine-megapixel supersampling budget. Optional automatic quality lowers resolution before raymarch steps. The HDR scene requests four MSAA samples. Planet shaders filter subpixel noise and rings.
-- Memory levels off during a 15-minute flight.
-
-## Milestones
-
-Stop after each so a person can try it. Debug panel shows fps, frame time, draw calls, position, seed and flight sliders.
-
-| Step | Done when |
-| --- | --- |
-| 1. Flight | Steering is smooth and speed readable |
-| 2. World | 15 minutes with no jitter or hitches |
-| 3. Spectacle | Screenshots look good from most angles |
-| 4. Polish | Performance budget is met |
-| 5. Game | A full 10-minute run is playable |
-
-## Look Test 2 (current reference)
-
-`nebula-drifter-look-test-2.html`, defaults in `nebula-drifter-look-test-2-settings.json`. Look Test 1 is kept for comparison only. Where this section differs from earlier ones, follow this section.
-
-| Layer | Behavior | In the test |
-| --- | --- | --- |
-| Background | Static nebulae, infinitely far; turn with the view but never approach | Ray march by view direction only |
-| Middle | Approach slowly | Nebula puffs moving at `speed × midMotion` |
-| Near | Fly past at full speed | Rocks and dust |
-
-- **Cloud areas:** rare, limited places with thick volumetric cloud around the player. Visible on approach, then surrounding. Tunable spacing, radius and thickness.
-- **Controls:** point-to-steer, plus WASD (A/D turn, W/S climb and dive). On-screen buttons for touch.
-- **Prototype:** replace placeholder shapes with real objects, keeping the three layers. Look up settings keys in the test's `SCHEMA`.
-
-**Object types:** Middle: puff, ringed planet, beacon, spiral. Near: rock, ice crystal, energy orb, light ring, jelly creature. The test draws them as flat placeholder shapes. Every type has an on/off setting; layers have count, size and spacing settings.
+The [latest requests](TODOs.md) include continuous randomized autoflight, optional 30/60 FPS limits and a timed boost to SL 300 returning to SL 100. The current Sprint ceiling is 99. Resolve that mismatch and agree on behavior before implementation.
