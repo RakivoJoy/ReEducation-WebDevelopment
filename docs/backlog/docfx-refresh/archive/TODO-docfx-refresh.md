@@ -1,6 +1,8 @@
 # DocFX refresh
 
-Help visitors explore a portfolio and learn how the projects work. Keep [README.md](../../README.md) as the single source for the [DocFX homepage](../index.md). Pages can add live listings from `publish.json`. GitHub must remain useful without site styling or scripts.
+> **Done · 2026-12-26** — The developer waived the remaining DFX-07 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
+
+Help visitors explore a portfolio and learn how the projects work. Keep [README.md](../../../../README.md) as the single source for the [DocFX homepage](../../../index.md). Pages can add live listings from `publish.json`. GitHub must remain useful without site styling or scripts.
 
 **Learning goal** — Explain how one Markdown file becomes three reading experiences on GitHub, in DocFX and on Pages.
 
@@ -10,7 +12,7 @@ Help visitors explore a portfolio and learn how the projects work. Keep [README.
 
 ## Prioritization
 
-Multiply impact, confidence and ease (each 1–10). Review higher scores first within dependencies. Follow the [ICE template](../templates/ICE-BACKLOG.md) for status and scoring.
+Multiply impact, confidence and ease (each 1–10). Review higher scores first within dependencies. Follow the [ICE template](../../../templates/ICE-BACKLOG.md) for status and scoring.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -20,16 +22,16 @@ Multiply impact, confidence and ease (each 1–10). Review higher scores first w
 | DFX-04 | Reorganise navigation and verification links | 10 | 9 | 7 | 630 | Done |
 | DFX-05 | Style DocFX and the catalogues | 9 | 7 | 5 | 315 | Done |
 | DFX-06 | Document the publishing workflow for maintainers | 8 | 9 | 8 | 576 | Done |
-| DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Ready |
+| DFX-07 | Verify the reader experience | 10 | 9 | 6 | 540 | Done |
 | DFX-08 | Capture the original site | 9 | 9 | 8 | 648 | Done |
 | DFX-09 | Compare each major visual change | 9 | 8 | 7 | 504 | Done |
 | DFX-10 | Confirm final screenshot coverage | 9 | 9 | 9 | 729 | Done |
 
 ## Screenshot scope for DFX-08 through DFX-10
 
-Before capture, describe the local Pages views and storage location and obtain explicit permission under [the working agreement](../../AGENTS.md). Propose a local folder outside the repository named `docfx-refresh-screenshots/`. Stay within the approved scope. Exclude browser chrome, other tabs, credentials and personal information.
+Before capture, describe the local Pages views and storage location and obtain explicit permission under [the working agreement](../../../../AGENTS.md). Propose a local folder outside the repository named `docfx-refresh-screenshots/`. Stay within the approved scope. Exclude browser chrome, other tabs, credentials and personal information.
 
-Use the [combined preview](../guides/docfx.md) at 375 × 812 and 1280 × 800 CSS pixels. Match theme, zoom, scroll position and menu state across comparisons. Record the revision, route, viewport, state and filename for each image. Keep the originals separate from generated build output.
+Use the [combined preview](../../../guides/docfx.md) at 375 × 812 and 1280 × 800 CSS pixels. Match theme, zoom, scroll position and menu state across comparisons. Record the revision, route, viewport, state and filename for each image. Keep the originals separate from generated build output.
 
 ## Backlog items
 
@@ -38,7 +40,7 @@ Use the [combined preview](../guides/docfx.md) at 375 × 812 and 1280 × 800 CSS
 - [x] Record audience, single-source constraint, learning goal and scope boundary.
 - [x] Include visual direction, maintenance and reader verification. Check scores, dependencies and links.
 
-**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../practice/publishing/pages.js). Added three screenshot tickets and checked all ten ICE products, dependencies and relative links. The backlog is excluded from DocFX.
+**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../../../practice/publishing/pages.js). Added three screenshot tickets and checked all ten ICE products, dependencies and relative links. The backlog is excluded from DocFX.
 
 ### DFX-02 Map reader journeys and link targets
 
@@ -69,8 +71,8 @@ Requires implementation agreement after DFX-01.
 
 Requires DFX-02 and the pre-change baseline in DFX-08.
 
-- [x] Put project discovery and quick start before detailed guidance. Keep the eight-step cycle and link to [EALC](../guides/ealc.md). Confirm the README and DocFX include show the same core content.
-- [x] Start [setup](../guides/getting-started.md) from an existing clone. Verify Node 24 commands and the local launcher. Archive the original empty-repository walkthrough with a historical label and repair incoming links.
+- [x] Put project discovery and quick start before detailed guidance. Keep the eight-step cycle and link to [EALC](../../../guides/ealc.md). Confirm the README and DocFX include show the same core content.
+- [x] Start [setup](../../../guides/getting-started.md) from an existing clone. Verify Node 24 commands and the local launcher. Archive the original empty-repository walkthrough with a historical label and repair incoming links.
 
 Archived the original first-branch instructions outside the published guides. Checked both archive links against the guide sources.
 
@@ -95,7 +97,7 @@ Six menu destinations and five sidebar groups expose both ADRs and contributor r
 
 ### DFX-05 Style DocFX and the catalogues
 
-Requires DFX-04. Use the existing [launcher styles](../../practice/styles.css) as a starting point.
+Requires DFX-04. Use the existing [launcher styles](../../../../practice/styles.css) as a starting point.
 
 - [x] Apply warm backgrounds, green accents, serif headings and readable body text. Use a common style for most projects. Agree exceptions for distinctive experiences before changing project styles. Preserve exercise requirements.
 - [x] Check narrow and wide layouts, contrast, keyboard focus, tables, code and diagrams. Keep GitHub Markdown usable independently.
@@ -129,8 +131,8 @@ Added a first-person introduction with the static EALC mark above three Highligh
 
 Requires DFX-05. Include relevant documentation in each independently delivered PR.
 
-- [x] Update the [DocFX guide](../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
-- [x] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../guides/mermaid.md) rendering checks.
+- [x] Update the [DocFX guide](../../../guides/docfx.md) with where to edit shared copy, navigation, styles and project visibility. Explain what differs between GitHub, plain DocFX and combined Pages.
+- [x] Verify commands, links and cleanup. Record build warnings and affected [Mermaid](../../../guides/mermaid.md) rendering checks.
 
 Updated the maintainer guide for the three outputs, source files, fallback placement, theme controls and verification destination. DocFX built with zero warnings.
 

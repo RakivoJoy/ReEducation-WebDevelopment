@@ -81,7 +81,7 @@ updates.push(() => {
   uniforms.time.value = t
   uniforms.color.value.set(g.entityColor)
   uniforms.glow.value = g.entityGlow
-  uniforms.speed.value = Math.min(3, flight.mach)
+  uniforms.speed.value = Math.min(3, flight.sl / 10)
   uniforms.trail.value = g.trail
   uniforms.bend.value = flight.bank || 0
   const pulse = 1 + Math.min(0.3, g.pulse) * Math.sin(t * 3)

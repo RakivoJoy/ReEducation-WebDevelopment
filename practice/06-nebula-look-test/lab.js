@@ -1,6 +1,16 @@
 import base from './nebula-drifter-look-test-2-settings.json'
 import overrides from './nebula-drifter-render-settings.json'
 import './style.css'
+base.areas['Ember belt'] = {
+  ...base.areas['Deep void'],
+  colorA: '#641e19',
+  colorB: '#c04512',
+  colorC: '#ffd287',
+  neonA: '#fe7245',
+  neonB: '#ffcc67',
+  stars: 0.65,
+  neon: 0.09,
+}
 export const areas = Object.keys(base.areas)
 export const types = [
   'Rock',
@@ -17,8 +27,8 @@ export const types = [
 ]
 const sizes = Object.fromEntries(types.map((t) => [t.toLowerCase() + 'Size', 1]))
 export const defaults = {
-  version: 2,
-  global: { ...base.global, ...sizes, ...overrides.global },
+  version: 3,
+  global: { ultra: false, ...base.global, ...sizes, ...overrides.global },
   areas: base.areas,
 }
 for (const key of Object.keys(defaults.global))
@@ -36,7 +46,7 @@ export const fields = [],
   }
 const limits = {
   seed: [0, 99999, 1],
-  speed: [0, 10],
+  speed: [0, 99, 1],
   distortion: [0, 0.16, 0.001],
   boostFov: [0, 35, 1],
   renderScale: [0.4, 1.5],
@@ -76,10 +86,14 @@ export function refresh() {
 }
 /** Replace known fields while preserving references used by the renderer. */
 export function apply(data) {
-  if (!data?.global || data.version > 2) throw Error('Expected legacy or v2 settings')
+  if (!data?.global || data.version > 3) throw Error('Unsupported settings')
   for (const f of fields) {
     const value = (f.area ? data.areas?.[f.area] : data.global)?.[f.key] ?? f.original
-    f.obj[f.key] = f.clean(value)
+    f.obj[f.key] = f.clean(
+      f.key === 'speed' && data.version !== 3 && data.global.speed != null
+        ? Math.round(value * 10)
+        : value,
+    )
   }
   refresh()
 }
@@ -125,7 +139,10 @@ function group(title, obj, keys, area) {
     }
     input.oninput = () => {
       obj[key] = clean(input.type === 'checkbox' ? input.checked : input.value)
-      sync()
+      if (key === 'ultra' && g.ultra) g.autoScale = false
+      if (key === 'renderScale' || (key === 'autoScale' && g.autoScale)) g.ultra = false
+      if (['ultra', 'renderScale', 'autoScale'].includes(key)) refresh()
+      else sync()
     }
     fields.push({ key, original, obj, area, clean, sync, input, row })
     section.append(row)
@@ -140,14 +157,36 @@ const sections = {
   Landmarks:
     'midMotion midSize midGlow midCount midSpread showPuff showPlanet showBeacon showSpiral showHole showSun',
   Space: 'cloudThick cloudSpacing cloudRadius swirl cloudScale areaSize blend bgVoid bgBright',
-  Optics: 'lens bloom renderScale steps autoScale',
+  Optics: 'lens bloom renderScale steps autoScale fullClouds ultra',
 }
 for (const [title, keys] of Object.entries(sections)) group(title, g, keys.split(' '))
 group('Gallery sizes', g, Object.keys(sizes))
 for (const area of areas) group(area, state.areas[area], Object.keys(state.areas[area]), area)
 refresh()
 
+const startup = 'drifter.startup'
+try {
+  const saved = localStorage.getItem(startup)
+  if (saved) apply(JSON.parse(saved))
+} catch {
+  $('output').textContent = 'Could not load startup settings. Using factory settings.'
+}
+action('Save startup', () => {
+  localStorage.setItem(startup, JSON.stringify({ ...state, global: { ...g, freeze: false } }))
+  $('output').textContent = 'Startup settings saved in this browser.'
+})
 action('Reset', () => apply(defaults))
+action('Hard reset', () => {
+  if (
+    !window.confirm(
+      'Restore factory settings and clear saved startup? Your five slots and named looks will stay.',
+    )
+  )
+    return
+  apply(defaults)
+  localStorage.removeItem(startup)
+  $('output').textContent = 'Factory settings restored.'
+})
 action('Aurora', () => apply({ global: { area: areas[1], bloom: 0.75 } }))
 action('Quiet', () => apply({ global: { area: areas[2], nearCount: 5, reduced: true } }))
 action(

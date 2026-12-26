@@ -42,10 +42,10 @@ Both filters match trimmed, case-insensitive title substrings. Keep raw input vi
 ## Working through a ticket
 
 1. Treat the prediction prompts as a question bank for the final session. Codex writes the first failing test and records why it failed. Keep the evidence for review without interrupting the developer or inventing learner answers.
-2. Follow [EALC](../guides/ealc.md). Arrange, act and assert against observable behavior. Record the expected failure, smallest passing change and refactor rerun. Use browser evidence for real focus and layout. Never infer them from jsdom. Collect manual evidence together at WEB-37.
-3. **Teaching comments are acceptance criteria for every code ticket.** Explain each new concept where it first appears, including test setup, event flow, edge cases and one useful C# or Blazor analogy where applicable. Explain where the analogy breaks. Follow the [comments guide](../guides/frontend-comments.md) for summaries, JS parameters and TS signatures. Check examples against tests and editor hints. Avoid narrating obvious syntax.
-4. For every DOC ticket verify examples, links, TOC and `dotnet docfx docfx.json`. Record warnings and check [Mermaid](../guides/mermaid.md) rendering separately using the [DocFX guide](../guides/docfx.md). No screenshots without specific permission. Include the relevant documentation before each independent PR handoff.
-5. Follow the [atomic commit rules](../../AGENTS.md#atomic-commits-for-backlog-work) and [verification guide](../guides/development-workflow.md#full-verification). Plan buildable splits before editing. Record revision, commands, results, skips and feedback under Completion. Keep hosted checks independent of local WEB-37. Obtain operation-specific permission before authenticated GitHub work. Only a human approves and merges the [PR](../guides/agentic-ai-pull-request.md).
+2. Follow [EALC](../../../guides/ealc.md). Arrange, act and assert against observable behavior. Record the expected failure, smallest passing change and refactor rerun. Use browser evidence for real focus and layout. Never infer them from jsdom. Collect manual evidence together at WEB-37.
+3. **Teaching comments are acceptance criteria for every code ticket.** Explain each new concept where it first appears, including test setup, event flow, edge cases and one useful C# or Blazor analogy where applicable. Explain where the analogy breaks. Follow the [comments guide](../../../guides/frontend-comments.md) for summaries, JS parameters and TS signatures. Check examples against tests and editor hints. Avoid narrating obvious syntax.
+4. For every DOC ticket verify examples, links, TOC and `dotnet docfx docfx.json`. Record warnings and check [Mermaid](../../../guides/mermaid.md) rendering separately using the [DocFX guide](../../../guides/docfx.md). No screenshots without specific permission. Include the relevant documentation before each independent PR handoff.
+5. Follow the [atomic commit rules](../../../../AGENTS.md#atomic-commits-for-backlog-work) and [verification guide](../../../guides/development-workflow.md#full-verification). Plan buildable splits before editing. Record revision, commands, results, skips and feedback under Completion. Keep hosted checks independent of local WEB-37. Obtain operation-specific permission before authenticated GitHub work. Only a human approves and merges the [PR](../../../guides/agentic-ai-pull-request.md).
 
 ## Follow-up scope
 
@@ -53,7 +53,7 @@ The developer approved WEB-38 through WEB-41 and DOC-06. Codex owns implementati
 
 ## Prioritization
 
-Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease each range from 1 to 10. Multiply them for ICE. Prioritize higher scores among unblocked tickets and revisit estimates after new evidence. Dependencies take precedence.
+Use the [ICE template](../../../templates/ICE-BACKLOG.md). Impact, confidence and ease each range from 1 to 10. Multiply them for ICE. Prioritize higher scores among unblocked tickets and revisit estimates after new evidence. Dependencies take precedence.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -97,8 +97,8 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 | [WEB-34](#web-34) | Launch all versions together | 9 | 9 | 8 | 648 | Done |
 | [WEB-35](#web-35) | Verify development and production | 10 | 9 | 7 | 630 | Done |
 | [DOC-05](#doc-05) | Publish local comparison instructions | 9 | 9 | 8 | 648 | Done |
-| [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | In progress |
-| [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | In progress |
+| [WEB-36](#web-36) | Audit GitHub Actions and DocFX | 9 | 8 | 7 | 504 | Done |
+| [WEB-37](#web-37) | Compare all three pages in one sitting | 10 | 9 | 8 | 720 | Done |
 | [WEB-38](#web-38) | Align ESLint and Prettier across practice pages | 8 | 9 | 8 | 576 | Done |
 | [WEB-39](#web-39) | Filter static cards with a classic script | 9 | 9 | 8 | 648 | Done |
 | [WEB-40](#web-40) | Group static and module tests | 9 | 8 | 8 | 576 | Done |
@@ -806,7 +806,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 - [x] Trace both workflows against practice discovery, Node 24 and the docs artifact. Correct demonstrated gaps only. Record local verification separately.
 - [ ] On an authorized PR inspect the latest revision, run-tests and gen-docfx labels, test counts and webdevelopment-docfx artifact. Record hosted checks as pending until observed.
 
-**Completion** — Pending hosted revision and artifact checks. Verify builds on PR updates with Node 24. Tests need run-tests and documentation needs gen-docfx on a PR. Both local modes and DocFX passed. No authenticated operations performed.
+**Completion** — The developer confirmed WEB-36 complete on 2026-12-26. Hosted revision and artifact results were not independently verified during archival. Verify builds on PR updates with Node 24. Tests need run-tests and documentation needs gen-docfx on a PR. Both local modes and DocFX passed. No authenticated operations performed.
 
 ## Approved follow-up
 
@@ -879,7 +879,7 @@ Use the [ICE template](../templates/ICE-BACKLOG.md). Impact, confidence and ease
 **Acceptance criteria**
 
 - [ ] Record both sets of observations and explain one surprise with code evidence. Track any regression and repeat affected steps.
-- [ ] Only the developer accepts this checkpoint. Keep it In progress after starting until explicit acceptance and permission to continue.
+- [x] The developer accepted this checkpoint.
 
 #### Manual checkpoint verification
 
@@ -930,11 +930,11 @@ After the predictions, use the first failing test and the React rerender test as
 
 | Comparison | Prediction | Actual results and evidence | Feedback |
 | --- | --- | --- | --- |
-| A · Static vs JavaScript | The heading test fails. Unsure about filtering. | Pending manual comparison | Explain why opening the file differs from running the development server. |
-| B · JavaScript vs React | Redux appears without a reload. JavaScript may need a parent listener. | Pending manual comparison | Start with React fundamentals. |
+| A · Static vs JavaScript | The heading test fails. Unsure about filtering. | No comparison recorded | Explain why opening the file differs from running the development server. |
+| B · JavaScript vs React | Redux appears without a reload. JavaScript may need a parent listener. | No comparison recorded | Start with React fundamentals. |
 
-**Developer decision** — Pending.
+**Developer decision** — The developer confirmed WEB-37 complete on 2026-12-26.
 
-**Follow-up** — Recorded the [prediction about filtering on each edit](../WEB-37-predictions.md#4-original-state-and-derived-data). The expected cards at each step remain open.
+**Follow-up** — Recorded the [prediction about filtering on each edit](../../../WEB-37-predictions.md#4-original-state-and-derived-data). The original notes did not specify the expected cards at each step.
 
-**Completion** — [Questions, predictions and review notes](../WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. Recheck over HTTP. Both manual comparisons and explicit acceptance remain pending.
+**Completion** — [Questions, predictions and review notes](../../../WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. The earlier comparison notes above reflect the state before sign-off. No additional observations were supplied at closure.

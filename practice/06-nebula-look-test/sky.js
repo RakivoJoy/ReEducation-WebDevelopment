@@ -50,5 +50,5 @@ updates.push(() => {
   stars.rotation.y = g.seed * 0.01
   material.uniforms.amount.value = palette.stars
   material.uniforms.spikes.value = palette.spikes
-  material.uniforms.ratio.value = Math.min(1.5, devicePixelRatio) * g.renderScale * flight.scale
+  material.uniforms.ratio.value = flight.pixelRatio
 })

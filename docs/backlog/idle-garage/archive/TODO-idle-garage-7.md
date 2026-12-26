@@ -1,5 +1,7 @@
 # Idle Garage Simulator | Player guide, dashboard and journeys
 
+> **Done · 2026-12-26** — The developer waived the remaining IGS-45 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
+
 Help players understand the garage, manage many floors and read changing values without losing their place. Keep the discoveries fun. See the [previous backlog](TODO-idle-garage-6.md) for existing behavior. Its acceptance remains separate.
 
 ## Prioritization
@@ -17,7 +19,7 @@ ICE = Impact × Confidence × Ease, each scored 1–10. Ready indicates technica
 | IGS-48 | Additional specialties and variation | 9 | 8 | 7 | 504 | Done |
 | IGS-43 | Automate three player journeys | 10 | 9 | 6 | 540 | Done |
 | IGS-44 | Name and document interface areas | 8 | 10 | 8 | 640 | Done |
-| IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | In progress |
+| IGS-45 | Playtest the updated garage | 9 | 9 | 8 | 648 | Done |
 
 ## IGS-39 | Stabilize changing numbers
 
@@ -92,7 +94,7 @@ Mid and Advanced journeys passed twice with the real controls, owner lifecycle, 
 Requires the UI changes in IGS-39–42. Include relevant documentation with each independently delivered PR before handoff.
 
 - [x] Create `practice/04-Idle-Garage-Simulator/docs/UI-Reference.md` for players and maintainers. Map stable names to visible labels, purpose, controls, saved state and source locations. Include the header, About, warnings, return report, metrics, toolbar, pinned area, upgrades, traffic report, floor list, summary, queue, parking layout, inspector and effects.
-- [x] Link from the [player README](../../practice/04-Idle-Garage-Simulator/README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
+- [x] Link from the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
 
 Linked the area reference from the player README. Compared the names with markup and dynamic controls and verified 49 relative links.
 

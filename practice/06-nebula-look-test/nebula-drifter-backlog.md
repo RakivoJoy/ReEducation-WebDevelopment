@@ -1,11 +1,11 @@
 # Nebula Drifter backlog
 
-Goal now: nail the look. Do not start Part B until the look is signed off.
+Part A is accepted. Part B remains on hold by developer decision. Starting gameplay requires a separate instruction.
 
 ## Instructions for agents
 
 - The HTML prototype is absent. Use the supplied JSON and specs as references.
-- Original reference: start from `nebula-drifter-look-test-2.html` and its settings JSON. Read the game and tech specs.
+- Use the [current look test](README.md) to reproduce the accepted build.
 - Delegated through A6. Keep look approval and PR approval with the human.
 - Every visual feature ships with live settings.
 - ICE = Impact × Confidence × (10 − Effort), each scored 1–9 (sign-off impact is 10).
@@ -94,7 +94,7 @@ Entries record implementation, not human acceptance. The initial registration te
 
 - DR-62 — Keep generated PNG and JSON references local until selected.
 
-## Part A: Look (active)
+## Part A: Look (accepted)
 
 ### A1. Look tools
 
@@ -164,9 +164,11 @@ Entries record implementation, not human acceptance. The initial registration te
 | ID | Ticket | ICE | I | C | E | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
 | DR-62 | Local capture retention | 432 | 6 | 9 | 2 | Keep all captures locally and leave image selection to the developer |
-| DR-57 | **In progress** — Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
+| DR-57 | **Done** — Look sign-off | 640 | 10 | 8 | 2 | Approved settings JSON and reference screenshots for each area |
 
-### Human checkpoint
+**Developer decision** — DR-57 accepted with the five local `NV-Final-*.png` references and corresponding JSON files in `artifacts/Nebula-captures/`. Each contains a frozen Ultra view with bloom off. Gameplay and PR approval remain separate.
+
+### Original human checkpoint (historical)
 
 1. Predict how nearby motion and field of view affect the sense of speed. Follow the [launch instructions](README.md#launch) and use only the demo canvas for captures.
 2. With seed 7321, compare Cruise and Sprint using 1 and 2, the wheel and held boost. Toggle reduced motion. Stars should remain distant and outlines should stay readable. Record any drift, clipping or uncomfortable changes.
@@ -175,7 +177,7 @@ Entries record implementation, not human acceptance. The initial registration te
 
 Headless Chrome sampled 120 fps at 1920 × 1080 with 77 calls and 39,608 triangles. A 15-minute 1280 × 720 flight sampled 56–119 calls per minute snapshot and up to 66,266 triangles. Allocated JS heap reached 61 MB at minute six and held through minute fifteen. These samples do not certify GPU memory, frame pacing on integrated graphics, physical phone performance or cross-browser appearance.
 
-## Part B: Game (on hold until DR-57)
+## Part B: Game (on hold by developer decision)
 
 ### B1. Core loop
 

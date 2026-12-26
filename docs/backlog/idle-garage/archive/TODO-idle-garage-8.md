@@ -1,5 +1,7 @@
 # Idle Garage Simulator | Traffic, dashboard and performance
 
+> **Done · 2026-12-26** — The developer waived the remaining IGS-59 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
+
 Keep expanded garages busy while preserving the character of each floor. Give players useful infrastructure choices and make performance changes measurable. This is a proposed plan. The [previous playtest](TODO-idle-garage-7.md) remains separate.
 
 ## Evidence and decisions
@@ -39,7 +41,7 @@ ICE = Impact × Confidence × Ease, each 1–10. Respect dependencies before sco
 | IGS-56 | Read benchmark history in a local dashboard | 8 | 9 | 7 | 504 | Done |
 | IGS-57 | Save selected merge and changed nightly results | 8 | 8 | 6 | 384 | Done |
 | IGS-58 | Document player controls and benchmark comparisons | 8 | 9 | 8 | 576 | Done |
-| IGS-59 | Playtest and review evidence | 9 | 9 | 8 | 648 | Blocked |
+| IGS-59 | Playtest and review evidence | 9 | 9 | 8 | 648 | Done |
 
 ## IGS-49 | Reproduce demand and measure crowding
 
@@ -128,8 +130,8 @@ Missing scheduling module failed first. Three scheduling and comparison tests pa
 
 Requires the relevant features in IGS-49–57. Cover every independently delivered PR before handoff.
 
-- [x] Update the [UI reference](../../practice/04-Idle-Garage-Simulator/docs/UI-Reference.md) wireframe, labels and source mappings in each UI change. Update the [player README](../../practice/04-Idle-Garage-Simulator/README.md) and [systems guide](../../practice/04-Idle-Garage-Simulator/docs/Game-Systems.md) for traffic, upgrades, occupancy and saved preferences.
-- [x] Give maintainers reproducible benchmark commands, a sample report, how to retrieve and import runs, retention limits, comparison caveats and cleanup in the [maintainer guide](../guides/idle-garage-simulator.md). Verify links, examples, navigation, DocFX warnings and applicable project checks.
+- [x] Update the [UI reference](../../../../practice/04-Idle-Garage-Simulator/docs/UI-Reference.md) wireframe, labels and source mappings in each UI change. Update the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md) and [systems guide](../../../../practice/04-Idle-Garage-Simulator/docs/Game-Systems.md) for traffic, upgrades, occupancy and saved preferences.
+- [x] Give maintainers reproducible benchmark commands, a sample report, how to retrieve and import runs, retention limits, comparison caveats and cleanup in the [maintainer guide](../../../guides/idle-garage-simulator.md). Verify links, examples, navigation, DocFX warnings and applicable project checks.
 
 Checked player control terms, access costs, demand and saved behavior against the code. Added the access control to the wireframe.
 

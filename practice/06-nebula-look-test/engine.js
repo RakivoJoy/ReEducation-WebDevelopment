@@ -6,7 +6,7 @@ export const canvas = $('canvas'),
 export const layers = {},
   updates = [],
   after = [],
-  flight = { position: new T.Vector3(), time: 0, mach: 0, paused: false, fps: 60, scale: 1 }
+  flight = { position: new T.Vector3(), time: 0, sl: 0, paused: false, fps: 60, scale: 1 }
 for (const name of ['sky', 'middle', 'near', 'entity']) layers[name] = new T.Scene()
 renderer.autoClear = false
 renderer.info.autoReset = false
@@ -22,6 +22,14 @@ debug.hidden = true
 debug.id = 'profile'
 $('main').append(debug)
 action('Stats', () => (debug.hidden = !debug.hidden))
+export function fpsBand(fps) {
+  return fps >= 55 ? 'smooth' : fps >= 30 ? 'slow' : 'low'
+}
+/** Keep the viewport aspect ratio within a UHD pixel budget and GPU limits. */
+export function ultraRatio(width, height, limit) {
+  return Math.min(Math.sqrt((3840 * 2160) / (width * height)), limit / Math.max(width, height))
+}
+let limit
 const costs = {}
 let frames = 0,
   last = 0,
@@ -33,14 +41,29 @@ export function frame(now) {
   const dt = flight.paused || g.freeze ? 0 : Math.min(0.06, elapsed)
   frames++
   camera.aspect = innerWidth / innerHeight
-  const ratio = Math.min(1.5, devicePixelRatio * g.renderScale * flight.scale)
+  if (g.ultra && !limit) {
+    const gl = renderer.getContext()
+    limit = Math.min(
+      renderer.capabilities.maxTextureSize,
+      gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),
+      ...gl.getParameter(gl.MAX_VIEWPORT_DIMS),
+    )
+  }
+  const ratio = g.ultra
+    ? ultraRatio(innerWidth, innerHeight, limit)
+    : Math.min(
+        2,
+        devicePixelRatio * g.renderScale * flight.scale,
+        Math.max(1, Math.sqrt(9000000 / (innerWidth * innerHeight))),
+      )
   if (
     canvas.width !== Math.floor(innerWidth * ratio) ||
     canvas.height !== Math.floor(innerHeight * ratio)
   ) {
     renderer.setPixelRatio(ratio)
-    renderer.setSize(innerWidth, innerHeight)
+    renderer.setSize(innerWidth, innerHeight, false)
   }
+  flight.pixelRatio = ratio
   flight.time += dt * (g.reduced ? 0.3 : 1)
   for (const fn of updates) fn(dt)
   camera.updateProjectionMatrix()
@@ -70,7 +93,15 @@ export function frame(now) {
     frames = 0
     stamp = now
     const { calls, triangles } = renderer.info.render
+    const fps = Math.round(flight.fps)
+    const counter = $('#fps')
+    counter.dataset.band = debug.dataset.band = fpsBand(fps)
+    counter.textContent =
+      fps +
+      ' FPS' +
+      (g.ultra && ratio < ultraRatio(innerWidth, innerHeight, Infinity) ? ' · Ultra limited' : '')
     debug.textContent = [
+      canvas.width + ' × ' + canvas.height + ' · ' + (flight.steps ?? 0) + ' cloud steps',
       'CPU submission',
       ...Object.values(costs),
       Math.round(flight.fps) + ' fps · ' + (1000 / flight.fps).toFixed(1) + ' ms',

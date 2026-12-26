@@ -101,8 +101,8 @@
    "dust": 0.8
   },
   "Inside a nebula": {
-   "voidAmount": 0.35,
-   "density": 1,
+   "voidAmount": 0.15,
+   "density": 1.45,
    "detail": 0,
    "lanes": 0.8,
    "colorA": "#b0305f",

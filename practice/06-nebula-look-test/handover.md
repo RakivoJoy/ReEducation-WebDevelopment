@@ -1,41 +1,37 @@
-# Nebula Drifter handover
+# Nebula Drifter look test handover
 
-## Start here
+## Start the next session here
 
-**The next deliverable is a proposed backlog. Wait for the developer to approve it before implementation.** Read the local `TODOs.md` and `look-json/first.json` first. Both were untracked at handover. Preserve them and check for newer edits. A fresh clone may lack them.
+**Stop point** — The developer approved [NL-11](../../docs/backlog/archive/TODO-nebula-drifter-1.md), [NV-08](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) and [DR-57](nebula-drifter-backlog.md) separately. Part A is complete. Part B remains on hold by explicit request. No gameplay, music, warp, publication or PR approval follows from visual acceptance.
 
-Work on `feature/nebula-drifter`. The last verified push was `509c5c9` on the same-named upstream. Check `git status -sb` before editing. Read the [repository agreement](../../AGENTS.md), [project exception](AGENTS.md) and [development workflow](../../docs/guides/development-workflow.md). Use one buildable commit per ticket with tests and backlog evidence. Follow the workflow for a new ICE-scored backlog under `docs/backlog/`. Preserve the [original backlog](nebula-drifter-backlog.md) as the implementation record.
+1. Run `git status -sb` and stay on `feature/nebula-drifter`. Read the repository and [project rules](AGENTS.md), then the [README](README.md) and current [TODOs](TODOs.md). Preserve any newer developer edits.
+2. The [gameplay proposal](nebula-drifter-game-spec.md) awaits developer review. Its first table covers run format, scanning, setbacks, progression and the run ending. Record feedback before planning gameplay. Keep free flight usable independently.
+3. For look-test work, compare the [technical spec](nebula-drifter-tech-spec.md) with the [art spec](nebula-drifter-art-spec.md). Revision 2 implementation and evidence end at `6d7097e`. New feedback arrived in `99bc824`. The two acceptance commits are `14f3d7a` and `7cfec39`.
 
-Part A has a working demo. **DR-57 remains in progress.** The developer has not accepted the visuals. The earlier delegation ended at A6. Keep Part B gameplay, music and DR-60 warp out of scope. Human visual acceptance and PR approval are separate decisions.
+## Next look-test proposal
 
-## First conversation
+The latest TODOs request a new backlog and a short decision quiz before implementation. Use the [ICE template](../../docs/templates/ICE-BACKLOG.md) under `docs/backlog/nebula-drifter/`. No further implementation is approved. Keep the following separate from gameplay.
 
-Answer the questions in the TODOs, agree on the learning goal and ask for a prediction before revealing experimental results. Bundle the open decisions into one round. The developer prefers a manual check at the end.
+- **Object continuity.** Reproduce popping and apparent type changes while crossing a boundary at seed 7321. Compare a moving pass with a pinned region. Inspect regional substitutions in population.js. Consider wider spacing, varied groups, distinct distant silhouettes and six color choices per type.
+- **Cloud coverage.** The previous change increased sky mist. The developer wants the feeling of flying through a cloud across the entire Inside a nebula region. Compare a cloud center with the gap between two volumes.
+- **Flight and display.** Clarify how a temporary SL 300 boost should settle at SL 100 given today's maximum of 99. Define the Light, Medium and Heavy settings for randomized visuals and autoflight, the 30/60 FPS options and how to exit. Move the target label toward the entity in the next approved UI pass.
 
-- **Image quality is the priority.** Ask which objects look grainy, at what screen size and whether the problem persists when frozen. Compare the same seed, pose and viewport with automatic scaling disabled, then change bloom separately. Ask the developer to choose the preferred sharpness before locking in defaults.
-- **Speed and keys.** The proposed Sublight scale runs from SL 1 to 99, with SL 99 equal to 0.99% of light speed. Clarify how zero, boost and the old modes should work. Keys 1 and 2 currently select Cruise and Sprint. The request for five preset keys conflicts with that binding. Include a discoverable shortcut guide.
-- **Lab and presets.** Opening settings should stop translation while animation continues. Clarify whether closing restores the previous speed. Preserve an explicit freeze control. Separate a user-saved startup look from a factory reset and keep legacy JSON readable.
-- **Regions.** Plan both travel and teleportation. Ask what visual differences should define each region beyond color, such as object populations, cloud structure or lighting. Pinning a palette today does not move the observer.
+## Current implementation
 
-## Where to investigate
+- Outlines did not resolve blur. Disabling global bloom did. Factory bloom is zero. Saved startup and user looks retain their chosen values. Use Reset to preview factory defaults. Inside a nebula has denser mist.
+- R toggles Cruise and Sprint, T opens settings, H opens Help and G hides instruments. M, P, Escape and ? still work. D measures surface clearance in scene units. Route distance remains separate.
+- Empty slots 3–5 provide Frozen Silence, Bioluminescent Reef and Ember Storm. Return to Layers → area → Travel for normal exploration.
+- High remains the default. Ultra targets 3840×2160 at 16:9 with 48 cloud steps. Stats reports the actual buffer. Check PNGs at 100% zoom.
 
-| Question | Current behavior and source |
-| --- | --- |
-| Is there collision physics? | [avoid.js](avoid.js) slows and deflects motion near planets, rocks, crystals and black holes using radius and direction tests. No rigid-body solver or damage system. |
-| How do I switch speeds? | Press **M** or **1 / 2**. Wheel adjusts the command and held primary input boosts. See [throttle.js](throttle.js), [motion.js](motion.js), [flight.js](flight.js) and [pause.js](pause.js). |
-| Why might it look soft? | Geometry and shaders generate the visuals. Saved PNGs are outputs. [quality.js](quality.js) can reduce resolution, [engine.js](engine.js) caps the pixel ratio at 1.5, [nebula.js](nebula.js) renders clouds at half resolution, and [post.js](post.js) adds bloom. These are hypotheses to isolate. The local first.json uses scale 1.5, auto scaling, 30 steps and bloom 1.52. |
-| Which timing metric? | Look lab → Stats already shows FPS and average frame interval. Prefer frame time for tuning against 16.7 ms at 60 FPS. Keep FPS for orientation. Layer timings measure CPU submission only. |
-| Where do looks and regions live? | [lab.js](lab.js) merges the supplied baseline and render overrides. [slots.js](slots.js) stores named looks locally. [capture.js](capture.js) embeds settings and pose in PNGs. [space.js](space.js) blends areas. [population.js](population.js) streams objects. |
+## Screenshots and evidence
 
-Preserve the organic plasma entity, distant stars that never fly past, slow middle landmarks and selectable foreground outlines. The developer predicted nearby motion plus FOV would convey speed. Keep reduced motion available. [main.js](main.js) imports modules with initialization side effects. Run the startup test after changing import order.
+The local screenshot folder is `D:\Dev\repos\ReEducation-WebDevelopment\artifacts\Nebula-captures\`. Use the five `NV-Final-*.png` files and matching JSON as the accepted references. Each is a frozen 3840×2160 Ultra canvas view with bloom zero. The earlier `NL11-final-*.png` files are Full HD comparisons. Use Look lab → Restore PNG, close the panel and press F to resume. Preserve all captures. For new screenshots follow the repository permission rules and capture only the game canvas.
 
-## Reproduce and verify
+The Full HD captures came from agent testing. Compare the NV-High and NV-Ultra pair for resolution, NV-Cloud-Before and NV-Cloud-After for the same pose, and NV-Look3 through NV-Look5 for the new presets.
 
-Follow the [README](README.md) using Node 24. From `practice/`, run `npm run dev` and open `/06-nebula-look-test/?seed=7321` on the reported server. Use **P** to open Look lab and **F** to unfreeze restored references after closing the panel.
+## Run and verify
 
-The local folder `artifacts/Nebula-captures/` at the repository root contains 32 PNGs and four JSON files. Start with the four `A6-*-reference.png` files in Restore PNG. The matching JSON files hold settings. Earlier captures include failed and repeated views. Preserve all captures, use descriptive names and leave selection for commits to the developer. Follow the repository screenshot permission rules for new work.
-
-For project changes, start with a failing test and run these checks from `practice/`.
+Use Node 24. From `practice/`, run `npm run dev` and open `/06-nebula-look-test/?seed=7321` on the reported port. If Vite reports an existing server, check that URL first. For project changes run the following from the same directory.
 
 ```powershell
 npm run test:nebula
@@ -44,8 +40,8 @@ npm exec -- prettier --check "06-nebula-look-test/**/*.{html,css,js}"
 npm run build:project -- nebula
 ```
 
-Previous verification passed 166 practice tests, lint, formatting, type checking and build. Vite warned about the roughly 606 kB minified bundle. DocFX reported zero warnings or errors. The combined preview returned 200 for Nebula and 404 for disabled React. The [human checkpoint](nebula-drifter-backlog.md#human-checkpoint) records the 15-minute Chrome run. Physical phones, integrated GPU performance and other browsers remain unverified.
+Revision 2 passed seven tests, lint, formatting and build. Vite warned about bundle size. DocFX reported zero warnings and errors. Chrome averaged 8.13–8.23 ms per frame in short Ultra samples. Touch emulation passed at 320×640. Other GPUs, physical phones and other browsers remain unverified.
 
 ## Publication boundary
 
-[publish.json](../../publish.json) enables the route. Public deployment remains unverified. The GitHub PR attempt stopped after a redirect URI mismatch warning. **Do not bypass the warning or retry automatically.** Obtain explicit permission for any authenticated operation and its verification. Never switch authentication methods without fresh permission. If authorized, check whether a PR already exists before opening another. Only a human can approve and merge.
+Public deployment remains unverified. An earlier GitHub PR attempt stopped after a redirect URI mismatch warning. Do not bypass it or retry automatically. Obtain explicit permission for each authenticated operation and its verification. Never switch authentication methods without fresh permission. Only a human can approve and merge.

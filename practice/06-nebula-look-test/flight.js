@@ -8,7 +8,7 @@ const aim = new T.Vector3(0, 0, -1),
 flight.aim = aim
 let lock
 function point(e) {
-  if (!panel.hidden || flight.paused || g.freeze || g.gallery !== 'Flight') return
+  if (flight.route || !panel.hidden || flight.paused || g.freeze || g.gallery !== 'Flight') return
   const ray = new T.Raycaster()
   ray.setFromCamera(
     new T.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2),
@@ -32,12 +32,21 @@ updates.unshift((dt) => {
     camera.getWorldDirection(aim)
     flight.restored = false
   }
-  if (!dt || g.gallery !== 'Flight') {
+  if (!panel.hidden || !dt || g.gallery !== 'Flight') {
     keys.clear()
+    return
+  }
+  if (flight.route) {
+    keys.clear()
+    lock = null
+    flight.pilot(dt)
+    steer(camera.quaternion, aim, dt, g.turnRate)
     return
   }
   const x = Number(keys.has('KeyD')) - Number(keys.has('KeyA')),
     y = Number(keys.has('KeyW')) - Number(keys.has('KeyS'))
+  const roll = Number(keys.has('KeyQ')) - Number(keys.has('KeyE'))
+  if (roll) camera.rotateZ(roll * dt * (g.reduced ? 0.6 : 1.4))
   if (x || y) {
     lock = null
     aim
@@ -51,7 +60,7 @@ updates.unshift((dt) => {
   }
   const target = visible.find((o) => o.id === lock)
   if (target) aim.copy(target.position).normalize()
-  flight.target = target?.type
+  flight.target = target?.id
   const local = aim.clone().applyQuaternion(camera.quaternion.clone().invert())
   flight.bank = g.reduced
     ? 0

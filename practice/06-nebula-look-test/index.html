@@ -10,9 +10,44 @@
     <main>
       <canvas aria-label="Nebula Drifter flight view"></canvas>
       <button id="open" aria-controls="panel">☷　Look lab</button>
+      <button id="help" aria-controls="shortcuts">H Help</button>
+      <div id="notice" role="status"></div>
+      <div id="journey" hidden>
+        <span id="remaining"></span> <button id="cancel">Cancel flight</button>
+      </div>
+      <div id="arrival" role="status"></div>
       <aside id="panel" hidden>
         <button id="close" aria-label="Close settings">×</button>
         <h1>Look lab</h1>
+        <div id="navigation">
+          <label
+            >Destination
+            <select id="destination"></select
+          ></label>
+        </div>
+        <details id="shortcuts">
+          <summary>Flight shortcuts</summary>
+          <p>
+            Pointer or tap · Aim or lock on<br />Hold primary · Boost<br />Wheel or −/+ · Adjust
+            speed<br />R / M or Mode · Cruise / Sprint
+          </p>
+          <p>
+            A / D · Turn left / right<br />W / S · Pitch up / down<br />Q / E · Roll left / right
+          </p>
+          <p>
+            Travel · Fly automatically<br />Teleport · Jump instantly<br />X · Cancel autopilot<br />1–5
+            · Recall a look<br />G · Hide or show instruments<br />F · Freeze or resume in flight<br />T
+            / P / Esc · Toggle lab, return at hover<br />H / ? · Open this guide
+          </p>
+          <p>
+            Empty slots 3–5 offer Frozen Silence, Bioluminescent Reef and Ember Storm. Set replaces
+            a starter with your own look.
+          </p>
+          <p>
+            D shows surface clearance in scene units. Optics bloom affects the whole view and starts
+            at zero. Ultra targets 4K at 16:9 within GPU limits. Use Stats to check dimensions.
+          </p>
+        </details>
         <div id="tools"></div>
         <div id="groups"></div>
         <details>
