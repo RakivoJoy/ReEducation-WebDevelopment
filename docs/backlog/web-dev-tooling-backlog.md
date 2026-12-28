@@ -26,7 +26,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Done |
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | In progress |
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Done |
-| PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
+| PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | In progress |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
@@ -174,6 +174,8 @@ Requires ROOT-08. Move the Exercise 04 assignment and quizzes into its existing 
 The current [manifest](../../publish.json) enables all four exercises. JavaScript already lists multiple files and nested assets for SmartParking. Move registration into the manifest while preserving existing URLs, practice builds, compiler choices and deployment gates. See the [original publishing work](archive/TODO-publishing.md) and [exercise history](archive/TODO-exercise-publishing.md).
 
 ### PUB-05 — Validate exercise entries in the manifest
+
+**Evidence** — New registration failed at the boolean selector. All 47 publishing checks passed after validation, file preflight and HTML escaping. TOOL-03 review found no stale assignment links and nine regenerated link checks passed.
 
 Requires TOOL-03. Use the relocated publisher. Record the migration contract in `docs/ADR/` and keep intermediate builds working.
 

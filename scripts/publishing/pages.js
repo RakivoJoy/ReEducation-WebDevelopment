@@ -1,4 +1,12 @@
-import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  lstatSync,
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
@@ -34,25 +42,48 @@ export async function buildPage(name, outDir) {
   })
 }
 
+function escapeText(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+// Check every ancestor, including the exercises directory, before clearing output.
+function checkFiles(workspace, name, { html, assets }) {
+  for (const file of [html, ...assets]) {
+    let path = workspace
+    for (const part of ['exercises', name, ...file.split('/')]) {
+      path = join(path, part)
+      const info = lstatSync(path)
+      if (info.isSymbolicLink()) throw new Error('Unexpected link in publish.json: ' + path)
+    }
+    if (!lstatSync(path).isFile()) throw new Error('Expected file in publish.json: ' + path)
+  }
+}
+
 /** Create a fresh Pages artifact under dist/pages and leave the DocFX output intact. */
 export async function assemble(docs, workspace, config) {
   const names = selectedPages(config)
+  const exerciseNames = selectedExercises(config)
+  const registration = (name) =>
+    config.exercises[name] === true ? exercises[name] : config.exercises[name]
+  for (const name of exerciseNames) checkFiles(workspace, name, registration(name))
   const site = join(workspace, 'dist', 'pages')
   const home = readFileSync(join(docs, 'index.html'), 'utf8')
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
-  const exerciseNames = selectedExercises(config)
+
   if (names.length) await buildPractice(site, names)
   const entries = []
   for (const name of exerciseNames) {
-    const { html, assets, title, description } = exercises[name]
+    const { html, assets, title, description } = registration(name)
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
     for (const asset of assets) cpSync(join(source, asset), join(output, asset))
     const number = name.split('-')[0]
-    entries.push(`<li><a href="./${name}/">${number} — ${title}</a><p>${description}</p></li>`)
+    entries.push(
+      `<li><a href="./${name}/">${number} — ${escapeText(title)}</a><p>${escapeText(description)}</p></li>`,
+    )
   }
   if (entries.length) {
     writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))

@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
-import { readdirSync } from 'node:fs'
+import { renameSync, symlinkSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect, onTestFinished as cleanup } from 'vitest'
@@ -264,4 +264,58 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
       expect(existsSync(join(folder, name))).toBe(enabled)
     }
   }
+})
+
+const example = {
+  enabled: true,
+  title: 'A <b> & "B"',
+  description: '<img src=x>',
+  html: 'övning1.html',
+  assets: ['garage-flex.css'],
+}
+const manifest = (entry) => ({ exercises: { '05-demo': entry } })
+
+test('renders manifest text literally and skips disabled entries', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  await assemble(docs, root, manifest(example))
+  const list = readFileSync(join(site, 'exercises/index.html'), 'utf8')
+  expect(list).toContain('A &lt;b&gt; &amp;')
+  expect(list).toContain('&lt;img src=x&gt;')
+  await assemble(docs, root, manifest({ ...example, enabled: false }))
+  expect(existsSync(join(site, 'exercises'))).toBe(false)
+})
+
+test('rejects invalid registrations before replacing the site', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  mkdirSync(site, { recursive: true })
+  writeFileSync(join(site, 'keep'), 'ok')
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  for (const change of [
+    { enabled: 1 },
+    { enabled: undefined },
+    { title: [] },
+    { description: '' },
+    { html: 'x.css' },
+    { assets: 'css' },
+    ...['../x', '/x', 'C:/x', 'a\\b', 'index.html', 'övning1.html', './x', 'file:stream'].map(
+      (file) => ({ assets: [file] }),
+    ),
+    { assets: ['A', 'a'] },
+    { assets: ['a/b', 'a'] },
+  ]) {
+    await expect(assemble(docs, root, manifest({ ...example, ...change }))).rejects.toThrow(
+      /publish.json/,
+    )
+  }
+  for (const name of ['../05-demo', '/05-demo', '05-demo.', 'index.html', '05-demo/x']) {
+    await expect(assemble(docs, root, { exercises: { [name]: example } })).rejects.toThrow(
+      /publish.json/,
+    )
+  }
+  symlinkSync(docs, join(root, 'exercises', '05-demo', 'outside'), 'junction')
+  await expect(
+    assemble(docs, root, manifest({ ...example, assets: ['outside/index.html'] })),
+  ).rejects.toThrow(/publish.json/)
+  expect(readFileSync(join(site, 'keep'), 'utf8')).toBe('ok')
 })
