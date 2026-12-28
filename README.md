@@ -1,6 +1,8 @@
 # Frontend field notes
 
 <a class="repository-link" href="https://github.com/RakivoJoy/ReEducation-WebDevelopment"><span class="bi bi-github" aria-hidden="true"></span>View on GitHub</a>
+<a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Read the DocFX site</a>
+<a class="repository-link" href="https://www.linkedin.com/in/rakiv-joy/"><span class="bi bi-linkedin" aria-hidden="true"></span>View LinkedIn profile</a>
 
 I’m relearning frontend development by enrolling a fullstack course and doing my own practie experiments.
 

@@ -156,6 +156,12 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
     expect(source?.href).toBe('https://github.com/RakivoJoy/ReEducation-WebDevelopment')
     expect(source.textContent.trim()).toBe('View on GitHub')
     expect(source.querySelector('.bi-github[aria-hidden="true"]')).toBeTruthy()
+    const docs = doc.querySelector('article .bi-book')?.closest('a')
+    expect(docs?.href).toBe('https://rakivojoy.github.io/ReEducation-WebDevelopment/')
+    expect(docs.textContent.trim()).toBe('Read the DocFX site')
+    const profile = doc.querySelector('article .bi-linkedin')?.closest('a')
+    expect(profile?.href).toBe('https://www.linkedin.com/in/rakiv-joy/')
+    expect(profile.textContent.trim()).toBe('View LinkedIn profile')
     expect(doc.querySelector('footer a')?.href).toBe('https://github.com/RakivoJoy')
     home.window.close()
   },

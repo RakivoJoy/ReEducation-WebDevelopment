@@ -290,7 +290,9 @@ Lighthouse 13.9.1 navigation scores below follow performance, accessibility, bes
 | `docs/guides/change-aware-testing.html` | 100 / 89 / 100 / 100 | 94 / 96 / 100 / 100 |
 | `docs/guides/publishing-pipeline.html` | 100 / 89 / 100 / 100 | 85 / 96 / 100 / 100 |
 
-The accessibility target remains open. Lighthouse flagged contrast in the template, plus desktop theme control ARIA and outline heading order. Tab and Shift+Tab were sampled. Full keyboard, assistive technology, zoom and separate dark Lighthouse audits remain unverified.
+The first audit flagged contrast in the template, plus desktop theme control ARIA and outline heading order. The shared theme now applies the homepage keyboard and heading fixes to guides and strengthens contrast on both navigation labels and the footer.
+
+On repeat, all three guides and the homepage scored 100 for accessibility, best practices and SEO on both profiles. Desktop/mobile performance was 99/94 for TOOL-04, 100/95 for TOOL-05, 100/87 for TOOL-06 and 100/84 for the homepage. Enter opened the theme menu in light and dark on desktop. Tab and Shift+Tab were sampled. Full keyboard, assistive technology, zoom, separate dark Lighthouse audits and other DocFX routes remain unverified.
 
 ### TOOL-04 One root package
 
