@@ -10,7 +10,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | Done |
 | CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Done |
-| CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Blocked |
+| CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | In progress |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Blocked |
 | CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | Blocked |
 | CSS-06 | Document the comparison for learners | 9 | 9 | 8 | 648 | Blocked |
@@ -52,7 +52,7 @@ Requires CSS-02. Learn how utility classes express the same rules. Compile local
 - [ ] Test tailwind.html against the same content and control expectations. Use flex, spacing, responsive and state utilities with the shared colors.
 - [ ] Link all three pages with a consistent version switcher and current-page indicator. Verify each direct URL and ensure framework resets stay isolated.
 
-**Completion** Pending checks and build notes.
+**Completion** Locked Tailwind and its Vite plugin for local builds.
 
 ### CSS-04 Compare wrapping and keyboard behavior
 
