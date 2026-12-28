@@ -10,7 +10,7 @@ After several years in Game Production and Product Management, I’m returning t
 >
 > I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
-
+### Tech stack
 ![Frontend](https://img.shields.io/badge/Frontend-555555)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
