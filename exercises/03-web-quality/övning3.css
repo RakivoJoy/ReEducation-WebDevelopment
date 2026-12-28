@@ -109,6 +109,15 @@ body {
     padding: 0;
 }
 
+.spot-available {
+    background-color: #14532d;
+    border-color: #86efac;
+}
+
+.spot:hover {
+    box-shadow: 0 0 0 2px #38bdf8;
+}
+
 /* ==========================================================================
    5. TILLGÄNGLIGHET (FOKUS)
    ========================================================================== */
