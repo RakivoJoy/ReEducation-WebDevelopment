@@ -121,6 +121,8 @@ Depends on ROOT-04.
 
 ### ROOT-06 Switch verification scripts and GitHub Actions
 
+**Evidence** — SmartParking rebuilt with root Vite and Tailwind. Generated CSS and license have no Git content changes. Hosted checks pending.
+
 **Evidence** — Garage selection passed 97 tests in 1.88 s versus 206 in 5.14 s. Removed duplicate DocFX generation and checked matrix install branches.
 
 Depends on ROOT-05.
