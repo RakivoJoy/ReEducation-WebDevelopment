@@ -24,6 +24,7 @@ body > nav {
 }
 
 body > nav a {
+  border-radius: 0.75rem;
   padding: 0.75rem;
   background: var(--color-tint, #d7f5ee);
   color: var(--color-accent, #075548);
@@ -52,7 +53,7 @@ h1 { margin: 0; font-size: 1.5rem; }
   padding: 1rem;
   background: var(--color-panel, white);
   border: 1px solid var(--color-line, #d5dfe9);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
 }
 
 .figures dt {
@@ -84,7 +85,7 @@ h2 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
   margin: 0;
   background: var(--color-panel, white);
   border: 1px solid var(--color-line, #d5dfe9);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
 }
 
 .sessions { overflow-x: auto; }
