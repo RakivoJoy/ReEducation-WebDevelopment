@@ -122,11 +122,12 @@ Never expose secrets, API keys, passwords or credentials.
 
 ### Privacy and visual inspection
 
-- Ask for explicit permission before taking screenshots.
-- This includes headless browsers, browser automation,
-  Computer Use and command-line screenshot tools.
-- Explain what will be captured and where it will be stored.
-- Never capture unrelated applications, browser tabs,
-  credentials or personal information.
-- Prefer non-visual verification unless visual inspection
-  has been explicitly approved.
+For verification in this repository, screenshots and Lighthouse visual traces are pre-approved without another prompt only when **all** of these conditions hold.
+
+- Launch a dedicated headless Chrome instance with a fresh temporary profile. Never attach to an existing browser session or reuse a personal profile.
+- Capture only the rendered page under test using a browser page capture API or Lighthouse. Verify the loopback origin, port and route belong to this project's local development or production build. Check redirects and embedded content. Use only public or synthetic test data.
+- Keep screenshots, traces, raw reports and the browser profile in a temporary local directory outside the repository. Record only sanitized findings and scores in project files. Obtain separate approval before retaining, sharing or publishing any capture.
+
+Never capture the desktop, a monitor, an application window, browser chrome, existing tabs, credentials or personal information. This applies to every tool, including Computer Use and command-line utilities. Never crop a broader capture to meet this rule.
+
+If isolation or content safety is uncertain, skip capture and continue nonvisual checks. Report missing evidence. Ask before any change in scope, describing the proposed method, content and storage location. This agreement governs agent behavior and does not enforce operating-system permissions.
