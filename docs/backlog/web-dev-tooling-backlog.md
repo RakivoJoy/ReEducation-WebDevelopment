@@ -24,7 +24,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Done |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | In progress |
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Done |
-| ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | Blocked |
+| ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | In progress |
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Blocked |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
@@ -147,6 +147,8 @@ Depends on ROOT-06. Cover each independently delivered PR before handoff.
 - [ ] Replace obsolete paths and prefixes in active instructions. Preserve historical records. Run documented examples, verify relative links and navigation, and record DocFX warnings and test evidence.
 
 ### ROOT-08 Verify the migration from a clean checkout
+
+**Evidence** — Clean Windows local clone with Node 24.24 and npm 11.21.3 installed 229 packages offline. Fixed stale Nebula import and formatting. 205 passed before generation with one generated check skipped. Lint, format, types, build, nine regenerated links, 45 publishing tests and assembly passed. Ubuntu pending.
 
 Depends on ROOT-07.
 

@@ -87,7 +87,10 @@ async function buildPractice(site, names) {
 
 /** Keep each catalogue self-contained under its own relative URL. */
 function writeCatalogue(folder, heading, entries) {
-  copyFileSync(join(import.meta.dirname, '../..', 'practice', 'styles.css'), join(folder, 'styles.css'))
+  copyFileSync(
+    join(import.meta.dirname, '../..', 'practice', 'styles.css'),
+    join(folder, 'styles.css'),
+  )
   writeFileSync(
     join(folder, 'index.html'),
     `<!doctype html>
