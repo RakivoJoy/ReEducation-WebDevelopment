@@ -1,6 +1,8 @@
 name: Verify
 
 on:
+  push:
+    branches-ignore: [main]
   pull_request:
     types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
@@ -24,16 +26,62 @@ jobs:
       - run: ./scripts/verify.ps1 -Mode Build
         shell: pwsh
 
-  tests:
-    name: Vitest
-    if: >-
-      github.event_name != 'pull_request' ||
-      contains(github.event.pull_request.labels.*.name, 'run-tests')
+  select:
     runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.detect.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: detect
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORCE_FULL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'run-tests') }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            BASE="$BASE...HEAD"
+          fi
+          node scripts/affected.mjs
+
+  tests:
+    needs: select
+    if: needs.select.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.select.outputs.projects) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: ./scripts/verify.ps1 -Mode Test
+      - if: matrix.project == 'all'
+        run: ./scripts/verify.ps1 -Mode Test
         shell: pwsh
+      - if: matrix.project != 'all'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test -- --project "${{ matrix.project }}"
+
+  aggregate:
+    name: Vitest
+    if: always()
+    needs: [select, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SELECTED: ${{ needs.select.outputs.projects }}
+          DETECTION: ${{ needs.select.result }}
+          RESULT: ${{ needs.tests.result }}
+        run: |
+          test "$DETECTION" = success
+          if [ "$SELECTED" = '[]' ]; then
+            test "$RESULT" = skipped
+          else
+            test "$RESULT" = success
+          fi

@@ -1,9 +1,12 @@
+import settings from '../../publish.json' with { type: 'json' }
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
-import { readdirSync } from 'node:fs'
+import { renameSync, symlinkSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect, onTestFinished as cleanup } from 'vitest'
-import { assemble } from '../publishing/pages.js'
+import { assemble } from '../../scripts/publishing/pages.js'
+
+const exercise = (name, enabled = true) => ({ ...settings.exercises[name], enabled })
 
 const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
 const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`
@@ -40,7 +43,7 @@ function garageFixture(onTestFinished) {
   for (const file of ['README.md', 'assignment.pdf', 'render.png']) {
     writeFileSync(join(source, file), 'private')
   }
-  return { root, docs, source, site, config: { exercises: { [name]: true } } }
+  return { root, docs, source, site, config: { exercises: { [name]: exercise(name) } } }
 }
 
 test.each([
@@ -106,7 +109,7 @@ test('ships both SmartParking views and only their runtime files', async ({ onTe
     writeFileSync(join(source, file), file)
   }
 
-  await assemble(docs, root, { exercises: { [name]: true } })
+  await assemble(docs, root, { exercises: { [name]: exercise(name) } })
 
   expect(readFileSync(join(site, 'exercises', 'index.html'), 'utf8')).toContain(
     `href="./${name}/">04 — SmartParking dashboard</a>`,
@@ -125,7 +128,7 @@ test('lists Web Quality and ships only its page and stylesheet', async ({ onTest
   writeFileSync(join(source, 'övning3.html'), '<link href="övning3.css">')
   writeFileSync(join(source, 'övning3.css'), '.garage {}')
 
-  await assemble(docs, root, { exercises: { '03-web-quality': true } })
+  await assemble(docs, root, { exercises: { '03-web-quality': exercise('03-web-quality', true) } })
 
   const catalogue = readFileSync(join(site, 'exercises', 'index.html'), 'utf8')
   expect(catalogue).toContain('href="./03-web-quality/">03 — Web Quality Garage</a>')
@@ -138,7 +141,7 @@ test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => 
   mkdirSync(join(root, route))
   writeFileSync(join(root, route, 'övning2.html'), '<link href="garage-grid.css">')
   writeFileSync(join(root, route, 'garage-grid.css'), '.grid {}')
-  await assemble(docs, root, { exercises: { '02-garage-grid': true } })
+  await assemble(docs, root, { exercises: { '02-garage-grid': exercise('02-garage-grid', true) } })
   expect(readdirSync(join(site, 'exercises'))).toEqual([
     '02-garage-grid',
     'index.html',
@@ -157,7 +160,9 @@ test('copies only the registered garage files', async ({ onTestFinished }) => {
   expect(existsSync(join(output, 'index.html'))).toBe(true)
   expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
   expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe(originalHome)
-  await assemble(docs, root, { exercises: { '01-garage-flexbox': false } })
+  await assemble(docs, root, {
+    exercises: { '01-garage-flexbox': exercise('01-garage-flexbox', false) },
+  })
   expect(readdirSync(site)).toEqual(['index.html'])
   expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
     '<article>Practice Exercises</article>',
@@ -206,7 +211,12 @@ test('rebuilding replaces public routes and their links, including the last one'
     }
     expect(existsSync(join(folder, 'tests'))).toBe(false)
   }
-  await assemble(docs, temp, { practice: { '01-html-css': true, '03-react': false } })
+  await assemble(docs, temp, {
+    practice: {
+      '01-html-css': true,
+      '03-react': false,
+    },
+  })
   expect(home()).not.toContain('03-react')
   expect(home()).not.toContain('04-Idle-Garage-Simulator')
   expect(existsSync(join(site, 'practice', '04-Idle-Garage-Simulator'))).toBe(false)
@@ -238,7 +248,10 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
   ]) {
     await assemble(docs, root, {
       practice: { '02-javascript-basic': true },
-      exercises: { '01-garage-flexbox': flex, '02-garage-grid': gridEnabled },
+      exercises: {
+        '01-garage-flexbox': exercise('01-garage-flexbox', flex),
+        '02-garage-grid': exercise('02-garage-grid', gridEnabled),
+      },
     })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
     expect(home).toContain('href="practice/"')
@@ -264,4 +277,91 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
       expect(existsSync(join(folder, name))).toBe(enabled)
     }
   }
+})
+
+const example = {
+  enabled: true,
+  title: 'A <b> & "B"',
+  description: '<img src=x>',
+  html: 'övning1.html',
+  assets: ['garage-flex.css'],
+}
+const manifest = (entry) => ({ exercises: { '05-demo': entry } })
+
+test('renders manifest text literally and skips disabled entries', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  await assemble(docs, root, manifest(example))
+  const list = readFileSync(join(site, 'exercises/index.html'), 'utf8')
+  expect(list).toContain('A &lt;b&gt; &amp;')
+  expect(list).toContain('&lt;img src=x&gt;')
+  await assemble(docs, root, manifest({ ...example, enabled: false }))
+  expect(existsSync(join(site, 'exercises'))).toBe(false)
+})
+
+test('rejects invalid registrations before replacing the site', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  mkdirSync(site, { recursive: true })
+  writeFileSync(join(site, 'keep'), 'ok')
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  for (const change of [
+    { enabled: 1 },
+    { enabled: undefined },
+    { title: [] },
+    { description: '' },
+    { html: 'x.css' },
+    { assets: 'css' },
+    ...['../x', '/x', 'C:/x', 'a\\b', 'index.html', 'övning1.html', './x', 'file:stream'].map(
+      (file) => ({ assets: [file] }),
+    ),
+    { assets: ['A', 'a'] },
+    { assets: ['a/b', 'a'] },
+  ]) {
+    await expect(assemble(docs, root, manifest({ ...example, ...change }))).rejects.toThrow(
+      /publish.json/,
+    )
+  }
+  for (const name of ['../05-demo', '/05-demo', '05-demo.', 'index.html', '05-demo/x']) {
+    await expect(assemble(docs, root, { exercises: { [name]: example } })).rejects.toThrow(
+      /publish.json/,
+    )
+  }
+  symlinkSync(docs, join(root, 'exercises', '05-demo', 'outside'), 'junction')
+  await expect(
+    assemble(docs, root, manifest({ ...example, assets: ['outside/index.html'] })),
+  ).rejects.toThrow(/publish.json/)
+  expect(readFileSync(join(site, 'keep'), 'utf8')).toBe('ok')
+})
+
+test('keeps sibling links and nested dependencies under the project prefix', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  mkdirSync(join(source, 'sub'))
+  const files = {
+    'home.html': '<a href="sub/page.html">Next</a>',
+    'sub/page.html':
+      '<a href="../home.html#top">Home</a><script src="run.js"></script><link href="theme.css">',
+    'sub/theme.css': '/* LICENSE */',
+    'sub/run.js': 'void 0',
+    'sub/LICENSE': 'license',
+  }
+  for (const [file, text] of Object.entries(files)) writeFileSync(join(source, file), text)
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  const entry = { ...example, html: 'home.html', assets: Object.keys(files).slice(1) }
+  await assemble(docs, root, manifest(entry))
+  expect(readFileSync(join(site, 'exercises/index.html'), 'utf8')).toContain('href="./05-demo/">05')
+  const base = new URL('https://example.org/course/exercises/05-demo/')
+  const folder = join(site, base.pathname.slice(8))
+  expect(readFileSync(join(folder, 'index.html'), 'utf8')).toBe(files['home.html'])
+  for (const [file, text] of Object.entries(files)) {
+    expect(readFileSync(join(folder, file), 'utf8')).toBe(text)
+    for (const [, href] of text.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const url = new URL(href, new URL(file, base))
+      expect(url.href.startsWith(base.href)).toBe(true)
+      expect(existsSync(join(site, url.pathname.slice(8)))).toBe(true)
+    }
+  }
+  expect(readdirSync(folder).sort()).toEqual(['home.html', 'index.html', 'sub'])
+  await assemble(docs, root, manifest({ ...entry, enabled: false }))
+  expect(existsSync(folder)).toBe(false)
+  expect(existsSync(join(site, 'exercises/index.html'))).toBe(false)
 })

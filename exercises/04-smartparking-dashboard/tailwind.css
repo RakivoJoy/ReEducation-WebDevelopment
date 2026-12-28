@@ -1,4 +1,4 @@
-@import "../../practice/node_modules/tailwindcss/index.css" source(none);
+@import "../../node_modules/tailwindcss/index.css" source(none);
 @source "./index.html";
 
 @theme {

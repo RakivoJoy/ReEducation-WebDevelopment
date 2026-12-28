@@ -2,9 +2,9 @@
 
 [Play Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/) · [Browse practice projects](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
 
-From `practice/` with Node 24, run `npm ci` if dependencies are missing, then `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Open [the garage](http://127.0.0.1:5173/04-Idle-Garage-Simulator/) or use the practice launcher.
+From the repository root with Node 24, run `npm ci` if dependencies are missing, then `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Open [the garage](http://127.0.0.1:5173/04-Idle-Garage-Simulator/) or use the practice launcher.
 
-Run `npm run test:garage` and `npm run build:project -- garage` from `practice/` for garage-only changes. See [folder checks](../../docs/guides/development-workflow.md#verification-scope).
+Run `npm run test:garage` and `npm run build:project -- garage` from the repository root for garage-only changes. See [folder checks](../../docs/guides/development-workflow.md#verification-scope).
 
 - Open **About** for a short introduction. **Settings** includes display preferences and a confirmed progress reset. See the [interface reference](docs/UI-Reference.md) for all controls and local developer tools.
 - The metrics bar automatically keeps a compact summary visible. **Collapse all** and **Expand all** change the floor cards together.

@@ -73,4 +73,4 @@ On narrow screens the two management panels stack. Automatic metrics (03) use fu
 
 Use the [local launch instructions](../README.md) and a private window. Under Settings, expand Developer tools. Add 5,000 coins, return to Garage upgrades and buy a new floor. Try a forced VIP car on floor 2. Close the private window to discard the experiment. Production builds omit developer tools.
 
-From `practice/`, run `npm run test:garage -- journeys.test.js` for accelerated Basic, Mid, Advanced and reset journeys. Each journey uses isolated storage and a simulated clock.
+From the repository root, run `npm run test:garage -- journeys.test.js` for accelerated Basic, Mid, Advanced and reset journeys. Each journey uses isolated storage and a simulated clock.

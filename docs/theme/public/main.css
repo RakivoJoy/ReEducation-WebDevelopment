@@ -103,3 +103,31 @@ article blockquote:has(img[src$="/ealc.svg"]) {
 }
 article blockquote:has(img[src$="/ealc.svg"]) p { margin: 0; }
 article blockquote:has(img[src$="/ealc.svg"]) p:last-child { flex: 1 1 22rem; }
+
+article a.repository-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .6rem 1rem;
+  border-radius: .45rem;
+  background: var(--pine);
+  color: var(--paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+article a.repository-link:is(:hover, :focus-visible) {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+body:has(.repository-link) :is(#affix .link-secondary, footer.text-secondary) {
+  color: var(--teal) !important;
+}
+body:has(.repository-link) .next span { opacity: 1; }
+body:has(.repository-link) footer a {
+  display: inline-block;
+  padding-block: .4rem;
+}
+html:has(.repository-link):has(:focus-visible) { scroll-behavior: auto; }
+/* DocFX adds a second glyph to the accessible link name. */
+article a.repository-link.external[href]::after { content: none; }

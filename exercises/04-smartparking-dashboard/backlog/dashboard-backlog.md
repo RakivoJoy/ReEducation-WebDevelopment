@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are in progress as one authorized batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are in progress as one authorized batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../docs/exercise04.md) · [Project overview](../README.md)
 
 Tailwind is the coursework submission and Plain CSS is the personal comparison. After SP-07, four optional tickets explore the same dashboard with other CSS frameworks. Storage, camera views and pricing screens remain outside scope.
 
@@ -55,7 +55,7 @@ Initially the page was absent. Headless Chrome 159.0.8154.113 at 320 × 640 repo
 
 #### Step 2 implementation
 
-The original page had no desktop grid. At 64rem the header now spans both columns and the navigation occupies the left track. The developer correctly predicted default row placement. See the [quiz record](../tailwind-quiz.md) and shared verification below.
+The original page had no desktop grid. At 64rem the header now spans both columns and the navigation occupies the left track. The developer correctly predicted default row placement. See the [quiz record](../docs/tailwind-quiz.md) and shared verification below.
 
 ### SP-02 — Plain CSS dashboard data
 
@@ -201,7 +201,7 @@ Requires SP-04, SP-05, SP-08 and SP-09. Learn to distinguish a styling change fr
 
 #### SP-06 evidence · 28 December 2026
 
-The [first quiz round](../final-quiz.md) predicted navigation after Escape and expected feedback after Confirm. Chrome restored the opener on cancellation. Confirm focused the surviving heading and exposed the status message. Shift+Tab then reached the sessions region. Actual screen-reader speech remains unverified.
+The [first quiz round](../docs/final-quiz.md) predicted navigation after Escape and expected feedback after Confirm. Chrome restored the opener on cancellation. Confirm focused the surviving heading and exposed the status message. Shift+Tab then reached the sessions region. Actual screen-reader speech remains unverified.
 
 See the [route and score matrix](../docs/walkthrough.md#production-audits). Both pages and the directory passed six widths, 200% zoom and keyboard checks in three appearances. At 320px ArrowRight scrolled the styled table its remaining 36px. Plain defaults fit without scrolling. A 390px preview exposed a partial Completed badge. Smaller cell padding made the whole word visible. A favicon 404 reproduced in every audit. Two missing-icon tests failed before the local SVG fix. All 12 tests, scoped module lint and formatting passed. The 12 Lighthouse runs improved from 100/100/96/100 to 100/100/100/100 and held after the spacing change.
 
@@ -217,7 +217,7 @@ Requires the relevant implementation for each delivery and SP-06 for final hando
 
 #### SP-07 evidence · 28 December 2026
 
-The [second quiz round](../final-quiz.md) distinguished a screenshot from keyboard evidence. The [README](../README.md) leads with desktop and mobile previews. Five Tailwind PNGs are for teacher review. The sixth Plain image stays separate. The [walkthrough](../docs/walkthrough.md) explains the implementation, predictions and evidence.
+The [second quiz round](../docs/final-quiz.md) distinguished a screenshot from keyboard evidence. The [README](../README.md) leads with desktop and mobile previews. Five Tailwind PNGs are for teacher review. The sixth Plain image stays separate. The [walkthrough](../docs/walkthrough.md) explains the implementation, predictions and evidence.
 
 Windows locked a native CSS dependency during the first workspace install. An offline install restored dependencies without changing the lockfile. A clean temporary copy installed 229 locked packages with npm ci and reproduced the build, tests and standalone site. The nine-file build passed a nested HTTP smoke test. Shared publishing still copies one HTML file and one stylesheet. No catalogue change or deployment.
 

@@ -3,4 +3,4 @@ dist/
 coverage/
 .vite/
 **/artifacts/
-07-css-framework-comparison/generated/
+practice/07-css-framework-comparison/generated/

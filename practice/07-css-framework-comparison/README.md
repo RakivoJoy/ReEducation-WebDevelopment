@@ -16,14 +16,14 @@ The comparison controls, keyboard focus rings, form boundaries and minimum targe
 
 Serve the repository root and open [the comparison on port 5500](http://127.0.0.1:5500/practice/07-css-framework-comparison/). The three previews stack vertically. Select one to open its dashboard.
 
-Live Server serves files directly. The Bootstrap and Tailwind pages load precompiled CSS from `generated/` so they work without a package install. After changing framework styles, the palette or Tailwind classes, regenerate those files with `npm run styles:frameworks --prefix practice` and include the updated files with your changes.
+Live Server serves files directly. The Bootstrap and Tailwind pages load precompiled CSS from `generated/` so they work without a package install. After changing framework styles, the palette or Tailwind classes, regenerate those files with `npm run styles:frameworks` and include the updated files with your changes.
 
 ## Edit with Vite
 
-Use Node 24 from the repository root. On a fresh checkout, run `npm ci --prefix practice` first.
+Use Node 24 from the repository root. On a fresh checkout, run `npm ci` first.
 
 ```sh
-npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
 Open [the comparison](http://127.0.0.1:5173/07-css-framework-comparison/) and choose a dashboard. Switch versions in its header. Each link loads a separate page with the same sample data. Switching resets the form and open details. Stop Vite with Ctrl+C.
@@ -57,9 +57,9 @@ Open the [comparison page](index.html) through Vite. Each screenshot shows the s
 ## Verification
 
 ```sh
-npm run test:frameworks --prefix practice
-npm run build:project --prefix practice -- frameworks
-npm run test:publishing --prefix practice
+npm run test:frameworks
+npm run build:project -- frameworks
+npm run test:publishing
 ```
 
 The isolated build writes the landing page, three dashboards and their assets to `practice/dist/07-css-framework-comparison/`.

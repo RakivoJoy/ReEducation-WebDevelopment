@@ -1,5 +1,4 @@
-// From the repository root: dotnet docfx docfx.json
-// Then run: npm run test:links --prefix practice
+// From the repository root: npm run test:links
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, posix, resolve, relative } from 'node:path'
@@ -8,7 +7,7 @@ import { JSDOM } from 'jsdom'
 import { marked } from 'marked'
 import { expect, test } from 'vitest'
 
-const root = resolve(import.meta.dirname, '../..')
+const root = resolve(import.meta.dirname, '..')
 const site = join(root, 'docs/_site')
 const read = (dir, file) => readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
 
@@ -151,6 +150,14 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
   'generated DocFX links resolve',
   async () => {
     await verify(site, siteFiles(site), true)
+    const home = new JSDOM(read(site, 'index.html'))
+    const doc = home.window.document
+    const source = doc.querySelector('article a.repository-link')
+    expect(source?.href).toBe('https://github.com/RakivoJoy/ReEducation-WebDevelopment')
+    expect(source.textContent.trim()).toBe('View on GitHub')
+    expect(source.querySelector('.bi-github[aria-hidden="true"]')).toBeTruthy()
+    expect(doc.querySelector('footer a')?.href).toBe('https://github.com/RakivoJoy')
+    home.window.close()
   },
   240000,
 )

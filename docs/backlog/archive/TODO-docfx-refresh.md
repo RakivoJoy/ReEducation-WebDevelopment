@@ -40,7 +40,7 @@ Use the [combined preview](../../guides/docfx.md) at 375 × 812 and 1280 × 800 
 - [x] Record audience, single-source constraint, learning goal and scope boundary.
 - [x] Include visual direction, maintenance and reader verification. Check scores, dependencies and links.
 
-**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../../practice/publishing/pages.js). Added three screenshot tickets and checked all ten ICE products, dependencies and relative links. The backlog is excluded from DocFX.
+**Completion** — Confirmed the homepage include and separate listing step in [pages.js](../../../scripts/publishing/pages.js). Added three screenshot tickets and checked all ten ICE products, dependencies and relative links. The backlog is excluded from DocFX.
 
 ### DFX-02 Map reader journeys and link targets
 
@@ -151,7 +151,7 @@ Requires DFX-06 and DFX-10. Review the baseline and final images together. Recor
 #### Manual checkpoint verification
 
 1. Predict which links will appear only on Pages. Explain how a successful build could miss a misleading destination.
-2. With Node 24, .NET 10 and Vite stopped, use a clean checkout. From the root run `dotnet tool restore`, `npm ci --prefix practice` (replaces installed packages), `dotnet docfx docfx.json`, `node practice/publishing/build.js` (replaces generated Pages output), then `dotnet docfx serve dist/pages`.
+2. With Node 24, .NET 10 and Vite stopped, use a clean checkout. From the root run `dotnet tool restore`, `npm ci --prefix practice` (replaces installed packages), `dotnet docfx docfx.json`, `node scripts/publishing/build.js` (replaces generated Pages output), then `dotnet docfx serve dist/pages`.
 3. Open `http://localhost:8080/`. Use Tab and Enter to reach a live project, return home and find **Learning with AI - EALC**. Check all eight steps. Follow verification and confirm the instructions are immediately visible.
 4. Compare with Markdown preview and the enabled entries in `publish.json`. With React disabled, expect no live React listing and a 404 at `/practice/03-react/`. Check at 375 and 1280 CSS pixels. Take no screenshots without separate permission.
 5. Stop with Ctrl+C and run `git status --short`. Record expected versus actual destinations, readability and feedback. Keep DFX-07 **In progress** until the developer accepts the checkpoint and approves continuing. Human PR review is separate.

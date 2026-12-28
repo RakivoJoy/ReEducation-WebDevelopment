@@ -1,15 +1,23 @@
-import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import {
+  lstatSync,
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import { dashboardPlugins } from '../07-css-framework-comparison/dashboard-plugins.js'
-import { projects, dashboardPages } from '../projects.js'
-import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
+import { dashboardPlugins } from '../../practice/07-css-framework-comparison/dashboard-plugins.js'
+import { projects, dashboardPages } from '../../practice/projects.js'
+import { selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
 export async function buildPage(name, outDir) {
-  const root = join(import.meta.dirname, '..', name)
+  const root = join(import.meta.dirname, '../..', 'practice', name)
   if (name === '02-javascript-basic') {
     // Preserve the classic script and its file:// behaviour.
     mkdirSync(outDir, { recursive: true })
@@ -34,25 +42,52 @@ export async function buildPage(name, outDir) {
   })
 }
 
+function escapeText(text) {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+// Check every ancestor, including the exercises directory, before clearing output.
+function checkFiles(workspace, name, { html, assets }) {
+  for (const file of [html, ...assets]) {
+    let path = workspace
+    for (const part of ['exercises', name, ...file.split('/')]) {
+      path = join(path, part)
+      const info = lstatSync(path)
+      if (info.isSymbolicLink()) throw new Error('Unexpected link in publish.json: ' + path)
+    }
+    if (!lstatSync(path).isFile()) throw new Error('Expected file in publish.json: ' + path)
+  }
+}
+
 /** Create a fresh Pages artifact under dist/pages and leave the DocFX output intact. */
 export async function assemble(docs, workspace, config) {
   const names = selectedPages(config)
+  const exerciseNames = selectedExercises(config)
+  for (const name of exerciseNames) checkFiles(workspace, name, config.exercises[name])
   const site = join(workspace, 'dist', 'pages')
   const home = readFileSync(join(docs, 'index.html'), 'utf8')
   rmSync(site, { recursive: true, force: true })
   cpSync(docs, site, { recursive: true })
-  const exerciseNames = selectedExercises(config)
+
   if (names.length) await buildPractice(site, names)
   const entries = []
   for (const name of exerciseNames) {
-    const { html, assets, title, description } = exercises[name]
+    const { html, assets, title, description } = config.exercises[name]
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
-    for (const asset of assets) cpSync(join(source, asset), join(output, asset))
+    if (html !== 'index.html' && linksToEntry(source, html, assets))
+      copyFileSync(join(source, html), join(output, html))
+    for (const asset of assets) {
+      const destination = join(output, asset)
+      mkdirSync(dirname(destination), { recursive: true })
+      copyFileSync(join(source, asset), destination)
+    }
     const number = name.split('-')[0]
-    entries.push(`<li><a href="./${name}/">${number} — ${title}</a><p>${description}</p></li>`)
+    entries.push(
+      `<li><a href="./${name}/">${number} — ${escapeText(title)}</a><p>${escapeText(description)}</p></li>`,
+    )
   }
   if (entries.length) {
     writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
@@ -75,6 +110,23 @@ export async function assemble(docs, workspace, config) {
   dom.window.close()
 }
 
+function linksToEntry(source, html, assets) {
+  const base = new URL('https://example.org/course/')
+  const target = new URL(html, base).pathname
+  return assets
+    .filter((file) => file.endsWith('.html'))
+    .some((file) => {
+      const dom = new JSDOM(readFileSync(join(source, file), 'utf8'), {
+        url: new URL(file, base).href,
+      })
+      const linked = [...dom.window.document.links].some(
+        (link) => link.origin === base.origin && link.pathname === target,
+      )
+      dom.window.close()
+      return linked
+    })
+}
+
 /** Build only the selected projects and their catalogue. */
 async function buildPractice(site, names) {
   const practice = join(site, 'practice')
@@ -87,7 +139,10 @@ async function buildPractice(site, names) {
 
 /** Keep each catalogue self-contained under its own relative URL. */
 function writeCatalogue(folder, heading, entries) {
-  copyFileSync(join(import.meta.dirname, '..', 'styles.css'), join(folder, 'styles.css'))
+  copyFileSync(
+    join(import.meta.dirname, '../..', 'practice', 'styles.css'),
+    join(folder, 'styles.css'),
+  )
   writeFileSync(
     join(folder, 'index.html'),
     `<!doctype html>

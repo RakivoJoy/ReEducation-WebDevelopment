@@ -38,6 +38,8 @@ Every backlog needs a dedicated documentation ticket, even without a manual chec
 
 [Describe the problem, why it matters, and the smallest useful change. Record any dependency or assumption that affects the score.]
 
+Include the next two fields only for the Educational preset. Omit both for Engineering and Vibes Only.
+
 **Learning goal** — [What will I be able to explain?]
 
 **Prediction** — [Record my expectation before investigation.]
@@ -52,7 +54,7 @@ Every backlog needs a dedicated documentation ticket, even without a manual chec
 
 For a manual checkpoint, include the instructions in the ticket before handing it to the developer. Omit this section for other tickets.
 
-1. [State the learning goal and ask the developer to predict the result.]
+1. [Describe the behavior to verify. For Educational only, state the learning goal and ask for a prediction.]
 2. [List prerequisites, safe test data, accounts, exact setup commands and starting URL. Keep credentials private.]
 3. [Give numbered actions, concrete inputs and expected observable results for successful and denied or invalid cases.]
 4. [Explain how to clean up or reset the test data and repeat the exercise.]

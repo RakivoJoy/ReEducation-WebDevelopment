@@ -1,6 +1,6 @@
 # Exercise 4 — SmartParking admin dashboard
 
-English translation of the [Swedish assignment](assignment.pdf) for Frontend Development .NET, autumn 2026.
+English translation of the [Swedish assignment](../assignment.pdf) for Frontend Development .NET, autumn 2026.
 
 SmartParking needs a professional, responsive dashboard where garage staff can monitor occupancy, review recent transactions and manage reported faults. It must work on mobile and desktop and pass the Lighthouse accessibility test.
 

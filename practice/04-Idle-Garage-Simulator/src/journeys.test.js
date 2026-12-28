@@ -19,7 +19,7 @@ function visibility(hidden) {
 async function launch(prepare = () => {}) {
   vi.useFakeTimers()
   vi.resetModules()
-  document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+  document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
   const g = garage()
   prepare(g)
   store(localStorage, g)

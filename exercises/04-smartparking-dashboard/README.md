@@ -31,9 +31,9 @@ Select a thumbnail to open the full-size image.
 
 
 
- **Personal quizes** —  [Initial quiz](initial-quiz.md) · [Tailwind quiz](tailwind-quiz.md) · [Final quiz](final-quiz.md) 
+ **Personal quizzes** —  [Initial quiz](docs/initial-quiz.md) · [Tailwind quiz](docs/tailwind-quiz.md) · [Final quiz](docs/final-quiz.md)
 
- **Building blocks** —  [Assignment](exercise04.md) · [Swedish PDF](assignment.pdf) ·  [Backlog](backlog/dashboard-backlog.md)
+ **Building blocks** —  [Assignment](docs/exercise04.md) · [Swedish PDF](assignment.pdf) ·  [Backlog](backlog/dashboard-backlog.md)
 
 ## Coverage and evidence
 
