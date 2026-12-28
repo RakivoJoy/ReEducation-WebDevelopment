@@ -14,7 +14,7 @@ For a fresh Lighthouse audit, open the page over HTTP using any local web server
 
 ## Rendered example
 
-[![SmartParking garage with four parking spaces. Space 3 is free and the other three are occupied.](render-garage-web-quality.png)](render-garage-web-quality.png)
+[![SmartParking garage with four parking spaces. Space 3 is free and the other three are occupied.](render-garage-web-quality-2.png)](render-garage-web-quality-2.png)
 
 ## Lesson Learned
 
