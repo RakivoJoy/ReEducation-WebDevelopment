@@ -7,7 +7,9 @@ After several years in Game Production and Product Management, I’m returning t
 
 ![EALC](docs/guides/images/ealc.svg)
 
- I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
+ I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. 
+ 
+ [Explore the eight steps](#learning-with-ai---ealc)
 
 
 ## Links
