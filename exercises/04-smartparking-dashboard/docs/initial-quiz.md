@@ -1,6 +1,6 @@
 # SmartParking initial quiz
 
-**Learning goal** — Predict how layout, styling and keyboard behavior change across the two [dashboard versions](README.md).
+**Learning goal** — Predict how layout, styling and keyboard behavior change across the two [dashboard versions](../README.md).
 
 ## Questions
 

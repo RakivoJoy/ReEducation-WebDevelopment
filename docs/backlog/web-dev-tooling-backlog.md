@@ -25,7 +25,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | In progress |
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Done |
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | In progress |
-| TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Blocked |
+| TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Done |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
@@ -160,12 +160,14 @@ Depends on ROOT-07.
 
 ### TOOL-03 Organize SmartParking documentation
 
+**Evidence** — Nine link checks passed after the move. The combined build matched all ten dashboard paths in the clean checkout. Only line endings differed in the generated stylesheet and license.
+
 Requires ROOT-08. Move the Exercise 04 assignment and quizzes into its existing documentation folder before testing publication.
 
 **Acceptance criteria**
 
-- [ ] Keep README, AGENTS, backlog and browser assets in place. Update incoming and outgoing links and check Markdown and generated links.
-- [ ] Confirm the published file set is unchanged.
+- [x] Keep README, AGENTS, backlog and browser assets in place. Update incoming and outgoing links and check Markdown and generated links.
+- [x] Confirm the published file set is unchanged.
 
 ## 3. Exercise publishing
 
