@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tailwind | Workshop overview</title>
+    <link rel="stylesheet" href="./tailwind.css" />
+    <script type="module" src="./validation.js"></script>
+  </head>
+  <body class="bg-mist text-navy">
+    <header class="bg-navy text-white py-4">
+      <div class="max-w-[72rem] mx-auto px-5 flex flex-wrap justify-between items-center gap-4">
+        <strong class="text-xl"
+          ><svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M2 8 13 2 24 8 13 14Z M2 13l11 6 11-6 M2 18l11 6 11-6" />
+          </svg>
+          Fieldwork</strong
+        >
+        <nav
+          aria-label="CSS implementation"
+          class="flex rounded-full bg-white/10 p-1 text-sm font-semibold"
+        >
+          <a
+            class="rounded-full px-3 py-2 aria-[current=page]:bg-white aria-[current=page]:text-navy"
+            href="./index.html"
+            >Plain CSS</a
+          ><a
+            class="rounded-full px-3 py-2 aria-[current=page]:bg-white aria-[current=page]:text-navy"
+            href="./bootstrap.html"
+            >Bootstrap</a
+          ><a
+            class="rounded-full px-3 py-2 aria-[current=page]:bg-white aria-[current=page]:text-navy"
+            href="./tailwind.html"
+            aria-current="page"
+            >Tailwind</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="max-w-[72rem] mx-auto px-5">
+      <div class="flex flex-wrap justify-between items-center gap-4 my-12">
+        <h1 class="text-4xl sm:text-5xl font-bold">Workshop overview</h1>
+        <time datetime="2026-10-14" class="text-sm font-semibold">Wednesday, 14 October 2026</time>
+      </div>
+      <dl class="rounded-2xl bg-white border border-navy/10 p-6 flex flex-wrap gap-4">
+        <div class="flex-1">
+          <dt class="text-sm font-semibold">Workshops</dt>
+          <dd class="text-3xl font-bold text-teal">3</dd>
+        </div>
+        <div class="flex-1">
+          <dt class="text-sm font-semibold">Seats booked</dt>
+          <dd class="text-3xl font-bold text-teal">54</dd>
+        </div>
+        <div class="flex-1">
+          <dt class="text-sm font-semibold">Seats left</dt>
+          <dd class="text-3xl font-bold text-teal">18</dd>
+        </div>
+      </dl>
+      <h2 class="text-2xl font-bold mt-12 mb-4">Today’s sessions</h2>
+      <div class="flex flex-wrap gap-6">
+        <article
+          class="rounded-2xl bg-white border border-navy/10 p-6 flex flex-col flex-[1_1_18rem]"
+        >
+          <div class="flex flex-wrap justify-between items-center gap-4 text-sm font-semibold">
+            <time>09:00</time>
+            <span class="rounded-full text-xs px-3 py-1 bg-mist text-teal">Open</span>
+          </div>
+          <h3 class="text-2xl font-bold my-6">Flexbox essentials</h3>
+          <div class="mt-auto">
+            <label class="text-sm"
+              >18 of 24 seats booked<progress
+                class="block w-full mt-2"
+                max="24"
+                value="18"
+              ></progress
+            ></label>
+            <details class="mt-6">
+              <summary class="font-semibold text-teal">Session details</summary>
+              <p>Arrange a responsive toolbar with flex-wrap. Studio 1 · 60 min</p>
+            </details>
+          </div>
+        </article>
+        <article
+          class="rounded-2xl bg-white border border-navy/10 p-6 flex flex-col flex-[1_1_18rem]"
+        >
+          <div class="flex flex-wrap justify-between items-center gap-4 text-sm font-semibold">
+            <time>11:00</time>
+            <span class="rounded-full text-xs px-3 py-1 bg-navy text-white">Full</span>
+          </div>
+          <h3 class="text-2xl font-bold my-6">Accessible navigation patterns</h3>
+          <div class="mt-auto">
+            <label class="text-sm"
+              >24 of 24 seats booked<progress
+                class="block w-full mt-2"
+                max="24"
+                value="24"
+              ></progress
+            ></label>
+            <details class="mt-6">
+              <summary class="font-semibold text-teal">Session details</summary>
+              <p>Build a menu that works with a keyboard. Studio 2 · 60 min</p>
+            </details>
+          </div>
+        </article>
+        <article
+          class="rounded-2xl bg-white border border-navy/10 p-6 flex flex-col flex-[1_1_18rem]"
+        >
+          <div class="flex flex-wrap justify-between items-center gap-4 text-sm font-semibold">
+            <time>14:00</time>
+            <span class="rounded-full text-xs px-3 py-1 bg-mist text-teal">Open</span>
+          </div>
+          <h3 class="text-2xl font-bold my-6">Design tokens</h3>
+          <div class="mt-auto">
+            <label class="text-sm"
+              >12 of 24 seats booked<progress
+                class="block w-full mt-2"
+                max="24"
+                value="12"
+              ></progress
+            ></label>
+            <details class="mt-6">
+              <summary class="font-semibold text-teal">Session details</summary>
+              <p>Create a reusable color palette. Studio 3 · 60 min</p>
+            </details>
+          </div>
+        </article>
+      </div>
+      <form class="rounded-2xl bg-white border border-navy/10 p-6 mt-6 mb-12">
+        <label for="email" class="font-semibold">Email for session updates</label>
+        <div class="flex flex-wrap gap-4 mt-2">
+          <input
+            id="email"
+            type="email"
+            required
+            autocomplete="off"
+            placeholder="alex@example.test"
+            class="min-w-0 flex-[1_1_14rem] rounded-lg border border-navy/50 px-3 py-2"
+          />
+          <button class="rounded-lg bg-teal text-white px-6 py-2 font-semibold hover:bg-navy">
+            Check email
+          </button>
+        </div>
+        <output class="text-sm">Local check only. Nothing is sent or saved.</output>
+      </form>
+    </main>
+  </body>
+</html>
