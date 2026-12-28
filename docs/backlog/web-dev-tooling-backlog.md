@@ -31,7 +31,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Done |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
-| TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
+| TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | In progress |
 
 ## 1. Change-aware testing
 
@@ -244,6 +244,8 @@ Requires PUB-08. Replace the obsolete two-file registration instructions.
 ## 4. GitHub navigation
 
 ### TOOL-02 Make GitHub links discoverable
+
+**Evidence** — The generated source link assertion first received undefined. Nine regenerated checks and all 210 affected tests passed after adding both destinations. Initial Lighthouse desktop accessibility was 88, with theme control, sidebar heading and contrast failures.
 
 Follow PUB-09. Help recruiters and developers reach the source from the portfolio homepage.
 

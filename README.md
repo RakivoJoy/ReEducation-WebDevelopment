@@ -1,5 +1,7 @@
 # Frontend field notes
 
+<a class="repository-link" href="https://github.com/RakivoJoy/ReEducation-WebDevelopment"><span class="bi bi-github" aria-hidden="true"></span>View on GitHub</a>
+
 I’m relearning frontend development by enrolling a fullstack course and doing my own practie experiments.
 
 > ![EALC](docs/guides/images/ealc.svg)
