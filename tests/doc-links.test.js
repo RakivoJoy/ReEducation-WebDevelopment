@@ -151,10 +151,14 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
   async () => {
     await verify(site, siteFiles(site), true)
     const manifest = JSON.parse(read(site, 'manifest.json'))
+    const titles = new Set()
     for (const page of manifest.files.filter((entry) => entry.type === 'Conceptual')) {
       const file = page.output['.html'].relative_path
       const { document } = new JSDOM(read(site, file)).window
       expect(document.documentElement.lang, file).toBe('en')
+      expect(document.title, file).toMatch(/\S/)
+      expect(titles.has(document.title), file).toBe(false)
+      titles.add(document.title)
       expect(document.querySelector('meta[name="description"]')?.content, file).toMatch(/\S/)
     }
     const home = new JSDOM(read(site, 'index.html'))

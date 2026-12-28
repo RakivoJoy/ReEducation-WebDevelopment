@@ -22,6 +22,10 @@
     "template": ["default", "modern", "docs/theme"],
     "globalMetadata": { "_appName": "Field notes", "_lang": "en" },
     "fileMetadata": {
+      "_appTitle": {
+        "README.md": "Repository README",
+        "docs/templates/ICE-BACKLOG.md": "ICE backlog template"
+      },
       "description": {
         "AGENTS.md": "Read the coursework rules for coaching, testing, Git branches, privacy and approval of changes.",
         "README.md": "Browse frontend projects, launch demos and set up local development for the coursework.",
