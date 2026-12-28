@@ -29,7 +29,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Done |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Done |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Done |
-| PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
+| PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
 
@@ -217,13 +217,15 @@ Requires PUB-06.
 
 ### PUB-08 — Verify SmartParking after migration
 
+**Evidence** — All ten paths under exercises/04-smartparking-dashboard/ matched 872929c, including nine runtime files and a separate DocFX preview. Chrome 159.0.8154.113 served only the combined site under the repository prefix. Tailwind index.html and plain.html in Midnight, Classic and Framework defaults had no failed or external requests, one English H1 and no overflow at 320 or 1366 px. Enter switched pages without changing appearance. Tab and Shift+Tab traversed Confirm and Close, with a 3 px outline on the 48 px Close button. The accessibility tree exposed Repair space 14 and both named buttons. Escape restored the opener. Confirm focused H2 and updated status. Lighthouse 13.9.1 navigation for each of the six URLs scored 98/100/100/100 Desktop and 100/100/100/100 Mobile (performance, accessibility, best practices, SEO). Screen reader speech and physical zoom unverified.
+
 Requires PUB-07. Compare against the already enabled dashboard.
 
 **Acceptance criteria**
 
-- [ ] Use Tailwind as the entry. Include both dashboard URLs, their styles, required scripts and license files. Check the actual final assets against the baseline.
-- [ ] Serve the assembled site locally. Verify page switching, style persistence, keyboard access and repair behavior where implemented. Check network requests for missing assets or dependencies on the source checkout.
-- [ ] Apply the [web quality guide](../guides/frontend-best-practices.md) and root privacy rules to published pages and modes. Record results and gaps. Leave deployment to the existing reviewed workflow.
+- [x] Use Tailwind as the entry. Include both dashboard URLs, their styles, required scripts and license files. Check the actual final assets against the baseline.
+- [x] Serve the assembled site locally. Verify page switching, style persistence, keyboard access and repair behavior where implemented. Check network requests for missing assets or dependencies on the source checkout.
+- [x] Apply the [web quality guide](../guides/frontend-best-practices.md) and root privacy rules to published pages and modes. Record results and gaps. Leave deployment to the existing reviewed workflow.
 
 ### PUB-09 — Document publishing for contributors
 
