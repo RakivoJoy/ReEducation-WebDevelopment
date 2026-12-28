@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-Implementation authorized through SP-03. Manual checkpoints waived for this batch. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-03. SP-04 is in progress pending developer review. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
 
@@ -12,15 +12,15 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Done |
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
-| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done|
-| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Ready |
-| SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Blocked |
+| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done |
+| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | In progress |
+| SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Ready |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
 
 ## Working agreement
 
-Each numbered step is a separate review batch. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
+Each ticket is one review batch. Numbered steps are implementation and verification tasks. Split tickets during planning if intermediate human review is needed. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
 
 Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Use the standing permission in the root `AGENTS.md` only for isolated, page-only captures of the local dashboard under its privacy and storage conditions.
 
@@ -93,7 +93,9 @@ At 1024px the sidebar initially reduced the card count to two across. Three expl
 
 At 320px Tab, Enter, Tab and Shift+Tab reached Overview, the heading, the sessions region and Overview. Each computed outline was 3px. The accessibility trees exposed the banner, Primary navigation, named main, sessions region and table, and fault region.
 
-Manual review was waived. Visual focus, full browser zoom and Desktop/Mobile Lighthouse over HTTP remain unverified. No screenshots were taken. SP-03 remains in progress for outstanding quality evidence. SP-04 has not started.
+**Accepted.** The developer explicitly approved SP-03. At handover, rebuilding Tailwind produced no tracked changes and both dashboard tests passed. SP-04 has not started.
+
+The developer supplied a Lighthouse screenshot for the Live Server Tailwind page showing 100 Performance, 100 Accessibility, 96 Best Practices and 100 SEO. The audit profile and Lighthouse version were not confirmed. Visual focus, full browser zoom and complete Desktop/Mobile production audits for both pages remain unverified. Carry these checks into SP-04 and record remaining gaps for SP-06.
 
 ### SP-04 — Page and style controls
 
@@ -101,6 +103,57 @@ Requires SP-03. Use [Practice 07](../../../practice/07-css-framework-comparison/
 
 1. Link both versions in both directions. Identify the current page and test keyboard navigation with JavaScript disabled.
 2. Toggle matched styling and defaults independently of page choice. Preserve mode in links and on reload. Test absent and invalid values, visible focus, contrast and control sizes in both modes.
+
+#### SP-04 implementation and verification
+
+The developer delegated the whole ticket. The learning goal is to separate document navigation from presentation state. The header has a named Dashboard versions navigation. Each page identifies itself with a double underline and `aria-current="page"` within that group. Primary keeps its own Overview fragment. Plain's sidebar rules now target only the direct navigation child of the body.
+
+The URL supplies the mode. Missing or unknown values show the matched design. The checkbox updates the URL without adding history entries and rewrites only the comparison links. Without scripts, both static links work and the checkbox stays hidden. Plain defaults disable plain.css while keeping mode.css for controls, reflow and focus. Tailwind defaults keep Preflight and layout utilities, replacing custom colors with stock theme colors. Neither page loads the other dashboard stylesheet.
+
+Node 24.24.0 initially reported six failures for missing navigation, module and stylesheet. After implementation, the Vite 8.4.5 build and all six tests passed. Reproduce from the repository root with the README commands. ESLint ran on both modules with the practice configuration. No dependencies changed.
+
+Chrome 159.0.8154.113 on isolated loopback HTTP served the static pages with production CSS. Both directions worked without JavaScript. At 320 and 1280 CSS pixels in all four combinations, the accessibility tree exposed Dashboard versions and Primary. Tab reached Plain CSS, Tailwind CSS, Framework defaults and Overview. Enter moved focus to the heading. Tab reached the sessions region and Shift+Tab returned to Overview. Controls measured 48px high and focus outlines measured 3px. Page-only visual inspection confirmed visible checkbox focus in all four presentations at 320px. The sessions region extended one pixel below the 800px viewport in the styled layouts, with its top and sides visible. Repeated Right Arrow reached the last column where scrolling was needed.
+
+No page overflow at either width, at 320px with doubled root text, or at 200% browser zoom (1264 to 632 CSS pixels). Toggle, reload and follow the other link preserved the selection. Lighthouse 13.9.1 navigation runs checked text contrast and all four categories. Plain defaults initially scored 77 Desktop and 78 Mobile for Performance. Making mode initialization render-blocking before first paint brought measured layout shift to zero in the repeat runs.
+
+| Local route | Desktop P / A / BP / SEO | Mobile P / A / BP / SEO |
+| --- | --- | --- |
+| `/plain.html` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/plain.html?style=defaults` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/tailwind.html` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/tailwind.html?style=defaults` | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+
+P means Performance, A Accessibility and BP Best Practices. These checks cover Chrome. Screen reader speech and other browsers remain unverified.
+
+#### Developer review pending
+
+1. Build as described in the README and serve the repository root on Live Server port 5500. Open `/exercises/04-smartparking-dashboard/plain.html` with the synthetic sample data. Predict what survives a page change.
+2. Press Tab three times, Space, Shift+Tab and Enter. Reload. Expect Tailwind CSS to be current and Framework defaults checked. A missing query or a reset checkbox indicates a failure.
+3. Replace the query with `?style=unknown`. Expect matched styling and an unchecked checkbox. Follow Overview and check that focus reaches the heading. Close the tab and stop the server. Record observations and explicit acceptance here before SP-05.
+
+#### SP-04 learning notes for the future README
+
+1. With scripts disabled on Plain, which keys open Tailwind CSS?
+2. Which state identifies the current version to assistive technology?
+3. Why name the comparison navigation separately?
+
+| Question | Prediction | Assessment and reasoning | Points |
+| --- | --- | --- | ---: |
+| 1 | B | Correct. Tab, Tab, Enter visits the two links in document order and follows the second. | 1 |
+| 2 | B or C | C. The prediction included the correct option but left the distinction open. `aria-current="page"` identifies the displayed page. `aria-selected` conveys selection in widgets such as tabs. | 0.5 |
+| 3 | “Since its not Primary but still a landmark.” | Identifies the separate group. The missing practical benefit is that a screen reader user can choose between named destinations in a landmark list. | 0.5 |
+
+##### Quiz summary
+
+**2/3** — 1 correct, 2 partially correct, 0 incorrect.
+
+| Knowledge area | Assessment |
+| --- | --- |
+| Native keyboard navigation | 🟢 Good foundation |
+| Current page and widget selection | 🟡 Developing |
+| Landmark names | 🟡 Developing |
+
+The strongest prediction was the keyboard sequence. Prioritize distinguishing current page from selection. Inspect the Dashboard versions group in the accessibility tree before and after following a link and identify which link is current.
 
 ### SP-05 — Repair confirmation
 

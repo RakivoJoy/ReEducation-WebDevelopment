@@ -13,6 +13,8 @@ Compare the same garage dashboard in plain CSS and Tailwind CSS. Tailwind is the
 
 Serve the repository root with Live Server on port 5500. Open `exercises/04-smartparking-dashboard/plain.html` or `exercises/04-smartparking-dashboard/tailwind.html`. Both pages use local styles and static sample data. The repair action belongs to SP-05.
 
+Use **Plain CSS** and **Tailwind CSS** to switch pages, even with JavaScript disabled. The double underline marks the current page. With JavaScript enabled, **Framework defaults** keeps the selected mode across links and reloads using `?style=defaults`. Plain shows browser styles with accessibility safeguards. Tailwind keeps its utility layout and uses its stock palette. Clear the checkbox to restore the matched design.
+
 Use Node 24.15 or later in the Node 24 series. From the repository root, install the locked practice tools on a fresh checkout, then build and test.
 
 ```powershell

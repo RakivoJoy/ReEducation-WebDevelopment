@@ -46,9 +46,9 @@ Replace vibe coding with disciplined software engineering.
 
 ### 3. Educational
 Extend Engineering with active learning.
-- Work through one small, independently verifiable step of one ticket per batch. Never run through a backlog in one pass.
+- Use one ticket per batch. Never run through a backlog in one pass.
 - Agree on the learning goal, my prediction, who implements what and the stopping point before each batch. Start with a failing check when practical.
-- Show the diff, evidence and a short way to try the change. Stop for my review and feedback. Wait for explicit approval to continue, even within a ticket.
+- Show the diff, evidence and a short way to try the change. Run checks throughout the ticket without pausing for step approval. Stop for my review and explicit acceptance before starting another ticket.
 - Retain all Engineering requirements.
 - Explain architectural decisions, trade-offs and relevant concepts.
 - Include knowledge checks and guided implementation steps.
