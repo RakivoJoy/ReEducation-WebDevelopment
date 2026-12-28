@@ -156,6 +156,8 @@ Depends on ROOT-06. Cover each independently delivered PR before handoff.
 
 ### ROOT-08 Verify the migration from a clean checkout
 
+**Evidence** — Repeated the Windows clean clone verification at f43456a. See final PR evidence below. The clone stayed clean after assembly. Ubuntu evidence remains open.
+
 **Evidence** — Clean Windows local clone with Node 24.24 and npm 11.21.3 installed 229 packages offline. Fixed stale Nebula import and formatting. 205 passed before generation with one generated check skipped. Lint, format, types, build, nine regenerated links, 45 publishing tests and assembly passed. Ubuntu pending.
 
 Depends on ROOT-07.
@@ -270,6 +272,8 @@ Follow PUB-09. Help recruiters and developers reach the source from the portfoli
 - [x] Update the homepage maintenance notes in the [DocFX guide](../guides/docfx.md) and verify the documented link checks.
 
 ## Final PR evidence
+
+**Local verification only.** Windows at f43456a passed 210 tests in 61 files in 5.76 s after generation, up from 206 at handover. Shared selection passed 210 in 5.40 s. Lint, formatting, types, production build, nine regenerated links, 49 publishing tests and combined assembly passed. DocFX reported two existing image path warnings for the garage and dashboard previews. Chrome loaded both. Vite warned about a 614 kB chunk. Under /ReEducation-WebDevelopment/ the homepage, both catalogues, six enabled practice routes and Exercises 01–04 returned 200. Disabled React returned 404. See PUB-08 and TOOL-02 for the browser checks. Unchanged demos and catalogues were not individually re-audited with Lighthouse. No external URL checks, hosted matrix, scheduled run or Ubuntu run. No human approval recorded.
 
 Apply the [web quality requirements](../guides/frontend-best-practices.md#engineering-and-above) and repository privacy rules to every affected page and mode. Run [full verification](../guides/development-workflow.md#full-verification) again on the combined change. Record test selection and timings, build and link results, DocFX warnings, published routes, accessibility checks and missing evidence before human PR review.
 
