@@ -41,7 +41,8 @@ Run an emoji workshop 🚗🚙 and grow your garage. Read the [simulator guide](
 
 Compare CSS frameworks with plain CSS and repair a faulty charger using the keyboard. The [walkthrough](exercises/04-smartparking-dashboard/docs/walkthrough.md) covers focus management and the mobile and desktop audits.
 
-## Learning with AI - EALC
+## Learning with AI - Educational AI Lifecycle
+![EALC](docs/guides/images/ealc.svg)
 
 What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
 

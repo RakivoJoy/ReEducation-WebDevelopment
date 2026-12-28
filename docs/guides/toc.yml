@@ -34,6 +34,8 @@
       href: root-tooling.md
     - name: Change-aware testing
       href: change-aware-testing.md
+    - name: Reading GitHub Actions checks
+      href: github-actions.md
     - name: From manifest to GitHub Pages
       href: publishing-pipeline.md
 - name: Learning with AI - EALC
