@@ -43,6 +43,7 @@ Before editing, inspect the architecture, dependencies and possible side effects
 - Work on a non-`main` branch. Never make, commit, or push changes directly on `main`.
 - Stay on the current work branch by default. Before choosing a different branch, publishing or syncing, follow the [branch and upstream procedures](docs/guides/development-workflow.md#git-branch-policy).
 - Treat `main` as protected: changes must reach it only through a reviewed pull request. The human author may review and approve their own latest revision. Only a human may record approval and merge. Repeat review after changes.
+- Anonymous, read-only fetches over HTTPS from this public GitHub repository are pre-approved. Disable credential helpers, authentication headers and interactive authentication for each fetch. If anonymous access cannot be ensured or authentication is required, stop and ask for permission.
 - Before using GitHub credentials, including Git Credential Manager, authenticated Git commands, integrations or browser sessions, obtain explicit permission for the specific operation and its verification. Stop after that scope. Never switch authentication methods without fresh permission.
 - Never merge a feature branch locally into `main`, bypass branch protection, or push directly to `main`.
 
