@@ -58,7 +58,19 @@ flowchart TD
 
 Practice demos can require Vite to bundle imports. The publisher builds them individually so a disabled demo cannot enter through a shared practice build. Exercises already contain browser-ready files. SmartParking contributes one entry page and eight assets, with nested paths preserved.
 
-The homepage in `docs/_site/` still links to the deployed catalogues. The copy in `dist/pages/` uses relative links, so you can test the new catalogues before deploying. A disabled exercise loses its demo on rebuild. Its homepage screenshot can remain because DocFX copies that resource independently.
+### Which index files does a rebuild replace?
+
+Each build replaces the entire `dist/pages/` directory. For each category with enabled demos, `writeCatalogue` writes a complete HTML page and copies `practice/styles.css` beside it. An empty category gets no generated catalogue. Any edits you make inside the output directory disappear on the next build.
+
+| Generated page | Where to make a lasting change |
+| --- | --- |
+| `dist/pages/practice/index.html` | Edit titles and descriptions in `practiceEntries` in `scripts/publishing/selection.js`. Choose demos in `publish.json`. |
+| `dist/pages/exercises/index.html` | Edit the exercise entries in `publish.json`. The folder prefix supplies the number. |
+| `dist/pages/index.html` | Edit the root README included by DocFX. The publisher adjusts catalogue and demo links in the copied homepage. |
+
+The local Vite launcher at `practice/index.html` stays untouched. There is no source `exercises/index.html` to maintain. Change the shared catalogue markup in `scripts/publishing/pages.js` and keep the README link titles in sync with both lists.
+
+The homepage in `docs/_site/` still links to deployed demos. In the combined copy, enabled destinations become relative links and disabled destinations keep their content without a link. A disabled exercise can still have a homepage screenshot because DocFX copies that resource independently.
 
 ### Verify what shipped
 
