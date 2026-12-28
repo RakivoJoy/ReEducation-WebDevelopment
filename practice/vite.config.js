@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { configDefaults } from 'vitest/config'
-import { projects } from './projects.js'
+import { projects, dashboardPages } from './projects.js'
 
 // The garage uses native DOM updates and needs only Vite's normal hot reload.
 const reactPlugins = react()
@@ -55,6 +55,7 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         'index.html',
+        ...dashboardPages.map((file) => projects.frameworks + '/' + file),
         '06-nebula-look-test/index.html',
         '01-html-css/index.html',
         '02-javascript/index.html',

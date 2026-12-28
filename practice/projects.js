@@ -1,3 +1,5 @@
+export const dashboardPages = ['index.html', 'bootstrap.html', 'tailwind.html']
+
 export const projects = {
   html: '01-html-css',
   basic: '02-javascript-basic',
