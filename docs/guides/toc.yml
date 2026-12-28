@@ -32,6 +32,8 @@
       href: technology-conventions.md
     - name: One root package
       href: root-tooling.md
+    - name: Change-aware testing
+      href: change-aware-testing.md
 - name: Learning with AI - EALC
   items:
     - name: Eight-step lifecycle

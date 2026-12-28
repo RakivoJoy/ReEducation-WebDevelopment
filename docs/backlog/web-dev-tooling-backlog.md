@@ -33,7 +33,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
 | TOOL-04 | One root package | 8 | 10 | 9 | 720 | Done |
-| TOOL-05 | Change-aware testing | 10 | 10 | 9 | 900 | Ready |
+| TOOL-05 | Change-aware testing | 10 | 10 | 9 | 900 | Done |
 | TOOL-06 | From manifest to GitHub Pages | 10 | 9 | 9 | 810 | Ready |
 
 ## 1. Change-aware testing
@@ -289,12 +289,14 @@ For learners maintaining the repository. Explain the move from practice to the r
 
 ### TOOL-05 Change-aware testing
 
+**Evidence** — The two selector examples returned garage and all. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
+
 For learners maintaining the repository. Trace a garage edit and a shared edit through local selection, the CI matrix and its aggregate status.
 
 **Acceptance criteria**
 
-- [ ] Write docs/guides/change-aware-testing.md with a Mermaid diagram and a reproducible example.
-- [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
+- [x] Write [Change-aware testing](../guides/change-aware-testing.md) with a Mermaid diagram and a reproducible example.
+- [x] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ### TOOL-06 From manifest to GitHub Pages
 
