@@ -60,6 +60,8 @@ Use lowercase words separated by hyphens, for example `feature/course-search` or
 
 ## Backlog planning
 
+Every active or archived Markdown backlog filename must contain `backlog` or `TODO` (for example, `dashboard-backlog.md` or `dashboard-TODO.md`). Update incoming links when renaming a file.
+
 When creating a backlog, use the [ICE backlog template](../templates/ICE-BACKLOG.md) for scoring, status, and acceptance criteria. Follow the format of an existing backlog when updating it.
 
 - Prefer one or two ticket ID prefixes per backlog and never exceed three. Use descriptive titles and section headings to distinguish technologies and phases. Keep IDs stable once referenced in commits or pull requests.

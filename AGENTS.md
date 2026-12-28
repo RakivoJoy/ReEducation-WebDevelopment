@@ -75,6 +75,8 @@ Before editing, inspect the architecture, dependencies and possible side effects
 
 ### Git branch policy
 
+- Before starting a new exercise, including setup and planning, check `git status -sb` and `git branch -vv`. Reuse a branch dedicated to that exercise or create one from freshly fetched `origin/main` following the branch procedures below. Preserve unrelated local changes and verify the active branch before editing. This takes precedence over staying on the current branch.
+
 - Work on a non-`main` branch. Never make, commit, or push changes directly on `main`.
 - Stay on the current work branch by default. Before choosing a different branch, publishing or syncing, follow the [branch and upstream procedures](docs/guides/development-workflow.md#git-branch-policy).
 - Treat `main` as protected: changes must reach it only through a reviewed pull request. The human author may review and approve their own latest revision. Only a human may record approval and merge. Repeat review after changes.
@@ -89,6 +91,8 @@ Across all presets and tickets, leave changes unstaged and uncommitted for me to
 Before every commit, follow the [identity and hook checks](docs/guides/development-workflow.md#codex-commit-identity). Use the `Codex:` prefix and `Codex <codex@local.invalid>` for both identities.
 
 ### Atomic commits for backlog work
+
+Every active or archived Markdown backlog filename must contain `backlog` or `TODO` (for example, `dashboard-backlog.md` or `dashboard-TODO.md`).
 
 Keep practice and exercise backlogs in the owning project's `backlog/` folder. Use `docs/backlog/` for repository-wide and cross-project work. Archive closed files under the same folder's `archive/` and update links in both directions.
 
