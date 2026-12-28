@@ -1,62 +1,91 @@
----
-_lang: en
-description: Follow SmartParking from publish.json into the assembled site, inspect its browser files locally, and see which GitHub Actions checks allow deployment.
----
-
 # From manifest to GitHub Pages
 
-A dashboard can work locally and still be missing from the live site. To find out why, follow one file through three decisions. **Was it selected? Was it copied? Was that build deployed?**
+Open the SmartParking dashboard and switch from Tailwind to Plain CSS. The browser asks for a second HTML page, then requests its stylesheet. Both requests must work on GitHub Pages, where the browser can see only the files we shipped.
 
-## 1. Select the project
+That switch explains the change to `publish.json`. Previously, `"04-smartparking-dashboard": true` enabled the demo, but the publisher's JavaScript held the catalogue text and file list. Adding a page meant knowing where to edit the publisher. Today the **manifest** is the list of what to publish. One exercise entry describes both the catalogue listing and the files visitors need.
 
-Previously a boolean in `publish.json` enabled an exercise whose title and file list lived in JavaScript. Adding an exercise meant editing both places. Now the exercise object supplies the complete registration. The folder key determines the URL, `enabled` selects it, and `title` and `description` supply the catalogue text.
+## Read the SmartParking entry
 
-Look at `04-smartparking-dashboard` in the root manifest. Predict what happens if `plain.html` is listed but `plain.css` is missing from `assets`. Would the build notice?
+The key `04-smartparking-dashboard` matches the source folder under `exercises/`. The publisher uses that same name for the destination and takes `04` from it for the catalogue number.
 
-## 2. Assemble the site
+| Field in `publish.json` | What it controls |
+| --- | --- |
+| `enabled` | Whether the exercise gets a catalogue entry and a live demo on this build |
+| `title` and `description` | The link text and explanation on the Exercises page |
+| `html` | The page to serve at the folder URL. The publisher writes it as `index.html`. |
+| `assets` | Other files to copy, including the second HTML page, styles, scripts, icon and license |
+
+For SmartParking the entry is already named `index.html`. In Exercise 01 the source is `övning1.html`. Both open at their folder URL because the publisher gives each entry the same destination filename.
+
+## Follow one browser request back to its source
+
+The arrows show what happens when you use the combined preview. All paths in the diagram are relative to the dashboard directory.
 
 ```mermaid
 flowchart TD
-    Docs["DocFX builds docs/_site"] --> Check["Check generated links"]
-    Check --> Start["Start the publisher"]
-    Config["publish.json"] --> Validate["Validate entries and files"]
-    Start --> Validate
-    Validate -->|Invalid| Stop["Stop before replacing output"]
-    Validate -->|Valid| Copy["Copy docs into dist/pages"]
-    Copy --> Practice["Build selected practice pages"]
-    Practice --> Exercises["Copy declared exercise files"]
-    Exercises --> Site["Write catalogues and update homepage"]
+    A["Open the dashboard"] --> B["index.html"]
+    B -->|Load Tailwind styles| C["generated/tailwind.css"]
+    B -->|Switch to Plain CSS| D["plain.html"]
+    D -->|Load plain styles| E["plain.css"]
 ```
 
-The practice and exercise steps use different strategies. Practice projects can need Vite to transform imports and bundle code. SmartParking already has browser-ready files. Its `html` entry becomes `index.html`, and the publisher copies each declared asset at its relative path. The Tailwind stylesheet must already exist in `generated/`.
+The manifest names all four files. The browser never reads that manifest. It follows the links in the HTML, which is why the difference between two similar mistakes matters.
 
-A **listed but missing** stylesheet fails validation. An **unlisted** stylesheet can slip through. The publisher does not crawl HTML to discover dependencies. The Plain page can open while its stylesheet request returns 404. That is why a successful build still needs a browser check.
+- **Declared but missing** — Keep `plain.css` in `assets` and remove the source file. The publisher checks the list against the disk and stops before replacing the previous output.
+- **Present but undeclared** — Leave the source file on disk and omit it from `assets`. Assembly can succeed because it checks only listed files. The browser opens `plain.html` and gets a 404 for `plain.css`.
 
-## Inspect the result locally
+The same rule applies to generated files. The Tailwind compiler must have produced `generated/tailwind.css` before assembly. Copying its source instructions would leave the browser without the compiled styles.
 
-After [setup](docfx.md#build-and-preview), run these commands from the repository root in PowerShell. Assembly replaces the generated `dist/pages/` folder.
+## Build a local copy
+
+After [setup](docfx.md#build-and-preview), run these commands from the root. The first regenerates and checks the documentation. The second replaces the generated `dist/pages/` directory.
 
 ```powershell
 npm run test:links
 node scripts/publishing/build.js
+```
+
+`build.js` loads the manifest and calls `assemble` in `scripts/publishing/pages.js`. Follow the steps in order to see why editing the manifest and refreshing a browser is insufficient.
+
+```mermaid
+flowchart TD
+    A["Validate manifest and enabled files"] --> B["Replace dist/pages with a copy of docs/_site"]
+    B --> C["Build enabled practice demos"]
+    C --> D["Copy enabled exercise files"]
+    D --> E["Write the Exercises catalogue"]
+    E --> F["Update catalogue links on the copied homepage"]
+```
+
+Practice demos can require Vite to bundle imports. The publisher builds them individually so a disabled demo cannot enter through a shared practice build. Exercises already contain browser-ready files. SmartParking contributes one entry page and eight assets, with nested paths preserved.
+
+The homepage in `docs/_site/` still links to the deployed catalogues. The copy in `dist/pages/` uses relative links, so you can test the new catalogues before deploying. A disabled exercise loses its demo on rebuild. Its homepage screenshot can remain because DocFX copies that resource independently.
+
+### Verify what shipped
+
+```powershell
 $demo = 'dist/pages/exercises/04-smartparking-dashboard'
 Test-Path "$demo/index.html"
 Test-Path "$demo/plain.html"
+Test-Path "$demo/plain.css"
 Test-Path "$demo/generated/tailwind.css"
 Test-Path "$demo/docs/final-quiz.md"
 ```
 
-Expect three true results followed by false. The quiz stays in the repository. A preview image can still appear under the dashboard folder because DocFX copies it independently for the homepage.
+Expect four `True` results and one `False`. The quiz exists in the checkout but has no entry in the asset list. Now run `dotnet docfx serve dist/pages`. Open [the local dashboard](http://localhost:8080/exercises/04-smartparking-dashboard/), switch pages and check the Network panel for a successful `plain.css` request. Stop the server with Ctrl+C.
 
-[Preview the combined site](docfx.md#preview-the-combined-site), open Exercises and switch from Tailwind to Plain CSS. In the browser network panel, check that `plain.css` loads from the dashboard folder. If the route is absent, check `enabled` and rebuild. Refreshing alone cannot change the manifest used for the last build.
+## What reaches GitHub Pages
 
-## 3. Decide whether to deploy
+An **artifact** is a bundle a workflow saves for later use. The DocFX workflow can create two different bundles from the same run.
 
-| GitHub event | What a successful DocFX job produces |
-| --- | --- |
-| Pull request with `gen-docfx` or a manual run | A combined build for verification and a downloadable `webdevelopment-docfx` artifact containing only `docs/_site/` |
-| Push to main | The same checks plus the full test suite. With `PUBLISH_DOCFX` set to `true`, the workflow also uploads `dist/pages/` and the deployment job publishes it. |
+| Bundle | Contents | Who uses it |
+| --- | --- | --- |
+| `webdevelopment-docfx` | `docs/_site/` | A reviewer downloading the guides |
+| Pages artifact | `dist/pages/` | The deployment job publishing the guides and demos together |
 
-The downloadable documentation artifact lacks the live demos by design. The [change-aware test matrix](change-aware-testing.md) helps review a branch, while the main deployment has its own full test gate. Neither a local build nor a label publishes your work.
+A pull request with `gen-docfx` or a manual DocFX run builds the combined site but uploads only the documentation download. That explains why the downloaded archive can lack SmartParking even after successful assembly.
 
-For a new exercise, follow the [registration example](docfx.md#register-a-static-exercise). For the three output directories, revisit [one root package](root-tooling.md).
+On a push to `main`, the workflow checks links, assembles the site and runs the full Vitest suite. When those steps succeed and `PUBLISH_DOCFX` is `true`, it uploads the Pages artifact. A separate deployment job then publishes that upload. The [Verify matrix](change-aware-testing.md) on your branch runs independently of this sequence.
+
+## Trace the change in Git
+
+Run `git show 20a6fd7 -- publish.json` to compare the four old flags with their full registrations. Commit `e87395c` added validation, `30c40c6` handled nested files and links back to a named entry, and `6c1718a` tested adding an exercise through the manifest alone. Use the [complete registration example](docfx.md#publish-practice-examples) when adding your own.

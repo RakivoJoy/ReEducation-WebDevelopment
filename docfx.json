@@ -20,6 +20,18 @@
     "output": "docs/_site",
     "disableGitFeatures": true,
     "template": ["default", "modern", "docs/theme"],
-    "globalMetadata": { "_appName": "Field notes" }
+    "globalMetadata": { "_appName": "Field notes" },
+    "fileMetadata": {
+      "_lang": {
+        "docs/guides/root-tooling.md": "en",
+        "docs/guides/change-aware-testing.md": "en",
+        "docs/guides/publishing-pipeline.md": "en"
+      },
+      "description": {
+        "docs/guides/root-tooling.md": "Follow npm from the repository root to the garage page, see how Vitest finds exercise tests, and choose the right build folder for a local preview.",
+        "docs/guides/change-aware-testing.md": "Trace a garage edit from Git to Vitest, see why a lockfile change runs every project, and read the combined check reported by GitHub Actions.",
+        "docs/guides/publishing-pipeline.md": "Follow SmartParking from publish.json to GitHub Pages, diagnose a missing stylesheet, and see which files reach the preview, download and live site."
+      }
+    }
   }
 }

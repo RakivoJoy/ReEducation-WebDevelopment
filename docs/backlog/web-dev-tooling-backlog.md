@@ -276,7 +276,25 @@ Follow PUB-09. Help recruiters and developers reach the source from the portfoli
 
 ## 5. Infrastructure walkthroughs
 
+### Walkthrough revision checks
+
+Rechecked all three guides after moving their language and descriptions into DocFX file metadata. Nine regenerated link checks and all 210 affected tests passed. DocFX retained two homepage preview path warnings. Combined assembly succeeded with the Vite chunk size warning.
+
+Chrome 159.0.8154.113 rendered all six Mermaid diagrams in light and dark at 320 and 1366 CSS pixels. No label overflow or page-wide scrolling was detected. Narrow screens scroll inside diagrams. Each page had one H1, English language metadata and a unique description.
+
+Lighthouse 13.9.1 navigation scores below follow performance, accessibility, best practices and SEO order. Routes are relative to the standalone site.
+
+| Guide | Desktop | Mobile |
+| --- | --- | --- |
+| `docs/guides/root-tooling.html` | 99 / 89 / 100 / 100 | 94 / 96 / 100 / 100 |
+| `docs/guides/change-aware-testing.html` | 100 / 89 / 100 / 100 | 94 / 96 / 100 / 100 |
+| `docs/guides/publishing-pipeline.html` | 100 / 89 / 100 / 100 | 85 / 96 / 100 / 100 |
+
+The accessibility target remains open. Lighthouse flagged contrast in the template, plus desktop theme control ARIA and outline heading order. Tab and Shift+Tab were sampled. Full keyboard, assistive technology, zoom and separate dark Lighthouse audits remain unverified.
+
 ### TOOL-04 One root package
+
+**Revision** — Traced 2cabc17, 242ce75 and 70829f5 from the root install through discovery and output directories. Garage passed 97 tests and the fallback project passed 12.
 
 **Evidence** — The garage and other commands passed 97 and 12 tests respectively. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
 
@@ -289,6 +307,8 @@ For learners maintaining the repository. Explain the move from practice to the r
 
 ### TOOL-05 Change-aware testing
 
+**Revision** — Followed fb1a60d, f828823 and 4f76414. Garage HTML with its README selected garage and publishing. Adding the lockfile selected all.
+
 **Evidence** — The two selector examples returned garage and all. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
 
 For learners maintaining the repository. Trace a garage edit and a shared edit through local selection, the CI matrix and its aggregate status.
@@ -299,6 +319,8 @@ For learners maintaining the repository. Trace a garage edit and a shared edit t
 - [x] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ### TOOL-06 From manifest to GitHub Pages
+
+**Revision** — Traced e87395c, 30c40c6 and 20a6fd7. The assembled dashboard contained both pages and both example stylesheets. The final quiz was absent.
 
 **Evidence** — Assembly included all three guides. Both HTML pages and generated CSS existed, and the final quiz was absent. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
 

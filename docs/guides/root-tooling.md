@@ -1,50 +1,65 @@
----
-_lang: en
-description: See how one npm install serves the coursework, how Vitest finds local tests, and why practice builds, generated guides and the published site live apart.
----
-
 # One root package
 
-Why does `npm run dev` still open the practice site after `package.json` moved out of `practice/`? The directory where npm finds a command and the directory that command serves can differ. The root script runs `vite practice`. Vite still starts from the practice folder.
+The garage simulator lives in `practice/`, SmartParking lives in `exercises/`, and the link checker reads Markdown across the repository. All three use the same installation of Vitest. The old layout made the other two depend on setting up a practice example first.
 
-## What moved?
+The migration moved `package.json` and `package-lock.json` from `practice/` to the repository root. **The tools moved. The pages they work on stayed where they were.** That explains why you now start commands at the root and still see the practice launcher in your browser.
 
-Previously the practice package supplied tools even for checks that read the whole repository. A documentation check had to climb out of that folder to find `docfx.json`. Now the root owns `package.json`, `package-lock.json` and the shared installation. The .NET tool manifest still supplies DocFX separately.
+## Follow one command from the terminal to the browser
+
+After [setup](getting-started.md), run `npm run dev` at the root. The command passes through three programs. Each one uses a different piece of information.
 
 ```mermaid
 flowchart TD
-    Root["Run npm from the repository root"] --> Test["npm test"]
-    Root --> Build["npm run build"]
-    Root --> Links["npm run test:links"]
-    Test --> Projects["Vitest projects"]
-    Build --> Practice["practice/dist"]
-    Links --> Generate["DocFX builds docs/_site"]
-    Generate --> Check["Vitest checks links"]
+    A["npm run dev"] -->|npm reads package.json| B["vite practice"]
+    B -->|Vite uses practice as its root| C["Local development server"]
+    C -->|Browser requests /| D["practice/index.html"]
+    D -->|Open the garage link| E["04-Idle-Garage-Simulator/index.html"]
 ```
 
-One lockfile lets a fresh checkout install the same JavaScript tool versions with `npm ci`. The trade-off is that changing that lockfile can affect every project. Separate npm workspaces would add another layer of configuration while these projects share one installation and release cycle.
+npm finds the locally installed Vite executable in `node_modules/.bin`. The argument `practice` tells Vite where to look for the site's files. Open the URL printed in the terminal. The browser requests `/` because the server already knows which directory that means. Adding another `practice/` to that URL would ask it to look one level too deep. Stop the server with Ctrl+C.
 
-## Where does my test belong?
+The same separation explains the production build. The root script for `npm run build` runs `cd practice && vite build`. Vite reads the practice configuration there and writes to `practice/dist/`.
 
-Keep a garage test beside the garage code. The root `vitest.config.js` uses the folder map in `practice/projects.js` to discover it as part of `garage`. Shared checks in `tests/` belong to `publishing`. A matching test in an exercise falls into `other`, which excludes the registered directories so the same test does not run twice.
+## What one installation buys us
 
-From the repository root after [setup](getting-started.md), predict which of these commands will include exercise tests.
+`package.json` lists the commands and dependency ranges. The lockfile records the resolved versions, including dependencies of dependencies. A clean checkout runs `npm ci` once at the root to reproduce that tree. The verification workflow, documentation workflow and garage benchmark all had to change their install location together.
+
+There was already only one lockfile. Creating an npm workspace for each example would have added package manifests to maintain without giving us a separate release to manage. The cost of sharing is that a lockfile change can affect every example. DocFX itself still comes from the .NET tool manifest via `dotnet tool restore`.
+
+## How Vitest finds the right files
+
+A Vitest **project** is a named group of tests. Think of a test filter in a .NET solution. Here the groups come from file paths in `vitest.config.js`. An example needs no separate project file or npm package.
+
+| Test file | How Vitest assigns it |
+| --- | --- |
+| `practice/04-Idle-Garage-Simulator/tools/balance.test.js` | `practice/projects.js` maps the folder to `garage`. |
+| `tests/doc-links.test.js` | The root configuration assigns `tests/` to `publishing`. |
+| `exercises/04-smartparking-dashboard/dashboard.test.mjs` | The file matches Vitest's test patterns outside the named folders, so it belongs to `other`. |
+
+The fallback group excludes every folder already assigned above. That catches new exercise tests without running garage tests twice. Try both groups from the same terminal.
 
 ```powershell
 npm run test:garage
-npm test -- --project other
+npm test -- --project other --reporter verbose
 ```
 
-The first runs the simulator suite. The second runs the fallback project, including SmartParking tests. The extra `--` passes the project option through npm to Vitest. A project name describes a group of tests. It says nothing about whether that project is live.
+The first command expands to `vitest run --project garage`. The second passes everything after the first `--` through npm to Vitest. Look for `dashboard.test.mjs` in the second run. [Change-aware testing](change-aware-testing.md) explains how Git can choose these filters for you.
 
-## Which output should I open?
+## Three outputs and one important dependency
 
-| Folder | What you can check there |
-| --- | --- |
-| `practice/dist/` | The local Vite build, including projects that may be disabled online |
-| `docs/_site/` | Standalone DocFX guides and navigation |
-| `dist/pages/` | The assembled site with selected demos and rewritten catalogue links |
+For a documentation change, an old HTML file can make a broken link look valid. To prevent that, npm runs the matching `pretest:links` script automatically before `test:links`. If DocFX fails, npm stops before the link tests start.
 
-If a demo works in the first folder but is missing in the third, check `publish.json` before debugging the compiler. The publisher builds selected practice pages separately. Copying all of `practice/dist/` would also copy disabled demos.
+```mermaid
+flowchart TD
+    A["npm run test:links"] --> B["DocFX writes docs/_site"]
+    B --> C["Vitest checks the generated site"]
+    C -->|After success run build.js| D["Copy docs/_site"]
+    E["Demos selected by publish.json"] --> F["Assemble dist/pages"]
+    D --> F
+```
 
-See [verification scope](development-workflow.md#verification-scope) for the commands to run after changing shared tooling.
+Open `docs/_site/` to review the guides. Open `dist/pages/` to follow the local catalogue links into the demos. The [publisher](publishing-pipeline.md) builds selected practice pages separately. It never needs the full `practice/dist/` build as an input. For example, React appears in the local practice build while its flag in `publish.json` is false.
+
+## Trace the migration in Git
+
+Use `git show --stat 2cabc17` to see the package move and workflow changes together. Compare `242ce75` for test discovery and `70829f5` for the move to `scripts/publishing/`. The automatic DocFX rebuild came first in `7f49c90`.
