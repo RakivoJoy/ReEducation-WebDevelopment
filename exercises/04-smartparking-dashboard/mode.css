@@ -1,0 +1,51 @@
+/* Keep comparison controls consistent even when plain.css is disabled. */
+.comparison,
+.comparison nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comparison {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: #f1f5f9;
+  color: #152942;
+  font: 600 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.comparison a,
+.comparison label:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+}
+
+.comparison a { color: #174ea6; text-decoration: underline; }
+.comparison [aria-current] {
+  background: #152942;
+  color: white;
+  text-decoration: underline double;
+}
+
+.comparison input { width: 1.25rem; height: 1.25rem; margin: 0; }
+.comparison a:focus-visible,
+.comparison label:has(:focus-visible),
+[data-defaults] :focus-visible {
+  outline: 3px solid #1854bd;
+  outline-offset: 2px;
+}
+
+/* Preserve reflow, touch targets and focus in the browser-default layout. */
+[data-defaults] .sessions { overflow-x: auto; }
+[data-defaults] body { overflow-wrap: anywhere; }
+[data-defaults] body > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
