@@ -46,26 +46,36 @@ The browser applies CSS, responds to theme changes and renders Mermaid. Changing
 
 ## Publish practice examples
 
-Edit `publish.json` in the repository root. Each key under `practice` or `exercises` is a registered folder name. This example selects React, the simulator and two garage exercises.
+Edit `publish.json` in the repository root. This complete example selects React and both SmartParking pages. To keep other projects, merge just the desired entries into the existing sections.
 
 ```json
 {
   "practice": {
-    "01-html-css": false,
-    "02-javascript-basic": false,
-    "02-javascript": false,
-    "03-react": true,
-    "04-Idle-Garage-Simulator": true
+    "03-react": true
   },
   "exercises": {
-    "01-garage-flexbox": true,
-    "02-garage-grid": true
+    "04-smartparking-dashboard": {
+      "enabled": true,
+      "title": "SmartParking dashboard",
+      "description": "Compare Tailwind and plain CSS while repairing a faulty charging station.",
+      "html": "index.html",
+      "assets": [
+        "plain.html",
+        "parking.svg",
+        "plain.css",
+        "mode.css",
+        "mode.mjs",
+        "repair.mjs",
+        "generated/tailwind.css",
+        "generated/tailwind.LICENSE"
+      ]
+    }
   },
   "apps": {}
 }
 ```
 
-- Set a flag to `true` to include the example. Use JSON booleans without quotes.
+- For practice, set a flag to `true` to include the example. Use JSON booleans without quotes.
 - Set it to `false` or remove the entry to remove the route, its files and its links on the next successful deployment. The repository and any previously downloaded copies remain public or available to their owners.
 - Empty both `practice` and `exercises` with `{}` for documentation alone. Keep `PUBLISH_DOCFX` enabled so the deployment replaces the previous site.
 - Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `scripts/publishing/selection.js` and test their relative assets before enabling them.
@@ -74,15 +84,13 @@ The local launcher is `practice/index.html`. Pages generates its own catalogues 
 
 ### Register a static exercise
 
-Add the folder name to `exercises` in `scripts/publishing/selection.js`. Use a numbered folder such as `03-photo-gallery`. The prefix before the first hyphen supplies the exercise number. Entries follow registry order. Supply a trusted plain-text `title`, a short `description` of the layout or interaction, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
+Use a numbered folder such as `05-gallery` under `exercises/`. Add one object under the matching key in `publish.json`. The number before the first hyphen appears beside the title. Object order determines catalogue order. Use plain text for both title and description.
 
-| Source under exercises | Output under dist/pages/exercises | Adjacent stylesheet |
-| --- | --- | --- |
-| `01-garage-flexbox/övning1.html` | `01-garage-flexbox/index.html` | `garage-flex.css` |
-| `02-garage-grid/övning2.html` | `02-garage-grid/index.html` | `garage-grid.css` |
-| `03-web-quality/övning3.html` | `03-web-quality/index.html` | `övning3.css` |
+Choose a top-level HTML file as `html`. The publisher writes it as `index.html`. List each other browser file once in `assets`, including stylesheets, scripts, fonts, icons and required licenses. Use forward slashes and exact case and accents. For a second page add its filename to the list and use relative links in both directions. A sibling link to a named entry preserves that filename too.
 
-The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `tests/publishing/publishing.test.js` and `tests/publishing/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
+Build generated CSS first. For SmartParking, ship the compiled stylesheet and license shown above. Leave compiler inputs, tests, quizzes and assignments out. The homepage preview image is an independent DocFX resource.
+
+Set `enabled` to false or omit the object to remove the demo on rebuild. Disabled entries still need valid metadata. For an invalid manifest check boolean types, duplicate destinations and reserved index.html. For missing files check paths relative to the exercise folder and rebuild generated dependencies. Symlinks and parent paths are rejected. After a successful build check the browser network panel for undeclared files.
 
 The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The Exercises link opens this catalogue. Every link is relative so the same output works under the repository path.
 
@@ -102,7 +110,7 @@ node scripts/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/). Compare **Practice projects** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Follow the Exercises link, check the numbered descriptions and follow the link back home. Follow each garage link and verify its stylesheet loads. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled garage should return 404. Disabling the last entry removes the catalogue route and leaves its description unlinked.
+Open [the preview](http://localhost:8080/). Compare **Practice projects** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Follow the Exercises link, check the numbered descriptions and follow the link back home. Open `/exercises/04-smartparking-dashboard/`, switch to `plain.html` and back, and check `generated/tailwind.css` under that folder. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled demo should return 404. Restore the original manifest entries and rebuild after experimenting. Disabling the last entry removes the catalogue route and leaves its description unlinked.
 
 ## GitHub Actions
 

@@ -30,7 +30,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Done |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Done |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
-| PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
+| PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
 
 ## 1. Change-aware testing
@@ -228,6 +228,8 @@ Requires PUB-07. Compare against the already enabled dashboard.
 - [x] Apply the [web quality guide](../guides/frontend-best-practices.md) and root privacy rules to published pages and modes. Record results and gaps. Leave deployment to the existing reviewed workflow.
 
 ### PUB-09 — Document publishing for contributors
+
+**Evidence** — Parsed the JSON example from the guide and assembled React and both dashboard pages from the root. Disabling the dashboard removed its index. Restored the checked-in build.
 
 Requires PUB-08. Replace the obsolete two-file registration instructions.
 
