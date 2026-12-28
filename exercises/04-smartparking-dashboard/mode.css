@@ -44,6 +44,12 @@
 
 /* Preserve reflow, touch targets and focus in the browser-default layout. */
 [data-defaults] .sessions { overflow-x: auto; }
+
+/* Fit the longest status on a 390px phone. Narrower tables can still scroll. */
+@media (max-width: 30rem) {
+  table th, table td { padding-inline: 0.25rem; }
+}
+
 [data-defaults] body { overflow-wrap: anywhere; }
 [data-defaults] body > nav a {
   display: inline-flex;

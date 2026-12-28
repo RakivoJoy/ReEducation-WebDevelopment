@@ -20,14 +20,18 @@ export function setupRepair(doc) {
     }
   })
 
-  confirm.addEventListener('click', () => {
-    dialog.close()
-    doc.querySelector('.report').remove()
-    doc.querySelector('#fault-count').textContent = '0'
-    // The trigger is gone. Keep keyboard users at the updated section.
-    doc.querySelector('#faults').focus()
-    doc.querySelector('[role="status"]').textContent = 'Space 14 repaired. No current faults.'
-  }, { once: true })
+  confirm.addEventListener(
+    'click',
+    () => {
+      dialog.close()
+      doc.querySelector('.report').remove()
+      doc.querySelector('#fault-count').textContent = '0'
+      // The trigger is gone. Keep keyboard users at the updated section.
+      doc.querySelector('#faults').focus()
+      doc.querySelector('[role="status"]').textContent = 'Space 14 repaired. No current faults.'
+    },
+    { once: true },
+  )
 }
 
 if (typeof document !== 'undefined') setupRepair(document)

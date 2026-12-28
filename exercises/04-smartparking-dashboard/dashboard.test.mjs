@@ -12,6 +12,14 @@ for (const version of ['plain', 'tailwind']) {
   const source = readFileSync(new URL(entry, import.meta.url), 'utf8')
   const url = 'https://example.test/garage/' + entry
 
+  test(version + ' resolves its icon inside the deployed folder', () => {
+    const { document } = new JSDOM(source, { url }).window
+    const icon = document.querySelector('link[rel="icon"]')
+    assert.ok(icon, 'Missing site icon')
+    assert.equal(icon.href, 'https://example.test/garage/parking.svg')
+    assert.match(readFileSync(new URL('parking.svg', import.meta.url), 'utf8'), /<svg /)
+  })
+
   test(version + ' comparison works without scripts', () => {
     const { document } = new JSDOM(source, { url }).window
     const nav = getByRole(document, 'navigation', { name: 'Dashboard versions' })
@@ -57,34 +65,40 @@ for (const version of ['plain', 'tailwind']) {
     }
   })
 
-  test(version + ' switches appearance without losing Overview or unrelated parameters', async () => {
-    const { setupMode } = await import('./mode.mjs')
-    const { window } = new JSDOM(source, { url: url + '?level=A#overview' })
-    setupMode(window)
-    const doc = window.document
-    const select = getByRole(doc, 'combobox', { name: 'Appearance' })
-    for (const [choice, query] of [
-      ['classic', 'palette=classic'],
-      ['defaults', 'style=defaults'],
-      ['classic', 'palette=classic'],
-      ['midnight', ''],
-    ]) {
-      select.value = choice
-      select.dispatchEvent(new window.Event('change'))
+  test(
+    version + ' switches appearance without losing Overview or unrelated parameters',
+    async () => {
+      const { setupMode } = await import('./mode.mjs')
+      const { window } = new JSDOM(source, { url: url + '?level=A#overview' })
+      setupMode(window)
+      const doc = window.document
+      const select = getByRole(doc, 'combobox', { name: 'Appearance' })
+      for (const [choice, query] of [
+        ['classic', 'palette=classic'],
+        ['defaults', 'style=defaults'],
+        ['classic', 'palette=classic'],
+        ['midnight', ''],
+      ]) {
+        select.value = choice
+        select.dispatchEvent(new window.Event('change'))
 
-      assert.equal(window.location.href, url + '?level=A' + (query ? '&' + query : '') + '#overview')
-      assert.equal(doc.documentElement.hasAttribute('data-midnight'), choice === 'midnight')
-      assert.equal(doc.documentElement.hasAttribute('data-defaults'), choice === 'defaults')
-      assert.equal(
-        Boolean(doc.querySelector('link[rel=stylesheet]').disabled),
-        choice === 'defaults' && version === 'plain',
-      )
-      for (const link of doc.querySelectorAll('.comparison a')) {
-        assert.equal(link.search, query ? '?' + query : '')
+        assert.equal(
+          window.location.href,
+          url + '?level=A' + (query ? '&' + query : '') + '#overview',
+        )
+        assert.equal(doc.documentElement.hasAttribute('data-midnight'), choice === 'midnight')
+        assert.equal(doc.documentElement.hasAttribute('data-defaults'), choice === 'defaults')
+        assert.equal(
+          Boolean(doc.querySelector('link[rel=stylesheet]').disabled),
+          choice === 'defaults' && version === 'plain',
+        )
+        for (const link of doc.querySelectorAll('.comparison a')) {
+          assert.equal(link.search, query ? '?' + query : '')
+        }
       }
-    }
-    window.close()
-  })
+      window.close()
+    },
+  )
 
   test(version + ' only confirmation clears the fault until reload', async () => {
     const { window } = new JSDOM(source, { url })
@@ -93,8 +107,12 @@ for (const version of ['plain', 'tailwind']) {
     assert.ok(dialog, 'Expected a repair dialog')
     assert.equal(doc.querySelector('#repair').hidden, true)
     // jsdom lacks the native dialog API. Chrome verifies modality and keyboard focus.
-    dialog.showModal = () => { dialog.open = true }
-    dialog.close = () => { dialog.open = false }
+    dialog.showModal = () => {
+      dialog.open = true
+    }
+    dialog.close = () => {
+      dialog.open = false
+    }
     const { setupRepair } = await import('./repair.mjs')
     setupRepair(doc)
     const trigger = getByRole(doc, 'button', { name: 'Mark as fixed' })
@@ -119,7 +137,10 @@ for (const version of ['plain', 'tailwind']) {
     window.close()
 
     const reload = new JSDOM(source, { url }).window
-    assert.equal(reload.document.querySelector('#fault-count').textContent.trim(), '1 Action required')
+    assert.equal(
+      reload.document.querySelector('#fault-count').textContent.trim(),
+      '1 Action required',
+    )
     reload.close()
   })
 
