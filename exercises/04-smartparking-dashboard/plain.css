@@ -77,3 +77,43 @@ h1 { margin: 0; font-size: 1.5rem; }
   color: white;
   font-size: 0.875rem;
 }
+
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
+
+.sessions, section p {
+  margin: 0;
+  background: white;
+  border: 1px solid #d5dfe9;
+  border-radius: 0.75rem;
+}
+
+.sessions { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+th, td { padding: 0.75rem; text-align: left; }
+thead { background: #e2e8f0; }
+tbody tr { border-top: 1px solid #d5dfe9; }
+
+.active, .completed {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.active { background: #dcfce7; color: #14532d; }
+.completed { background: #e5e7eb; color: #374151; }
+section p { padding: 1rem; border-left: 0.25rem solid #991b1b; }
+
+@media (min-width: 64rem) {
+  body {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+
+  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  header { grid-column: 1 / -1; }
+  nav { flex-flow: column nowrap; align-items: stretch; }
+}

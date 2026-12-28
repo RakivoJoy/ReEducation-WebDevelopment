@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review garage level A revenue, current occupancy, the five latest parking sessions and reported equipment faults in the SmartParking staff dashboard.">
     <title>Garage level A — Status | SmartParking Admin</title>
     <link rel="stylesheet" href="plain.css">
   </head>
@@ -29,6 +30,55 @@
           <dd>1 <span class="warning">Action required</span></dd>
         </div>
       </dl>
+      <h2 id="sessions">Recent parking sessions</h2>
+      <div class="sessions" role="region" aria-labelledby="sessions" tabindex="0">
+        <table aria-labelledby="sessions">
+          <thead>
+            <tr>
+              <th scope="col">Registration</th>
+              <th scope="col">Check-in</th>
+              <th scope="col">Space</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ABC-123</th>
+              <td><time datetime="14:22">14:22</time></td>
+              <td>04</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">XYZ-987</th>
+              <td><time datetime="14:05">14:05</time></td>
+              <td>19</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">KML-442</th>
+              <td><time datetime="13:58">13:58</time></td>
+              <td>12</td>
+              <td><span class="completed">Completed</span></td>
+            </tr>
+            <tr>
+              <th scope="row">LZX-757</th>
+              <td><time datetime="11:23">11:23</time></td>
+              <td>11</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ULL-147</th>
+              <td><time datetime="10:57">10:57</time></td>
+              <td>01</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <section aria-labelledby="faults">
+        <h2 id="faults">Current fault reports</h2>
+        <p><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
+      </section>
     </main>
   </body>
 </html>
