@@ -4,7 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Compare CSS frameworks | Practice 07</title>
+<meta name="description" content="Compare a workshop dashboard built with plain CSS, Bootstrap and Tailwind. Switch between matched designs and framework defaults and explore the live pages." />
     <link rel="stylesheet" href="./comparison.css" />
+    <link rel="stylesheet" href="./mode.css" />
+    <script type="module" src="./mode.js"></script>
   </head>
   <body>
     <header>
@@ -12,10 +15,21 @@
     </header>
     <main class="wrap">
       <h1>One dashboard, three ways</h1>
-      <p>
+      <p id="matched-intro">
         Compare the same workshop data, colors and layout. Open a dashboard to try its controls or
         resize the window. Select a screenshot to open that version.
       </p>
+      <div class="mode-bar">
+        <label
+          ><input id="defaults" type="checkbox" role="switch" aria-describedby="mode-hint" />
+          Framework defaults</label
+        >
+        <span
+          id="mode-hint"
+          data-default-hint="Live previews show browser defaults, Bootstrap components and Tailwind Preflight. Open a dashboard to try it."
+          >Matched design</span
+        >
+      </div>
       <section aria-label="Dashboard versions">
         <article>
           <h2>

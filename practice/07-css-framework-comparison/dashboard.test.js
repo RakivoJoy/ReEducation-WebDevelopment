@@ -4,6 +4,41 @@ import { expect, test } from 'vitest'
 
 const pages = ['plain', 'bootstrap', 'tailwind']
 
+test('all four pages describe their purpose and expose the style switch in a landmark', () => {
+  const descriptions = new Set()
+  const titles = new Set()
+  for (const name of ['index', ...pages]) {
+    const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
+    const { document } = new JSDOM(html).window
+    const description = document.querySelector('meta[name="description"]')?.content
+    expect(description).toBeTruthy()
+    descriptions.add(description)
+    titles.add(document.title)
+    expect(document.querySelectorAll('main h1')).toHaveLength(1)
+    expect(document.querySelector('#defaults').closest('main,header,aside')).not.toBeNull()
+  }
+  expect(descriptions.size).toBe(4)
+  expect(titles.size).toBe(4)
+})
+
+test.each(['index', ...pages])('%s can switch styling without leaving the page', async (name) => {
+  const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
+  const { window } = new JSDOM(html, { url: 'https://example.test/practice/' + name + '.html' })
+  const doc = window.document
+  const toggle = doc.querySelector('#defaults')
+  expect(toggle).not.toBeNull()
+  const { setupMode } = await import('./mode.js')
+  setupMode(window)
+  toggle.click()
+  expect(window.location.search).toBe('?style=defaults')
+  expect(doc.querySelector('a[href*="bootstrap.html"]').search).toBe('?style=defaults')
+  if (name === 'index') expect(doc.querySelectorAll('iframe')).toHaveLength(3)
+  toggle.click()
+  expect(window.location.search).toBe('')
+  expect(doc.querySelectorAll('iframe')).toHaveLength(0)
+  window.close()
+})
+
 test.each(['bootstrap', 'tailwind'])('%s loads browser-ready styles on Live Server', (name) => {
   const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
   const { document } = new JSDOM(html).window
@@ -52,6 +87,10 @@ for (const name of pages) {
       'Design tokens',
     ])
     expect(document.querySelectorAll('details summary')).toHaveLength(3)
+    for (const card of document.querySelectorAll('article')) {
+      const title = card.querySelector('h3').textContent.trim()
+      expect(card.querySelector('summary').getAttribute('aria-label')).toContain(title)
+    }
     expect([...document.querySelectorAll('progress')].map((p) => p.value)).toEqual([18, 24, 12])
     const email = document.querySelector('input[type=email]')
     expect(email.labels[0].textContent).toContain('Email')

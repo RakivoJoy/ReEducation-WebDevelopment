@@ -1,126 +1,128 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 @import './palette.css';
-svg {
-  display: inline-block;
-  vertical-align: middle;
-  margin-right: 0.4rem;
-}
-h1 {
-  letter-spacing: -0.045em;
-}
-h3 {
-  letter-spacing: -0.025em;
-}
-article label,
-output {
-  display: block;
-}
-output {
-  margin-top: 0.65rem;
-}
-progress {
-  accent-color: var(--teal);
-  height: 0.65rem;
-  border: none;
-  border-radius: 1rem;
-  overflow: hidden;
-  background: var(--mist);
-}
-progress::-webkit-progress-bar {
-  background: var(--mist);
-}
-progress::-webkit-progress-value {
-  background: var(--teal);
-}
-progress::-moz-progress-bar {
-  background: var(--teal);
-}
-summary,
-button {
-  cursor: pointer;
-}
-:focus-visible {
-  outline: 3px solid var(--teal);
-  outline-offset: 3px;
-}
-nav a:focus-visible {
-  outline-color: white;
-}
-.dashboard {
-  --bs-body-color: var(--navy);
-  color: var(--navy);
-  background: var(--mist);
-}
-.wrap {
-  max-width: 72rem;
-  padding-inline: 1.25rem;
-}
-.mast,
-.full {
-  background: var(--navy);
-  color: white;
-}
-.nav {
-  background: #ffffff1a;
-  border-radius: 2rem;
-  --bs-nav-link-color: white;
-  --bs-nav-link-hover-color: white;
-  --bs-nav-link-padding-x: 0.75rem;
-}
-.nav-link {
-  border-radius: 2rem !important;
-}
-.nav-link[aria-current] {
-  background: white;
-  color: var(--navy);
-}
-.card {
-  --bs-card-border-radius: 1rem;
-  --bs-card-border-color: #1725541a;
-}
-form.card {
-  display: block;
-}
-.session {
-  flex: 1 1 18rem;
-}
-.open {
-  background: var(--mist);
-}
-.open,
-.accent {
-  color: var(--teal);
-}
-.address {
-  flex: 1 1 14rem;
-  min-width: 0;
-}
-.btn-primary {
-  --bs-btn-bg: var(--teal);
-  --bs-btn-border-color: var(--teal);
-  --bs-btn-hover-bg: var(--navy);
-  --bs-btn-hover-border-color: var(--navy);
-  --bs-btn-active-bg: var(--navy);
-  --bs-btn-active-border-color: var(--navy);
-}
-.form-control:focus,
-.btn:focus-visible,
-.nav-link:focus-visible {
-  box-shadow: 0 0 0 0.2rem #0f766e66;
-  border-color: var(--teal);
-}
-.nav-link:focus-visible {
-  outline: 2px solid white;
-}
+@scope (html:not([data-defaults])) {
+  svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+  }
+  h1 {
+    letter-spacing: -0.045em;
+  }
+  h3 {
+    letter-spacing: -0.025em;
+  }
+  article label,
+  output {
+    display: block;
+  }
+  output {
+    margin-top: 0.65rem;
+  }
+  progress {
+    accent-color: var(--teal);
+    height: 0.65rem;
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--mist);
+  }
+  progress::-webkit-progress-bar {
+    background: var(--mist);
+  }
+  progress::-webkit-progress-value {
+    background: var(--teal);
+  }
+  progress::-moz-progress-bar {
+    background: var(--teal);
+  }
+  summary,
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+  }
+  nav a:focus-visible {
+    outline-color: white;
+  }
+  .dashboard {
+    --bs-body-color: var(--navy);
+    color: var(--navy);
+    background: var(--mist);
+  }
+  .wrap {
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+  .mast,
+  .full {
+    background: var(--navy);
+    color: white;
+  }
+  .nav {
+    background: #ffffff1a;
+    border-radius: 2rem;
+    --bs-nav-link-color: white;
+    --bs-nav-link-hover-color: white;
+    --bs-nav-link-padding-x: 0.75rem;
+  }
+  .nav-link {
+    border-radius: 2rem !important;
+  }
+  .nav-link[aria-current] {
+    background: white;
+    color: var(--navy);
+  }
+  .card {
+    --bs-card-border-radius: 1rem;
+    --bs-card-border-color: #1725541a;
+  }
+  form.card {
+    display: block;
+  }
+  .session {
+    flex: 1 1 18rem;
+  }
+  .open {
+    background: var(--mist);
+  }
+  .open,
+  .accent {
+    color: var(--teal);
+  }
+  .address {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .btn-primary {
+    --bs-btn-bg: var(--teal);
+    --bs-btn-border-color: var(--teal);
+    --bs-btn-hover-bg: var(--navy);
+    --bs-btn-hover-border-color: var(--navy);
+    --bs-btn-active-bg: var(--navy);
+    --bs-btn-active-border-color: var(--navy);
+  }
+  .form-control:focus,
+  .btn:focus-visible,
+  .nav-link:focus-visible {
+    box-shadow: 0 0 0 0.2rem #0f766e66;
+    border-color: var(--teal);
+  }
+  .nav-link:focus-visible {
+    outline: 2px solid white;
+  }
 
-.return-link {
-  color: white;
-  text-decoration: none;
-  font-weight: 700;
-}
-.return-link:hover {
-  text-decoration: underline;
-}
-.return-link:focus-visible {
-  outline-color: white;
+  .return-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .return-link:hover {
+    text-decoration: underline;
+  }
+  .return-link:focus-visible {
+    outline-color: white;
+  }
 }

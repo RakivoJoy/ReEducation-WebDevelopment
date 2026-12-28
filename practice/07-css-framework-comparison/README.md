@@ -1,5 +1,15 @@
 # Practice 07 · Workshop dashboard
 
+Turn on **Framework defaults** on the comparison page or any dashboard. The URL keeps the selection as you switch versions. The previews change from screenshots to live examples.
+
+| Version   | What remains in defaults mode                               |
+| --------- | ----------------------------------------------------------- |
+| Plain CSS | The browser's native HTML styles                            |
+| Bootstrap | Stock cards, badges, buttons and layout utilities           |
+| Tailwind  | Preflight, the base reset, with the utility classes removed |
+
+The comparison controls stay styled in both modes. Turn the switch off to restore the matched design.
+
 ## Preview with Live Server
 
 Serve the repository root and open [the comparison on port 5500](http://127.0.0.1:5500/practice/07-css-framework-comparison/). The three previews stack vertically. Select one to open its dashboard.

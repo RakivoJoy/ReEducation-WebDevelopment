@@ -4,8 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bootstrap | Workshop overview</title>
+<meta name="description" content="Explore a Bootstrap workshop dashboard. Switch between a custom theme and stock Bootstrap cards, availability badges, buttons and email controls." />
     <link rel="stylesheet" href="./generated/bootstrap.css" />
     <script type="module" src="./validation.js"></script>
+    <link rel="stylesheet" href="./mode.css" />
+    <script type="module" src="./mode.js"></script>
   </head>
   <body class="dashboard">
     <header class="mast py-3">
@@ -33,7 +36,18 @@
         </nav>
       </div>
     </header>
-    <main class="container-fluid wrap">
+    <aside class="mode-bar" aria-label="Style comparison">
+      <label
+        ><input id="defaults" type="checkbox" role="switch" aria-describedby="mode-hint" />
+        Framework defaults</label
+      >
+      <span
+        id="mode-hint"
+        data-default-hint="Bootstrap components and utilities with their stock colors and spacing."
+        >Matched design</span
+      >
+    </aside>
+<main class="container-fluid wrap">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 my-5">
         <h1 class="display-5 fw-bold m-0">Workshop overview</h1>
         <time datetime="2026-10-14" class="small fw-semibold">Wednesday, 14 October 2026</time>
@@ -70,7 +84,7 @@
               ></progress
             ></label>
             <details class="mt-4">
-              <summary class="fw-semibold accent">Session details</summary>
+              <summary aria-label="Session details for Flexbox essentials" class="fw-semibold accent">Session details</summary>
               <p>Arrange a responsive toolbar with flex-wrap. Studio 1 · 60 min</p>
             </details>
           </div>
@@ -91,7 +105,7 @@
               ></progress
             ></label>
             <details class="mt-4">
-              <summary class="fw-semibold accent">Session details</summary>
+              <summary aria-label="Session details for Accessible navigation patterns" class="fw-semibold accent">Session details</summary>
               <p>Build a menu that works with a keyboard. Studio 2 · 60 min</p>
             </details>
           </div>
@@ -112,17 +126,17 @@
               ></progress
             ></label>
             <details class="mt-4">
-              <summary class="fw-semibold accent">Session details</summary>
+              <summary aria-label="Session details for Design tokens" class="fw-semibold accent">Session details</summary>
               <p>Create a reusable color palette. Studio 3 · 60 min</p>
             </details>
           </div>
         </article>
       </div>
-      <form class="card p-4 mt-4 mb-5">
+      <form aria-label="Check an email address" class="card p-4 mt-4 mb-5">
         <label for="email" class="fw-semibold">Email for session updates</label>
         <div class="d-flex flex-wrap gap-3 mt-2">
           <input
-            id="email"
+            id="email" aria-describedby="email-status"
             type="email"
             required
             autocomplete="off"
@@ -131,7 +145,7 @@
           />
           <button class="btn btn-primary px-4">Check email</button>
         </div>
-        <output class="small">Local check only. Nothing is sent or saved.</output>
+        <output id="email-status" for="email" class="small">Local check only. Nothing is sent or saved.</output>
       </form>
     </main>
   </body>

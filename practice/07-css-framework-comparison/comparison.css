@@ -88,3 +88,21 @@ img {
   width: 100%;
   height: auto;
 }
+[data-defaults] #matched-intro,
+[data-defaults] article p,
+[data-defaults] article code,
+.preview img[hidden] {
+  display: none;
+}
+.preview iframe {
+  display: block;
+  border: 0;
+  width: 100%;
+  background: white;
+  pointer-events: none;
+}
+main .mode-bar {
+  background: white;
+  border-radius: 1rem;
+  justify-content: flex-start;
+}

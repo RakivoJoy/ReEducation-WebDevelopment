@@ -1,0 +1,84 @@
+/* Keep comparison controls usable even when the dashboard has no theme. */
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  background: #f1f5f9;
+  color: #172554;
+  font:
+    0.9375rem/1.5 system-ui,
+    sans-serif;
+  text-align: center;
+}
+.mode-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  font-weight: 650;
+}
+#defaults {
+  appearance: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  border: 2px solid currentColor;
+  border-radius: 1rem;
+  background: white;
+  color: #475569;
+  margin: 0;
+  cursor: pointer;
+}
+#defaults::before {
+  content: '';
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.125rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+#defaults:checked {
+  color: #0f766e;
+}
+#defaults:checked::before {
+  transform: translateX(1rem);
+}
+#defaults:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+[data-defaults] body:has(.return-link) header {
+  padding: 1rem;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+[data-defaults] header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+[data-defaults] .return-link,
+[data-defaults] header nav a {
+  color: #174ea6;
+  text-decoration: underline;
+}
+[data-defaults] header nav [aria-current] {
+  font-weight: bold;
+}
+[data-defaults] header nav .active {
+  color: white;
+}
+[data-defaults] .return-link svg {
+  display: none;
+}
+[data-preview] header,
+[data-preview] .mode-bar {
+  display: none;
+}
+[data-preview] body {
+  display: flow-root;
+}
