@@ -34,7 +34,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
 | TOOL-04 | One root package | 8 | 10 | 9 | 720 | Done |
 | TOOL-05 | Change-aware testing | 10 | 10 | 9 | 900 | Done |
-| TOOL-06 | From manifest to GitHub Pages | 10 | 9 | 9 | 810 | Ready |
+| TOOL-06 | From manifest to GitHub Pages | 10 | 9 | 9 | 810 | Done |
 
 ## 1. Change-aware testing
 
@@ -300,12 +300,14 @@ For learners maintaining the repository. Trace a garage edit and a shared edit t
 
 ### TOOL-06 From manifest to GitHub Pages
 
+**Evidence** — Assembly included all three guides. Both HTML pages and generated CSS existed, and the final quiz was absent. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
+
 For learners maintaining the repository. Follow SmartParking from the manifest through assembly and distinguish preview, upload and deployment.
 
 **Acceptance criteria**
 
-- [ ] Write docs/guides/publishing-pipeline.md with a Mermaid diagram and a reproducible example.
-- [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
+- [x] Write [From manifest to GitHub Pages](../guides/publishing-pipeline.md) with a Mermaid diagram and a reproducible example.
+- [x] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ## Final PR evidence
 
