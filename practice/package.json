@@ -25,6 +25,7 @@
   "scripts": {
     "garage:balance": "node 04-Idle-Garage-Simulator/tools/report.js",
     "garage:demo": "node 04-Idle-Garage-Simulator/tools/demo.js",
+    "test:affected": "node ../scripts/affected.mjs",
     "test": "vitest run",
     "test:html": "vitest run --project html",
     "test:frameworks": "vitest run --project frameworks",

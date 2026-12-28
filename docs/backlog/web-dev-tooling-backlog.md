@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | Ready |
+| TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Blocked |
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Blocked |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Blocked |
@@ -36,6 +36,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 ## 1. Change-aware testing
 
 ### TOOL-01 Run affected-project tests locally and in CI
+
+**Evidence** — Node 24.24 baseline 190 tests in 59 files (5.46 s). Missing selector failed first. Shared package change selected all 194 tests in 60 files (4.84 s), all passed.
 
 Use the current `practice/` package and named Vitest projects first. Keep selection independent of the package location so ROOT-03 and ROOT-04 can move it without changing its decisions. Use existing unit and integration suites without adding a build orchestrator or remote cache.
 
