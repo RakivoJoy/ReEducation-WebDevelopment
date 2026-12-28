@@ -12,7 +12,7 @@ Start behavior changes with a failing check where practical. Follow the [atomic 
 
 ## Prioritization
 
-ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows delivery order. Dependencies and the agreed sequence take precedence over provisional scores. Navigation is last by choice.
+ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows delivery order. Dependencies and the agreed sequence take precedence over provisional scores. The infrastructure walkthroughs follow navigation in reading order.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -32,6 +32,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
+| TOOL-04 | One root package | 8 | 10 | 9 | 720 | Ready |
 
 ## 1. Change-aware testing
 
@@ -270,6 +271,17 @@ Follow PUB-09. Help recruiters and developers reach the source from the portfoli
 - [x] Add a prominent **View on GitHub** link to the header or introduction with a GitHub icon and accessible name. Target the [repository](https://github.com/RakivoJoy/ReEducation-WebDevelopment). Add the [author profile](https://github.com/RakivoJoy) to the footer and retain project source links.
 - [x] Check destinations, visual consistency, keyboard order and visible focus on mobile and desktop in both themes. Verify the standalone and combined homepages under the repository prefix.
 - [x] Update the homepage maintenance notes in the [DocFX guide](../guides/docfx.md) and verify the documented link checks.
+
+## 5. Infrastructure walkthroughs
+
+### TOOL-04 One root package
+
+For learners maintaining the repository. Explain the move from practice to the root, test discovery and the three output folders.
+
+**Acceptance criteria**
+
+- [ ] Write docs/guides/root-tooling.md with a Mermaid diagram and a reproducible example.
+- [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ## Final PR evidence
 
