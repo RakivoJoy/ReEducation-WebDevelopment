@@ -4,6 +4,15 @@ import { expect, test } from 'vitest'
 
 const pages = ['plain', 'bootstrap', 'tailwind']
 
+test.each(['bootstrap', 'tailwind'])('%s loads browser-ready styles on Live Server', (name) => {
+  const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
+  const { document } = new JSDOM(html).window
+  const href = document.querySelector('link[rel="stylesheet"]').getAttribute('href')
+  const css = readFileSync(new URL(href, import.meta.url), 'utf8')
+  expect(css).not.toMatch(/@import|@theme|@source/)
+  expect(css).toContain(name === 'bootstrap' ? '.d-flex{' : '.flex{')
+})
+
 test('the README and comparison link the same dashboard previews', () => {
   const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
   const { document } = new JSDOM(read('./index.html')).window

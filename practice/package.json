@@ -26,6 +26,7 @@
     "test": "vitest run",
     "test:html": "vitest run --project html",
     "test:frameworks": "vitest run --project frameworks",
+    "styles:frameworks": "node 07-css-framework-comparison/build-styles.js",
     "test:basic": "vitest run --project basic",
     "test:javascript": "vitest run --project javascript",
     "test:react": "vitest run --project react",

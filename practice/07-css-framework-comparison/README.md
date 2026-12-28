@@ -1,5 +1,13 @@
 # Practice 07 · Workshop dashboard
 
+## Preview with Live Server
+
+Serve the repository root and open [the comparison on port 5500](http://127.0.0.1:5500/practice/07-css-framework-comparison/). The three previews stack vertically. Select one to open its dashboard.
+
+Live Server serves files directly. The Bootstrap and Tailwind pages load precompiled CSS from `generated/` so they work without a package install. After changing framework styles, the palette or Tailwind classes, regenerate those files with `npm run styles:frameworks --prefix practice` and include the updated files with your changes.
+
+## Edit with Vite
+
 Use Node 24 from the repository root. On a fresh checkout, run `npm ci --prefix practice` first.
 
 ```sh
@@ -14,7 +22,7 @@ Open [the comparison](http://127.0.0.1:5173/07-css-framework-comparison/) and ch
 | Bootstrap | [bootstrap.html](bootstrap.html) | [bootstrap.css](bootstrap.css) |
 | Tailwind  | [tailwind.html](tailwind.html)   | [tailwind.css](tailwind.css)   |
 
-All three use [the same palette](palette.css) and [local email validation](validation.js). Use Vite to compile the framework imports.
+All three use [the same palette](palette.css) and [local email validation](validation.js). Vite and the Pages build compile the source styles in the table directly.
 
 See the [comparison guide](../../docs/guides/css-framework-comparison.md) for matching Flexbox rules and measured results.
 

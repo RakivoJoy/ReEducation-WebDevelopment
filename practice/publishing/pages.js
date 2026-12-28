@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { dashboardPlugins } from '../07-css-framework-comparison/dashboard-plugins.js'
 import { projects, dashboardPages } from '../projects.js'
 import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
 
@@ -24,7 +24,7 @@ export async function buildPage(name, outDir) {
     configFile: false,
     publicDir: false,
     base: './',
-    plugins: dashboard ? [tailwindcss()] : [react()],
+    plugins: dashboard ? dashboardPlugins() : [react()],
     logLevel: 'warn',
     build: {
       outDir,

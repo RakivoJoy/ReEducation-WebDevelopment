@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import { dashboardPlugins } from './07-css-framework-comparison/dashboard-plugins.js'
 import { configDefaults } from 'vitest/config'
 import { projects, dashboardPages } from './projects.js'
 
@@ -38,7 +38,7 @@ export default defineConfig({
     ],
   },
   plugins: [
-    tailwindcss(),
+    dashboardPlugins(),
     reactPlugins,
     {
       name: 'classic-catalogue',

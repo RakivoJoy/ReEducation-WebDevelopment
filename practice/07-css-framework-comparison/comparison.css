@@ -11,7 +11,7 @@ body {
     sans-serif;
 }
 .wrap {
-  width: min(92%, 90rem);
+  width: min(92%, 70rem);
   margin: auto;
 }
 header {
@@ -44,12 +44,11 @@ main > p {
 }
 section {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 1.25rem;
   margin: 2.5rem 0;
 }
 article {
-  flex: 1 1 21rem;
   min-width: 0;
   background: white;
   display: flex;
