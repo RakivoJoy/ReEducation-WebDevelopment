@@ -19,7 +19,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Done |
-| ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | In progress |
+| ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Done |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Done |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Done |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | In progress |
@@ -90,15 +90,17 @@ Depends on ROOT-01. npm executes lifecycle scripts in the directory containing t
 
 ### ROOT-03 Move shared dependencies and commands to the root
 
+**Evidence** — Windows clean clone at f43456a used Node 24.15.0 and npm 11.12.1. Root npm ci installed 229 packages offline. Both verification modes, lint, formatting, types, practice build and 210 post-generation tests passed. One pretest hook generated DocFX for nine passing link checks. No compatibility wrappers remain.
+
 **Evidence** — Root npm test initially failed ENOENT. Fixed three broken handover links after relocation. Nine link tests, lint, typecheck and practice build passed. Switched install callers here to keep CI buildable.
 
 Depends on ROOT-02.
 
 **Acceptance criteria**
 
-- [ ] Establish the root manifest and lockfile using the agreed layout. Preserve dependency versions and platform-specific packages. Verify a clean `npm ci`.
-- [ ] Expose `npm test`, existing project aliases, `npm run dev`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from the root. Preserve practice-specific Vite inputs, generated assets and output directories. Exclude generated and vendor files from checks.
-- [ ] When the link script moves to the root, change the hook to `"pretest:links": "dotnet docfx docfx.json"`. Remove the parent-directory change and ensure compatibility commands trigger exactly one build.
+- [x] Establish the root manifest and lockfile using the agreed layout. Preserve dependency versions and platform-specific packages. Verify a clean `npm ci`.
+- [x] Expose `npm test`, existing project aliases, `npm run dev`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from the root. Preserve practice-specific Vite inputs, generated assets and output directories. Exclude generated and vendor files from checks.
+- [x] When the link script moves to the root, change the hook to `"pretest:links": "dotnet docfx docfx.json"`. Remove the parent-directory change and ensure compatibility commands trigger exactly one build.
 
 ### ROOT-04 Separate shared tests from project tests
 
