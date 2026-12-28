@@ -1,6 +1,26 @@
 // DocFX renders the theme switcher and article outline asynchronously.
 export default {
   start() {
+    for (const [id, label] of Object.entries({
+      autocollapse: 'Main',
+      toc: 'Table of contents',
+      breadcrumb: 'Breadcrumb',
+      affix: 'On this page',
+    })) {
+      document.getElementById(id)?.setAttribute('aria-label', label)
+    }
+
+    // Keep short examples out of the tab order as the viewport changes.
+    const scrollRegions = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) target.tabIndex = 0
+        else target.removeAttribute('tabindex')
+      }
+    })
+    document.querySelectorAll('article :is(table, pre, pre > code)').forEach((region) => {
+      scrollRegions.observe(region)
+    })
+
     function enhanceNavigation() {
       const toggle = document.querySelector('header a.dropdown-toggle:not([href])')
       const heading = document.querySelector('#affix h5')
