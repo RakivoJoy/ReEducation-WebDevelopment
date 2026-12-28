@@ -6,9 +6,20 @@
     <meta name="description" content="Review garage level A revenue, current occupancy, the five latest parking sessions and reported equipment faults in the SmartParking staff dashboard.">
     <title>Garage level A — Status | SmartParking Admin</title>
     <link rel="stylesheet" href="plain.css">
+    <link rel="stylesheet" href="mode.css">
+    <script type="module" blocking="render" src="mode.mjs"></script>
   </head>
   <body>
-    <header>SmartParking Admin</header>
+    <header>
+      SmartParking Admin
+      <div class="comparison">
+        <nav aria-label="Dashboard versions">
+          <a href="plain.html" aria-current="page">Plain CSS</a>
+          <a href="tailwind.html">Tailwind CSS</a>
+        </nav>
+        <label hidden><input type="checkbox" id="defaults"> Framework defaults</label>
+      </div>
+    </header>
     <nav aria-label="Primary">
       <a href="#overview" aria-current="page">Overview</a>
       <span>Camera views (unavailable)</span>

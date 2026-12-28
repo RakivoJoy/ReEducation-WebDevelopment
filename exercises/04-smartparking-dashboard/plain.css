@@ -13,7 +13,7 @@ header {
   font-weight: 700;
 }
 
-nav {
+body > nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -23,7 +23,7 @@ nav {
   color: #526175;
 }
 
-a {
+body > nav a {
   padding: 0.75rem;
   background: #d7f5ee;
   color: #075548;
@@ -115,5 +115,5 @@ section p { padding: 1rem; border-left: 0.25rem solid #991b1b; }
 
   .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   header { grid-column: 1 / -1; }
-  nav { flex-flow: column nowrap; align-items: stretch; }
+  body > nav { flex-flow: column nowrap; align-items: stretch; }
 }
