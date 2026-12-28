@@ -4,7 +4,7 @@
 
 Make a growing garage easy to manage, give each floor a trade-off and let players delegate purchases. Keep tuning accessible to someone who edits numbers without writing JavaScript.
 
-The [previous playtest](TODO-idle-garage-5.md) remains open. Respect the [handover](../../../../practice/04-Idle-Garage-Simulator/handovers/003-playtest.md) until the player accepts IGS-30 or explicitly authorizes proceeding separately. After plan approval Codex owns implementation, tests and documentation. The player owns the final quiz and playtest. PR approval remains separate.
+The [previous playtest](TODO-idle-garage-5.md) remains open. Respect the [handover](../../handovers/003-playtest.md) until the player accepts IGS-30 or explicitly authorizes proceeding separately. After plan approval Codex owns implementation, tests and documentation. The player owns the final quiz and playtest. PR approval remains separate.
 
 ## Prioritization
 
@@ -92,7 +92,7 @@ Live integration initially kept four bays after the first decision. All 50 garag
 
 Requires the behavior delivered in IGS-31–36. Include relevant documentation in each independently delivered PR before handoff.
 
-- [x] Update the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md), project design and systems pages, and [maintainer guide](../../../../practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md). Explain floor trade-offs, prices, layout, online savings and old saves. Give non-coders a file map, valid ranges, a 25% to 30% example, rebuild steps and rollback.
+- [x] Update the [player README](../../README.md), project design and systems pages, and [maintainer guide](../../docs/idle-garage-simulator.md). Explain floor trade-offs, prices, layout, online savings and old saves. Give non-coders a file map, valid ranges, a 25% to 30% example, rebuild steps and rollback.
 - [x] From `practice/` run `npm run test:garage`, scoped ESLint and Prettier checks and `npm run build:project -- garage`. TypeScript covers React only. Verify documented examples, links and navigation. Build DocFX for site changes and record warnings and skipped checks.
 
 Player and maintainer instructions updated. DocFX passed with zero warnings and errors. The tuning anchor and navigation entry exist. The 120-second guide example returned 519.836 coins.

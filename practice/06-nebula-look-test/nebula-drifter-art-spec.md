@@ -36,6 +36,6 @@ Empty slots 3–5 offer three variations. Frozen Silence emphasizes sparse icy s
 
 ## Requested refinements awaiting planning
 
-The [latest feedback](TODOs.md) asks for continuous surrounding mist throughout Inside a nebula, including between local clouds. It also asks for wider spacing with occasional irregular groups, smooth distant arrivals distinguishable from stars, stable object identity across region changes, and six color variants per type (three common, two uncommon and one rare). Move the target label lower between the reticle and the entity's head. These are review targets for a future pass.
+The [latest feedback](backlog/TODOs.md) asks for continuous surrounding mist throughout Inside a nebula, including between local clouds. It also asks for wider spacing with occasional irregular groups, smooth distant arrivals distinguishable from stars, stable object identity across region changes, and six color variants per type (three common, two uncommon and one rare). Move the target label lower between the reticle and the entity's head. These are review targets for a future pass.
 
 See the [technical spec](nebula-drifter-tech-spec.md) for rendering controls and the [gameplay draft](nebula-drifter-game-spec.md) for proposed interactions and audio.

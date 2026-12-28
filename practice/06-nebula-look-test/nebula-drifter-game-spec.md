@@ -30,4 +30,4 @@ An asteroid hit bumps the entity and randomly triggers one temporary effect. A s
 
 The original design favors smooth frame pacing during play. The accepted look test prioritizes detail and permits hovering. Decide how settings, pausing and assisted flight interact with a run before defining a timer. Decide whether all five current regions remain accessible in game mode. Photo mode and visible evolution from collected matter remain later ideas.
 
-See the [art direction](nebula-drifter-art-spec.md), [implemented flight and rendering](nebula-drifter-tech-spec.md) and [Part B ticket list](nebula-drifter-backlog.md#part-b-game-on-hold-by-developer-decision). Review comments belong here before any gameplay backlog is approved.
+See the [art direction](nebula-drifter-art-spec.md), [implemented flight and rendering](nebula-drifter-tech-spec.md) and [Part B ticket list](backlog/nebula-drifter-backlog.md#part-b-game-on-hold-by-developer-decision). Review comments belong here before any gameplay backlog is approved.

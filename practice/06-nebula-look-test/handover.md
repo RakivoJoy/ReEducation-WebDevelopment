@@ -2,15 +2,15 @@
 
 ## Start the next session here
 
-**Stop point** — The developer approved [NL-11](../../docs/backlog/archive/TODO-nebula-drifter-1.md), [NV-08](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) and [DR-57](nebula-drifter-backlog.md) separately. Part A is complete. Part B remains on hold by explicit request. No gameplay, music, warp, publication or PR approval follows from visual acceptance.
+**Stop point** — The developer approved [NL-11](backlog/archive/TODO-nebula-drifter-1.md), [NV-08](backlog/archive/TODO-nebula-drifter-2.md) and [DR-57](backlog/nebula-drifter-backlog.md) separately. Part A is complete. Part B remains on hold by explicit request. No gameplay, music, warp, publication or PR approval follows from visual acceptance.
 
-1. Run `git status -sb` and stay on `feature/nebula-drifter`. Read the repository and [project rules](AGENTS.md), then the [README](README.md) and current [TODOs](TODOs.md). Preserve any newer developer edits.
+1. Run `git status -sb` and stay on `feature/nebula-drifter`. Read the repository and [project rules](AGENTS.md), then the [README](README.md) and current [TODOs](backlog/TODOs.md). Preserve any newer developer edits.
 2. The [gameplay proposal](nebula-drifter-game-spec.md) awaits developer review. Its first table covers run format, scanning, setbacks, progression and the run ending. Record feedback before planning gameplay. Keep free flight usable independently.
 3. For look-test work, compare the [technical spec](nebula-drifter-tech-spec.md) with the [art spec](nebula-drifter-art-spec.md). Revision 2 implementation and evidence end at `6d7097e`. New feedback arrived in `99bc824`. The two acceptance commits are `14f3d7a` and `7cfec39`.
 
 ## Next look-test proposal
 
-The latest TODOs request a new backlog and a short decision quiz before implementation. Use the [ICE template](../../docs/templates/ICE-BACKLOG.md) under `docs/backlog/nebula-drifter/`. No further implementation is approved. Keep the following separate from gameplay.
+The latest TODOs request a new backlog and a short decision quiz before implementation. Use the [ICE template](../../docs/templates/ICE-BACKLOG.md) under `practice/06-nebula-look-test/backlog/`. No further implementation is approved. Keep the following separate from gameplay.
 
 - **Object continuity.** Reproduce popping and apparent type changes while crossing a boundary at seed 7321. Compare a moving pass with a pinned region. Inspect regional substitutions in population.js. Consider wider spacing, varied groups, distinct distant silhouettes and six color choices per type.
 - **Cloud coverage.** The previous change increased sky mist. The developer wants the feeling of flying through a cloud across the entire Inside a nebula region. Compare a cloud center with the gap between two volumes.

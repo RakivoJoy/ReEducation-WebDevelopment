@@ -1,6 +1,6 @@
 # Nebula Drifter look test revisions
 
-**Approved with adjustments.** Developer predicts fixed resolution and cloud sampling will help most, possibly edge smoothing. Foreground and planets remain grainy when frozen. Prioritize quality over FPS. Lightweight tests. Codex implements and verifies one ticket at a time, the developer predicts the result and reviews the visuals once at the end. No changes to the [original record](../../../practice/06-nebula-look-test/nebula-drifter-backlog.md). DR-57 remains in progress. Exclude gameplay, collision physics, warp, music and publication.
+**Approved with adjustments.** Developer predicts fixed resolution and cloud sampling will help most, possibly edge smoothing. Foreground and planets remain grainy when frozen. Prioritize quality over FPS. Lightweight tests. Codex implements and verifies one ticket at a time, the developer predicts the result and reviews the visuals once at the end. No changes to the [original record](../nebula-drifter-backlog.md). DR-57 remains in progress. Exclude gameplay, collision physics, warp, music and publication.
 
 **Learning goal** — Explain how resolution, sampling and glow affect perceived sharpness and frame time. Before testing, predict which change will help most and whether freezing motion will remove the grain.
 

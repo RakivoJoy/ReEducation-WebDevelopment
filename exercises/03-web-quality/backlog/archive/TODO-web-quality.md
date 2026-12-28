@@ -2,7 +2,7 @@
 
 > **Done · 2026-12-26** — The developer waived the remaining WQ-05 manual checkpoint for archival. Earlier instructions and unchecked items below are historical. No additional testing or PR approval is implied.
 
-Make the four spaces in the [SmartParking assignment](../../../../exercises/03-web-quality/exercise03.md) understandable by keyboard and assistive technology. Explain what a Lighthouse score can and cannot tell us about that experience.
+Make the four spaces in the [SmartParking assignment](../../exercise03.md) understandable by keyboard and assistive technology. Explain what a Lighthouse score can and cannot tell us about that experience.
 
 Codex handles implementation and checks. The learner reviews once at WQ-05 before any PR. Predictions are deferred to that review. Keep raw Lighthouse reports local.
 
@@ -73,7 +73,7 @@ After WQ-04, the learner verifies the result. Keep this ticket **In progress** u
 2. In Chrome press Ctrl+O and select `exercises/03-web-quality/övning3.html`. Keep the CSS in the same folder. No server is needed for steps 2–4.
 3. Reload and press Tab through Karta, Info and spaces 1–4. Reverse with Shift+Tab. A skipped space, invisible outline or trapped focus fails the check.
 4. In DevTools → Elements, inspect each space in the Accessibility pane. Expect “Parkeringsruta 1: Upptagen”, the same status for 2 and 4, and “Parkeringsruta 3: Ledig”. Fail any mismatch or separately exposed car emoji.
-5. Serve the garage over HTTP using the [checkpoint instructions](../../../../exercises/03-web-quality/web-quality-checkpoint.md). In Chrome DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
+5. Serve the garage over HTTP using the [checkpoint instructions](../../web-quality-checkpoint.md). In Chrome DevTools → Lighthouse select Desktop, Accessibility and SEO, then Analyze page load. For either score below 100, record the failing audit, correct the cause and rerun both categories. Repeat keyboard checks after fixes.
 6. Close the tabs and stop the local server. Record Chrome version, scores, focus order, names, surprises and the learner’s decision here. Pause handoff until the learner approves continuing.
 
-**Completion** — [Four Desktop runs](../../../../exercises/03-web-quality/reports/README.md) recorded. Final CLI scores 100/100. Repeat audits use the local HTTP address supplied by the reviewer. Keyboard order, names, focus styles and toggles verified in Chrome. All 55 practice tests, lint, formatting, type checks and build passed individually after a file lock blocked npm ci. Awaiting [learner review](../../../../exercises/03-web-quality/web-quality-checkpoint.md) and acceptance.
+**Completion** — [Four Desktop runs](../../reports/README.md) recorded. Final CLI scores 100/100. Repeat audits use the local HTTP address supplied by the reviewer. Keyboard order, names, focus styles and toggles verified in Chrome. All 55 practice tests, lint, formatting, type checks and build passed individually after a file lock blocked npm ci. Awaiting [learner review](../../web-quality-checkpoint.md) and acceptance.

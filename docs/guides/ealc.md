@@ -50,7 +50,7 @@ The developer approves the plan and decides whether a manual checkpoint is compl
 flowchart TD
     Rules["AGENTS.md<br/>Branch, identity and approval rules"] --> Ticket
     Template["docs/templates/ICE-BACKLOG.md<br/>Priorities and acceptance criteria"] --> Ticket
-    Ticket["docs/backlog/project/TODO-*.md<br/>Active ticket and learning goal"]
+    Ticket["Active backlog<br/>Ticket and learning goal"]
     Ticket --> Tests["AGENTS.md<br/>Choose the test coverage"]
     Ticket --> Demo["agentic-ai-demo.md<br/>Prepare the manual checkpoint"]
     Ticket --> Docs["docfx.md<br/>Build and check the guides"]
@@ -59,12 +59,12 @@ flowchart TD
     Demo --> Evidence
     Docs --> Evidence
     Evidence["Update the ticket<br/>Results, feedback and approval"] --> Review["agentic-ai-pull-request.md<br/>Prepare the review"]
-    Evidence -->|Backlog closed| Archive["docs/backlog/project/archive/<br/>Keep the completed record"]
+    Evidence -->|Backlog closed| Archive["backlog/archive/<br/>Keep the completed record"]
     style Ticket fill:#dbeafe,stroke:#2563eb,color:#172554
     style Evidence fill:#d1fae5,stroke:#047857,color:#064e3b
 ```
 
-Use the [Mermaid guide](mermaid.md) when diagrams change and [DocFX](docfx.md) to verify the site.
+Choose the [backlog folder](development-workflow.md#backlog-planning) by scope. Keep a single project's tickets with that project and shared work in `docs/backlog/`. Use the [Mermaid guide](mermaid.md) when diagrams change and [DocFX](docfx.md) to verify the site.
 
 ## Keep personal and agent commits separate
 

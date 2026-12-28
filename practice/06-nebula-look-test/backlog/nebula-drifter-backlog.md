@@ -5,7 +5,7 @@ Part A is accepted. Part B remains on hold by developer decision. Starting gamep
 ## Instructions for agents
 
 - The HTML prototype is absent. Use the supplied JSON and specs as references.
-- Use the [current look test](README.md) to reproduce the accepted build.
+- Use the [current look test](../README.md) to reproduce the accepted build.
 - Delegated through A6. Keep look approval and PR approval with the human.
 - Every visual feature ships with live settings.
 - ICE = Impact × Confidence × (10 − Effort), each scored 1–9 (sign-off impact is 10).
@@ -170,7 +170,7 @@ Entries record implementation, not human acceptance. The initial registration te
 
 ### Original human checkpoint (historical)
 
-1. Predict how nearby motion and field of view affect the sense of speed. Follow the [launch instructions](README.md#launch) and use only the demo canvas for captures.
+1. Predict how nearby motion and field of view affect the sense of speed. Follow the [launch instructions](../README.md#launch) and use only the demo canvas for captures.
 2. With seed 7321, compare Cruise and Sprint using 1 and 2, the wheel and held boost. Toggle reduced motion. Stars should remain distant and outlines should stay readable. Record any drift, clipping or uncomfortable changes.
 3. In Look lab, restore each local `artifacts/Nebula-captures/A6-*-reference.png`. Each has matching JSON and a frozen view. Press Escape and F to resume. Compare Adaptive, Halo, Ink, Rim and Off against all four regions. If a silhouette disappears, record the area, mode and seed and save a PNG.
 4. Save preferred settings, reset the lab and reload to return to the start. The developer chooses references and explicitly accepts or requests changes. Keep Part B on hold. PR approval is separate.

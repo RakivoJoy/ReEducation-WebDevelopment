@@ -65,8 +65,15 @@ When creating a backlog, use the [ICE backlog template](../templates/ICE-BACKLOG
 - Prefer one or two ticket ID prefixes per backlog and never exceed three. Use descriptive titles and section headings to distinguish technologies and phases. Keep IDs stable once referenced in commits or pull requests.
 - Include at least one dedicated, ICE-scored documentation ticket in every backlog, even when the work has no manual checkpoint. Name the audience, changed behavior, target pages, dependencies and verification evidence. Schedule documentation before handoff and cover every independently delivered PR.
 - For every manual [EALC checkpoint](agentic-ai-demo.md), include numbered verification steps in the ticket itself. Give the learning goal, prediction prompt, safe setup, exact commands or UI actions, concrete inputs, expected success and failure results, cleanup, and feedback to record. Never include secrets. Identify the approval boundary and keep the checkpoint **In progress** until the developer verifies it and approves continuing.
-- Keep active backlog files in `docs/backlog/<project>/`. For a specific task, start with the relevant ticket and its prerequisites.
-- When a backlog closes, move the whole file to `docs/backlog/<project>/archive/` and update links to and from it. Consult archived backlogs when you need historical context, a past decision, or verification evidence.
+- Choose the backlog folder by the scope of the work. Keep related TODO lists there too. Start with the relevant ticket and its prerequisites.
+
+| Scope | Active files | Closed files |
+| --- | --- | --- |
+| One practice project | `practice/<project>/backlog/` | `practice/<project>/backlog/archive/` |
+| One exercise | `exercises/<project>/backlog/` | `exercises/<project>/backlog/archive/` |
+| Repository-wide or cross-project | `docs/backlog/` | `docs/backlog/archive/` |
+
+When a backlog closes, move the whole file into its sibling archive folder and update links to and from it. Keep a file with unfinished or paused tickets in the active folder until the whole backlog closes. Use archived records for historical context, decisions and verification evidence.
 
 ## Codex commit identity
 
