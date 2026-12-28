@@ -24,6 +24,8 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet tool restore
       - run: dotnet docfx docfx.json
+      - name: Verify generated and Markdown links
+        run: dotnet test scripts/DocLinks
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
