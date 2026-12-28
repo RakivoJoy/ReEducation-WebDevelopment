@@ -18,7 +18,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
-| ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | In progress |
+| ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Done |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | In progress |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Done |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Done |
@@ -68,6 +68,8 @@ Depends on TOOL-01. Include its selector and matrix in the migration inventory. 
 
 ### ROOT-02 Rebuild DocFX before link tests
 
+**Evidence** — Disposable checkout of 7f49c90 with restored DocFX 2.78.5 and npm run test:links --prefix practice passed nine checks with missing and stale output. The new verification-marker heading appeared in the generated homepage. A broken fragment failed two checks. Malformed docfx.json stopped npm before Vitest. The root command reproduced both failure paths.
+
 **Evidence** — Disposable build omitted a subsequently added heading. New lifecycle ran DocFX once, nine tests passed. Destructive failure probes reserved for disposable verification.
 
 Depends on ROOT-01. npm executes lifecycle scripts in the directory containing the package manifest. While the script lives in `practice/package.json`, use the requested hook.
@@ -80,9 +82,9 @@ Depends on ROOT-01. npm executes lifecycle scripts in the directory containing t
 
 **Acceptance criteria**
 
-- [ ] In a disposable checkout, reproduce stale output by changing a published heading after a build. Demonstrate that the previous command leaves the old HTML unchanged.
-- [ ] After tool restore, run `npm run test:links --prefix practice` with missing and stale output. Verify the current heading is generated before Vitest checks both Markdown and DocFX. Verify a failed build stops the command and a broken fragment fails the test.
-- [ ] Remove the redundant standalone generation step from the DocFX workflow in the same change. Retain tool restore, installation and the check before packaging. Keep ordinary Vitest runs independent of .NET.
+- [x] In a disposable checkout, reproduce stale output by changing a published heading after a build. Demonstrate that the previous command leaves the old HTML unchanged.
+- [x] After tool restore, run `npm run test:links --prefix practice` with missing and stale output. Verify the current heading is generated before Vitest checks both Markdown and DocFX. Verify a failed build stops the command and a broken fragment fails the test.
+- [x] Remove the redundant standalone generation step from the DocFX workflow in the same change. Retain tool restore, installation and the check before packaging. Keep ordinary Vitest runs independent of .NET.
 
 ### ROOT-03 Move shared dependencies and commands to the root
 
