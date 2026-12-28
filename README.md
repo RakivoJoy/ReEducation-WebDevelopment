@@ -9,7 +9,7 @@ After several years in Game Production and Product Management, I’m returning t
 > I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
 <a class="repository-link" href="https://github.com/RakivoJoy/ReEducation-WebDevelopment"><span class="bi bi-github" aria-hidden="true"></span>GitHub repo</a>
-<a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Portfolio</a>
+<a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Field notes</a>
 <a class="repository-link" href="https://www.linkedin.com/in/rakiv-joy/"><span class="bi bi-linkedin" aria-hidden="true"></span> LinkedIn </a>
 
 ## Tech stack

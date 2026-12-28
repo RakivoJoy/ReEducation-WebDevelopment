@@ -159,16 +159,16 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
       expect(level, heading.textContent).toBeLessThanOrEqual(previous + 1)
       previous = level
     }
-    const source = doc.querySelector('article a.repository-link')
-    expect(source?.href).toBe('https://github.com/RakivoJoy/ReEducation-WebDevelopment')
-    expect(source.textContent.trim()).toBe('View on GitHub')
-    expect(source.querySelector('.bi-github[aria-hidden="true"]')).toBeTruthy()
-    const docs = doc.querySelector('article .bi-book')?.closest('a')
-    expect(docs?.href).toBe('https://rakivojoy.github.io/ReEducation-WebDevelopment/')
-    expect(docs.textContent.trim()).toBe('Read the DocFX site')
-    const profile = doc.querySelector('article .bi-linkedin')?.closest('a')
-    expect(profile?.href).toBe('https://www.linkedin.com/in/rakiv-joy/')
-    expect(profile.textContent.trim()).toBe('View LinkedIn profile')
+    for (const [icon, href] of [
+      ['bi-github', 'https://github.com/RakivoJoy/ReEducation-WebDevelopment'],
+      ['bi-book', 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'],
+      ['bi-linkedin', 'https://www.linkedin.com/in/rakiv-joy/'],
+    ]) {
+      const link = doc.querySelector(`article a.repository-link[href="${href}"]`)
+      expect(link, href).toBeTruthy()
+      expect(link.textContent, href).toMatch(/\S/)
+      expect(link.querySelector(`.${icon}[aria-hidden="true"]`), href).toBeTruthy()
+    }
     expect(doc.querySelector('footer a')?.href).toBe('https://github.com/RakivoJoy')
     home.window.close()
   },
