@@ -1,2 +1,21 @@
 @import "../../practice/node_modules/tailwindcss/index.css" source(none);
 @source "./tailwind.html";
+
+@theme {
+  --color-ink: #152942;
+  --color-muted: #526175;
+  --color-line: #d5dfe9;
+  --color-canvas: #f4f7fa;
+  --color-accent: #075548;
+  --color-tint: #d7f5ee;
+}
+
+/* Return the custom palette to stock Tailwind colors without losing layout. */
+[data-defaults] {
+  --color-ink: var(--color-slate-900);
+  --color-muted: var(--color-slate-600);
+  --color-line: var(--color-slate-300);
+  --color-canvas: var(--color-slate-100);
+  --color-accent: var(--color-blue-900);
+  --color-tint: var(--color-blue-100);
+}
