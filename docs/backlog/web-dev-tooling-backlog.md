@@ -30,7 +30,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Done |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Done |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
-| PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | In progress |
+| PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
 
 ## 1. Change-aware testing
@@ -229,15 +229,17 @@ Requires PUB-07. Compare against the already enabled dashboard.
 
 ### PUB-09 — Document publishing for contributors
 
+**Evidence** — Nine regenerated link and navigation checks passed. DocFX reported the two existing homepage preview path warnings.
+
 **Evidence** — Parsed the JSON example from the guide and assembled React and both dashboard pages from the root. Disabling the dashboard removed its index. Restored the checked-in build.
 
 Requires PUB-08. Replace the obsolete two-file registration instructions.
 
 **Acceptance criteria**
 
-- [ ] Update the [DocFX guide](../guides/docfx.md) with a working manifest example, local build and preview commands, expected paths, cleanup and troubleshooting. Cover enabling, disabling and adding a second page.
-- [ ] Explain which assets to ship and how to distinguish build inputs from browser dependencies. Reproduce the example from the repository root.
-- [ ] Verify documentation links, navigation and DocFX warnings. Record the results alongside the relevant delivery.
+- [x] Update the [DocFX guide](../guides/docfx.md) with a working manifest example, local build and preview commands, expected paths, cleanup and troubleshooting. Cover enabling, disabling and adding a second page.
+- [x] Explain which assets to ship and how to distinguish build inputs from browser dependencies. Reproduce the example from the repository root.
+- [x] Verify documentation links, navigation and DocFX warnings. Record the results alongside the relevant delivery.
 
 ## 4. GitHub navigation
 
