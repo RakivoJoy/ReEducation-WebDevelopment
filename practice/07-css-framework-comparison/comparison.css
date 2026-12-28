@@ -75,3 +75,17 @@ code {
   border-radius: 0.5rem;
   overflow-wrap: anywhere;
 }
+.preview {
+  display: block;
+  margin-top: 1rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.preview:hover {
+  outline: 2px solid var(--teal);
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

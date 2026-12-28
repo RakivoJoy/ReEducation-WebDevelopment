@@ -4,6 +4,20 @@ import { expect, test } from 'vitest'
 
 const pages = ['plain', 'bootstrap', 'tailwind']
 
+test('the README and comparison link the same dashboard previews', () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8')
+  const { document } = new JSDOM(read('./index.html')).window
+  for (const page of pages) {
+    const src = './screenshots/' + page + '.png'
+    const preview = document.querySelector('article a[href="./' + page + '.html"] img')
+    expect(preview?.getAttribute('src')).toBe(src)
+    expect(preview.alt).toBeTruthy()
+    expect(read('./README.md')).toContain('](' + src + ')')
+    const png = readFileSync(new URL(src, import.meta.url))
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1440, 1000])
+  }
+})
+
 test('the project index links to each live dashboard', () => {
   const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
   const { document } = new JSDOM(html).window

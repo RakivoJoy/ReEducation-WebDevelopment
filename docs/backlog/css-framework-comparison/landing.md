@@ -9,7 +9,7 @@ ICE multiplies impact, confidence and ease on a 1–10 scale.
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | CSS-07 | Make the comparison the project entry point | 10 | 9 | 8 | 720 | Done |
-| CSS-08 | Capture all three dashboards and document them in the README | 10 | 9 | 9 | 810 | Blocked |
+| CSS-08 | Capture all three dashboards and document them in the README | 10 | 9 | 9 | 810 | In progress |
 
 ## Backlog items
 
@@ -34,4 +34,4 @@ Requires CSS-07 and explicit screenshot permission. Help learners compare the sa
 - [ ] Embed all three images with alt text in the project README and landing page. Update docs/guides/css-framework-comparison.md and verify links and DocFX.
 - [ ] Verify image loading, keyboard access and narrow layouts under the Pages base path. Run shared checks before handoff.
 
-**Completion** Pending permission and verification.
+**Completion** Approved 1440 × 1000 PNGs captured from clean Chrome pages. The missing plain.png preview failed first. All five dashboard tests pass with the README and index images.

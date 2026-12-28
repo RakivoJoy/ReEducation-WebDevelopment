@@ -18,6 +18,22 @@ All three use [the same palette](palette.css) and [local email validation](valid
 
 See the [comparison guide](../../docs/guides/css-framework-comparison.md) for matching Flexbox rules and measured results.
 
+## Dashboard previews
+
+Open the [comparison page](index.html) through Vite. Each screenshot shows the same 1440 × 1000 viewport. Select a preview to view it at full size.
+
+### Plain CSS
+
+[![Plain CSS workshop dashboard with booking totals, three session cards and an email check](./screenshots/plain.png)](./screenshots/plain.png)
+
+### Bootstrap
+
+[![Bootstrap workshop dashboard with booking totals, three session cards and an email check](./screenshots/bootstrap.png)](./screenshots/bootstrap.png)
+
+### Tailwind
+
+[![Tailwind workshop dashboard with booking totals, three session cards and an email check](./screenshots/tailwind.png)](./screenshots/tailwind.png)
+
 ## Verification
 
 ```sh
