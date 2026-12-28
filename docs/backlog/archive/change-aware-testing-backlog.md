@@ -1,5 +1,7 @@
 # ICE Backlog — Change-aware monorepo testing
 
+> Superseded by [Web development tooling improvements](../web-dev-tooling-backlog.md). Track all remaining work there.
+
 ## MONO-CI-01 — Run affected-project tests
 
 **Status:** Proposed  

@@ -1,0 +1,213 @@
+# Web development tooling improvements
+
+Run affected tests during development, move shared tooling to the repository root, configure exercise publishing in one manifest and make the portfolio source easy to find.
+
+## Delivery and approval
+
+**Engineering · Plan awaiting approval · One PR on `dev/tooling-improvments`**
+
+After plan approval, Codex implements, tests and documents one ticket at a time in table order. Continue between tickets without manual checkpoints. Leave changes unstaged and uncommitted unless requested. Only a human reviews, approves and merges the latest PR revision. Plan approval does not grant GitHub credential access.
+
+Start behavior changes with a failing check where practical. Follow the [atomic commit rules](../guides/development-workflow.md#atomic-commits-for-backlog-work). Under each ticket record the failure, passing checks, gaps and implementation references when available. Mark **Done** only after verifying the criteria. A blocked ticket becomes **Ready** when its predecessor is verified.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows delivery order. Dependencies and the agreed sequence take precedence over provisional scores. Navigation is last by choice.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | Ready |
+| ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Blocked |
+| ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Blocked |
+| ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Blocked |
+| ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Blocked |
+| ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Blocked |
+| ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | Blocked |
+| ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Blocked |
+| ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | Blocked |
+| PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
+| PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
+| PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
+| PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
+| PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
+| TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
+
+## 1. Change-aware testing
+
+### TOOL-01 Run affected-project tests locally and in CI
+
+Use the current `practice/` package and named Vitest projects first. Keep selection independent of the package location so ROOT-03 and ROOT-04 can move it without changing its decisions. Use existing unit and integration suites without adding a build orchestrator or remote cache.
+
+**Acceptance criteria**
+
+- [ ] Record current full discovery and counts. Map project paths and downstream dependencies. Test isolated changes, transitive dependents and overlapping selections. Run each selected project once.
+- [ ] Test local staged, unstaged and new files, PR merge bases and push before/after revisions. Include additions, deletions and both sides of renames. Run everything on missing history, unknown paths, ambiguous mappings, detection errors or shared configuration, lockfile and CI changes.
+- [ ] Provide local affected and full commands with a selection report and reasons. Keep `npm test` as the full run. Compare timings and counts for representative isolated and shared changes.
+- [ ] Generate a matrix on feature pushes and PRs without requiring the current `run-tests` label. Use that label to request full coverage. Keep manual and nightly runs full and verify every main push still runs the full suite before deployment.
+- [ ] Exercise the always-running aggregate status with a passing matrix, a failed job and an empty selection. Only explicitly safe documentation changes may skip project tests. Preserve Markdown checks and fail the aggregate if required tests fail or cannot run.
+- [ ] Give ROOT-07 the command examples, trigger policy, fallback cases and project registration steps to verify after relocation.
+
+## 2. Root tooling
+
+### ROOT-01 Establish the baseline and decide package ownership
+
+Depends on TOOL-01. Include its selector and matrix in the migration inventory. The link tests from `09e5388` are already present.
+
+**Acceptance criteria**
+
+- [ ] Inventory scripts, lockfiles, dependencies, Vitest projects, Vite inputs, ESLint, Prettier, TypeScript, workflow steps and path assumptions. Record existing test counts, output locations and enabled routes.
+- [ ] Record the decision in `docs/ADR/`. Compare one root package with npm workspaces. Explain where practice-only dependencies belong, how to avoid duplicate installs and how to roll back.
+- [ ] Identify temporary compatibility commands for existing CI callers. Keep intermediate commits runnable until ROOT-06 switches the last caller.
+
+### ROOT-02 Rebuild DocFX before link tests
+
+Depends on ROOT-01. npm executes lifecycle scripts in the directory containing the package manifest. While the script lives in `practice/package.json`, use the requested hook.
+
+```json
+{
+  "pretest:links": "cd .. && dotnet docfx docfx.json"
+}
+```
+
+**Acceptance criteria**
+
+- [ ] In a disposable checkout, reproduce stale output by changing a published heading after a build. Demonstrate that the previous command leaves the old HTML unchanged.
+- [ ] After tool restore, run `npm run test:links --prefix practice` with missing and stale output. Verify the current heading is generated before Vitest checks both Markdown and DocFX. Verify a failed build stops the command and a broken fragment fails the test.
+- [ ] Remove the redundant standalone generation step from the DocFX workflow in the same change. Retain tool restore, installation and the check before packaging. Keep ordinary Vitest runs independent of .NET.
+
+### ROOT-03 Move shared dependencies and commands to the root
+
+Depends on ROOT-02.
+
+**Acceptance criteria**
+
+- [ ] Establish the root manifest and lockfile using the agreed layout. Preserve dependency versions and platform-specific packages. Verify a clean `npm ci`.
+- [ ] Expose `npm test`, existing project aliases, `npm run dev`, `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm run build` from the root. Preserve practice-specific Vite inputs, generated assets and output directories. Exclude generated and vendor files from checks.
+- [ ] When the link script moves to the root, change the hook to `"pretest:links": "dotnet docfx docfx.json"`. Remove the parent-directory change and ensure compatibility commands trigger exactly one build.
+
+### ROOT-04 Separate shared tests from project tests
+
+Depends on ROOT-03.
+
+**Acceptance criteria**
+
+- [ ] Move link tests to `tests/doc-links.test.js` and publishing tests to `tests/publishing/`. Update imports, fixture paths and the run command at the top of the link test. Resolve repository paths independently of the caller's working directory.
+- [ ] Configure root Vitest discovery for shared, practice and exercise tests. Keep local tests beside their projects. Prove a sample exercise test is discovered exactly once without an exercise-specific installation.
+- [ ] Verify named projects, the full suite and fallback discovery. Preserve case-sensitive paths, encoded filenames, fragments, navigation, stale-page exclusion and opt-in HTTP checks.
+
+### ROOT-05 Move publishing utilities and preserve output paths
+
+Depends on ROOT-04.
+
+**Acceptance criteria**
+
+- [ ] Move shared utilities from `practice/publishing/` to a root-owned folder. Update callers, import paths, configuration lookup and test fixtures. Keep practice-only build logic with practice.
+- [ ] Compare combined output in `dist/pages` with the baseline. Test enabled, disabled and empty catalogues, case-sensitive exercise filenames, relative assets and navigation under the repository URL prefix.
+
+### ROOT-06 Switch verification scripts and GitHub Actions
+
+Depends on ROOT-05.
+
+**Acceptance criteria**
+
+- [ ] Update [the verification script](../../scripts/verify.ps1), [Verify](../../.github/workflows/verify.yml) and [DocFX](../../.github/workflows/docfx.yml) for root installs and commands. Avoid duplicate installation or discovery. Preserve independent package checks where applicable. Remove temporary wrappers after switching callers.
+- [ ] Verify ordinary CI runs Markdown and fixture tests without building DocFX. Verify the DocFX job restores the pinned tool, runs `npm run test:links` and generates exactly once before assembly. Fail on missing output, broken links or generation errors.
+- [ ] Update the garage benchmark workflow and retest TOOL-01 selections after the moves. Preserve the revised PR label behavior, branch conditions, artifact paths, deployment gates and offline defaults. Keep live URL checks opt-in.
+
+### ROOT-07 Document commands for learners and maintainers
+
+Depends on ROOT-06. Cover each independently delivered PR before handoff.
+
+**Acceptance criteria**
+
+- [ ] Update the [README](../../README.md), [DocFX guide](../guides/docfx.md), [development workflow](../guides/development-workflow.md), [technology conventions](../guides/technology-conventions.md) and affected project instructions. Document affected and full commands, selection reasons, triggers, fallback rules and new project registration in the workflow and agent instructions. Explain prerequisites, root commands, exercise discovery and when generation runs automatically.
+- [ ] Replace obsolete paths and prefixes in active instructions. Preserve historical records. Run documented examples, verify relative links and navigation, and record DocFX warnings and test evidence.
+
+### ROOT-08 Verify the migration from a clean checkout
+
+Depends on ROOT-07.
+
+**Acceptance criteria**
+
+- [ ] On Windows and an Ubuntu runner, compare test discovery, build artifacts and published routes with ROOT-01. Record environment versions, results and any unavailable evidence.
+- [ ] Run `npm ci`, `npm test` before generation, lint, formatting, type checking and build. Then run `dotnet tool restore`, `npm run test:links`, `npm run test:publishing` and combined assembly. Confirm project-specific commands still work.
+- [ ] Confirm failures block packaging and no generated files enter Git. Record review evidence separately from human approval. Keep the backlog active through navigation and final verification.
+
+## 3. Exercise publishing
+
+The current [manifest](../../publish.json) enables all four exercises. JavaScript already lists multiple files and nested assets for SmartParking. Move registration into the manifest while preserving existing URLs, practice builds, compiler choices and deployment gates. See the [original publishing work](archive/TODO-publishing.md) and [exercise history](archive/TODO-exercise-publishing.md).
+
+### PUB-05 — Validate exercise entries in the manifest
+
+Requires ROOT-08. Use the relocated publisher. Record the migration contract in `docs/ADR/` and keep intermediate builds working.
+
+**Acceptance criteria**
+
+- [ ] Define each exercise by folder key, explicit boolean `enabled`, catalogue title and description, HTML entry and a list of relative asset paths. Preserve practice and app behavior.
+- [ ] Test omitted and disabled entries, invalid types, unsafe folder names, absolute paths, traversal, symlink escapes and conflicting destinations. Reject invalid input before writing output. Escape manifest text in generated HTML and test markup characters.
+- [ ] Preserve the current publishing path until the new assembler is ready. Record the migration decision and consequences.
+
+### PUB-06 — Assemble multiple pages and nested assets
+
+Requires PUB-05.
+
+**Acceptance criteria**
+
+- [ ] Publish the entry as `index.html`. Preserve its original URL when linked by sibling pages. Handle an entry already named `index.html` without duplicate writes.
+- [ ] Copy only declared files, preserving nested directories. Fail clearly on missing files. Exclude unlisted sources, tests, quizzes and assignments.
+- [ ] Test a multipage fixture under the repository URL prefix. Verify relative links, CSS, scripts and license paths. Rebuild with the fixture disabled and confirm its catalogue entry and stale files disappear.
+
+### PUB-07 — Migrate Exercises 01–04 and prove single-file registration
+
+Requires PUB-06.
+
+**Acceptance criteria**
+
+- [ ] Move existing exercise metadata into the manifest and remove duplicate exercise registration from JavaScript. Preserve catalogue order, titles, descriptions, URLs and existing file sets.
+- [ ] Compare the built site before and after migration. Check practice selection, homepage links and deployment conditions.
+- [ ] With fixture files already present, register a new exercise through the manifest alone. Assert that the catalogue and output update without edits to the publisher or per-exercise test lists.
+
+### PUB-08 — Verify SmartParking after migration
+
+Requires PUB-07. Compare against the already enabled dashboard.
+
+**Acceptance criteria**
+
+- [ ] Use Tailwind as the entry. Include both dashboard URLs, their styles, required scripts and license files. Check the actual final assets against the baseline.
+- [ ] Serve the assembled site locally. Verify page switching, style persistence, keyboard access and repair behavior where implemented. Check network requests for missing assets or dependencies on the source checkout.
+- [ ] Apply the [web quality guide](../guides/frontend-best-practices.md) and root privacy rules to published pages and modes. Record results and gaps. Leave deployment to the existing reviewed workflow.
+
+### PUB-09 — Document publishing for contributors
+
+Requires PUB-08. Replace the obsolete two-file registration instructions.
+
+**Acceptance criteria**
+
+- [ ] Update the [DocFX guide](../guides/docfx.md) with a working manifest example, local build and preview commands, expected paths, cleanup and troubleshooting. Cover enabling, disabling and adding a second page.
+- [ ] Explain which assets to ship and how to distinguish build inputs from browser dependencies. Reproduce the example from the repository root.
+- [ ] Verify documentation links, navigation and DocFX warnings. Record the results alongside the relevant delivery.
+
+## 4. GitHub navigation
+
+### TOOL-02 Make GitHub links discoverable
+
+Follow PUB-09. Help recruiters and developers reach the source from the portfolio homepage.
+
+**Acceptance criteria**
+
+- [ ] Add a prominent **View on GitHub** link to the header or introduction with a GitHub icon and accessible name. Target the [repository](https://github.com/RakivoJoy/ReEducation-WebDevelopment). Add the [author profile](https://github.com/RakivoJoy) to the footer and retain project source links.
+- [ ] Check destinations, visual consistency, keyboard order and visible focus on mobile and desktop in both themes. Verify the standalone and combined homepages under the repository prefix.
+- [ ] Update the homepage maintenance notes in the [DocFX guide](../guides/docfx.md) and verify the documented link checks.
+
+## Final PR evidence
+
+Apply the [web quality requirements](../guides/frontend-best-practices.md#engineering-and-above) and repository privacy rules to every affected page and mode. Run [full verification](../guides/development-workflow.md#full-verification) again on the combined change. Record test selection and timings, build and link results, DocFX warnings, published routes, accessibility checks and missing evidence before human PR review.
+
+## Superseded plans
+
+These snapshots preserve the original proposals. Track progress only here.
+
+- [Change-aware testing](archive/change-aware-testing-backlog.md) — MONO-CI-01 → TOOL-01
+- [Root tooling](archive/TODO-root-tooling.md) — ROOT-01 through ROOT-08
+- [Publishing refactor](archive/PUB-refactor-backlog.md) — PUB-05 through PUB-09
+- [GitHub navigation](archive/github-navigation-backlog.md) — ICE-01 → TOOL-02

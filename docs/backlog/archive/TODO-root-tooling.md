@@ -1,10 +1,12 @@
 # Shared Node.js tooling at the repository root
 
+> Superseded by [Web development tooling improvements](../web-dev-tooling-backlog.md). Track all remaining work there.
+
 Run tests, documentation checks and publishing from the repository root. Keep application builds and project-specific tests close to their source. Preserve existing demo URLs, selection flags and deployment behavior.
 
 ## Scope and ownership
 
-Plan one reviewed PR on a separate branch, proposed as `refactor/root-tooling`. Start from a revision containing the JavaScript link tests introduced in `09e5388`. Follow the [branch policy and atomic commit rules](../guides/development-workflow.md) before starting. Agree on the package layout, delegation and stopping points with the developer first. Only a human approves and merges the PR.
+Plan one reviewed PR on a separate branch, proposed as `refactor/root-tooling`. Start from a revision containing the JavaScript link tests introduced in `09e5388`. Follow the [branch policy and atomic commit rules](../../guides/development-workflow.md) before starting. Agree on the package layout, delegation and stopping points with the developer first. Only a human approves and merges the PR.
 
 Work on one ticket at a time. Split larger tickets into buildable commits and update the owning ticket in each commit. Record the first failing test, passing checks, remaining gaps and commit references under each ticket. If delivery splits across PRs, include documentation and verification in each.
 
@@ -108,7 +110,7 @@ Depends on ROOT-05.
 
 **Acceptance criteria**
 
-- [ ] Update [the verification script](../../scripts/verify.ps1), [Verify](../../.github/workflows/verify.yml) and [DocFX](../../.github/workflows/docfx.yml) for root installs and commands. Avoid duplicate installation or discovery. Preserve independent package checks where applicable. Remove temporary wrappers after switching callers.
+- [ ] Update [the verification script](../../../scripts/verify.ps1), [Verify](../../../.github/workflows/verify.yml) and [DocFX](../../../.github/workflows/docfx.yml) for root installs and commands. Avoid duplicate installation or discovery. Preserve independent package checks where applicable. Remove temporary wrappers after switching callers.
 - [ ] Verify ordinary CI runs Markdown and fixture tests without building DocFX. Verify the DocFX job restores the pinned tool, runs `npm run test:links` and generates exactly once before assembly. Fail on missing output, broken links or generation errors.
 - [ ] Preserve PR labels, branch conditions, artifact paths, deployment gates and offline defaults. Keep live URL checks opt-in.
 
@@ -118,7 +120,7 @@ Depends on ROOT-06. Cover each independently delivered PR before handoff.
 
 **Acceptance criteria**
 
-- [ ] Update the [README](../../README.md), [DocFX guide](../guides/docfx.md), [development workflow](../guides/development-workflow.md), [technology conventions](../guides/technology-conventions.md) and affected project instructions. Explain prerequisites, root commands, exercise discovery and when generation runs automatically.
+- [ ] Update the [README](../../../README.md), [DocFX guide](../../guides/docfx.md), [development workflow](../../guides/development-workflow.md), [technology conventions](../../guides/technology-conventions.md) and affected project instructions. Explain prerequisites, root commands, exercise discovery and when generation runs automatically.
 - [ ] Replace obsolete paths and prefixes in active instructions. Preserve historical records. Run documented examples, verify relative links and navigation, and record DocFX warnings and test evidence.
 
 ### ROOT-08 Verify the migration from a clean checkout

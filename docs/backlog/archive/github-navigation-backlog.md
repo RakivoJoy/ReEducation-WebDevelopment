@@ -1,5 +1,7 @@
 # Backlog — GitHub repository navigation
 
+> Superseded by [Web development tooling improvements](../web-dev-tooling-backlog.md). Track all remaining work there.
+
 ## ICE-01 — Improve source code discoverability
 
 **Status:** Backlog  

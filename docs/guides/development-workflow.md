@@ -66,7 +66,8 @@ When creating a backlog, use the [ICE backlog template](../templates/ICE-BACKLOG
 
 - Prefer one or two ticket ID prefixes per backlog and never exceed three. Use descriptive titles and section headings to distinguish technologies and phases. Keep IDs stable once referenced in commits or pull requests.
 - Include at least one dedicated, ICE-scored documentation ticket in every backlog, even when the work has no manual checkpoint. Name the audience, changed behavior, target pages, dependencies and verification evidence. Schedule documentation before handoff and cover every independently delivered PR.
-- For every manual [EALC checkpoint](agentic-ai-demo.md), include numbered verification steps in the ticket itself. Give the learning goal, prediction prompt, safe setup, exact commands or UI actions, concrete inputs, expected success and failure results, cleanup, and feedback to record. Never include secrets. Identify the approval boundary and keep the checkpoint **In progress** until the developer verifies it and approves continuing.
+- Include learning goals and prediction prompts only for the Educational preset.
+- For every manual [EALC checkpoint](agentic-ai-demo.md), include numbered verification steps in the ticket itself. Give the safe setup, exact commands or UI actions, concrete inputs, expected success and failure results, cleanup, and feedback to record. Never include secrets. Identify the approval boundary and keep the checkpoint **In progress** until the developer verifies it and approves continuing.
 - Choose the backlog folder by the scope of the work. Keep related TODO lists there too. Start with the relevant ticket and its prerequisites.
 
 | Scope | Active files | Closed files |
