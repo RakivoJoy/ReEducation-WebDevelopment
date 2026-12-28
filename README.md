@@ -1,6 +1,5 @@
 # Frontend field notes
-## by Rakiv ☀️ Joy
-
+by Rakiv ☀️ Joy
 
 After several years in Game Production and Product Management, I’m returning to my roots in software engineering through a full-stack development course and hands-on experiments. This project documents my journey in modern frontend development, exploring technologies, design patterns and engineering practices. Alongside traditional development, I’m experimenting with AI-assisted development and agentic engineering workflows. My goal is to combine my experience in Product, Engineering and AI to build high-quality software.
 
@@ -17,7 +16,7 @@ After several years in Game Production and Product Management, I’m returning t
 <a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Field notes</a> |
 <a class="repository-link" href="https://www.linkedin.com/in/rakiv-joy/"><span class="bi bi-linkedin" aria-hidden="true"></span> LinkedIn </a>
 
-## Tech stack
+### Tech stack
 
 ![Frontend](https://img.shields.io/badge/Frontend-555555)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
@@ -42,7 +41,7 @@ After several years in Game Production and Product Management, I’m returning t
 
 [<img src="practice/04-Idle-Garage-Simulator/screenshots/005-expanded-garage-d20f996.png" width="320" alt="Idle Garage Simulator with an expanded workshop">](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
 
-Run an emoji workshop 🚗🚙 and grow your garage. Read the [simulator guide](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md) or explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
+🅿️🚗 Grow your parking garage, idle and let it autobuy upgrades. Read the [simulator guide](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md) or explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
 
 ### [SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
 
@@ -52,7 +51,7 @@ Compare CSS frameworks with plain CSS and repair a faulty charger using the keyb
 
 <a id="learning-with-ai---ealc"></a>
 
-# Learning with AI - Educational AI Lifecycle
+## Learning with AI - Educational AI Lifecycle
 ![EALC](docs/guides/images/ealc.svg)
 
 What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
