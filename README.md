@@ -10,7 +10,8 @@ After several years in Game Production and Product Management, I’m returning t
 >
 > I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
-### Tech stack
+## Tech stack
+
 ![Frontend](https://img.shields.io/badge/Frontend-555555)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
@@ -83,11 +84,14 @@ block-beta
 ## [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
 
 - [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/) - 3D visual look test for an endless drifter.
--  Example Course Catalouges: [HTML + CSS](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/01-html-css/)
- | [Basic JavaScript](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript-basic/) | [JavaScript modules](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript/) |  [React](https://github.com/RakivoJoy/ReEducation-WebDevelopment/tree/main/practice/03-react)
+- [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
+- [Workshop dashboard in plain CSS, Bootstrap and Tailwind](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/07-css-framework-comparison/)
+- [Static course catalogue in HTML and CSS](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/01-html-css/)
+- [Course search with basic JavaScript](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript-basic/)
+- [Course search with JavaScript modules](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript/)
+- [Course search with React](https://github.com/RakivoJoy/ReEducation-WebDevelopment/tree/main/practice/03-react) (source code)
 
-
-## [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+## [Course Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
 
 [01 — Flexbox Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/01-garage-flexbox/) | [02 — CSS Grid Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/02-garage-grid/) | [03 — Web Quality Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/03-web-quality/) | [04 — SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
 

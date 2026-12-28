@@ -14,14 +14,22 @@ const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}e
 const originalHome = `<article>${links}</article>`
 
 test('README links use the published catalogue titles', () => {
-  const catalogue = readFileSync('README.md', 'utf8').split('## Catalogue')[1].split('\n## ')[0]
+  const sections = readFileSync('README.md', 'utf8').split(/^## /m).slice(1)
+  function catalogue(path) {
+    const url = `${deployed}${path}/`
+    const section = sections.find((text) => text.split('\n')[0].trimEnd().endsWith(`](${url})`))
+    expect(section, `Missing README heading linking to ${url}`).toBeDefined()
+    return section
+  }
+  const practice = catalogue('practice')
+  const exercises = catalogue('exercises')
   for (const [name, enabled] of Object.entries(settings.practice)) {
     if (enabled)
-      expect(catalogue).toContain(`[${practiceEntries[name].title}](${deployed}practice/${name}/)`)
+      expect(practice).toContain(`[${practiceEntries[name].title}](${deployed}practice/${name}/)`)
   }
   for (const [name, { enabled, title }] of Object.entries(settings.exercises)) {
     if (enabled)
-      expect(catalogue).toContain(
+      expect(exercises).toContain(
         `[${name.split('-')[0]} — ${title}](${deployed}exercises/${name}/)`,
       )
   }
