@@ -2,6 +2,12 @@ import { expect, test } from 'vitest'
 import { selectedExercises, selectedPages } from '../publishing/selection.js'
 import config from '../../publish.json' with { type: 'json' }
 
+test('selects the dashboard only when enabled', () => {
+  const name = '07-css-framework-comparison'
+  expect(selectedPages({ practice: { [name]: true } })).toEqual([name])
+  expect(selectedPages({ practice: { [name]: false } })).toEqual([])
+})
+
 test('the checked-in publication settings only enable registered routes', () => {
   expect(() => selectedPages(config)).not.toThrow()
 })

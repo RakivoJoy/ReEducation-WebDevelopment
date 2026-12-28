@@ -18,6 +18,6 @@ Run `npm run test:garage` and `npm run build:project -- garage` from `practice/`
 - Use one visible tab. The game saves locally on purchases, every 15 seconds and when hidden. Private browsing keeps playtests separate. A storage warning means progress may be temporary.
 - Returning simulates up to ten seconds and projects that rate for the rest of the absence, up to 24 hours total. A slow sample can earn nothing. Only observed vehicles count.
 
-Edit [economy](config/economy.json), [traffic](config/traffic.json) or [defaults](config/settings.json) using the [tuning guide](../../docs/guides/idle-garage-simulator.md#tune-the-garage).
+Edit [economy](config/economy.json), [traffic](config/traffic.json) or [defaults](config/settings.json) using the [tuning guide](docs/idle-garage-simulator.md#tune-the-garage).
 
-See the [case study and diagrams](../../docs/guides/garage-case-study.md), [design](docs/Game-Design-Document.md), [systems](docs/Game-Systems.md), [decisions](docs/Game-Design-Decisions.md), [maintainer guide](../../docs/guides/idle-garage-simulator.md) and [handovers](handovers/).
+See the [case study and diagrams](docs/garage-case-study.md), [design](docs/Game-Design-Document.md), [systems](docs/Game-Systems.md), [decisions](docs/Game-Design-Decisions.md), [maintainer guide](docs/idle-garage-simulator.md) and [handovers](handovers/).

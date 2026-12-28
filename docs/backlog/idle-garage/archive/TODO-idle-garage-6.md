@@ -92,7 +92,7 @@ Live integration initially kept four bays after the first decision. All 50 garag
 
 Requires the behavior delivered in IGS-31–36. Include relevant documentation in each independently delivered PR before handoff.
 
-- [x] Update the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md), project design and systems pages, and [maintainer guide](../../../guides/idle-garage-simulator.md). Explain floor trade-offs, prices, layout, online savings and old saves. Give non-coders a file map, valid ranges, a 25% to 30% example, rebuild steps and rollback.
+- [x] Update the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md), project design and systems pages, and [maintainer guide](../../../../practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md). Explain floor trade-offs, prices, layout, online savings and old saves. Give non-coders a file map, valid ranges, a 25% to 30% example, rebuild steps and rollback.
 - [x] From `practice/` run `npm run test:garage`, scoped ESLint and Prettier checks and `npm run build:project -- garage`. TypeScript covers React only. Verify documented examples, links and navigation. Build DocFX for site changes and record warnings and skipped checks.
 
 Player and maintainer instructions updated. DocFX passed with zero warnings and errors. The tuning anchor and navigation entry exist. The 120-second guide example returned 519.836 coins.

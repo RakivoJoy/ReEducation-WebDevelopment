@@ -19,7 +19,7 @@ Open [the launcher](http://127.0.0.1:5173/). Choose **JavaScript Basic**, try a 
 
 Keep static markup in `practice/01-html-css/`, classic scripts in `practice/02-javascript-basic/`, browser modules in `practice/02-javascript/` and React in `practice/03-react/`. Use the shared practice package to run Vitest from the first HTML test. Keep test scripts outside the static page.
 
-Use the [comparison guide](catalogue-comparison.md) for direct addresses and browser checks.
+Use the [comparison guide](../../practice/catalogue-comparison.md) for direct addresses and browser checks.
 
 ## Test one page
 

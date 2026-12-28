@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Compare CSS frameworks | Practice 07</title>
+    <meta
+      name="description"
+      content="Compare a workshop dashboard built with plain CSS, Bootstrap and Tailwind. Switch between matched designs and framework defaults and explore the live pages."
+    />
+    <link rel="stylesheet" href="./comparison.css" />
+    <link rel="stylesheet" href="./mode.css" />
+    <script type="module" blocking="render" src="./mode.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap"><a href="../">← Practice</a><span>07 &nbsp; / &nbsp; Flexbox</span></div>
+    </header>
+    <main class="wrap">
+      <h1>One dashboard, three ways</h1>
+      <p id="matched-intro">
+        Compare the same workshop data, colors and layout. Open a dashboard to try its controls or
+        resize the window. Select a screenshot to open that version.
+      </p>
+      <div class="mode-bar">
+        <label
+          ><input id="defaults" type="checkbox" role="switch" aria-describedby="mode-hint" />
+          Framework defaults</label
+        >
+        <span
+          id="mode-hint"
+          data-default-hint="Live previews show browser defaults, Bootstrap components and Tailwind utilities. Open a dashboard to try it."
+          >Matched design</span
+        >
+      </div>
+      <section aria-label="Dashboard versions">
+        <article>
+          <h2>
+            <a href="./plain.html">Plain CSS <span aria-hidden="true">↗</span></a>
+          </h2>
+          <a class="preview" href="./plain.html" aria-label="Open Plain CSS dashboard"
+            ><img
+              src="./screenshots/plain.png"
+              width="1440"
+              height="1000"
+              alt="Plain CSS workshop dashboard with booking totals, three session cards and an email check"
+          /></a>
+          <p>Named selectors define both the layout and the controls.</p>
+          <code>.sessions { display: flex; flex-wrap: wrap; gap: 1.5rem; }</code>
+        </article>
+        <article>
+          <h2>
+            <a href="./bootstrap.html">Bootstrap <span aria-hidden="true">↗</span></a>
+          </h2>
+          <a class="preview" href="./bootstrap.html" aria-label="Open Bootstrap dashboard"
+            ><img
+              src="./screenshots/bootstrap.png"
+              width="1440"
+              height="1000"
+              alt="Bootstrap workshop dashboard with booking totals, three session cards and an email check"
+          /></a>
+          <p>Ready-made cards and buttons pair with flex utilities.</p>
+          <code>d-flex flex-wrap gap-4</code>
+        </article>
+        <article>
+          <h2>
+            <a href="./tailwind.html">Tailwind <span aria-hidden="true">↗</span></a>
+          </h2>
+          <a class="preview" href="./tailwind.html" aria-label="Open Tailwind dashboard"
+            ><img
+              src="./screenshots/tailwind.png"
+              width="1440"
+              height="1000"
+              alt="Tailwind workshop dashboard with booking totals, three session cards and an email check"
+          /></a>
+          <p>Utility classes in the markup set sizing and spacing.</p>
+          <code>flex flex-wrap gap-6</code>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

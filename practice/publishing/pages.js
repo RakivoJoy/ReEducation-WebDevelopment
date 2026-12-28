@@ -3,6 +3,8 @@ import { join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
+import { dashboardPlugins } from '../07-css-framework-comparison/dashboard-plugins.js'
+import { projects, dashboardPages } from '../projects.js'
 import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
@@ -16,14 +18,19 @@ export async function buildPage(name, outDir) {
     }
     return
   }
+  const dashboard = name === projects.frameworks
   await build({
     root,
     configFile: false,
     publicDir: false,
     base: './',
-    plugins: [react()],
+    plugins: dashboard ? dashboardPlugins() : [react()],
     logLevel: 'warn',
-    build: { outDir, emptyOutDir: false },
+    build: {
+      outDir,
+      emptyOutDir: false,
+      rolldownOptions: dashboard ? { input: dashboardPages.map((file) => join(root, file)) } : {},
+    },
   })
 }
 

@@ -9,6 +9,21 @@ const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
 const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`
 const originalHome = `<article>${links}</article>`
 
+test('publishes the three dashboard pages together with relative styles', async () => {
+  const { docs, root, site } = garageFixture(cleanup)
+  const name = '07-css-framework-comparison'
+  const folder = join(site, 'practice', name)
+  await assemble(docs, root, { practice: { [name]: true } })
+  for (const page of ['index', 'plain', 'bootstrap', 'tailwind']) {
+    const html = readFileSync(join(folder, page + '.html'), 'utf8')
+    const styles = [...html.matchAll(/href="(\.\/assets\/[^"]+\.css)"/g)]
+    expect(styles.length).toBeGreaterThan(0)
+    for (const [, path] of styles) expect(existsSync(join(folder, path))).toBe(true)
+  }
+  await assemble(docs, root, { practice: { [name]: false } })
+  expect(existsSync(folder)).toBe(false)
+})
+
 /** Create a disposable repository with only the files needed for a garage build. */
 function garageFixture(onTestFinished) {
   const root = mkdtempSync(join(tmpdir(), 'garage-'))

@@ -1,4 +1,5 @@
 export const titles = {
+  '07-css-framework-comparison': 'Workshop dashboard: Plain CSS, Bootstrap and Tailwind',
   '06-nebula-look-test': 'Nebula Drifter',
   '01-html-css': 'HTML and CSS',
   '02-javascript-basic': 'JavaScript Basic',

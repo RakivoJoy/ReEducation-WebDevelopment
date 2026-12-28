@@ -935,6 +935,6 @@ After the predictions, use the first failing test and the React rerender test as
 
 **Developer decision** — The developer confirmed WEB-37 complete on 2026-12-26.
 
-**Follow-up** — Recorded the [prediction about filtering on each edit](../../../WEB-37-predictions.md#4-original-state-and-derived-data). The original notes did not specify the expected cards at each step.
+**Follow-up** — Recorded the [prediction about filtering on each edit](../../../../practice/WEB-37-predictions.md#4-original-state-and-derived-data). The original notes did not specify the expected cards at each step.
 
-**Completion** — [Questions, predictions and review notes](../../../WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. The earlier comparison notes above reflect the state before sign-off. No additional observations were supplied at closure.
+**Completion** — [Questions, predictions and review notes](../../../../practice/WEB-37-predictions.md) recorded. The developer saw the search field but no results for `re`. The earlier comparison notes above reflect the state before sign-off. No additional observations were supplied at closure.

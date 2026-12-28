@@ -10,6 +10,8 @@ Assume no prior React knowledge. Introduce components, props, state and renderin
 
 ## Pages and components
 
+For **Engineering and above**, apply the [web quality requirements](frontend-best-practices.md#engineering-and-above) to HTML, CSS, JavaScript and component-based pages. Include the checks in the acceptance criteria and record the results before handoff.
+
 - **HTML and CSS** — Follow the [frontend best practices guide](frontend-best-practices.md) when building or reviewing pages. Practise native CSS before introducing a framework unless the exercise calls for one.
 - **React** — Prefer function components and composition. Keep state near its owner, derive values during render and use stable list keys. Keep user actions in event handlers. Reserve effects for synchronizing with external systems and clean up subscriptions or stale requests. Follow the Rules of Hooks.
 - Keep rendering, data access and reusable logic separate where useful. Avoid introducing global state, routing libraries or a design system without a concrete need.

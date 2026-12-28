@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -13,6 +14,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "jsdom": "^31.3.0",
     "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.5",
@@ -23,6 +25,8 @@
     "garage:demo": "node 04-Idle-Garage-Simulator/tools/demo.js",
     "test": "vitest run",
     "test:html": "vitest run --project html",
+    "test:frameworks": "vitest run --project frameworks",
+    "styles:frameworks": "node 07-css-framework-comparison/build-styles.js",
     "test:basic": "vitest run --project basic",
     "test:javascript": "vitest run --project javascript",
     "test:react": "vitest run --project react",
@@ -39,6 +43,7 @@
     "test:nebula": "vitest run --project nebula"
   },
   "dependencies": {
+    "bootstrap": "5.3.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "0.188.0"

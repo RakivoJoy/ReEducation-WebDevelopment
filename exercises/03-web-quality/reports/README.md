@@ -13,7 +13,7 @@ Chrome keyboard checks reached Karta, Info and spaces 1–4 in both directions. 
 
 ## Repeat after a change
 
-To repeat the audit in Chrome, follow the [DevTools checkpoint](../../../docs/guides/web-quality-checkpoint.md).
+To repeat the audit in Chrome, follow the [DevTools checkpoint](../web-quality-checkpoint.md).
 
 To save another JSON report with the per-user Lighthouse CLI installation, keep the local server running. In PowerShell at the repository root, run the following and paste the garage’s full HTTP address from Chrome when prompted. A timestamp keeps previous reports intact.
 

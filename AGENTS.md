@@ -16,16 +16,48 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - Apply more specific instructions within their directory tree. Report conflicts before proceeding. Repository-wide security, privacy and approval requirements remain in force everywhere.
 - Reserve nested `AGENTS.md` files for folders with distinct working rules. Do not create one for every practice example or exercise. Keep exercise-specific requirements in each exercise’s required `README.md`.
 
+# Agentic Coding — Project Presets
+
+Define a default preset per project in `AGENTS.md`, with optional ticket- or session-level overrides. Engnieering level is default.
+
+## 1. Vibes Only
+Optimize for rapid experimentation and visible results.
+- Implement tickets directly; detailed decomposition is optional.
+- Unit and integration tests are optional. Few is enough.
+- One commit per ticket is acceptable; atomic commits are not required.
+- Favor pragmatic implementation and high agent autonomy.
+
+## 2. Engineering
+Replace vibe coding with disciplined software engineering.
+- Break tickets into smaller, independently verifiable implementation steps.
+- Add appropriate unit and integration tests.
+- Use atomic, meaningful commits.
+- Make deliberate architectural decisions and validate changes.
+- Maintain high autonomy within structured engineering practices.
+
+## 3. Educational
+Extend Engineering with active learning.
+- Retain all Engineering requirements.
+- Explain architectural decisions, trade-offs and relevant concepts.
+- Include knowledge checks and guided implementation steps.
+- Collaborate with the developer to build understanding rather than only delivering code.
+
+## Preset selection
+Vibes Only → Engineering → Educational represents increasing rigor and learning support. Engineering supersedes the relaxed Vibes Only workflow; Educational builds directly on Engineering.
+
+All presets should preserve basic correctness and security. Select the preset explicitly rather than mixing incompatible workflows by default.
+
 ## Implementation conventions
 
 Follow the applicable [technology conventions](docs/guides/technology-conventions.md) for coaching, implementation, code comments and testing. Use the technology the current exercise targets. Read dependency manifests, lockfiles and relevant tool configuration. Respect the project's versions and scripts. Explain the benefit before adding a dependency.
 
 ## Verification
 
+- For web development work at **Engineering and above**, apply the [web quality requirements](docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and meaningful mode. Follow the screenshot permission rules before Lighthouse captures visual data. Report missing evidence explicitly.
 - Use Red-Green-Refactor from the first test. Start behavior changes with a failing test when practical. Record the observed failure, implement the smallest fix and rerun. Use Arrange–Act–Assert and verify observable outcomes.
 - For changes confined to one project, run only its tests and applicable lint, formatting, type and build checks. Do not run unrelated suites. For documentation-only changes, check the affected documentation, links and examples.
 - For shared code or configuration, dependencies and cross-project changes, identify affected consumers and explain why checks must expand before running them. Run the full suite when impact is repository-wide or uncertain, before merge, or on explicit request. See the [verification guide](docs/guides/development-workflow.md#full-verification). Report the scope, results and any missing, skipped or failed checks.
-- Keep the README focused on setup and navigation. Put walkthroughs in `docs/guides/`. Record significant decisions under `docs/ADR/` with context, decision and consequences. Verify relative links and examples before handoff.
+- Keep the README focused on setup and navigation. Keep shared walkthroughs in `docs/guides/`. Put project-specific Markdown beside the practice or exercise it describes, using its local `docs/` folder when present. Put comparisons spanning several practice projects in `practice/`. Record significant decisions with context, decision and consequences in the owning project's `docs/ADR/` or the repository's `docs/ADR/` for shared decisions. Verify relative links and examples before handoff.
 
 ## Documentation guides
 

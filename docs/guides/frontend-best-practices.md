@@ -4,6 +4,15 @@ Use this checklist when building or reviewing a page. Clear structure helps peop
 
 As you make each change, explain how it affects users or helps search engines understand the page. Show how to verify the result.
 
+## Engineering and above
+
+Use the [Exercise 3 review](../../exercises/03-web-quality/web-quality-checkpoint.md) as the minimum web quality check for each affected page and distinct presentation mode. Apply the following checks regardless of the framework.
+
+1. **Structure and search.** Verify language, landmarks, one descriptive main heading, logical heading order, meaningful links and image alternatives. Give each public page a unique title and an accurate description of about 150 characters. Check that essential content and links remain available without JavaScript where practical.
+2. **Lighthouse.** Follow the [audit procedure](#run-a-lighthouse-audit), including screenshot permission. Use a production build over HTTP. Require **100 Accessibility and 100 SEO in the same Desktop navigation run** for public, indexable pages. Require 100 Desktop Accessibility on other pages and record why SEO is inapplicable. Check Mobile too. Investigate scores below 90 in applicable categories. Never change indexing or access controls to raise a score.
+3. **WCAG 2.2 AA review.** Check the applicable criteria, including text and control contrast, visible and unobscured focus, minimum target sizes or spacing, zoom, reflow at 320 CSS pixels and form errors. Navigate forward and backward by keyboard. Activate controls, inspect accessible names, roles and changing states in the browser accessibility tree, and compare them with the visible result. Prefer native controls. Hide decorative icons from assistive technology.
+4. **Evidence.** Record the route, mode, browser, Lighthouse version, device profile, scores, keyboard path, accessibility findings, fixes and repeat results. Include skipped checks and unresolved issues. If permission or tooling is missing, continue nonvisual checks and mark the audit unverified. A perfect score alone cannot establish WCAG conformance.
+
 ## Give the page a clear structure
 
 Choose semantic HTML elements by the purpose of their content. A page does not need every element below.
@@ -39,10 +48,14 @@ Choose semantic HTML elements by the purpose of their content. A page does not n
 
 ## Run a Lighthouse audit
 
-Use [Lighthouse in Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview) to find issues and measure the effect of a change. Aim for 90 or higher in each category and 100 for Accessibility where practical. These are learning targets. Only treat scores as acceptance criteria when the assignment requires them.
+Use [Lighthouse in Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview) to find issues and measure the effect of a change. Outside the Engineering requirements and explicit assignment criteria, aim for 90 or higher in each category and 100 for Accessibility where practical.
 
 1. **Check privacy first.** Before running an audit that captures screenshots or visual traces, explain what will be captured and where it will be stored. Obtain explicit permission. Use a page free of credentials and personal information.
 2. **Establish a baseline.** Serve the page locally. Use a production build for performance measurements when the project has a build step. Open Chrome DevTools, select **Lighthouse** and choose **Navigation**. Select **Performance**, **Accessibility**, **Best Practices** and **SEO** where applicable. Run **Analyze page load** separately for Mobile and Desktop.
 3. **Investigate the findings.** For each relevant issue, explain the cause, who it affects and a possible fix. Before implementing a fix, ask the learner to predict which audit will change and why.
 4. **Compare results.** After a significant change, repeat the audit with the same settings. Record the page, device mode, before-and-after scores and findings that changed. Report skipped or failed audits explicitly. Only report a pass for an audit that ran.
 5. **Verify manually.** Check keyboard navigation, visible focus, accessibility and narrow layouts regardless of the scores. [Lighthouse accessibility scoring](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) excludes manual checks, so even a perfect score cannot establish WCAG conformance.
+
+## Mobile-first approach
+
+Start with the narrowest supported layout unless the assignment specifies desktop first. Follow the [mobile design and verification guide](MOBILE_DESIGN.md). Check touch targets separately from Lighthouse scores.

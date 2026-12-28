@@ -131,7 +131,7 @@ Missing scheduling module failed first. Three scheduling and comparison tests pa
 Requires the relevant features in IGS-49–57. Cover every independently delivered PR before handoff.
 
 - [x] Update the [UI reference](../../../../practice/04-Idle-Garage-Simulator/docs/UI-Reference.md) wireframe, labels and source mappings in each UI change. Update the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md) and [systems guide](../../../../practice/04-Idle-Garage-Simulator/docs/Game-Systems.md) for traffic, upgrades, occupancy and saved preferences.
-- [x] Give maintainers reproducible benchmark commands, a sample report, how to retrieve and import runs, retention limits, comparison caveats and cleanup in the [maintainer guide](../../../guides/idle-garage-simulator.md). Verify links, examples, navigation, DocFX warnings and applicable project checks.
+- [x] Give maintainers reproducible benchmark commands, a sample report, how to retrieve and import runs, retention limits, comparison caveats and cleanup in the [maintainer guide](../../../../practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md). Verify links, examples, navigation, DocFX warnings and applicable project checks.
 
 Checked player control terms, access costs, demand and saved behavior against the code. Added the access control to the wireframe.
 
