@@ -60,13 +60,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - if: matrix.project != 'all'
-        run: npm ci
       - if: matrix.project == 'all'
         run: ./scripts/verify.ps1 -Mode Test
         shell: pwsh
       - if: matrix.project != 'all'
-        run: npm test -- --project "${{ matrix.project }}"
+        run: |
+          npm ci --no-audit --no-fund
+          npm test -- --project "${{ matrix.project }}"
 
   aggregate:
     name: Vitest

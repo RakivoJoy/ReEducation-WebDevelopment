@@ -1,6 +1,6 @@
 {
   "eslint.workingDirectories": [
-    "./practice"
+    "."
   ],
   "prettier.requireConfig": true,
   "[html]": {
