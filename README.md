@@ -1,6 +1,6 @@
 # Frontend field notes
 
-I’m relearning frontend development by enrolling a fullstack course and doing various own practie experiments.
+I’m relearning frontend development by enrolling a fullstack course and doing my own practie experiments.
 
 > ![EALC](docs/guides/images/ealc.svg)
 >
@@ -8,11 +8,17 @@ I’m relearning frontend development by enrolling a fullstack course and doing 
 
 ## Highlights
 
-[![SmartParking in Midnight with three key figures, five parking sessions and a fault for space 14](exercises/04-smartparking-dashboard/docs/screenshots/tailwind-midnight-desktop.png)](exercises/04-smartparking-dashboard/docs/walkthrough.md)
+### [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
 
-**[SmartParking dashboard](exercises/04-smartparking-dashboard/docs/walkthrough.md)** — Compare Tailwind with plain CSS, follow keyboard focus through a repair and review the mobile and desktop audits.
+[<img src="practice/04-Idle-Garage-Simulator/screenshots/005-expanded-garage-d20f996.png" width="320" alt="Idle Garage Simulator with an expanded workshop">](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
 
-- **[Idle Garage Simulator](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
+Run an emoji workshop 🚗🚙 and grow your garage. Read the [simulator guide](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md) or explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
+
+### [SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
+
+[<img src="exercises/04-smartparking-dashboard/docs/screenshots/tailwind-midnight-desktop.png" width="320" alt="SmartParking in Midnight mode showing five sessions and a fault at space 14">](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
+
+Compare CSS frameworks with plain CSS and repair a faulty charger using the keyboard. The [walkthrough](exercises/04-smartparking-dashboard/docs/walkthrough.md) covers focus management and the mobile and desktop audits.
 
 ## Catalogue
 
@@ -22,6 +28,8 @@ I’m relearning frontend development by enrolling a fullstack course and doing 
 ## Learning with AI - EALC
 
 What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
+
+Read clockwise from the top left. <font color="green">Green </font> marks developer decisions, <font color="blue">blue </font> marks shared work and <font color="gold">gold </font>marks work the agent can perform within the approved plan.
 
 ```mermaid
 block-beta
@@ -54,7 +62,7 @@ block-beta
 5. Test the prediction with TDD.
 6. Make atomic commits.
 7. Try the result yourself.
-8. Give feedback.
+8. Give feedback (and repeat)
 
 ## Documentation
 

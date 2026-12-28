@@ -1,5 +1,7 @@
 # Exercise 04 — SmartParking dashboard
 
+[Open the live SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
+
 **Tailwind CSS is the coursework submission.** The Plain CSS version is a personal comparison using the same sample data and repair workflow.
 
 ![Tailwind Midnight desktop with three figures, five recent sessions and one faulty charger](docs/screenshots/tailwind-midnight-desktop.png)
