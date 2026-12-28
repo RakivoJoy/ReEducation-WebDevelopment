@@ -4,6 +4,12 @@ Use this checklist when building or reviewing a page. Clear structure helps peop
 
 As you make each change, explain how it affects users or helps search engines understand the page. Show how to verify the result.
 
+## Keep CSS in separate files
+
+For all presets, put authored styles in separate `.css` files. Avoid embedded `<style>` blocks and inline `style` attributes unless the assignment or a technical constraint requires them. Explain any exception.
+
+For a plain HTML page, link the stylesheet from the document head. For example, when `plain.html` and `plain.css` share a directory, use `<link rel="stylesheet" href="plain.css">`. For component projects, follow the project's stylesheet import conventions.
+
 ## Engineering and above
 
 Use the [Exercise 3 review](../../exercises/03-web-quality/web-quality-checkpoint.md) as the minimum web quality check for each affected page and distinct presentation mode. Apply the following checks regardless of the framework.

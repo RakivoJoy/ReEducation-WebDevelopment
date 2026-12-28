@@ -11,8 +11,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | ID | Item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Done |
-| SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | In progress |
-| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Blocked |
+| SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
+| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Ready |
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Blocked |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Blocked |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
