@@ -1,14 +1,16 @@
 # Frontend field notes
 
-<a class="repository-link" href="https://github.com/RakivoJoy/ReEducation-WebDevelopment"><span class="bi bi-github" aria-hidden="true"></span>View on GitHub</a>
-<a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Read the DocFX site</a>
-<a class="repository-link" href="https://www.linkedin.com/in/rakiv-joy/"><span class="bi bi-linkedin" aria-hidden="true"></span>View LinkedIn profile</a>
+
 
 After several years in Game Production and Product Management, I’m returning to my roots in software engineering through a full-stack development course and hands-on experiments. This project documents my journey in modern frontend development, exploring technologies, design patterns and engineering practices. Alongside traditional development, I’m experimenting with AI-assisted development and agentic engineering workflows. My goal is to combine my experience in Product, Engineering and AI to build meaningful, high-quality software.
 
 > ![EALC](docs/guides/images/ealc.svg)
 >
 > I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
+
+<a class="repository-link" href="https://github.com/RakivoJoy/ReEducation-WebDevelopment"><span class="bi bi-github" aria-hidden="true"></span>GitHub repo</a>
+<a class="repository-link" href="https://rakivojoy.github.io/ReEducation-WebDevelopment/"><span class="bi bi-book" aria-hidden="true"></span>Portfolio</a>
+<a class="repository-link" href="https://www.linkedin.com/in/rakiv-joy/"><span class="bi bi-linkedin" aria-hidden="true"></span> LinkedIn </a>
 
 ## Tech stack
 
@@ -40,6 +42,8 @@ Run an emoji workshop 🚗🚙 and grow your garage. Read the [simulator guide](
 [<img src="exercises/04-smartparking-dashboard/docs/screenshots/tailwind-midnight-desktop.png" width="320" alt="SmartParking in Midnight mode showing five sessions and a fault at space 14">](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
 
 Compare CSS frameworks with plain CSS and repair a faulty charger using the keyboard. The [walkthrough](exercises/04-smartparking-dashboard/docs/walkthrough.md) covers focus management and the mobile and desktop audits.
+
+<a id="learning-with-ai---ealc"></a>
 
 ## Learning with AI - Educational AI Lifecycle
 ![EALC](docs/guides/images/ealc.svg)
