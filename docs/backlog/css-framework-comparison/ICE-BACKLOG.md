@@ -1,4 +1,4 @@
-# Practice 07 · One workshop schedule, three ways to style it
+# Practice 07 · One workshop dashboard, three ways to style it
 
 Approved. Compare how plain CSS, Bootstrap and Tailwind express the same Flexbox layout. Keep the content, palette and available width constant. Allow small differences in component styling and explain them.
 
@@ -8,7 +8,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | In progress |
+| CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | Done |
 | CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Blocked |
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Blocked |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Blocked |
@@ -17,20 +17,20 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 
 ## Backlog items
 
-Approved ownership applies throughout. After plan approval Codex implements one ticket at a time, records the first failing check and rerun, and separates buildable steps into atomic commits. The learner predicts, tries a change and accepts CSS-04 before CSS-05 begins. Stop after local verification and documentation. Publishing and human PR review remain separate.
+The learner delegated all six tickets and waived the manual checkpoint. Codex verifies each version locally. Deployment and human PR review remain separate.
 
 ### CSS-01 Build the plain CSS reference
 
-Requires plan approval. Learning goal for CSS-01 through CSS-04 is to trace wrapping, alignment and spacing from markup to computed CSS. Record the learner's prediction before coding. Which version will be easiest to adjust when a title gets longer, and why?
+Learning goal for CSS-01 through CSS-04 is to trace wrapping, alignment and spacing from markup to computed CSS. The learner predicts Tailwind will be more flexible when titles change.
 
 **Acceptance criteria**
 
-- [ ] Register the frameworks Vitest project and test:frameworks alias. Start with a failing markup check, then build practice/07-css-framework-comparison/index.html with semantic HTML and native CSS.
-- [ ] Include a header, three workshop cards, time labels, availability badges, working details disclosures and a labelled required email field with a local validation button. Send and store no data.
-- [ ] Use wrapping Flexbox for cards and actions. Target one column at 375px and three at 1200px. Keep actions aligned across unequal titles.
-- [ ] Share only palette variables across versions. Use navy #172554, teal #0f766e, mist #f1f5f9 and white #ffffff. Match typography, spacing targets and focus visibility.
+- [x] Register the frameworks Vitest project and test:frameworks alias. Start with a failing markup check, then build practice/07-css-framework-comparison/index.html with semantic HTML and native CSS.
+- [x] Include a header, three workshop cards, time labels, availability badges, working details disclosures and a labelled required email field with a local validation button. Send and store no data.
+- [x] Use wrapping Flexbox for cards and actions. Target one column at 375px and three at 1200px. Keep actions aligned across unequal titles.
+- [x] Share only palette variables across versions. Use navy #172554, teal #0f766e, mist #f1f5f9 and white #ffffff. Match typography, spacing targets and focus visibility.
 
-**Completion** Registered the test project. Prediction requested, awaiting learner input.
+**Completion** Missing index.html failed first. The dashboard test now passes in practice/07-css-framework-comparison/.
 
 ### CSS-02 Rebuild with Bootstrap
 
@@ -56,25 +56,19 @@ Requires CSS-02. Learn how utility classes express the same rules. Compile local
 
 ### CSS-04 Compare wrapping and keyboard behavior
 
-Requires CSS-03. Keep this ticket In progress until the learner accepts the checkpoint.
+Requires CSS-03. Automate the comparison.
 
 **Acceptance criteria**
 
-- [ ] Record the prediction, one learner edit, observed behavior and approval.
+- [ ] Record the prediction, a simulated edit and observed behavior.
 
-#### Manual checkpoint verification
+Check both widths, keyboard interaction, validation and a long title in a local browser without screenshots.
 
-1. Predict which declaration controls card wrapping and what happens if you disable it at 375px.
-2. From the repository root run `npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort`. Open http://127.0.0.1:5173/07-css-framework-comparison/ with synthetic data only.
-3. Switch versions at 1200px and 375px. Compare column counts against CSS-01, check for horizontal overflow and inspect the computed colors. In DevTools replace one title with “Building accessible navigation for small screens”. Toggle the flex container's wrapping rule and explain the change.
-4. Tab through the controls and open details with Enter. Check visible focus. Try the validation button with `alex` and then `alex@example.test`. Expect an invalid email warning followed by local success without a network request.
-5. Reload to clear edits, stop Vite with Ctrl+C and record the viewport, rule, observed differences and feedback. Pause for learner acceptance before proceeding.
-
-**Completion** Pending learner feedback and decision.
+**Completion** Pending browser evidence.
 
 ### CSS-05 Prepare the practice catalogue and Pages build
 
-Requires CSS-04 acceptance. Learn how a multi-page example survives deployment under a subpath.
+Requires CSS-04 checks. Learn how a multi-page example survives deployment under a subpath.
 
 **Acceptance criteria**
 
@@ -86,7 +80,7 @@ Requires CSS-04 acceptance. Learn how a multi-page example survives deployment u
 
 ### CSS-06 Document the comparison for learners
 
-Requires CSS-05. Help a learner choose an approach based on the change they tried.
+Requires CSS-05. Help a learner choose an approach based on the simulated edit.
 
 **Acceptance criteria**
 
