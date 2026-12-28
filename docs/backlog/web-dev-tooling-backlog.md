@@ -31,7 +31,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Done |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
-| TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | In progress |
+| TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
 
 ## 1. Change-aware testing
 
@@ -245,6 +245,8 @@ Requires PUB-08. Replace the obsolete two-file registration instructions.
 
 ### TOOL-02 Make GitHub links discoverable
 
+**Evidence** — Documented the link checks. Nine regenerated checks passed. Lighthouse 13.9.1 on Chrome 159, both prefixed homepages, light and forced dark runs, reached 100 Desktop across all four categories with desktop throttling. Mobile accessibility, best practices and SEO reached 100. Mobile performance 84–85 reflects render blocking, unused template resources and image delivery. Destination URLs verified locally without contacting GitHub.
+
 **Evidence** — Corrected low contrast and heading level, enabled keyboard theme activation and prevented the decorative external glyph from entering the accessible name. Chrome 159 showed the two named links in order, visible 3 px focus and no overflow on both prefixed homepages at 320 and 1366 px, light and dark. Enter and Space opened the desktop theme menu.
 
 **Evidence** — The generated source link assertion first received undefined. Nine regenerated checks and all 210 affected tests passed after adding both destinations. Initial Lighthouse desktop accessibility was 88, with theme control, sidebar heading and contrast failures.
@@ -253,9 +255,9 @@ Follow PUB-09. Help recruiters and developers reach the source from the portfoli
 
 **Acceptance criteria**
 
-- [ ] Add a prominent **View on GitHub** link to the header or introduction with a GitHub icon and accessible name. Target the [repository](https://github.com/RakivoJoy/ReEducation-WebDevelopment). Add the [author profile](https://github.com/RakivoJoy) to the footer and retain project source links.
-- [ ] Check destinations, visual consistency, keyboard order and visible focus on mobile and desktop in both themes. Verify the standalone and combined homepages under the repository prefix.
-- [ ] Update the homepage maintenance notes in the [DocFX guide](../guides/docfx.md) and verify the documented link checks.
+- [x] Add a prominent **View on GitHub** link to the header or introduction with a GitHub icon and accessible name. Target the [repository](https://github.com/RakivoJoy/ReEducation-WebDevelopment). Add the [author profile](https://github.com/RakivoJoy) to the footer and retain project source links.
+- [x] Check destinations, visual consistency, keyboard order and visible focus on mobile and desktop in both themes. Verify the standalone and combined homepages under the repository prefix.
+- [x] Update the homepage maintenance notes in the [DocFX guide](../guides/docfx.md) and verify the documented link checks.
 
 ## Final PR evidence
 
