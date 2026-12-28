@@ -31,3 +31,22 @@ Record the learner’s prediction first. Then explain the expected behavior or c
 | 8 | C. I would also try showing part of the content so users can scroll to see more. | A and C. The scrolling idea covers A if every cell remains reachable within the table wrapper. Scrolling preserves row comparisons but can hide columns offscreen. Labeled cards keep one record together but make comparisons across records slower. |
 | 9 | A. Leave focus on the trigger until Tab. | B. Move focus inside immediately, for example to Cancel. Keep Tab and Shift+Tab inside. Escape cancels and restores focus to the trigger. If confirmation removes it, focus a logical destination such as the fault reports heading. |
 | 10 | I would check the visuals and WCAG, consider architecture adherence and let AI verify as much as possible. | Three relevant review areas. Lighthouse alone cannot justify approval. Check reflow at 320 CSS pixels, complete the repair flow by keyboard and inspect whether each version uses its intended styling approach. Automate repeatable checks and reserve checkpoint acceptance and PR approval for the developer. |
+
+## Quiz summary
+
+**Final score — 5.5/10** (five correct, one partially correct and four incorrect)
+
+| Knowledge area | Assessment |
+| --- | --- |
+| Flexbox and Grid | 🟢 Good foundation |
+| Framework defaults | 🟢 Good foundation |
+| Semantic HTML | 🟢 Good foundation |
+| Responsive tables | 🟢 Good reasoning |
+| Engineering judgment | 🟢 Good reasoning |
+| Accessibility | 🟡 Developing |
+| Mobile-first design | 🟡 Developing |
+| Tailwind breakpoints | 🟡 Developing |
+| CSS abstraction and DRY | 🟡 Developing |
+| Keyboard focus management | 🔴 Needs practice |
+
+Engineering reasoning was a strength, especially when comparing table layouts and identifying checks beyond Lighthouse. The highest priority is keyboard focus management. During the repair dialog exercise, predict where focus will go after cancellation and confirmation, then test both paths using only the keyboard.
