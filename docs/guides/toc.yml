@@ -1,5 +1,7 @@
 - name: Projects
   items:
+    - name: Plain CSS, Bootstrap and Tailwind
+      href: css-framework-comparison.md
     - name: Idle Garage Simulator
       href: idle-garage-simulator.md
     - name: Course catalogues

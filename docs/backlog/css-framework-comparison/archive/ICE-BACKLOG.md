@@ -13,7 +13,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Done |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Done |
 | CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | Done |
-| CSS-06 | Document the comparison for learners | 9 | 9 | 8 | 648 | In progress |
+| CSS-06 | Document the comparison for learners | 9 | 9 | 8 | 648 | Done |
 
 ## Backlog items
 
@@ -84,8 +84,8 @@ Requires CSS-05. Help a learner choose an approach based on the simulated edit.
 
 **Acceptance criteria**
 
-- [ ] Add setup, navigation and verification commands to practice/07-css-framework-comparison/README.md.
-- [ ] In docs/guides/css-framework-comparison.md show the same wrapping rule three ways. Compare component defaults, custom CSS, utility markup and build setup. Record the learner's prediction and observations separately.
-- [ ] Check examples, links and navigation, build DocFX and record warnings and verification evidence before handoff.
+- [x] Add setup, navigation and verification commands to practice/07-css-framework-comparison/README.md.
+- [x] In docs/guides/css-framework-comparison.md show the same wrapping rule three ways. Compare component defaults, custom CSS, utility markup and build setup. Record the learner's prediction and observations separately.
+- [x] Check examples, links and navigation, build DocFX and record warnings and verification evidence before handoff.
 
-**Completion** Added project navigation and verified the test and build aliases.
+**Completion** README source links and setup checked. DocFX built with zero warnings and errors. Verified the generated docs/guides/css-framework-comparison.html, sidebar, catalogue and all three production pages. CSS sizes measured from the staged assets.

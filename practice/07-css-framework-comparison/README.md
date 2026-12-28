@@ -16,6 +16,8 @@ Open [the dashboard](http://127.0.0.1:5173/07-css-framework-comparison/) and swi
 
 All three use [the same palette](palette.css) and [local email validation](validation.js). Use Vite to compile the framework imports.
 
+See the [comparison guide](../../docs/guides/css-framework-comparison.md) for matching Flexbox rules and measured results.
+
 ## Verification
 
 ```sh
