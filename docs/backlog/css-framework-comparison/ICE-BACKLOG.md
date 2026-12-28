@@ -11,7 +11,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 | CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | Done |
 | CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Done |
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Done |
-| CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Blocked |
+| CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Done |
 | CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | Blocked |
 | CSS-06 | Document the comparison for learners | 9 | 9 | 8 | 648 | Blocked |
 
@@ -60,11 +60,11 @@ Requires CSS-03. Automate the comparison.
 
 **Acceptance criteria**
 
-- [ ] Record the prediction, a simulated edit and observed behavior.
+- [x] Record the prediction, a simulated edit and observed behavior.
 
 Check both widths, keyboard interaction, validation and a long title in a local browser without screenshots.
 
-**Completion** Pending browser evidence.
+**Completion** Prediction recorded in CSS-01. In Chrome, replacing the first heading with “Building accessible navigation for small screens” required zero styling edits in every version. At 375px each had three rows without overflow. At 1200px summaries aligned in one row. Tab and Enter opened details. The local form rejected alex and accepted alex@example.test. No screenshots taken.
 
 ### CSS-05 Prepare the practice catalogue and Pages build
 
