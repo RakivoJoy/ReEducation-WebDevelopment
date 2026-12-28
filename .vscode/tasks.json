@@ -2,6 +2,20 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Test all",
+      "type": "npm",
+      "script": "test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test affected",
+      "type": "npm",
+      "script": "test:affected",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
       "label": "Catalogue: ensure Vite",
       "type": "process",
       "command": "node",
