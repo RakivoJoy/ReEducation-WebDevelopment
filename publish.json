@@ -11,7 +11,8 @@
   "exercises": {
     "01-garage-flexbox": true,
     "02-garage-grid": true,
-    "03-web-quality": true
+    "03-web-quality": true,
+    "04-smartparking-dashboard": true
   },
   "apps": {}
 }

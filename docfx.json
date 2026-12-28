@@ -13,6 +13,7 @@
       { "src": "exercises/03-web-quality", "files": ["web-quality-checkpoint.md"], "dest": "docs/guides" }
     ],
     "resource": [
+      { "files": ["practice/04-Idle-Garage-Simulator/screenshots/005-expanded-garage-d20f996.png", "exercises/04-smartparking-dashboard/docs/screenshots/tailwind-midnight-desktop.png"] },
       { "src": "exercises/04-smartparking-dashboard/docs", "files": ["screenshots/tailwind-*.png"], "dest": "docs/guides/smartparking" },
       { "files": ["docs/guides/images/ealc.svg", "docs/guides/images/**/*.png", "docs/guides/images/**/*.jpg", "docs/guides/images/**/*.jpeg", "docs/guides/images/**/*.webp", "docs/guides/images/**/*.gif"] }
     ],
