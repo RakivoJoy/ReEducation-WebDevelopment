@@ -1,5 +1,5 @@
 import { join } from 'node:path'
-import { projects } from '../projects.js'
+import { projects } from '../../practice/projects.js'
 import { buildPage } from './pages.js'
 import { titles } from './selection.js'
 
@@ -9,4 +9,4 @@ if (!Object.hasOwn(titles, name)) {
     'Choose a practice project: html, basic, javascript, react, garage, nebula or frameworks',
   )
 }
-await buildPage(name, join(import.meta.dirname, '..', 'dist', name))
+await buildPage(name, join(import.meta.dirname, '../..', 'practice', 'dist', name))

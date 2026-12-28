@@ -35,7 +35,7 @@
     "test:react": "vitest run --project react",
     "test:garage": "vitest run --project garage",
     "test:publishing": "vitest run --project publishing",
-    "build:project": "node practice/publishing/project.js",
+    "build:project": "node scripts/publishing/project.js",
     "dev": "vite practice",
     "build": "cd practice && vite build",
     "preview": "vite preview practice",

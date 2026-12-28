@@ -3,13 +3,13 @@ import { join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
-import { dashboardPlugins } from '../07-css-framework-comparison/dashboard-plugins.js'
-import { projects, dashboardPages } from '../projects.js'
+import { dashboardPlugins } from '../../practice/07-css-framework-comparison/dashboard-plugins.js'
+import { projects, dashboardPages } from '../../practice/projects.js'
 import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
 export async function buildPage(name, outDir) {
-  const root = join(import.meta.dirname, '..', name)
+  const root = join(import.meta.dirname, '../..', 'practice', name)
   if (name === '02-javascript-basic') {
     // Preserve the classic script and its file:// behaviour.
     mkdirSync(outDir, { recursive: true })
@@ -87,7 +87,7 @@ async function buildPractice(site, names) {
 
 /** Keep each catalogue self-contained under its own relative URL. */
 function writeCatalogue(folder, heading, entries) {
-  copyFileSync(join(import.meta.dirname, '..', 'styles.css'), join(folder, 'styles.css'))
+  copyFileSync(join(import.meta.dirname, '../..', 'practice', 'styles.css'), join(folder, 'styles.css'))
   writeFileSync(
     join(folder, 'index.html'),
     `<!doctype html>

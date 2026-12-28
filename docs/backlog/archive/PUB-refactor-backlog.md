@@ -4,7 +4,7 @@
 
 **Deferred until after Exercise 04.** Once an exercise has its deployable files, contributors should be able to register, enable or disable it by editing only [publish.json](../../../publish.json). This work does not block SmartParking coursework.
 
-Today, exercise flags live in the manifest, [selection.js](../../../practice/publishing/selection.js) holds the metadata and [pages.js](../../../practice/publishing/pages.js) copies one HTML file and one stylesheet. SmartParking needs multiple pages and nested assets. Keep explicit file selection, existing public URLs and deployment gates.
+Today, exercise flags live in the manifest, [selection.js](../../../scripts/publishing/selection.js) holds the metadata and [pages.js](../../../scripts/publishing/pages.js) copies one HTML file and one stylesheet. SmartParking needs multiple pages and nested assets. Keep explicit file selection, existing public URLs and deployment gates.
 
 ## Coordination
 

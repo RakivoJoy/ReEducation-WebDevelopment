@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | In progress |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | In progress |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Done |
-| ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Blocked |
+| ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Done |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | Blocked |
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Blocked |
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | Blocked |
@@ -109,6 +109,8 @@ Depends on ROOT-03.
 - [ ] Verify named projects, the full suite and fallback discovery. Preserve case-sensitive paths, encoded filenames, fragments, navigation, stale-page exclusion and opt-in HTTP checks.
 
 ### ROOT-05 Move publishing utilities and preserve output paths
+
+**Evidence** — 45 publishing checks passed. Combined assembly and isolated garage build succeeded with preserved output locations.
 
 Depends on ROOT-04.
 

@@ -29,7 +29,7 @@ jobs:
       - run: npm ci
       - name: Verify generated and Markdown links
         run: npm run test:links
-      - run: node practice/publishing/build.js
+      - run: node scripts/publishing/build.js
       - name: Run Vitest before publishing
         if: github.event_name == 'push'
         run: npm test
