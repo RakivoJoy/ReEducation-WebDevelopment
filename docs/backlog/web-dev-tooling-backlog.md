@@ -37,6 +37,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 
 ### TOOL-01 Run affected-project tests locally and in CI
 
+**Evidence** — Workflow change ran 194 tests in 4.73 s. Hosted matrix, aggregate status and nightly runs pending PR evidence. ROOT-07 covers test:affected, full test, run-tests override and project registration.
+
 **Evidence** — Node 24.24 baseline 190 tests in 59 files (5.46 s). Missing selector failed first. Shared package change selected all 194 tests in 60 files (4.84 s), all passed.
 
 Use the current `practice/` package and named Vitest projects first. Keep selection independent of the package location so ROOT-03 and ROOT-04 can move it without changing its decisions. Use existing unit and integration suites without adding a build orchestrator or remote cache.
