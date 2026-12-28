@@ -150,6 +150,13 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
   'generated DocFX links resolve',
   async () => {
     await verify(site, siteFiles(site), true)
+    const manifest = JSON.parse(read(site, 'manifest.json'))
+    for (const page of manifest.files.filter((entry) => entry.type === 'Conceptual')) {
+      const file = page.output['.html'].relative_path
+      const { document } = new JSDOM(read(site, file)).window
+      expect(document.documentElement.lang, file).toBe('en')
+      expect(document.querySelector('meta[name="description"]')?.content, file).toMatch(/\S/)
+    }
     const home = new JSDOM(read(site, 'index.html'))
     const doc = home.window.document
     const headings = doc.querySelectorAll('article :is(h1,h2,h3,h4,h5,h6)')
