@@ -1,5 +1,7 @@
 # [Backlog title]
 
+<!-- Every active or archived Markdown backlog filename must contain `backlog` or `TODO` (for example, `dashboard-backlog.md` or `dashboard-TODO.md`). -->
+
 [Describe the outcome this backlog supports and what work belongs in it.]
 
 ## Prioritization

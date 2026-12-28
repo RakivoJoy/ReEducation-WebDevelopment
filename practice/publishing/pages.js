@@ -45,12 +45,12 @@ export async function assemble(docs, workspace, config) {
   if (names.length) await buildPractice(site, names)
   const entries = []
   for (const name of exerciseNames) {
-    const { html, stylesheet, title, description } = exercises[name]
+    const { html, assets, title, description } = exercises[name]
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
-    copyFileSync(join(source, stylesheet), join(output, stylesheet))
+    for (const asset of assets) cpSync(join(source, asset), join(output, asset))
     const number = name.split('-')[0]
     entries.push(`<li><a href="./${name}/">${number} — ${title}</a><p>${description}</p></li>`)
   }

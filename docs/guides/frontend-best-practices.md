@@ -4,6 +4,12 @@ Use this checklist when building or reviewing a page. Clear structure helps peop
 
 As you make each change, explain how it affects users or helps search engines understand the page. Show how to verify the result.
 
+## Keep CSS in separate files
+
+For all presets, put authored styles in separate `.css` files. Avoid embedded `<style>` blocks and inline `style` attributes unless the assignment or a technical constraint requires them. Explain any exception.
+
+For a plain HTML page, link the stylesheet from the document head. For example, when `plain.html` and `plain.css` share a directory, use `<link rel="stylesheet" href="plain.css">`. For component projects, follow the project's stylesheet import conventions.
+
 ## Engineering and above
 
 Use the [Exercise 3 review](../../exercises/03-web-quality/web-quality-checkpoint.md) as the minimum web quality check for each affected page and distinct presentation mode. Apply the following checks regardless of the framework.
@@ -50,7 +56,7 @@ Choose semantic HTML elements by the purpose of their content. A page does not n
 
 Use [Lighthouse in Chrome DevTools](https://developer.chrome.com/docs/lighthouse/overview) to find issues and measure the effect of a change. Outside the Engineering requirements and explicit assignment criteria, aim for 90 or higher in each category and 100 for Accessibility where practical.
 
-1. **Check privacy first.** Before running an audit that captures screenshots or visual traces, explain what will be captured and where it will be stored. Obtain explicit permission. Use a page free of credentials and personal information.
+1. **Check privacy first.** Follow “Privacy and visual inspection” in the repository's root `AGENTS.md`. Standing permission covers page-only Lighthouse captures of verified local project pages with safe test data in dedicated headless Chrome with a fresh temporary profile. Keep raw reports and captures in temporary local storage outside the repository. If any condition is uncertain, skip visual capture and report the gap.
 2. **Establish a baseline.** Serve the page locally. Use a production build for performance measurements when the project has a build step. Open Chrome DevTools, select **Lighthouse** and choose **Navigation**. Select **Performance**, **Accessibility**, **Best Practices** and **SEO** where applicable. Run **Analyze page load** separately for Mobile and Desktop.
 3. **Investigate the findings.** For each relevant issue, explain the cause, who it affects and a possible fix. Before implementing a fix, ask the learner to predict which audit will change and why.
 4. **Compare results.** After a significant change, repeat the audit with the same settings. Record the page, device mode, before-and-after scores and findings that changed. Report skipped or failed audits explicitly. Only report a pass for an audit that ran.

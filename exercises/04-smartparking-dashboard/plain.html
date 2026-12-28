@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-midnight>
+  <head>
+    <meta charset="utf-8">
+    <link rel="icon" href="parking.svg" type="image/svg+xml">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Review garage level A revenue, current occupancy, the five latest parking sessions and reported equipment faults in the SmartParking staff dashboard.">
+    <title>Garage level A — Status | SmartParking Admin</title>
+    <link rel="stylesheet" href="plain.css">
+    <link rel="stylesheet" href="mode.css">
+    <script type="module" blocking="render" src="mode.mjs"></script>
+    <script type="module" src="repair.mjs"></script>
+  </head>
+  <body>
+    <header>
+      SmartParking Admin
+      <div class="comparison">
+        <nav aria-label="Dashboard versions">
+          <a href="plain.html" aria-current="page">Plain CSS</a>
+          <a href="index.html">Tailwind CSS</a>
+        </nav>
+        <label hidden>Appearance
+          <select id="appearance">
+            <option value="midnight" selected>Midnight</option>
+            <option value="classic">Classic</option>
+            <option value="defaults">Framework defaults</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <nav aria-label="Primary">
+      <a href="#overview" aria-current="page">Overview</a>
+      <span>Camera views (unavailable)</span>
+      <span>Pricing settings (unavailable)</span>
+    </nav>
+    <main aria-labelledby="overview">
+      <h1 id="overview" tabindex="-1">Garage level A — Status</h1>
+      <dl class="figures">
+        <div>
+          <dt>Revenue today</dt>
+          <dd>4,500 kr</dd>
+        </div>
+        <div>
+          <dt>Current occupancy</dt>
+          <dd>87%</dd>
+        </div>
+        <div>
+          <dt>Spaces with reported faults</dt>
+          <dd id="fault-count">1 <span class="warning">Action required</span></dd>
+        </div>
+      </dl>
+      <h2 id="sessions">Recent parking sessions</h2>
+      <div class="sessions" role="region" aria-labelledby="sessions" tabindex="0">
+        <table aria-labelledby="sessions">
+          <thead>
+            <tr>
+              <th scope="col">Registration</th>
+              <th scope="col">Check-in</th>
+              <th scope="col">Space</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ABC-123</th>
+              <td><time datetime="14:22">14:22</time></td>
+              <td>04</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">XYZ-987</th>
+              <td><time datetime="14:05">14:05</time></td>
+              <td>19</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">KML-442</th>
+              <td><time datetime="13:58">13:58</time></td>
+              <td>12</td>
+              <td><span class="completed">Completed</span></td>
+            </tr>
+            <tr>
+              <th scope="row">LZX-757</th>
+              <td><time datetime="11:23">11:23</time></td>
+              <td>11</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ULL-147</th>
+              <td><time datetime="10:57">10:57</time></td>
+              <td>01</td>
+              <td><span class="active">Active</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <section aria-labelledby="faults">
+        <h2 id="faults" tabindex="-1">Current fault reports</h2>
+        <div class="report">
+          <p><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
+          <button type="button" class="danger" id="repair" hidden>Mark as fixed</button>
+        </div>
+        <div role="status"></div>
+      </section>
+      <dialog aria-labelledby="repair-title" aria-describedby="repair-question">
+        <h2 id="repair-title">Repair space 14</h2>
+        <p id="repair-question">Do you want to mark this space as repaired?</p>
+        <div class="actions">
+          <button type="button" id="cancel" autofocus>Close</button>
+          <button type="button" class="danger" id="confirm">Confirm</button>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

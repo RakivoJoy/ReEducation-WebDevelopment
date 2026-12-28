@@ -85,6 +85,37 @@ for (const file of ['övning1.html', 'garage-flex.css']) {
   })
 }
 
+test('ships both SmartParking views and only their runtime files', async ({ onTestFinished }) => {
+  const { docs, root, site } = garageFixture(onTestFinished)
+  const name = '04-smartparking-dashboard'
+  const source = join(root, 'exercises', name)
+  const output = join(site, 'exercises', name)
+  const files = [
+    'index.html',
+    'plain.html',
+    'parking.svg',
+    'plain.css',
+    'mode.css',
+    'mode.mjs',
+    'repair.mjs',
+    'generated/tailwind.css',
+    'generated/tailwind.LICENSE',
+  ]
+  mkdirSync(join(source, 'generated'), { recursive: true })
+  for (const file of [...files, 'README.md', 'generated/debug.map']) {
+    writeFileSync(join(source, file), file)
+  }
+
+  await assemble(docs, root, { exercises: { [name]: true } })
+
+  expect(readFileSync(join(site, 'exercises', 'index.html'), 'utf8')).toContain(
+    `href="./${name}/">04 — SmartParking dashboard</a>`,
+  )
+  for (const file of files) expect(readFileSync(join(output, file), 'utf8')).toBe(file)
+  expect(existsSync(join(output, 'README.md'))).toBe(false)
+  expect(existsSync(join(output, 'generated/debug.map'))).toBe(false)
+})
+
 test('lists Web Quality and ships only its page and stylesheet', async ({ onTestFinished }) => {
   const { docs, root, site } = garageFixture(onTestFinished)
   const route = 'exercises/03-web-quality'

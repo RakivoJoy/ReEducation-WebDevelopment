@@ -1,0 +1,158 @@
+/* Keep comparison controls consistent even when plain.css is disabled. */
+.comparison,
+.comparison nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.comparison {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 1.25rem;
+  background: #f1f5f9;
+  color: #152942;
+  font: 600 1rem/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.comparison a,
+.comparison label:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  cursor: pointer;
+}
+
+.comparison a { color: #174ea6; text-decoration: underline; }
+.comparison [aria-current] {
+  background: #152942;
+  color: white;
+  text-decoration: underline double;
+}
+
+.comparison a:focus-visible,
+.comparison label:has(:focus-visible),
+[data-defaults] :focus-visible {
+  outline: 3px solid #1854bd;
+  outline-offset: 2px;
+}
+
+/* Preserve reflow, touch targets and focus in the browser-default layout. */
+[data-defaults] .sessions { overflow-x: auto; }
+
+/* Fit the longest status on a 390px phone. Narrower tables can still scroll. */
+@media (max-width: 30rem) {
+  table th, table td { padding-inline: 0.25rem; }
+}
+
+[data-defaults] body { overflow-wrap: anywhere; }
+[data-defaults] body > nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
+
+.comparison label {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.comparison select {
+  max-width: 100%;
+  cursor: pointer;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  padding-inline: 0.5rem;
+  border: 1px solid currentColor;
+  background: white;
+  color: #152942;
+  font: inherit;
+}
+
+[data-midnight] {
+  --color-banner: #080e22;
+  --color-canvas: #10182e;
+  --color-panel: #1b2944;
+  --color-stripe: #304466;
+  --color-line: #516887;
+  --color-ink: #f1f6ff;
+  --color-muted: #c1cfe5;
+  --color-tint: #104345;
+  --color-accent: #70ffe3;
+}
+
+[data-midnight] .comparison {
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+
+[data-midnight] .comparison a { color: var(--color-accent); }
+[data-midnight] .comparison [aria-current] {
+  background: var(--color-accent);
+  color: var(--color-banner);
+}
+
+[data-midnight] :focus-visible,
+[data-midnight] .comparison a:focus-visible,
+[data-midnight] .comparison label:has(:focus-visible) {
+  outline-color: #ffda70;
+}
+
+/* Keep the repair action usable even when Plain defaults disable plain.css. */
+.report, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.report { justify-content: space-between; }
+.report p { margin: 0; }
+.actions { justify-content: flex-end; }
+
+dialog {
+  box-sizing: border-box;
+  width: min(26rem, 100% - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-line, #d5dfe9);
+  border-radius: 1rem;
+  background: var(--color-panel, white);
+  color: var(--color-ink, #152942);
+  overflow-wrap: anywhere;
+}
+
+dialog::backdrop { background: rgb(3 10 24 / 65%); }
+dialog h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+dialog p { margin: 1rem 0 1.5rem; }
+
+.report button, dialog button {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.danger {
+  background: #991b1b;
+  color: white;
+  border-color: transparent;
+}
+
+button:focus-visible, #faults:focus-visible {
+  outline: 3px solid #1854bd;
+  outline-offset: 3px;
+}
+
+[data-midnight] button:focus-visible,
+[data-midnight] #faults:focus-visible { outline-color: #ffda70; }

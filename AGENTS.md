@@ -7,8 +7,17 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - Follow the [Educational AI Development Lifecycle](docs/guides/ealc.md). Establish the learning goal and ask for my prediction before revealing the answer. Challenge assumptions with evidence.
 - For exercises, offer a hint and leave me a meaningful step to implement. Review my attempt. Provide a complete implementation when I explicitly request it and explain the important decisions.
 - Agree on scope, delegation and stopping points before implementing a plan. Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.
-- When I delegate implementation and request a final quiz, complete all approved work that can proceed independently, including the first failing test. Save predictions for the end and ask before revealing results. Reserve one to three tickets at most for my participation. Keep any permission and human review requirements in force.
+- A final quiz covers only the agreed batch. Ask for my predictions before revealing results. Delegation and quizzes never waive review stops.
+- For interactive quizzes, ask three or four questions at a time (fewer if needed to finish). Prefer multiple choice with occasional open questions. Wait for my predictions before giving feedback on each group.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
+
+### Quiz assessment in Markdown
+
+- List the questions first. Then record my predictions, including retries, alongside the correct answers and reasoning. Leave unanswered questions pending.
+- Judge the reasoning as well as the selected option. Credit defensible alternatives and explain any missing or mistaken steps. Unless the quiz specifies another rubric, award 1 point for correct, 0.5 for partially correct and 0 for incorrect. Count each question once.
+- End with a **Quiz summary** showing the final score, maximum score and counts of correct, partially correct and incorrect answers. Check that the totals agree.
+- Include a **Knowledge area** and **Assessment** table. Pair each emoji with text. Use 🟢 Good foundation or 🟢 Good reasoning for demonstrated strengths, 🟡 Developing for incomplete understanding and 🔴 Needs practice for a significant gap. Base each judgment on the answers.
+- Highlight a specific strength and the highest learning priority. Suggest one practical way to test that skill in the exercise.
 
 ## Hierarchical instructions
 
@@ -16,27 +25,30 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - Apply more specific instructions within their directory tree. Report conflicts before proceeding. Repository-wide security, privacy and approval requirements remain in force everywhere.
 - Reserve nested `AGENTS.md` files for folders with distinct working rules. Do not create one for every practice example or exercise. Keep exercise-specific requirements in each exercise’s required `README.md`.
 
-# Agentic Coding — Project Presets
+## Agentic coding presets
 
-Define a default preset per project in `AGENTS.md`, with optional ticket- or session-level overrides. Engnieering level is default.
+Engineering is the default unless a project, ticket or session selects another preset.
 
-## 1. Vibes Only
+### 1. Vibes Only
 Optimize for rapid experimentation and visible results.
 - Implement tickets directly; detailed decomposition is optional.
 - Unit and integration tests are optional. Few is enough.
-- One commit per ticket is acceptable; atomic commits are not required.
+- If I request a commit, one per ticket is acceptable.
 - Favor pragmatic implementation and high agent autonomy.
 
-## 2. Engineering
+### 2. Engineering
 Replace vibe coding with disciplined software engineering.
 - Break tickets into smaller, independently verifiable implementation steps.
 - Add appropriate unit and integration tests.
-- Use atomic, meaningful commits.
+- Prepare atomic changes. Commit only on request.
 - Make deliberate architectural decisions and validate changes.
 - Maintain high autonomy within structured engineering practices.
 
-## 3. Educational
+### 3. Educational
 Extend Engineering with active learning.
+- Use one ticket per batch. Never run through a backlog in one pass.
+- Agree on the learning goal, my prediction, who implements what and the stopping point before each batch. Start with a failing check when practical.
+- Show the diff, evidence and a short way to try the change. Run checks throughout the ticket without pausing for step approval. Stop for my review and explicit acceptance before starting another ticket.
 - Retain all Engineering requirements.
 - Explain architectural decisions, trade-offs and relevant concepts.
 - Include knowledge checks and guided implementation steps.
@@ -72,6 +84,8 @@ Before editing, inspect the architecture, dependencies and possible side effects
 
 ### Git branch policy
 
+- Before starting a new exercise, including setup and planning, check `git status -sb` and `git branch -vv`. Reuse a branch dedicated to that exercise or create one from freshly fetched `origin/main` following the branch procedures below. Preserve unrelated local changes and verify the active branch before editing. This takes precedence over staying on the current branch.
+
 - Work on a non-`main` branch. Never make, commit, or push changes directly on `main`.
 - Stay on the current work branch by default. Before choosing a different branch, publishing or syncing, follow the [branch and upstream procedures](docs/guides/development-workflow.md#git-branch-policy).
 - Treat `main` as protected: changes must reach it only through a reviewed pull request. The human author may review and approve their own latest revision. Only a human may record approval and merge. Repeat review after changes.
@@ -81,9 +95,13 @@ Before editing, inspect the architecture, dependencies and possible side effects
 
 ### Codex commit identity
 
+Across all presets and tickets, leave changes unstaged and uncommitted for me to review and commit with my own message. Only stage or commit when I explicitly request that operation. A commit request includes staging its scoped changes. The identity and atomic commit rules below apply to commits you make on request.
+
 Before every commit, follow the [identity and hook checks](docs/guides/development-workflow.md#codex-commit-identity). Use the `Codex:` prefix and `Codex <codex@local.invalid>` for both identities.
 
 ### Atomic commits for backlog work
+
+Every active or archived Markdown backlog filename must contain `backlog` or `TODO` (for example, `dashboard-backlog.md` or `dashboard-TODO.md`).
 
 Keep practice and exercise backlogs in the owning project's `backlog/` folder. Use `docs/backlog/` for repository-wide and cross-project work. Archive closed files under the same folder's `archive/` and update links in both directions.
 
@@ -104,11 +122,12 @@ Never expose secrets, API keys, passwords or credentials.
 
 ### Privacy and visual inspection
 
-- Ask for explicit permission before taking screenshots.
-- This includes headless browsers, browser automation,
-  Computer Use and command-line screenshot tools.
-- Explain what will be captured and where it will be stored.
-- Never capture unrelated applications, browser tabs,
-  credentials or personal information.
-- Prefer non-visual verification unless visual inspection
-  has been explicitly approved.
+For verification in this repository, screenshots and Lighthouse visual traces are pre-approved without another prompt only when **all** of these conditions hold.
+
+- Launch a dedicated headless Chrome instance with a fresh temporary profile. Never attach to an existing browser session or reuse a personal profile.
+- Capture only the rendered page under test using a browser page capture API or Lighthouse. Verify the loopback origin, port and route belong to this project's local development or production build. Check redirects and embedded content. Use only public or synthetic test data.
+- Keep screenshots, traces, raw reports and the browser profile in a temporary local directory outside the repository. Record only sanitized findings and scores in project files. Obtain separate approval before retaining, sharing or publishing any capture.
+
+Never capture the desktop, a monitor, an application window, browser chrome, existing tabs, credentials or personal information. This applies to every tool, including Computer Use and command-line utilities. Never crop a broader capture to meet this rule.
+
+If isolation or content safety is uncertain, skip capture and continue nonvisual checks. Report missing evidence. Ask before any change in scope, describing the proposed method, content and storage location. This agreement governs agent behavior and does not enforce operating-system permissions.

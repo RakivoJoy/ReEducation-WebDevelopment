@@ -1,5 +1,7 @@
 - name: Projects
   items:
+    - name: SmartParking dashboard
+      href: ../../exercises/04-smartparking-dashboard/docs/walkthrough.md
     - name: Plain CSS, Bootstrap and Tailwind
       href: ../../practice/07-css-framework-comparison/css-framework-comparison.md
     - name: Idle Garage Simulator
