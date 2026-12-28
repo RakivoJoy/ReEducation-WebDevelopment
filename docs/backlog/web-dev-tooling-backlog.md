@@ -245,6 +245,8 @@ Requires PUB-08. Replace the obsolete two-file registration instructions.
 
 ### TOOL-02 Make GitHub links discoverable
 
+**Evidence** — Corrected low contrast and heading level, enabled keyboard theme activation and prevented the decorative external glyph from entering the accessible name. Chrome 159 showed the two named links in order, visible 3 px focus and no overflow on both prefixed homepages at 320 and 1366 px, light and dark. Enter and Space opened the desktop theme menu.
+
 **Evidence** — The generated source link assertion first received undefined. Nine regenerated checks and all 210 affected tests passed after adding both destinations. Initial Lighthouse desktop accessibility was 88, with theme control, sidebar heading and contrast failures.
 
 Follow PUB-09. Help recruiters and developers reach the source from the portfolio homepage.

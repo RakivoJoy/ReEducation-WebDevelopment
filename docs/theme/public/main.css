@@ -119,3 +119,15 @@ article a.repository-link:is(:hover, :focus-visible) {
   color: var(--paper);
   text-decoration: underline;
 }
+
+body:has(.repository-link) :is(#affix .link-secondary, footer.text-secondary) {
+  color: var(--teal) !important;
+}
+body:has(.repository-link) .next span { opacity: 1; }
+body:has(.repository-link) footer a {
+  display: inline-block;
+  padding-block: .4rem;
+}
+html:has(.repository-link):has(:focus-visible) { scroll-behavior: auto; }
+/* DocFX adds a second glyph to the accessible link name. */
+article a.repository-link.external[href]::after { content: none; }

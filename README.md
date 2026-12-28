@@ -31,7 +31,7 @@ Compare CSS frameworks with plain CSS and repair a faulty charger using the keyb
 
 What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
 
-Read clockwise from the top left. <font color="green">Green </font> marks developer decisions, <font color="blue">blue </font> marks shared work and <font color="gold">gold </font>marks work the agent can perform within the approved plan.
+Read clockwise from the top left. **Green** marks developer decisions, **blue** marks shared work and **gold** marks work the agent can perform within the approved plan.
 
 ```mermaid
 block-beta
