@@ -1,13 +1,13 @@
 - name: Projects
   items:
     - name: Plain CSS, Bootstrap and Tailwind
-      href: css-framework-comparison.md
+      href: ../../practice/07-css-framework-comparison/css-framework-comparison.md
     - name: Idle Garage Simulator
-      href: idle-garage-simulator.md
+      href: ../../practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md
     - name: Course catalogues
-      href: catalogue-comparison.md
+      href: ../../practice/catalogue-comparison.md
     - name: Garage exercises and web quality
-      href: web-quality-checkpoint.md
+      href: ../../exercises/03-web-quality/web-quality-checkpoint.md
 - name: Learning
   items:
     - name: Getting started
@@ -21,11 +21,11 @@
     - name: Mobile-first design
       href: MOBILE_DESIGN.md
     - name: Garage design and balance
-      href: garage-case-study.md
+      href: ../../practice/04-Idle-Garage-Simulator/docs/garage-case-study.md
     - name: ADR 001 · Simulation and ownership
-      href: ../ADR/001-idle-garage.md
+      href: ../../practice/04-Idle-Garage-Simulator/docs/ADR/001-idle-garage.md
     - name: ADR 002 · Shared garage rules
-      href: ../ADR/002-garage-modules.md
+      href: ../../practice/04-Idle-Garage-Simulator/docs/ADR/002-garage-modules.md
     - name: Technology conventions
       href: technology-conventions.md
 - name: Learning with AI - EALC

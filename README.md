@@ -8,9 +8,9 @@ I’m relearning frontend development by enrolling a fullstack course and doing 
 
 ## Highlights
 
-- **[Idle Garage Simulator](docs/guides/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](docs/guides/garage-case-study.md) behind its economy.
-- **[Web technology comparison](docs/guides/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
-- **[Garage exercises](docs/guides/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
+- **[Idle Garage Simulator](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
+- **[Web technology comparison](practice/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
+- **[Garage exercises](exercises/03-web-quality/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
 ## Catalogue
 

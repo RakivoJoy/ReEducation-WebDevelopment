@@ -125,4 +125,4 @@ No purchases run during absence. A quiet ten seconds can underestimate a day. A 
 
 From the garage folder with Node 24, run `node tools/pace.js`. Add `--compare` for seeds 42–51, comparing saving, a space purchase every ten minutes on floor 1, automatic spending and one daily return. The four-hour live window can end without a purchase. A missing purchase time is an unfinished observation. These runs leave browser saves untouched.
 
-See the [maintainer guide](idle-garage-simulator.md) and [module decision](../ADR/002-garage-modules.md).
+See the [maintainer guide](idle-garage-simulator.md) and [module decision](ADR/002-garage-modules.md).

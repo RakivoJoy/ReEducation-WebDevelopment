@@ -3,8 +3,13 @@
     "content": [
       { "src": "docs", "files": ["index.md", "toc.yml"] },
       {
-        "files": ["README.md", "AGENTS.md", "docs/guides/*.md", "docs/guides/toc.yml", "docs/templates/ICE-BACKLOG.md", "docs/ADR/*.md"]
-      }
+        "files": ["README.md", "AGENTS.md", "docs/guides/*.md", "docs/guides/toc.yml", "docs/templates/ICE-BACKLOG.md"]
+      },
+      { "src": "practice", "files": ["catalogue-comparison.md"], "dest": "docs/guides" },
+      { "src": "practice/07-css-framework-comparison", "files": ["css-framework-comparison.md"], "dest": "docs/guides" },
+      { "src": "practice/04-Idle-Garage-Simulator/docs", "files": ["garage-case-study.md", "idle-garage-simulator.md"], "dest": "docs/guides" },
+      { "src": "practice/04-Idle-Garage-Simulator/docs/ADR", "files": ["001-idle-garage.md", "002-garage-modules.md"], "dest": "docs/ADR" },
+      { "src": "exercises/03-web-quality", "files": ["web-quality-checkpoint.md"], "dest": "docs/guides" }
     ],
     "resource": [{ "files": ["docs/guides/images/ealc.svg", "docs/guides/images/**/*.png", "docs/guides/images/**/*.jpg", "docs/guides/images/**/*.jpeg", "docs/guides/images/**/*.webp", "docs/guides/images/**/*.gif"] }],
     "output": "docs/_site",

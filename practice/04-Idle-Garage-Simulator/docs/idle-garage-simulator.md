@@ -1,6 +1,6 @@
 # Idle Garage Simulator
 
-Start in `practice/04-Idle-Garage-Simulator/`. The project README covers play. [Decision 001](../ADR/001-idle-garage.md) explains the clock and ownership model.
+Start in `practice/04-Idle-Garage-Simulator/`. The project README covers play. [Decision 001](ADR/001-idle-garage.md) explains the clock and ownership model.
 
 See the [technical, game design and balance case study](garage-case-study.md) for the current model. Numerical examples from earlier balance runs below are historical.
 

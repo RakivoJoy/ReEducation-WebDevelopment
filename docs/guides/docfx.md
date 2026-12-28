@@ -104,8 +104,8 @@ The build replaces the generated `dist/pages` directory. Keep source files elsew
 
 ## Maintain the site
 
-1. Put new guides under `docs/guides/` and register each page in `docs/guides/toc.yml`. Use `docs/toc.yml` for top navigation.
-2. Link to source Markdown with relative paths. The content list in `docfx.json` includes the README, working agreement and ICE template so their links resolve. Review that list before publishing. Backlogs are excluded by default.
+1. Keep reusable guides in `docs/guides/`. Put project guides in the owning practice or exercise folder, using its local `docs/` folder when present. Keep comparisons across practice projects in `practice/`. Register published pages in `docs/guides/toc.yml` and use `docs/toc.yml` for top navigation.
+2. Link to source Markdown with relative paths. For project pages, list the specific filenames in `docfx.json` with their source directory in `src`. Use `dest` to preserve published URLs such as `docs/guides/css-framework-comparison.html`. This keeps documentation separate from selectable live demos. Leave private notes, quizzes and backlogs out of the site unless explicitly selected.
 3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The EALC mark is a static image at `docs/guides/images/ealc.svg`, registered in `docfx.json`.
 4. Edit `docs/theme/public/main.css` for DocFX. Keep the overlay last in `docfx.json`. Check CSS selectors and menu fragments when renaming Highlights, Catalogue or the main title. The local launcher and generated catalogues use `practice/styles.css` and follow the system theme independently of the DocFX switcher.
 5. From `practice/`, run `npm run test:publishing`. Rebuild both outputs and check the actual homepage under the repository path. Expect one link per enabled catalogue and no appended demo lists. Check **Contributing** lands at [Verification scope](development-workflow.md#verification-scope). Check Tab focus, narrow tables and the eight-step diagram in both themes.

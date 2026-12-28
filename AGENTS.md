@@ -57,7 +57,7 @@ Follow the applicable [technology conventions](docs/guides/technology-convention
 - Use Red-Green-Refactor from the first test. Start behavior changes with a failing test when practical. Record the observed failure, implement the smallest fix and rerun. Use Arrange–Act–Assert and verify observable outcomes.
 - For changes confined to one project, run only its tests and applicable lint, formatting, type and build checks. Do not run unrelated suites. For documentation-only changes, check the affected documentation, links and examples.
 - For shared code or configuration, dependencies and cross-project changes, identify affected consumers and explain why checks must expand before running them. Run the full suite when impact is repository-wide or uncertain, before merge, or on explicit request. See the [verification guide](docs/guides/development-workflow.md#full-verification). Report the scope, results and any missing, skipped or failed checks.
-- Keep the README focused on setup and navigation. Put walkthroughs in `docs/guides/`. Record significant decisions under `docs/ADR/` with context, decision and consequences. Verify relative links and examples before handoff.
+- Keep the README focused on setup and navigation. Keep shared walkthroughs in `docs/guides/`. Put project-specific Markdown beside the practice or exercise it describes, using its local `docs/` folder when present. Put comparisons spanning several practice projects in `practice/`. Record significant decisions with context, decision and consequences in the owning project's `docs/ADR/` or the repository's `docs/ADR/` for shared decisions. Verify relative links and examples before handoff.
 
 ## Documentation guides
 

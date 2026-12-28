@@ -63,11 +63,11 @@ Page descriptions fixed the SEO finding. The missing favicon had caused a consol
 
 **Additional checks.** Chrome automation followed Tab and Shift+Tab through eight comparison controls and ten dashboard controls. Enter and Space operated disclosures. The accessibility tree reported workshop names, expanded states and switch state. The email label focused its field, which rejected `alex` and accepted `alex@example.test`. Content and navigation survived disabling JavaScript. No horizontal overflow appeared at 320 CSS pixels or at 640 pixels with the root font size doubled.
 
-The axe-core 4.14.1 WCAG A/AA and best-practice scans reported no remaining violations in these eight states. This evidence covers selected [web quality requirements](frontend-best-practices.md#engineering-and-above). A human screen-reader walkthrough and full WCAG 2.2 AA conformance review remain outside this automated audit.
+The axe-core 4.14.1 WCAG A/AA and best-practice scans reported no remaining violations in these eight states. This evidence covers selected [web quality requirements](../../docs/guides/frontend-best-practices.md#engineering-and-above). A human screen-reader walkthrough and full WCAG 2.2 AA conformance review remain outside this automated audit.
 
 ## Mobile-first review
 
-The comparison starts with one column. The matched dashboards use wrapping Flexbox rows so the session cards stack when space is limited. The [mobile design guide](MOBILE_DESIGN.md) also calls for 48 × 48 CSS pixel touch targets. The original 24px switch label and disclosure controls fell short even with perfect Lighthouse scores.
+The comparison starts with one column. The matched dashboards use wrapping Flexbox rows so the session cards stack when space is limited. The [mobile design guide](../../docs/guides/MOBILE_DESIGN.md) also calls for 48 × 48 CSS pixel touch targets. The original 24px switch label and disclosure controls fell short even with perfect Lighthouse scores.
 
 In Chrome 159 touch emulation, the production build passed the target-size and horizontal reflow checks at 320 × 640, 390 × 844, 844 × 390 and 768 × 1024 CSS pixels. This covered all four pages in both modes. The switch uses the entire label as its hit area. The coarse-pointer rules also apply to hybrid devices with touch input.
 

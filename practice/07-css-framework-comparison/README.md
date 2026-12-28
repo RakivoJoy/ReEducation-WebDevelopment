@@ -36,7 +36,7 @@ Open [the comparison](http://127.0.0.1:5173/07-css-framework-comparison/) and ch
 
 All three use [the same palette](palette.css) and [local email validation](validation.js). Vite and the Pages build compile the source styles in the table directly.
 
-See the [comparison guide](../../docs/guides/css-framework-comparison.md) for matching Flexbox rules and measured results.
+See the [comparison guide](css-framework-comparison.md) for matching Flexbox rules and measured results.
 
 ## Dashboard previews
 

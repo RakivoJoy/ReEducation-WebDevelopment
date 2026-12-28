@@ -12,4 +12,4 @@ Use JavaScript modules grouped by responsibility. The game owns rules and simula
 
 A seeded simulation can run in a unit test or a benchmark. A renderer still needs DOM tests. A shared mutable garage is simple, but every purchase must pass through the shop to keep the wallet and reserve consistent. Keep platform imports out of the game. Revisit a presenter or binding library if multiple interactive views start duplicating state synchronization.
 
-See the [case study](../guides/garage-case-study.md).
+See the [case study](../garage-case-study.md).

@@ -6,7 +6,7 @@ As you make each change, explain how it affects users or helps search engines un
 
 ## Engineering and above
 
-Use the [Exercise 3 review](web-quality-checkpoint.md) as the minimum web quality check for each affected page and distinct presentation mode. Apply the following checks regardless of the framework.
+Use the [Exercise 3 review](../../exercises/03-web-quality/web-quality-checkpoint.md) as the minimum web quality check for each affected page and distinct presentation mode. Apply the following checks regardless of the framework.
 
 1. **Structure and search.** Verify language, landmarks, one descriptive main heading, logical heading order, meaningful links and image alternatives. Give each public page a unique title and an accurate description of about 150 characters. Check that essential content and links remain available without JavaScript where practical.
 2. **Lighthouse.** Follow the [audit procedure](#run-a-lighthouse-audit), including screenshot permission. Use a production build over HTTP. Require **100 Accessibility and 100 SEO in the same Desktop navigation run** for public, indexable pages. Require 100 Desktop Accessibility on other pages and record why SEO is inapplicable. Check Mobile too. Investigate scores below 90 in applicable categories. Never change indexing or access controls to raise a score.

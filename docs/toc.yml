@@ -5,7 +5,7 @@
 - name: Learning
   href: guides/getting-started.md
 - name: Engineering
-  href: guides/garage-case-study.md
+  href: ../practice/04-Idle-Garage-Simulator/docs/garage-case-study.md
 - name: Learning with AI - EALC
   href: guides/ealc.md
 - name: Contributing

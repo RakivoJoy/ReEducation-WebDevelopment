@@ -50,7 +50,7 @@ Start with zero coins and one floor with four spaces. Each new floor starts with
 | -------------- | -------------------- | ---------------------------------------------------------------- |
 | Space          | `100 × 1.35^n` | Extra spaces already bought on that floor, up to 24 total spaces |
 | VIP conversion | `750 × 1.65^n` | Previous conversions on that floor                               |
-| Floor | Opening curve through floor 4, then income × target seconds | See the [balance model](../../../docs/guides/garage-case-study.md) |
+| Floor | Opening curve through floor 4, then income × target seconds | See the [balance model](garage-case-study.md) |
 
 Spaces and VIP conversions share the same base prices on floors 1–3. Multiply the previous floor's unrounded cost by 1.5 on floors 4–6 and by 1.65 on floor 7. Above that multiply the floor 7 amount by the floor number minus six. Round up to a multiple of 25 below 500, 50 below 1,000, 100 below 10,000 and 1,000 above that threshold, including 10,000. Floor unlocks use their own curve.
 
