@@ -44,6 +44,7 @@
     "format": "prettier --write \"**/*.{html,css,js,jsx,ts,tsx}\"",
     "format:check": "prettier --check \"**/*.{html,css,js,jsx,ts,tsx}\"",
     "test:nebula": "vitest run --project nebula",
+    "pretest:links": "cd .. && dotnet docfx docfx.json",
     "test:links": "vitest run --project publishing --mode docfx tests/doc-links.test.js"
   },
   "dependencies": {

@@ -18,7 +18,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
-| ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Blocked |
+| ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | In progress |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Blocked |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Blocked |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Blocked |
@@ -67,6 +67,8 @@ Depends on TOOL-01. Include its selector and matrix in the migration inventory. 
 - [ ] Identify temporary compatibility commands for existing CI callers. Keep intermediate commits runnable until ROOT-06 switches the last caller.
 
 ### ROOT-02 Rebuild DocFX before link tests
+
+**Evidence** — Disposable build omitted a subsequently added heading. New lifecycle ran DocFX once, nine tests passed. Destructive failure probes reserved for disposable verification.
 
 Depends on ROOT-01. npm executes lifecycle scripts in the directory containing the package manifest. While the script lives in `practice/package.json`, use the requested hook.
 
