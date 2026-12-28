@@ -6,27 +6,25 @@
 
 After several years in Game Production and Product Management, I’m returning to my roots in software engineering through a full-stack development course and hands-on experiments. This project documents my journey in modern frontend development, exploring technologies, design patterns and engineering practices. Alongside traditional development, I’m experimenting with AI-assisted development and agentic engineering workflows. My goal is to combine my experience in Product, Engineering and AI to build meaningful, high-quality software.
 
+> ![EALC](docs/guides/images/ealc.svg)
+>
+> I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
-## Frontend
+
+![Frontend](https://img.shields.io/badge/Frontend-555555)
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
-
-## Tooling & Testing
+![Tooling & Testing](https://img.shields.io/badge/Tooling_%26_Testing-555555)
+![Codex](https://img.shields.io/badge/Codex-000000?logo=openai&logoColor=white)
 ![npm](https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?logo=vitest&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
-
-## Upcoming
+![Upcoming](https://img.shields.io/badge/Upcoming-555555)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
-
-
-> ![EALC](docs/guides/images/ealc.svg)
->
-> I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. [Explore the eight steps](#learning-with-ai---ealc)
 
 ## Highlights
 
@@ -53,7 +51,7 @@ block-beta
     columns 5
     goal("1 · Choose a<br/>learning goal") space predict("2 · Predict and<br/>investigate") space plan("3 · Plan<br/>the work")
     space:5
-    feedback("8 · Give<br/>feedback") space core["EALC<br/>Educational AI<br/>Development<br/>Lifecycle"] space approve("4 · Approve<br/>the plan")
+    feedback("8 · Give<br/>feedback") space core("EALC<br/>Educational AI<br/>Development<br/>Lifecycle") space approve("4 · Approve<br/>the plan")
     space:5
     tryIt("7 · Try the result<br/>yourself") space record("6 · Make atomic<br/>commits") space test("5 · Test the<br/>prediction with TDD")
     goal --> predict
@@ -70,7 +68,7 @@ block-beta
     class goal,approve,tryIt,feedback human
     class predict,plan shared
     class test,record agent
-    style core fill:#172554,stroke:#172554,color:#ffffff,font-weight:bold
+    style core fill:#104c40,stroke:#ffc07f,stroke-width:2px,color:#fffaf0,font-family:system-ui,font-weight:bold
 ```
 1. Choose a learning goal.
 2. Predict and investigate.
