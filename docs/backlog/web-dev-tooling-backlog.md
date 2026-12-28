@@ -27,7 +27,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | In progress |
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Done |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Done |
-| PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | In progress |
+| PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Done |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
@@ -189,15 +189,17 @@ Requires TOOL-03. Use the relocated publisher. Record the migration contract in 
 
 ### PUB-06 — Assemble multiple pages and nested assets
 
+**Evidence** — All 48 publishing tests passed including prefix resolution, exclusion and disabled rebuild. Repeated all 16 assembly tests.
+
 **Evidence** — Nested fixture first failed with missing home.html. Restored linked entry aliases and switched to explicit file copies.
 
 Requires PUB-05.
 
 **Acceptance criteria**
 
-- [ ] Publish the entry as `index.html`. Preserve its original URL when linked by sibling pages. Handle an entry already named `index.html` without duplicate writes.
-- [ ] Copy only declared files, preserving nested directories. Fail clearly on missing files. Exclude unlisted sources, tests, quizzes and assignments.
-- [ ] Test a multipage fixture under the repository URL prefix. Verify relative links, CSS, scripts and license paths. Rebuild with the fixture disabled and confirm its catalogue entry and stale files disappear.
+- [x] Publish the entry as `index.html`. Preserve its original URL when linked by sibling pages. Handle an entry already named `index.html` without duplicate writes.
+- [x] Copy only declared files, preserving nested directories. Fail clearly on missing files. Exclude unlisted sources, tests, quizzes and assignments.
+- [x] Test a multipage fixture under the repository URL prefix. Verify relative links, CSS, scripts and license paths. Rebuild with the fixture disabled and confirm its catalogue entry and stale files disappear.
 
 ### PUB-07 — Migrate Exercises 01–04 and prove single-file registration
 
