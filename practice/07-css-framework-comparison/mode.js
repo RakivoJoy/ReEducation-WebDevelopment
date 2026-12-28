@@ -28,24 +28,13 @@ export function setupMode(win) {
     observer.observe(doc.body)
   }
   const links = doc.querySelectorAll('a[href$=".html"]')
-  // Preflight is Tailwind's base layer. Utility classes are design choices.
-  const utilities = new Map()
-  if (doc.body.hasAttribute('data-tailwind')) {
-    for (const el of [
-      doc.body,
-      ...doc.querySelectorAll('header,header [class],main,main [class]'),
-    ]) {
-      utilities.set(el, el.className)
-    }
-  }
   function render() {
     const defaults = toggle.checked
     root.toggleAttribute('data-defaults', defaults)
     hint.textContent = defaults ? hint.dataset.defaultHint : 'Matched design'
     for (const link of links) link.search = defaults ? '?style=defaults' : ''
-    for (const [el, classes] of utilities) {
-      el.className = defaults ? '' : classes
-      if (classes.includes('return-link')) el.classList.add('return-link')
+    for (const card of doc.querySelectorAll('.card.session')) {
+      card.classList.toggle('flex-fill', defaults)
     }
     for (const badge of doc.querySelectorAll('.badge')) {
       badge.classList.toggle(

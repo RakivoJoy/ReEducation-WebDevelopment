@@ -18,6 +18,8 @@
       href: frontend-comments.md
 - name: Engineering
   items:
+    - name: Mobile-first design
+      href: MOBILE_DESIGN.md
     - name: Garage design and balance
       href: garage-case-study.md
     - name: ADR 001 · Simulation and ownership

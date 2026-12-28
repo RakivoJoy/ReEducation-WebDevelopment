@@ -33,6 +33,13 @@ test.each(['index', ...pages])('%s can switch styling without leaving the page',
   expect(window.location.search).toBe('?style=defaults')
   expect(doc.querySelector('a[href*="bootstrap.html"]').search).toBe('?style=defaults')
   if (name === 'index') expect(doc.querySelectorAll('iframe')).toHaveLength(3)
+  if (name === 'tailwind') {
+    expect(doc.querySelector('article').parentElement.classList.contains('flex')).toBe(true)
+    expect(doc.querySelector('button').classList.contains('bg-indigo-700')).toBe(true)
+  }
+  if (name === 'bootstrap') {
+    expect(doc.querySelector('article').classList.contains('flex-fill')).toBe(true)
+  }
   toggle.click()
   expect(window.location.search).toBe('')
   expect(doc.querySelectorAll('iframe')).toHaveLength(0)
@@ -46,6 +53,10 @@ test.each(['bootstrap', 'tailwind'])('%s loads browser-ready styles on Live Serv
   const css = readFileSync(new URL(href, import.meta.url), 'utf8')
   expect(css).not.toMatch(/@import|@theme|@source/)
   expect(css).toContain(name === 'bootstrap' ? '.d-flex{' : '.flex{')
+  if (name === 'tailwind') {
+    expect(css).toContain('.bg-indigo-700{')
+    expect(css).toContain('.matched\\:bg-teal{')
+  }
 })
 
 test('the README and comparison link the same dashboard previews', () => {

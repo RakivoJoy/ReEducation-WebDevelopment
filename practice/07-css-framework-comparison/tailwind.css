@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @import './palette.css';
 @source "./tailwind.html";
+@custom-variant matched (html:not([data-defaults]) &);
 @theme inline {
   --color-navy: var(--navy);
   --color-mist: var(--mist);

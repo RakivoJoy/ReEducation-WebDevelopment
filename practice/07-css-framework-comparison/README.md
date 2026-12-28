@@ -2,11 +2,13 @@
 
 Turn on **Framework defaults** on the comparison page or any dashboard. The URL keeps the selection as you switch versions. The previews change from screenshots to live examples.
 
-| Version   | What remains in defaults mode                               |
-| --------- | ----------------------------------------------------------- |
-| Plain CSS | The browser's native HTML styles                            |
-| Bootstrap | Stock cards, badges, buttons and layout utilities           |
-| Tailwind  | Preflight, the base reset, with the utility classes removed |
+| Version   | What remains in defaults mode                                                          |
+| --------- | -------------------------------------------------------------------------------------- |
+| Plain CSS | The browser's native HTML styles                                                       |
+| Bootstrap | Stock cards, badges, buttons and layout utilities                                      |
+| Tailwind  | Preflight plus layout and component utilities using the stock slate and indigo palette |
+
+Tailwind supplies utilities, so the example keeps its Flexbox layout and uses stock colors in defaults mode. Bootstrap uses its bundled components. Both modes are compiled together for Live Server.
 
 The comparison controls, keyboard focus rings, form boundaries and minimum target sizes stay in both modes. Turn the switch off to restore the matched design.
 

@@ -2,6 +2,12 @@
 
 Open [Practice 07 locally](http://127.0.0.1:5173/07-css-framework-comparison/) after starting Vite from the repository root with `npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort`. Choose a dashboard from the comparison page. Switch versions at the top. Each dashboard loads its own styles and the shared comparison controls. Stop Vite with Ctrl+C.
 
+## What the defaults switch changes
+
+Plain CSS shows native browser styling. Bootstrap keeps its stock components and uses `flex-fill` to share available space. Tailwind keeps its layout utilities and uses colors from its default theme. The example uses slate and indigo. Tailwind leaves the choice of utilities to the author.
+
+Look at the Tailwind button. The base class `bg-indigo-700` works in both modes. The custom variant `matched:bg-teal` overrides it only while the shared design is active. Removing all utilities would leave just the Preflight reset and lose the card layout. Run `npm run styles:frameworks --prefix practice` after editing utilities to regenerate the CSS for Live Server.
+
 ## Find the rule that wraps the cards
 
 In `practice/07-css-framework-comparison/`, open each HTML file at “Today’s sessions”. The next element holds the three cards. Compare these layout excerpts.
@@ -28,13 +34,13 @@ A more revealing edit is changing the preferred width to 20rem. Plain CSS and Bo
 
 | Implementation | Minified CSS before compression | Where the styling lives |
 | --- | ---: | --- |
-| Plain CSS | 4,477 bytes | Named selectors define the layout and controls. |
-| Bootstrap 5.3.9 | 234,101 bytes | The full distribution supplies cards, badges, buttons and forms. Local rules adjust colors and dimensions. |
-| Tailwind 4.3.5 | 11,039 bytes | The Vite plugin scans tailwind.html for utilities. The stylesheet maps the shared palette and styles native controls. |
+| Plain CSS | 5,014 bytes | Named selectors define the layout and controls. |
+| Bootstrap 5.3.9 | 234,638 bytes | The full distribution supplies cards, badges, buttons and forms. Local rules adjust colors and dimensions. |
+| Tailwind 4.3.5 | 12,959 bytes | The Vite plugin scans tailwind.html for utilities. The stylesheet maps the shared palette and styles native controls. |
 
 These measurements come from one isolated Pages build. They reflect the chosen imports and include framework defaults. A selective Bootstrap build could change the comparison. File size alone cannot tell you how easy a layout is to maintain.
 
-To repeat the measurement, run `npm run build:project --prefix practice -- frameworks`. Add the sizes of both linked stylesheets in each dashboard HTML file under `practice/dist/07-css-framework-comparison/`. Each total includes 1,966 bytes for the shared controls. Older hashed assets may still be present.
+To repeat the measurement, run `npm run build:project --prefix practice -- frameworks`. Add the sizes of both linked stylesheets in each dashboard HTML file under `practice/dist/07-css-framework-comparison/`. Each total includes 2,503 bytes for the shared controls. Older hashed assets may still be present.
 
 ## Web quality results
 
@@ -58,3 +64,11 @@ Page descriptions fixed the SEO finding. The missing favicon had caused a consol
 **Additional checks.** Chrome automation followed Tab and Shift+Tab through eight comparison controls and ten dashboard controls. Enter and Space operated disclosures. The accessibility tree reported workshop names, expanded states and switch state. The email label focused its field, which rejected `alex` and accepted `alex@example.test`. Content and navigation survived disabling JavaScript. No horizontal overflow appeared at 320 CSS pixels or at 640 pixels with the root font size doubled.
 
 The axe-core 4.14.1 WCAG A/AA and best-practice scans reported no remaining violations in these eight states. This evidence covers selected [web quality requirements](frontend-best-practices.md#engineering-and-above). A human screen-reader walkthrough and full WCAG 2.2 AA conformance review remain outside this automated audit.
+
+## Mobile-first review
+
+The comparison starts with one column. The matched dashboards use wrapping Flexbox rows so the session cards stack when space is limited. The [mobile design guide](MOBILE_DESIGN.md) also calls for 48 × 48 CSS pixel touch targets. The original 24px switch label and disclosure controls fell short even with perfect Lighthouse scores.
+
+In Chrome 159 touch emulation, the production build passed the target-size and horizontal reflow checks at 320 × 640, 390 × 844, 844 × 390 and 768 × 1024 CSS pixels. This covered all four pages in both modes. The switch uses the entire label as its hit area. The coarse-pointer rules also apply to hybrid devices with touch input.
+
+Changing from portrait to landscape preserved the open session, email value and mode on all three dashboards. Tapping the validation button and return link worked after resizing. Real-device touch accuracy, safe areas and on-screen keyboard behavior remain unverified.

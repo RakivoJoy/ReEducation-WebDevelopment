@@ -50,26 +50,26 @@
   outline: 3px solid #0f766e;
   outline-offset: 3px;
 }
-[data-defaults] body:has(.return-link) header {
+[data-defaults] body:not([data-tailwind]):has(.return-link) header {
   padding: 1rem;
   font:
     1rem/1.5 system-ui,
     sans-serif;
 }
-[data-defaults] header nav {
+[data-defaults] body:not([data-tailwind]) header nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-[data-defaults] .return-link,
-[data-defaults] header nav a {
+[data-defaults] body:not([data-tailwind]) .return-link,
+[data-defaults] body:not([data-tailwind]) header nav a {
   color: #174ea6;
   text-decoration: underline;
 }
-[data-defaults] header nav [aria-current] {
+[data-defaults] body:not([data-tailwind]) header nav [aria-current] {
   font-weight: bold;
 }
-[data-defaults] header nav .active {
+[data-defaults] body:not([data-tailwind]) header nav .active {
   color: white;
 }
 [data-defaults] .return-link svg {
@@ -89,7 +89,8 @@ html body :is(a, summary, input, button):focus-visible {
   outline-offset: 3px;
   box-shadow: 0 0 0 3px white !important;
 }
-html:not([data-defaults]) header a:focus-visible {
+html:not([data-defaults]) header a:focus-visible,
+html body[data-tailwind] header a:focus-visible {
   outline-color: white !important;
   box-shadow: 0 0 0 3px #172554 !important;
 }
@@ -115,7 +116,7 @@ form input::placeholder {
   border: 1px solid currentColor;
   cursor: pointer;
 }
-[data-defaults] main {
+[data-defaults] body:not([data-tailwind]) main {
   padding-inline: 0.5rem;
 }
 @media (forced-colors: active) {
@@ -124,5 +125,35 @@ form input::placeholder {
   }
   #defaults {
     appearance: auto;
+  }
+}
+
+/* The switch label is the tap target. Keep the visual track compact. */
+@media (any-pointer: coarse) {
+  .mode-bar label,
+  .return-link,
+  header a,
+  h2 a,
+  summary,
+  button,
+  input[type='email'] {
+    box-sizing: border-box;
+    min-height: 48px;
+    min-width: 48px;
+  }
+  .return-link,
+  header a,
+  h2 a {
+    display: inline-flex;
+    align-items: center;
+  }
+  header nav {
+    flex-wrap: wrap;
+  }
+  summary {
+    padding-block: 0.75rem;
+  }
+  input[type='email'] {
+    font-size: 1rem;
   }
 }

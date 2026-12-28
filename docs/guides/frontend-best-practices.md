@@ -56,8 +56,6 @@ Use [Lighthouse in Chrome DevTools](https://developer.chrome.com/docs/lighthouse
 4. **Compare results.** After a significant change, repeat the audit with the same settings. Record the page, device mode, before-and-after scores and findings that changed. Report skipped or failed audits explicitly. Only report a pass for an audit that ran.
 5. **Verify manually.** Check keyboard navigation, visible focus, accessibility and narrow layouts regardless of the scores. [Lighthouse accessibility scoring](https://developer.chrome.com/docs/lighthouse/accessibility/scoring) excludes manual checks, so even a perfect score cannot establish WCAG conformance.
 
+## Mobile-first approach
 
-# Mobile-first approach
-
-Default to a mobile-first design approach unless specified as desktop first.
-Find the guidelines at [MOBILE_DESIGN.md](MOBILE_DESIGN.md)
+Start with the narrowest supported layout unless the assignment specifies desktop first. Follow the [mobile design and verification guide](MOBILE_DESIGN.md). Check touch targets separately from Lighthouse scores.
