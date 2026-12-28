@@ -8,5 +8,4 @@ export const projects = {
   garage: '04-Idle-Garage-Simulator',
   nebula: '06-nebula-look-test',
   frameworks: '07-css-framework-comparison',
-  publishing: 'tests',
 }

@@ -4,7 +4,7 @@ import { test, expect } from 'vitest'
 import { exercise } from '../../tests/exercise.js'
 
 test('filter the existing cards and restore them without rebuilding the list', async () => {
-  const html = readFileSync('02-javascript-basic/index.html', 'utf8')
+  const html = readFileSync('practice/02-javascript-basic/index.html', 'utf8')
   const page = new DOMParser().parseFromString(html, 'text/html')
   expect(page.querySelector('script[defer][src="./filter.js"]').type).toBe('')
   document.body.innerHTML = page.body.innerHTML

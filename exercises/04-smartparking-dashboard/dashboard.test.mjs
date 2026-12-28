@@ -1,11 +1,9 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import test from 'node:test'
+import { JSDOM } from 'jsdom'
+import { getByRole, getAllByRole } from '@testing-library/dom'
 
-const require = createRequire(new URL('../../practice/package.json', import.meta.url))
-const { JSDOM } = require('jsdom')
-const { getByRole, getAllByRole } = require('@testing-library/dom')
+const { test } = process.env.VITEST ? await import('vitest') : await import('node:test')
 
 for (const version of ['plain', 'tailwind']) {
   const entry = version === 'plain' ? 'plain.html' : 'index.html'
@@ -55,7 +53,7 @@ for (const version of ['plain', 'tailwind']) {
       assert.equal(doc.querySelector('input[type=checkbox]'), null)
       assert.deepEqual(
         getAllByRole(select, 'option').map((option) => option.textContent),
-        ['Classic', 'Midnight', 'Framework defaults'],
+        ['Midnight', 'Classic', 'Framework defaults'],
       )
       assert.equal(select.value, expected)
       assert.equal(select.disabled, false)

@@ -20,7 +20,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | In progress |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | In progress |
-| ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Blocked |
+| ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Done |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Blocked |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | Blocked |
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Blocked |
@@ -97,6 +97,8 @@ Depends on ROOT-02.
 - [ ] When the link script moves to the root, change the hook to `"pretest:links": "dotnet docfx docfx.json"`. Remove the parent-directory change and ensure compatibility commands trigger exactly one build.
 
 ### ROOT-04 Separate shared tests from project tests
+
+**Evidence** — Initial discovery exposed relative fixture failures and two outdated dashboard option-order assertions reproduced with node --test. All 206 tests in 61 files passed, including 12 dashboard tests also passing standalone. Formatting passed.
 
 Depends on ROOT-03.
 

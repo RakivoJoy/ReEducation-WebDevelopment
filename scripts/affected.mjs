@@ -23,7 +23,7 @@ export function select(paths, downstream = {}) {
     names.add(matches[0][0])
   }
   for (const name of names) {
-    if (!Object.hasOwn(projects, name)) return full('Unknown dependency')
+    if (name !== 'publishing' && !Object.hasOwn(projects, name)) return full('Unknown dependency')
     for (const consumer of downstream[name] || []) names.add(consumer)
   }
   return {
@@ -48,8 +48,8 @@ if (import.meta.main) {
     appendFileSync(process.env.GITHUB_OUTPUT, 'projects=' + JSON.stringify(result.projects) + '\n')
   } else if (result.projects.length) {
     const filters = result.full ? [] : result.projects.flatMap((name) => ['--project', name])
-    execFileSync(process.execPath, ['../node_modules/vitest/vitest.mjs', 'run', ...filters], {
-      cwd: new URL('../practice/', import.meta.url),
+    execFileSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', ...filters], {
+      cwd,
       stdio: 'inherit',
     })
   }

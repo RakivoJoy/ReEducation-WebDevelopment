@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { selectedExercises, selectedPages } from '../publishing/selection.js'
+import { selectedExercises, selectedPages } from '../../practice/publishing/selection.js'
 import config from '../../publish.json' with { type: 'json' }
 
 test('selects the dashboard only when enabled', () => {

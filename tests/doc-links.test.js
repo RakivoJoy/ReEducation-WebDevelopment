@@ -1,5 +1,4 @@
-// From the repository root: dotnet docfx docfx.json
-// Then run: npm run test:links --prefix practice
+// From the repository root: npm run test:links
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, posix, resolve, relative } from 'node:path'
@@ -8,7 +7,7 @@ import { JSDOM } from 'jsdom'
 import { marked } from 'marked'
 import { expect, test } from 'vitest'
 
-const root = resolve(import.meta.dirname, '../..')
+const root = resolve(import.meta.dirname, '..')
 const site = join(root, 'docs/_site')
 const read = (dir, file) => readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
 

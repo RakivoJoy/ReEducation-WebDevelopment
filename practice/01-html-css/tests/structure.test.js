@@ -3,7 +3,7 @@ import { JSDOM } from 'jsdom'
 import { test, expect } from 'vitest'
 import { within } from '@testing-library/dom'
 
-const doc = new JSDOM(readFileSync('01-html-css/index.html', 'utf8')).window.document
+const doc = new JSDOM(readFileSync('practice/01-html-css/index.html', 'utf8')).window.document
 const page = within(doc.body)
 test('document language and discovery', () => {
   expect(doc.documentElement.lang).toBe('en')

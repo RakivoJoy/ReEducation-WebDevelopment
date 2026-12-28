@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect, onTestFinished as cleanup } from 'vitest'
-import { assemble } from '../publishing/pages.js'
+import { assemble } from '../../practice/publishing/pages.js'
 
 const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
 const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`

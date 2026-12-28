@@ -10,7 +10,7 @@ test('pin, collapse and reverse floors across reloads without changing simulatio
   g.layout = { pinTraffic: 42 }
   g.floors.push(floor(g))
   const mount = () => {
-    document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+    document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
     const save = () => store(localStorage, g)
     layout(document, g, save)
     floors(document.querySelector('#floors'), g, undefined, save)()
@@ -44,7 +44,7 @@ test('pin, collapse and reverse floors across reloads without changing simulatio
   expect(q('#floors summary').textContent).toContain('Floor 1')
 })
 test('bulk toggle saves once and respects mixed floors', async () => {
-  document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+  document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
   const g = create()
   g.floors.push(floor(g))
   let saves = 0
@@ -68,7 +68,7 @@ test('bulk toggle saves once and respects mixed floors', async () => {
 })
 
 test('dock depends on scroll even for old unpinned saves', () => {
-  document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+  document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
   const home = document.querySelector('#metricsHome')
   const g = create()
   g.layout = { pinMetrics: false }

@@ -3,7 +3,7 @@ import { test, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { pages } from './pages.js'
 test('About returns keyboard focus without replacing the garage', () => {
-  document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+  document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
   pages(document)
   const open = document.querySelector('[aria-controls="about"]')
   const garage = document.querySelector('#garage')
@@ -15,7 +15,7 @@ test('About returns keyboard focus without replacing the garage', () => {
   expect(garage.hidden).toBe(false)
 })
 test('settings require a separate confirmation and cancel on navigation', () => {
-  document.body.innerHTML = readFileSync('04-Idle-Garage-Simulator/index.html', 'utf8')
+  document.body.innerHTML = readFileSync('practice/04-Idle-Garage-Simulator/index.html', 'utf8')
   let resets = 0
   pages(document, {
     reset: () => {

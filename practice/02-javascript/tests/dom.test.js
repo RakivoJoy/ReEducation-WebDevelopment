@@ -28,7 +28,7 @@ test('render replaces previous children', () => {
 // Vitest waits for it to finish so a failure after an await still fails the test.
 test('filter and recover', async () => {
   // Arrange with the real catalogue markup. 'utf8' gives us text instead of bytes.
-  const source = readFileSync('02-javascript/index.html', 'utf8')
+  const source = readFileSync('practice/02-javascript/index.html', 'utf8')
   // DOMParser builds a separate document. Copy its body markup into the test page
   // so the code under test and the simulated user interact with the same elements.
   document.body.innerHTML = new DOMParser().parseFromString(source, 'text/html').body.innerHTML
