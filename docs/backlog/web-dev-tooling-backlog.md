@@ -203,6 +203,8 @@ Requires PUB-05.
 
 ### PUB-07 — Migrate Exercises 01–04 and prove single-file registration
 
+**Evidence** — Final formatting check flagged the catalogue assertion. Prettier and all 49 publishing tests passed after wrapping it.
+
 **Evidence** — The pre-existing 05-demo fixture gained both a numbered catalogue link and files from its manifest alone. All 16 assembly tests passed.
 
 **Evidence** — Old boolean unexpectedly passed the new rejection test. After removing the fallback all 49 checks passed. All 313 files matched 872929c byte for byte, including six practice projects and four exercises. Deployment still requires push to main with PUBLISH_DOCFX enabled.

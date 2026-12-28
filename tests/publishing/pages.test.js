@@ -348,7 +348,7 @@ test('keeps sibling links and nested dependencies under the project prefix', asy
   renameSync(source, join(root, 'exercises', '05-demo'))
   const entry = { ...example, html: 'home.html', assets: Object.keys(files).slice(1) }
   await assemble(docs, root, manifest(entry))
-  expect(readFileSync(join(site,'exercises/index.html'),'utf8')).toContain('href="./05-demo/">05')
+  expect(readFileSync(join(site, 'exercises/index.html'), 'utf8')).toContain('href="./05-demo/">05')
   const base = new URL('https://example.org/course/exercises/05-demo/')
   const folder = join(site, base.pathname.slice(8))
   expect(readFileSync(join(folder, 'index.html'), 'utf8')).toBe(files['home.html'])
