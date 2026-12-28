@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are ready for the final batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are in progress as one authorized batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Tailwind is the coursework submission and Plain CSS is the personal comparison. After SP-07, four optional tickets explore the same dashboard with other CSS frameworks. Storage, camera views and pricing screens remain outside scope.
 
@@ -17,8 +17,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Done |
 | SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Done |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Done |
-| SP-06 | Quality review | 10 | 9 | 6 | 540 | Ready |
-| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Ready |
+| SP-06 | Quality review | 10 | 9 | 6 | 540 | In progress |
+| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | In progress |
 | SP-10 | Bootstrap 5 comparison | 9 | 9 | 8 | 648 | Optional |
 | SP-11 | Bulma comparison | 7 | 9 | 8 | 504 | Optional |
 | SP-12 | Pico CSS comparison | 7 | 8 | 8 | 448 | Optional |
@@ -28,11 +28,13 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 
 Each ticket is one review batch. Numbered steps are implementation and verification tasks. Split tickets during planning if intermediate human review is needed. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
 
-The developer requested one exception for SP-08 and SP-09. Plan them together, implement SP-08 first and verify both before one shared review. Track evidence separately. Keep the usual ticket boundary for subsequent work.
+The developer requested one exception for SP-08 and SP-09. Plan them together, implement SP-08 first and verify both before one shared review. Track evidence separately. The developer also authorized SP-06 and SP-07 together. Codex implements both. Compare predictions with evidence, then hold one hands-on review with separate decisions.
 
 Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Use the standing permission in the root `AGENTS.md` only for isolated, page-only captures of the local dashboard under its privacy and storage conditions.
 
 ## Acceptance criteria
+
+Read closed tickets as historical evidence. Earlier references to `tailwind.html`, a checkbox and Classic as the default describe earlier revisions. Use the [current setup](../README.md) for reproduction.
 
 ### SP-01 — Plain CSS shell
 
@@ -194,8 +196,16 @@ Requires SP-04, SP-05, SP-08 and SP-09. Learn to distinguish a styling change fr
 1. Predict where focus will land after cancellation and confirmation. Serve the repository root with Live Server on port 5500. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/plain.html` using sample data only.
 2. At 320 and 1280 CSS pixels, switch styles and pages, then reload. Expect the chosen mode and five readable rows. Flag lost state, clipped content or inaccessible controls.
 3. Tab to the repair button, press Enter, cycle Tab and Shift+Tab, then Escape. Expect focus back on the trigger and one fault. Reopen and confirm. Expect zero faults and visible focus. Record any escape into the background or lost focus.
-4. Repeat for both pages, both modes and both palettes, including the directory entry point. Check semantics, contrast, zoom, targets and accessibility tree. Audit production HTTP builds under the linked guide. Record routes, modes, browser and Lighthouse versions, Desktop and Mobile scores, applicable SEO targets, failures and retests.
+4. Repeat for both pages in Midnight, Classic and Framework defaults, including the directory entry point. Check semantics, contrast, zoom, targets and accessibility tree. Audit production HTTP builds under the linked guide. Record routes, modes, browser and Lighthouse versions, Desktop and Mobile scores, applicable SEO targets, failures and retests.
 5. Reload, close the test tabs and stop the server. Record prediction versus observation and developer feedback. Keep this ticket In progress until the developer explicitly accepts the checkpoint.
+
+#### SP-06 evidence · 28 December 2026
+
+The [first quiz round](../final-quiz.md) predicted navigation after Escape and expected feedback after Confirm. Chrome restored the opener on cancellation. Confirm focused the surviving heading and exposed the status message. Shift+Tab then reached the sessions region. Actual screen-reader speech remains unverified.
+
+See the [route and score matrix](../docs/walkthrough.md#production-audits). Both pages and the directory passed six widths, 200% zoom and keyboard checks in three appearances. At 320px ArrowRight scrolled the styled table its remaining 36px. Plain defaults fit without scrolling. A 390px preview exposed a partial Completed badge. Smaller cell padding made the whole word visible. A favicon 404 reproduced in every audit. Two missing-icon tests failed before the local SVG fix. All 12 tests, scoped module lint and formatting passed. The 12 Lighthouse runs improved from 100/100/96/100 to 100/100/100/100 and held after the spacing change.
+
+Developer review pending. At 320px use Overview and scroll the table, then test Escape and Confirm separately. Check the focus outline, message and reload. Switch version and appearance and repeat. Record SP-06 acceptance separately.
 
 ### SP-07 — Learner guide and evidence
 
@@ -204,6 +214,16 @@ Requires the relevant implementation for each delivery and SP-06 for final hando
 1. Before each PR handoff, update the exercise README with setup, build and navigation for delivered features. Link a local walkthrough explaining the two layouts, mode persistence and repair reset as they become available.
 2. Reproduce the instructions from the repository root. Check links, record DocFX warnings and verification evidence, and identify any outstanding audit gaps.
 
+
+#### SP-07 evidence · 28 December 2026
+
+The [second quiz round](../final-quiz.md) distinguished a screenshot from keyboard evidence. The [README](../README.md) leads with desktop and mobile previews. Five Tailwind PNGs are for teacher review. The sixth Plain image stays separate. The [walkthrough](../docs/walkthrough.md) explains the implementation, predictions and evidence.
+
+Windows locked a native CSS dependency during the first workspace install. An offline install restored dependencies without changing the lockfile. A clean temporary copy installed 229 locked packages with npm ci and reproduced the build, tests and standalone site. The nine-file build passed a nested HTTP smoke test. Shared publishing still copies one HTML file and one stylesheet. No catalogue change or deployment.
+
+DocFX 2.78.5 had zero warnings and errors before and after. All 9 link tests and 40 publishing tests passed. Both local outputs rendered five diagrams at 320 and 1280px without syntax errors, label overflow or page overflow. The theme scrolls wide diagrams locally. The combined build warned about the separate Nebula JavaScript bundle over 500 kB. No new DocFX warnings.
+
+Developer review pending. Check the five teacher images, follow the root highlight to the guide and compare the repair sequence with the keyboard result. Final handoff requires SP-06 acceptance, then a separate SP-07 decision.
 
 ### SP-08 — Classic and Midnight palettes
 
@@ -258,7 +278,7 @@ The developer accepted SP-08 and SP-09 and correctly explained that the URL pres
 2. At 320 and 1280 CSS pixels, use the keyboard to select Midnight, switch to Plain, reload, enable and disable defaults, then return to Tailwind. Compare the result with your prediction. Check visible focus, readable statuses and Overview. Flag lost choices or page overflow.
 3. Disable JavaScript and repeat directory loading and both version links. Restore JavaScript and the viewport, close the tabs and stop the server. Record feedback for both tickets and wait for explicit acceptance before SP-05.
 
-#### Appearance selector follow-up (awaiting review)
+#### Appearance selector follow-up (historical)
 
 The developer found the separate checkbox and palette selector unnecessarily complex. Both versions now offer one native Appearance selector. Classic, Midnight and Framework defaults are mutually exclusive. Choose a palette directly to leave defaults. Older URLs with both settings still display defaults.
 
@@ -266,7 +286,7 @@ Four tests failed first because Appearance was missing. The Node 24.24.0 build, 
 
 1. Serve the repository root on port 5500 and open the exercise directory with the sample data.
 2. Tab past both version links to Appearance. Choose Midnight, switch to Plain and reload. Expect Midnight to remain selected.
-3. Choose Framework defaults, then Classic. Check that the selector stays usable and that Classic clears both appearance parameters. Close the tab and stop the server. Record feedback before proceeding.
+3. Choose Framework defaults, then Classic. Classic now sets `?palette=classic` and removes `style`. Midnight clears both appearance parameters. Close the tab and stop the server.
 
 ## Optional CSS framework comparisons
 

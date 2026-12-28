@@ -8,9 +8,11 @@ I’m relearning frontend development by enrolling a fullstack course and doing 
 
 ## Highlights
 
+[![SmartParking in Midnight with three key figures, five parking sessions and a fault for space 14](exercises/04-smartparking-dashboard/docs/screenshots/tailwind-midnight-desktop.png)](exercises/04-smartparking-dashboard/docs/walkthrough.md)
+
+**[SmartParking dashboard](exercises/04-smartparking-dashboard/docs/walkthrough.md)** — Compare Tailwind with plain CSS, follow keyboard focus through a repair and review the mobile and desktop audits.
+
 - **[Idle Garage Simulator](practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md)** — Run an emoji workshop 🚗🚙 and explore the [design and balance decisions](practice/04-Idle-Garage-Simulator/docs/garage-case-study.md) behind its economy.
-- **[Web technology comparison](practice/catalogue-comparison.md)** — Compare HTML, classic JavaScript, modules and React through the same search task.
-- **[Garage exercises](exercises/03-web-quality/web-quality-checkpoint.md)** — Explore keyboard access, responsive layouts and how to measure web quality.
 
 ## Catalogue
 
