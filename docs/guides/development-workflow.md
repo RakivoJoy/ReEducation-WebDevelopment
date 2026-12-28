@@ -2,12 +2,18 @@
 
 ## Verification scope
 
-Limit checks to the affected project. From `practice/` with Node 24 and dependencies installed, use these commands for garage-only work.
+Run `npm ci` at the root. Use `npm run test:affected` to print the local changes against HEAD (including new files) and run their projects. A clean tree selects nothing. Use `npm test` for full coverage. Shared or unknown paths and failed Git comparisons trigger full tests. Markdown selects publishing checks.
+
+Feature pushes compare the previous tip and PRs use the base merge point. The `run-tests` label requests full coverage. Main pushes, manual Verify runs and nightly checks run everything. The Vitest status combines matrix results.
+
+Register named practice folders in `practice/projects.js`, add a matching root script and test selection in `tests/publishing/affected.test.js`. Keep shared inputs on the full path unless all consumers are mapped. Check discovery with `npm test`.
+
+Limit checks to the affected project. From the repository root with Node 24 and dependencies installed, use these commands for garage-only work.
 
 ```powershell
 npm run test:garage
-npm exec -- eslint 04-Idle-Garage-Simulator
-npm exec -- prettier --check "04-Idle-Garage-Simulator/**/*.{html,css,js}"
+npm exec -- eslint practice/04-Idle-Garage-Simulator
+npm exec -- prettier --check "practice/04-Idle-Garage-Simulator/**/*.{html,css,js}"
 npm run build:project -- garage
 ```
 
@@ -17,7 +23,7 @@ For shared changes, explain which consumers are affected and run their checks. V
 
 ## Full verification
 
-Use Node 24. From `practice/`, run each check and inspect its output before continuing.
+Use Node 24. From the repository root, run each check and inspect its output before continuing.
 
 ```powershell
 npm test

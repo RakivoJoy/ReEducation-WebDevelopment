@@ -64,6 +64,10 @@ block-beta
 7. Try the result yourself.
 8. Give feedback (and repeat)
 
+## Local setup
+
+With Node 24.15 or later in the 24 series, run `npm ci` and `npm run dev` at the repository root. Use `npm run test:affected` for local edits or `npm test` for the full suite. See [verification](docs/guides/development-workflow.md#verification-scope).
+
 ## Documentation
 
 Use the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md) for source documentation and editor hints.

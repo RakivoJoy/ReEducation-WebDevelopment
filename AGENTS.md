@@ -65,6 +65,8 @@ Follow the applicable [technology conventions](docs/guides/technology-convention
 
 ## Verification
 
+Run npm commands at the repository root. Use `npm run test:affected` for local changes and `npm test` for full coverage. Follow the [selection and registration instructions](docs/guides/development-workflow.md#verification-scope).
+
 - For web development work at **Engineering and above**, apply the [web quality requirements](docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and meaningful mode. Follow the screenshot permission rules before Lighthouse captures visual data. Report missing evidence explicitly.
 - Use Red-Green-Refactor from the first test. Start behavior changes with a failing test when practical. Record the observed failure, implement the smallest fix and rerun. Use Arrange–Act–Assert and verify observable outcomes.
 - For changes confined to one project, run only its tests and applicable lint, formatting, type and build checks. Do not run unrelated suites. For documentation-only changes, check the affected documentation, links and examples.

@@ -8,9 +8,8 @@ Use the .NET 10 SDK and Node 24.15 or later in the Node 24 series. Run these com
 
 ```powershell
 dotnet tool restore
-npm ci --prefix practice
-dotnet docfx docfx.json
-npm run test:links --prefix practice
+npm ci
+npm run test:links
 dotnet docfx serve docs/_site
 ```
 
@@ -18,13 +17,13 @@ Check the build output for warnings and errors. Open [the local site](http://loc
 
 ### Verify all links after every build
 
-Run `npm run test:links --prefix practice` from the repository root after generation. The DocFX workflow runs the same Vitest command before packaging and requires a generated manifest. The regular GitHub Vitest job and `npm run test:publishing --prefix practice` run Markdown and fixture checks without requiring .NET. They also check the site when a manifest is present. One integration test checks HTML and navigation from the current manifest so stale HTML cannot satisfy a link. Another checks all tracked and non-ignored untracked Markdown, including backlogs and archived notes. Both check local paths, filename case, images and heading fragments. Failures identify the source and destination.
+Run `npm run test:links` from the repository root to generate the site and check it. The DocFX workflow runs the same Vitest command before packaging and requires a generated manifest. The regular GitHub Vitest job and `npm run test:publishing` run Markdown and fixture checks without requiring .NET. They also check the site when a manifest is present. One integration test checks HTML and navigation from the current manifest so stale HTML cannot satisfy a link. Another checks all tracked and non-ignored untracked Markdown, including backlogs and archived notes. Both check local paths, filename case, images and heading fragments. Failures identify the source and destination.
 
 The default checks work offline after package restore. On a trusted branch, run the following command to also check public HTTP responses, following redirects. Set `CHECK_PREVIEWS` instead to test loopback URLs while preview servers are running. Historical preview ports in archived notes may be unavailable.
 
 ```powershell
 $env:CHECK_EXTERNAL = '1'
-try { npm run test:links --prefix practice } finally { Remove-Item Env:CHECK_EXTERNAL }
+try { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }
 ```
 
 Record build warnings, test results and any unavailable URLs. Distinguish network failures from confirmed missing pages.
@@ -41,7 +40,7 @@ DocFX expands the README include in `docs/index.md` and applies the modern templ
 
 ### Combined Pages
 
-`practice/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. It finds the two catalogue links by their destinations. Each enabled link becomes relative to the preview. For an empty catalogue the text stays in place without a link. Individual demos appear only in their catalogue.
+`scripts/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. It finds the two catalogue links by their destinations. Each enabled link becomes relative to the preview. For an empty catalogue the text stays in place without a link. Individual demos appear only in their catalogue.
 
 The browser applies CSS, responds to theme changes and renders Mermaid. Changing a publication flag requires a rebuild. Refreshing a running browser alone cannot add a project.
 
@@ -69,13 +68,13 @@ Edit `publish.json` in the repository root. Each key under `practice` or `exerci
 - Set a flag to `true` to include the example. Use JSON booleans without quotes.
 - Set it to `false` or remove the entry to remove the route, its files and its links on the next successful deployment. The repository and any previously downloaded copies remain public or available to their owners.
 - Empty both `practice` and `exercises` with `{}` for documentation alone. Keep `PUBLISH_DOCFX` enabled so the deployment replaces the previous site.
-- Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `practice/publishing/selection.js` and test their relative assets before enabling them.
+- Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `scripts/publishing/selection.js` and test their relative assets before enabling them.
 
-The local launcher is `practice/index.html`. Pages generates its own catalogues from enabled titles. Preserve the exact case of `practice/04-Idle-Garage-Simulator/`. Run `npm run test:publishing` from `practice/` to verify the manifest and generated routes.
+The local launcher is `practice/index.html`. Pages generates its own catalogues from enabled titles. Preserve the exact case of `practice/04-Idle-Garage-Simulator/`. Run `npm run test:publishing` from the root to verify the manifest and generated routes.
 
 ### Register a static exercise
 
-Add the folder name to `exercises` in `practice/publishing/selection.js`. Use a numbered folder such as `03-photo-gallery`. The prefix before the first hyphen supplies the exercise number. Entries follow registry order. Supply a trusted plain-text `title`, a short `description` of the layout or interaction, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
+Add the folder name to `exercises` in `scripts/publishing/selection.js`. Use a numbered folder such as `03-photo-gallery`. The prefix before the first hyphen supplies the exercise number. Entries follow registry order. Supply a trusted plain-text `title`, a short `description` of the layout or interaction, an `html` filename and a `stylesheet` filename. Match case and accents exactly. Keep the stylesheet beside the HTML and link it by filename.
 
 | Source under exercises | Output under dist/pages/exercises | Adjacent stylesheet |
 | --- | --- | --- |
@@ -83,7 +82,7 @@ Add the folder name to `exercises` in `practice/publishing/selection.js`. Use a 
 | `02-garage-grid/övning2.html` | `02-garage-grid/index.html` | `garage-grid.css` |
 | `03-web-quality/övning3.html` | `03-web-quality/index.html` | `övning3.css` |
 
-The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `practice/tests/publishing.test.js` and `practice/tests/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
+The builder copies only those two files per exercise. PDFs, previews and READMEs stay in the repository. Add selection and output tests in `tests/publishing/publishing.test.js` and `tests/publishing/pages.test.js` before enabling a new folder. Extend the builder and tests first if a page needs more assets.
 
 The builder creates `exercises/index.html` and copies the shared practice stylesheet to `exercises/styles.css` when any exercise is enabled. The Exercises link opens this catalogue. Every link is relative so the same output works under the repository path.
 
@@ -97,10 +96,9 @@ Use Node 24 and the .NET 10 SDK. Stop any running Vite server before a clean ins
 
 ```powershell
 dotnet tool restore
-npm ci --prefix practice
-dotnet docfx docfx.json
-npm run test:links --prefix practice
-node practice/publishing/build.js
+npm ci
+npm run test:links
+node scripts/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
@@ -111,7 +109,8 @@ Open [the preview](http://localhost:8080/). Compare **Practice projects** and **
 | Workflow | Trigger | Evidence |
 | --- | --- | --- |
 | Verify | PR opened, reopened, updated or labelled | Available lint, typecheck and build scripts |
-| Verify | PR with `run-tests`, manual run or nightly on the default branch | Vitest output for each project with a test script |
+| Verify | Feature pushes and PRs | Affected projects and aggregate Vitest status |
+| Verify | PR with `run-tests`, manual run or nightly on the default branch | Full suite |
 | DocFX | PR with `gen-docfx`, manual run or push to main | Combined build and downloadable `webdevelopment-docfx` documentation artifact |
 
 Adding a label reruns the checks selected by the current labels. Removing one does not start a run. The downloadable artifact contains only DocFX output. A human reviews and merges the latest revision. Each push to `main` rebuilds the combined site and runs Vitest. Deployment requires both steps to pass, GitHub Actions as the Pages source and `PUBLISH_DOCFX` set to `true`. Manual runs and PRs never deploy.
@@ -124,7 +123,7 @@ The build replaces the generated `dist/pages` directory. Keep source files elsew
 2. Link to source Markdown with relative paths. For project pages, list the specific filenames in `docfx.json` with their source directory in `src`. Use `dest` to preserve published URLs such as `docs/guides/css-framework-comparison.html`. This keeps documentation separate from selectable live demos. Leave private notes, quizzes and backlogs out of the site unless explicitly selected.
 3. Edit the root `README.md` to update the homepage and its diagram. DocFX expands the include in `docs/index.md` on each build and resolves links relative to the README. The EALC mark is a static image at `docs/guides/images/ealc.svg`, registered in `docfx.json`.
 4. Edit `docs/theme/public/main.css` for DocFX. Keep the overlay last in `docfx.json`. Check CSS selectors and menu fragments when renaming Highlights, Catalogue or the main title. The local launcher and generated catalogues use `practice/styles.css` and follow the system theme independently of the DocFX switcher.
-5. From `practice/`, run `npm run test:publishing`. Rebuild both outputs and check the actual homepage under the repository path. Expect one link per enabled catalogue and no appended demo lists. Check **Contributing** lands at [Verification scope](development-workflow.md#verification-scope). Check Tab focus, narrow tables and the eight-step diagram in both themes.
+5. From the root, run `npm run test:publishing`. Rebuild both outputs and check the actual homepage under the repository path. Expect one link per enabled catalogue and no appended demo lists. Check **Contributing** lands at [Verification scope](development-workflow.md#verification-scope). Check Tab focus, narrow tables and the eight-step diagram in both themes.
 6. Rebuild and record the result in the documentation ticket. Edit the sources only. The generated `docs/_site/` directory is ignored by Git.
 
 ## Add an image to a guide
