@@ -13,7 +13,7 @@ import { build } from 'vite'
 import react from '@vitejs/plugin-react'
 import { dashboardPlugins } from '../../practice/07-css-framework-comparison/dashboard-plugins.js'
 import { projects, dashboardPages } from '../../practice/projects.js'
-import { exercises, selectedExercises, selectedPages, titles } from './selection.js'
+import { selectedExercises, selectedPages, titles } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
 export async function buildPage(name, outDir) {
@@ -63,9 +63,7 @@ function checkFiles(workspace, name, { html, assets }) {
 export async function assemble(docs, workspace, config) {
   const names = selectedPages(config)
   const exerciseNames = selectedExercises(config)
-  const registration = (name) =>
-    config.exercises[name] === true ? exercises[name] : config.exercises[name]
-  for (const name of exerciseNames) checkFiles(workspace, name, registration(name))
+  for (const name of exerciseNames) checkFiles(workspace, name, config.exercises[name])
   const site = join(workspace, 'dist', 'pages')
   const home = readFileSync(join(docs, 'index.html'), 'utf8')
   rmSync(site, { recursive: true, force: true })
@@ -74,7 +72,7 @@ export async function assemble(docs, workspace, config) {
   if (names.length) await buildPractice(site, names)
   const entries = []
   for (const name of exerciseNames) {
-    const { html, assets, title, description } = registration(name)
+    const { html, assets, title, description } = config.exercises[name]
     const source = join(workspace, 'exercises', name)
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })

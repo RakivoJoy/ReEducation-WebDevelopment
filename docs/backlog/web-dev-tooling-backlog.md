@@ -28,7 +28,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Done |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Done |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Done |
-| PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
+| PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | In progress |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Blocked |
@@ -202,6 +202,8 @@ Requires PUB-05.
 - [x] Test a multipage fixture under the repository URL prefix. Verify relative links, CSS, scripts and license paths. Rebuild with the fixture disabled and confirm its catalogue entry and stale files disappear.
 
 ### PUB-07 — Migrate Exercises 01–04 and prove single-file registration
+
+**Evidence** — Old boolean unexpectedly passed the new rejection test. After removing the fallback all 49 checks passed. All 313 files matched 872929c byte for byte, including six practice projects and four exercises. Deployment still requires push to main with PUBLISH_DOCFX enabled.
 
 Requires PUB-06.
 

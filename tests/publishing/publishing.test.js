@@ -13,13 +13,20 @@ test('the checked-in publication settings only enable registered routes', () => 
 })
 
 test('selects the Flexbox garage independently of practice pages', () => {
-  const config = { practice: { '01-html-css': true }, exercises: { '01-garage-flexbox': true } }
-  expect(selectedPages(config)).toEqual(['01-html-css'])
-  expect(selectedExercises(config)).toEqual(['01-garage-flexbox'])
+  const subset = {
+    practice: { '01-html-css': true },
+    exercises: { '01-garage-flexbox': { ...config.exercises['01-garage-flexbox'], enabled: true } },
+  }
+  expect(selectedPages(subset)).toEqual(['01-html-css'])
+  expect(selectedExercises(subset)).toEqual(['01-garage-flexbox'])
 })
 
 test('selects Web Quality independently of the earlier garages', () => {
-  expect(selectedExercises({ exercises: { '03-web-quality': true } })).toEqual(['03-web-quality'])
+  expect(
+    selectedExercises({
+      exercises: { '03-web-quality': { ...config.exercises['03-web-quality'], enabled: true } },
+    }),
+  ).toEqual(['03-web-quality'])
 })
 
 test('only explicit true flags add a supported route', () => {
@@ -32,15 +39,21 @@ test('only explicit true flags add a supported route', () => {
 test('omitted and disabled exercises stay out of the site', () => {
   expect(selectedExercises({})).toEqual([])
   expect(
-    selectedExercises({ exercises: { '01-garage-flexbox': false, '02-garage-grid': false } }),
+    selectedExercises({
+      exercises: {
+        '01-garage-flexbox': { ...config.exercises['01-garage-flexbox'], enabled: false },
+        '02-garage-grid': { ...config.exercises['02-garage-grid'], enabled: false },
+      },
+    }),
   ).toEqual([])
 })
 
 test.each([
   { exercises: { unknown: true } },
+  { exercises: { '01-garage-flexbox': true } },
   { exercises: { '../docs': true } },
   { exercises: { '01-garage-flexbox': 'true' } },
-  { apps: { '01-garage-flexbox': true } },
+  { apps: { '01-garage-flexbox': { ...config.exercises['01-garage-flexbox'], enabled: true } } },
   null,
   [],
   { practice: null },

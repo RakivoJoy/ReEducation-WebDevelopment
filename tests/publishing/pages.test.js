@@ -1,9 +1,12 @@
+import settings from '../../publish.json' with { type: 'json' }
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 import { renameSync, symlinkSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect, onTestFinished as cleanup } from 'vitest'
 import { assemble } from '../../scripts/publishing/pages.js'
+
+const exercise = (name, enabled = true) => ({ ...settings.exercises[name], enabled })
 
 const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
 const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`
@@ -40,7 +43,7 @@ function garageFixture(onTestFinished) {
   for (const file of ['README.md', 'assignment.pdf', 'render.png']) {
     writeFileSync(join(source, file), 'private')
   }
-  return { root, docs, source, site, config: { exercises: { [name]: true } } }
+  return { root, docs, source, site, config: { exercises: { [name]: exercise(name) } } }
 }
 
 test.each([
@@ -106,7 +109,7 @@ test('ships both SmartParking views and only their runtime files', async ({ onTe
     writeFileSync(join(source, file), file)
   }
 
-  await assemble(docs, root, { exercises: { [name]: true } })
+  await assemble(docs, root, { exercises: { [name]: exercise(name) } })
 
   expect(readFileSync(join(site, 'exercises', 'index.html'), 'utf8')).toContain(
     `href="./${name}/">04 — SmartParking dashboard</a>`,
@@ -125,7 +128,7 @@ test('lists Web Quality and ships only its page and stylesheet', async ({ onTest
   writeFileSync(join(source, 'övning3.html'), '<link href="övning3.css">')
   writeFileSync(join(source, 'övning3.css'), '.garage {}')
 
-  await assemble(docs, root, { exercises: { '03-web-quality': true } })
+  await assemble(docs, root, { exercises: { '03-web-quality': exercise('03-web-quality', true) } })
 
   const catalogue = readFileSync(join(site, 'exercises', 'index.html'), 'utf8')
   expect(catalogue).toContain('href="./03-web-quality/">03 — Web Quality Garage</a>')
@@ -138,7 +141,7 @@ test('Grid can ship alone beside its stylesheet', async ({ onTestFinished }) => 
   mkdirSync(join(root, route))
   writeFileSync(join(root, route, 'övning2.html'), '<link href="garage-grid.css">')
   writeFileSync(join(root, route, 'garage-grid.css'), '.grid {}')
-  await assemble(docs, root, { exercises: { '02-garage-grid': true } })
+  await assemble(docs, root, { exercises: { '02-garage-grid': exercise('02-garage-grid', true) } })
   expect(readdirSync(join(site, 'exercises'))).toEqual([
     '02-garage-grid',
     'index.html',
@@ -157,7 +160,9 @@ test('copies only the registered garage files', async ({ onTestFinished }) => {
   expect(existsSync(join(output, 'index.html'))).toBe(true)
   expect(readdirSync(output).sort()).toEqual(['garage-flex.css', 'index.html'])
   expect(readFileSync(join(docs, 'index.html'), 'utf8')).toBe(originalHome)
-  await assemble(docs, root, { exercises: { '01-garage-flexbox': false } })
+  await assemble(docs, root, {
+    exercises: { '01-garage-flexbox': exercise('01-garage-flexbox', false) },
+  })
   expect(readdirSync(site)).toEqual(['index.html'])
   expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
     '<article>Practice Exercises</article>',
@@ -206,7 +211,12 @@ test('rebuilding replaces public routes and their links, including the last one'
     }
     expect(existsSync(join(folder, 'tests'))).toBe(false)
   }
-  await assemble(docs, temp, { practice: { '01-html-css': true, '03-react': false } })
+  await assemble(docs, temp, {
+    practice: {
+      '01-html-css': true,
+      '03-react': false,
+    },
+  })
   expect(home()).not.toContain('03-react')
   expect(home()).not.toContain('04-Idle-Garage-Simulator')
   expect(existsSync(join(site, 'practice', '04-Idle-Garage-Simulator'))).toBe(false)
@@ -238,7 +248,10 @@ test('rebuilds the catalogue under a project path as garages are disabled', asyn
   ]) {
     await assemble(docs, root, {
       practice: { '02-javascript-basic': true },
-      exercises: { '01-garage-flexbox': flex, '02-garage-grid': gridEnabled },
+      exercises: {
+        '01-garage-flexbox': exercise('01-garage-flexbox', flex),
+        '02-garage-grid': exercise('02-garage-grid', gridEnabled),
+      },
     })
     const home = readFileSync(join(site, 'index.html'), 'utf8')
     expect(home).toContain('href="practice/"')

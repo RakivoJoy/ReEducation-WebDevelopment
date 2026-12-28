@@ -8,42 +8,6 @@ export const titles = {
   '04-Idle-Garage-Simulator': 'Idle Garage Simulator',
 }
 
-export const exercises = {
-  '01-garage-flexbox': {
-    title: 'Flexbox Garage',
-    description: 'Watch eight vehicles wrap into evenly spaced rows as the garage narrows.',
-    html: 'övning1.html',
-    assets: ['garage-flex.css'],
-  },
-  '02-garage-grid': {
-    title: 'CSS Grid Garage',
-    description: 'See how a VIP space spans two rows beside a clear central roadway.',
-    html: 'övning2.html',
-    assets: ['garage-grid.css'],
-  },
-  '03-web-quality': {
-    title: 'Web Quality Garage',
-    description: 'Use the keyboard to reveal the number and status of each parking space.',
-    html: 'övning3.html',
-    assets: ['övning3.css'],
-  },
-  '04-smartparking-dashboard': {
-    title: 'SmartParking dashboard',
-    description: 'Compare Tailwind and plain CSS while repairing a faulty charging station.',
-    html: 'index.html',
-    assets: [
-      'plain.html',
-      'parking.svg',
-      'plain.css',
-      'mode.css',
-      'mode.mjs',
-      'repair.mjs',
-      'generated/tailwind.css',
-      'generated/tailwind.LICENSE',
-    ],
-  },
-}
-
 const component =
   /^(?!con(?:\.|$)|prn(?:\.|$)|aux(?:\.|$)|nul(?:\.|$)|(?:com|lpt)\d(?:\.|$))[\p{L}\d_-][\p{L}\d_.-]*(?<!\.)$/iu
 
@@ -77,7 +41,7 @@ function validateExercise(name, entry, folders) {
   }
 }
 
-const registry = { practice: titles, exercises, apps: {} }
+const registry = { practice: titles, exercises: {}, apps: {} }
 
 /** Validate the JSON boundary before using any folder name in a build path. */
 function select(config, category) {
@@ -89,7 +53,7 @@ function select(config, category) {
     }
     const folders = new Set()
     for (const [name, flag] of Object.entries(flags)) {
-      if (section === 'exercises' && typeof flag !== 'boolean') {
+      if (section === 'exercises') {
         validateExercise(name, flag, folders)
         continue
       }
@@ -109,7 +73,5 @@ export function selectedPages(config) {
 /** Return enabled exercise folders in registration order. */
 export function selectedExercises(config) {
   select(config, 'exercises')
-  return Object.keys(config.exercises ?? {}).filter(
-    (name) => config.exercises[name] === true || config.exercises[name]?.enabled,
-  )
+  return Object.keys(config.exercises ?? {}).filter((name) => config.exercises[name]?.enabled)
 }
