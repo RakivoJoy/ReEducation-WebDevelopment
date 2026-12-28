@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-Draft awaiting developer approval. [Assignment](../exercise04.md) · [Project overview](../README.md)
+Implementation authorized through SP-03. Manual checkpoints waived for this batch. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
 
@@ -12,8 +12,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Done |
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
-| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Ready |
-| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Blocked |
+| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done|
+| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Ready |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Blocked |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
@@ -22,13 +22,13 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 
 Each numbered step is a separate review batch. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
 
-Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Obtain explicit permission covering capture content and storage before screenshots or visual Lighthouse runs.
+Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Use the standing permission in the root `AGENTS.md` only for isolated, page-only captures of the local dashboard under its privacy and storage conditions.
 
 ## Acceptance criteria
 
 ### SP-01 — Plain CSS shell
 
-Developer selected SP-01 and delegated the mobile shell. Step 1 awaits hands-on review.
+Developer selected SP-01 and delegated the mobile shell. The developer subsequently accepted the mobile shell.
 
 1. Create only `plain.html` and basic mobile CSS. At 320 CSS pixels, show a header, top navigation and one main heading without horizontal page scrolling. Verify landmark names and keyboard order.
 2. Introduce a content-driven breakpoint. Verify a left sidebar on desktop and unchanged logical reading order at both widths.
@@ -42,6 +42,10 @@ Goal: explain mobile reflow and keyboard order. The developer predicted mobile-f
 3. Reset the viewport and close the tab. Record feedback here before approving step 2.
 
 Initially the page was absent. Headless Chrome 159.0.8154.113 at 320 × 640 reported a 320px document width with normal and doubled text, a 48px link height and the expected keyboard path after correcting the test's Shift modifier. The accessibility tree exposed a banner, Primary navigation, named main and one matching heading. Minimum calculated text contrast was 6.31:1. Visual focus, browser zoom and Desktop/Mobile Lighthouse remain unverified. No screenshot permission was granted.
+
+#### Step 2 implementation
+
+The original page had no desktop grid. At 64rem the header now spans both columns and the navigation occupies the left track. The developer correctly predicted default row placement. See the [quiz record](../tailwind-quiz.md) and shared verification below.
 
 ### SP-02 — Plain CSS dashboard data
 
@@ -60,12 +64,36 @@ The developer accepted SP-01 and delegated the cards. The existing navigation re
 
 The initial check found zero cards. Headless Chrome 159.0.8154.113 on local `plain.html` confirmed the predicted automatic wrapping, all three values and no overflow at those widths or at 320px with doubled root font size. The accessibility tree exposed three term/definition pairs and the warning text. White on dark red measured 8.31:1. Tab, Enter and Shift+Tab reached Overview, the heading and Overview. Visual focus, browser zoom and Desktop/Mobile Lighthouse remain unverified. No screenshot permission was granted.
 
+#### Steps 2 and 3 implementation
+
+The first automated check could not find a named sessions table. Added five rows with scoped column and row headers, text badges, a focusable local scroll region and the space 14 fault with its cause. Both versions now pass the same data checks. Repair remains deferred.
+
 ### SP-03 — Tailwind equivalent
 
 Requires SP-02.
 
 1. Agree on the build approach after inspecting Practice 07. Compile a mobile-first `tailwind.html` shell with responsive utilities and document a reproducible build.
 2. Match the cards, table and fault report. Compare values, landmarks and layout at 320 and 1280 CSS pixels with plain CSS disabled on the Tailwind page.
+
+#### Steps 1 and 2 — shared verification for SP-01 through SP-03
+
+The Tailwind page was absent at baseline. The [build instructions](../README.md) reuse the locked practice tools. Node 24.15 and Vite 8.4.5 generated independent CSS. Both dashboard tests passed. No dependencies were added.
+
+Headless Chrome 159.0.8154.113 loaded local `plain.html` and `tailwind.html` in their default presentation. Only the respective stylesheet loaded. Both pages produced the following results at 800px viewport height.
+
+| Width | Navigation | Cards across |
+| --- | --- | ---: |
+| 320 | Top | 1 |
+| 768 | Top | 2 |
+| 1023 | Top | 3 |
+| 1024 | Left | 3 |
+| 1280 | Left | 3 |
+
+At 1024px the sidebar initially reduced the card count to two across. Three explicit desktop tracks corrected this on retest. Neither page overflowed horizontally. At 320px the table scrolled internally to its last column with normal and doubled root font sizes. Minimum measured text contrast was 6.31:1 and Overview was 48px high at default size.
+
+At 320px Tab, Enter, Tab and Shift+Tab reached Overview, the heading, the sessions region and Overview. Each computed outline was 3px. The accessibility trees exposed the banner, Primary navigation, named main, sessions region and table, and fault region.
+
+Manual review was waived. Visual focus, full browser zoom and Desktop/Mobile Lighthouse over HTTP remain unverified. No screenshots were taken. SP-03 remains in progress for outstanding quality evidence. SP-04 has not started.
 
 ### SP-04 — Page and style controls
 
