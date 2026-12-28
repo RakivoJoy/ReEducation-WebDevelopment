@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { expect, test } from 'vitest'
 
-const pages = ['index']
+const pages = ['index', 'bootstrap']
 for (const name of pages) {
   test(name + ' presents the workshop dashboard', () => {
     const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')

@@ -9,7 +9,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | Done |
-| CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | In progress |
+| CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Done |
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Blocked |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Blocked |
 | CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | Blocked |
@@ -38,10 +38,10 @@ Requires CSS-01. Learn where component classes need overrides. Use a locked loca
 
 **Acceptance criteria**
 
-- [ ] Apply the same markup checks to bootstrap.html. Use Bootstrap cards, badges, form controls and flex utilities. Limit overrides to matching the reference.
-- [ ] Add reciprocal links between existing versions. Verify keyboard navigation and confirm the reference loads no Bootstrap styles.
+- [x] Apply the same markup checks to bootstrap.html. Use Bootstrap cards, badges, form controls and flex utilities. Limit overrides to matching the reference.
+- [x] Add reciprocal links between existing versions. Verify keyboard navigation and confirm the reference loads no Bootstrap styles.
 
-**Completion** Locked Bootstrap for local builds.
+**Completion** Missing bootstrap.html failed first. Both tests passed. Chrome verified keyboard access, colors and wrapping at 375px and 1200px. Only bootstrap.css imports Bootstrap.
 
 ### CSS-03 Rebuild with Tailwind
 
