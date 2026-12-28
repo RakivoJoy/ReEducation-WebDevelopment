@@ -32,7 +32,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Done |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
-| TOOL-04 | One root package | 8 | 10 | 9 | 720 | Ready |
+| TOOL-04 | One root package | 8 | 10 | 9 | 720 | Done |
 | TOOL-05 | Change-aware testing | 10 | 10 | 9 | 900 | Ready |
 | TOOL-06 | From manifest to GitHub Pages | 10 | 9 | 9 | 810 | Ready |
 
@@ -278,12 +278,14 @@ Follow PUB-09. Help recruiters and developers reach the source from the portfoli
 
 ### TOOL-04 One root package
 
+**Evidence** — The garage and other commands passed 97 and 12 tests respectively. Nine generated link checks passed with two existing homepage image warnings. Chrome 159 rendered the diagram at 320 and 1366 px in both themes without clipped labels.
+
 For learners maintaining the repository. Explain the move from practice to the root, test discovery and the three output folders.
 
 **Acceptance criteria**
 
-- [ ] Write docs/guides/root-tooling.md with a Mermaid diagram and a reproducible example.
-- [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
+- [x] Write [One root package](../guides/root-tooling.md) with a Mermaid diagram and a reproducible example.
+- [x] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ### TOOL-05 Change-aware testing
 
