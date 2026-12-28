@@ -15,9 +15,16 @@
       <div class="comparison">
         <nav aria-label="Dashboard versions">
           <a href="plain.html" aria-current="page">Plain CSS</a>
-          <a href="tailwind.html">Tailwind CSS</a>
+          <a href="index.html">Tailwind CSS</a>
         </nav>
         <label hidden><input type="checkbox" id="defaults"> Framework defaults</label>
+        <label hidden>Palette
+          <select id="palette">
+            <option value="classic">Classic</option>
+            <option value="midnight">Midnight</option>
+          </select>
+        </label>
+        <span id="palette-note" role="status"></span>
       </div>
     </header>
     <nav aria-label="Primary">

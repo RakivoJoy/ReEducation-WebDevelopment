@@ -24,7 +24,7 @@ await build({
     // Replace the stylesheet without clearing other files in generated/.
     emptyOutDir: false,
     rolldownOptions: {
-      // The source CSS tells Tailwind to scan tailwind.html for utility classes.
+      // The source CSS tells Tailwind to scan index.html for utility classes.
       input: join(root, 'tailwind.css'),
       // Keep the filename stable so the HTML link works after every build.
       output: { assetFileNames: 'tailwind.css' },

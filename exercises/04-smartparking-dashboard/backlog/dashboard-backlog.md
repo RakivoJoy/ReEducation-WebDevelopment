@@ -14,8 +14,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
 | SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done |
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Done |
-| SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Ready |
-| SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Ready |
+| SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | In progress |
+| SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | In progress |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Ready |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
@@ -195,6 +195,16 @@ Requires SP-04. Learn how theme tokens separate color choices from dashboard mar
 2. Keep page, framework mode and palette as separate choices. Proposed behavior for review: defaults temporarily override the palette and remember it for later. Specify how the control communicates this. Test absent and invalid palette values, switching pages, toggling defaults, reload and Overview fragments.
 3. Use shared palette tokens where appropriate. Keep authored CSS separate and plain.css off Tailwind. Preserve static links without scripts. Test all eight combinations of page, mode and palette, including remembered choices. Record any visually equivalent states.
 
+#### SP-08 implementation and evidence
+
+The developer predicted D (a guess that the starting page matters) and delegated both tickets. The agreed result is B. Both pages read the same URL choices. The disabled selector displays the remembered palette and a status message explains how to restore it. Only the effective Midnight palette activates the shared color tokens. Missing and unknown values use Classic.
+
+Both palette tests first failed on the missing named combobox. Eight tests passed after implementation. Browser checks covered Classic, `?palette=midnight`, `?style=defaults` and `?style=defaults&palette=midnight` on each page. The two defaults states share dashboard colors within each page and differ in the remembered selection. Plain uses browser styles and Tailwind retains utilities.
+
+At 320 and 1280 CSS pixels, Tab reached both links, defaults, Palette when enabled, Overview and the sessions region. Enter focused the heading. Shift+Tab returned from the table. The accessibility tree exposed both named navigation landmarks, checkbox state and Palette value and disabled state. Keyboard selection, switching pages, reload and restoring Midnight passed. One short ArrowRight timing check failed on repeat. Repeated arrows with a longer wait confirmed horizontal table scrolling. At 320 × 800 the styled table ended at y=801 with its top and sides visible. No page overflow occurred at either width or at 200% browser zoom (1264 to 632 CSS pixels).
+
+Computed status and selector text contrast met 4.5:1. The Midnight link focus rule initially lost to a more specific blue outline, measuring 2.10:1. After correction the minimum sampled control focus contrast was 10.72:1 in Midnight and 6.30:1 elsewhere. Link and label targets measured at least 24 × 24 CSS pixels. Checks used Chrome keyboard automation, geometry and computed styles. Human visual review remains open.
+
 ### SP-09 — Tailwind directory entry point
 
 Requires SP-04. Complete with SP-08 before SP-06. Learn how a static server resolves a directory URL. Predict whether opening the directory needs a script to load the dashboard.
@@ -202,6 +212,27 @@ Requires SP-04. Complete with SP-08 before SP-06. Learn how a static server reso
 1. Serve Tailwind immediately at the exercise directory and at `index.html`, including without JavaScript. Keep `plain.html` available for personal comparison. Prefer renaming `tailwind.html` to `index.html` to avoid duplicate dashboard markup, redirects and an extra click for teachers. Confirm whether anyone needs the old URL before removing it.
 2. Update both version links, current-page semantics, Tailwind's explicit `@source`, test fixtures, build references and README instructions. Retain historical evidence. Verify fresh generated CSS, local assets, comparison controls and fragments from both entry URLs.
 3. Check the directory on Live Server and a production-style static server. Inspect publishing assumptions separately. The current exercise publisher copies one HTML file and one stylesheet. Record missing multi-file delivery support in the handoff without changing shared publishing or deploying.
+
+#### SP-09 implementation and evidence
+
+The developer predicted B correctly. Both tested servers resolve the directory to index.html before any script runs. No outside dependency on the old exercise URL was found in the repository. The developer agreed to retire it. External bookmarks cannot be checked. Historical results above retain their original paths.
+
+The new fixture first failed with ENOENT for index.html. After the rename, scan path and navigation updates, Node 24.24.0 passed all ten tests including two additional reload cases. The README build with Vite 8.4.5 reproduced identical generated CSS. ESLint passed on the three modules with the practice rules applied to mjs.
+
+Live Server on port 5500 at the path below and a loopback static server rooted at this exercise served the directory, index.html and plain.html directly. Both widths passed with local styles, static links in both directions without scripts, and Overview fragments with scripts in all four URL states. Servers and isolated browsers were closed.
+
+**Delivery gap.** The shared publisher in practice/publishing/pages.js copies one HTML file and one stylesheet. It cannot deliver both pages, mode.css, mode.mjs and the generated assets together. No publisher change or deployment was made.
+
+#### Browser audit for both tickets
+
+Chrome 159.0.8154.113 and Lighthouse 13.9.1 used the production CSS on isolated static HTTP. Each row covers all four SP-08 query states. Scores are Performance / Accessibility / Best Practices / SEO. All 16 navigation runs repeated after the focus correction with the same scores. Directory equivalence was checked separately in Chrome.
+
+| Route | Desktop | Mobile |
+| --- | --- | --- |
+| /index.html | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| /plain.html | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+
+Developer feedback and explicit acceptance are pending for each ticket.
 
 #### SP-08 and SP-09 shared developer review
 

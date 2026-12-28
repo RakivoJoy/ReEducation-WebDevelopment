@@ -1,14 +1,14 @@
 body {
   margin: 0;
-  background: #f4f7fa;
-  color: #152942;
+  background: var(--color-canvas, #f4f7fa);
+  color: var(--color-ink, #152942);
   font: 1rem/1.5 system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 
 header {
   padding: 1rem;
-  background: #152942;
+  background: var(--color-banner, #152942);
   color: white;
   font-weight: 700;
 }
@@ -19,14 +19,14 @@ body > nav {
   align-items: center;
   gap: 0.5rem 1rem;
   padding: 0.75rem 1rem;
-  background: white;
-  color: #526175;
+  background: var(--color-panel, white);
+  color: var(--color-muted, #526175);
 }
 
 body > nav a {
   padding: 0.75rem;
-  background: #d7f5ee;
-  color: #075548;
+  background: var(--color-tint, #d7f5ee);
+  color: var(--color-accent, #075548);
   font-weight: 600;
 }
 
@@ -50,13 +50,13 @@ h1 { margin: 0; font-size: 1.5rem; }
   justify-content: space-between;
   gap: 0.5rem;
   padding: 1rem;
-  background: white;
-  border: 1px solid #d5dfe9;
+  background: var(--color-panel, white);
+  border: 1px solid var(--color-line, #d5dfe9);
   border-radius: 0.75rem;
 }
 
 .figures dt {
-  color: #526175;
+  color: var(--color-muted, #526175);
   font-weight: 600;
 }
 
@@ -82,16 +82,16 @@ h2 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
 
 .sessions, section p {
   margin: 0;
-  background: white;
-  border: 1px solid #d5dfe9;
+  background: var(--color-panel, white);
+  border: 1px solid var(--color-line, #d5dfe9);
   border-radius: 0.75rem;
 }
 
 .sessions { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 th, td { padding: 0.75rem; text-align: left; }
-thead { background: #e2e8f0; }
-tbody tr { border-top: 1px solid #d5dfe9; }
+thead { background: var(--color-stripe, #e2e8f0); }
+tbody tr { border-top: 1px solid var(--color-line, #d5dfe9); }
 
 .active, .completed {
   display: inline-block;

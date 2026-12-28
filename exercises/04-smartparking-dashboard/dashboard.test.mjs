@@ -8,8 +8,9 @@ const { JSDOM } = require('jsdom')
 const { getByRole, getAllByRole } = require('@testing-library/dom')
 
 for (const version of ['plain', 'tailwind']) {
-  const source = readFileSync(new URL(version + '.html', import.meta.url), 'utf8')
-  const url = 'https://example.test/garage/' + version + '.html'
+  const entry = version === 'plain' ? 'plain.html' : 'index.html'
+  const source = readFileSync(new URL(entry, import.meta.url), 'utf8')
+  const url = 'https://example.test/garage/' + entry
 
   test(version + ' comparison works without scripts', () => {
     const { document } = new JSDOM(source, { url }).window
@@ -21,10 +22,11 @@ for (const version of ['plain', 'tailwind']) {
     )
     assert.deepEqual(
       links.map((link) => link.pathname),
-      ['/garage/plain.html', '/garage/tailwind.html'],
+      ['/garage/plain.html', '/garage/index.html'],
     )
     assert.equal(getByRole(nav, 'link', { current: 'page' }).href, url)
     assert.equal(document.querySelector('label').hidden, true)
+    assert.equal(document.querySelector('select').closest('label').hidden, true)
   })
 
   test(version + ' defaults survive navigation and reload', async () => {
@@ -55,6 +57,57 @@ for (const version of ['plain', 'tailwind']) {
       check(initial)
       window.close()
     }
+  })
+
+  test(version + ' remembers the palette independently of defaults', async () => {
+    const { setupMode } = await import('./mode.mjs')
+    for (const query of ['', '?palette=invalid', '?palette=midnight']) {
+      const { window } = new JSDOM(source, { url: url + query + '#overview' })
+      setupMode(window)
+      const doc = window.document
+      const palette = getByRole(doc, 'combobox', { name: 'Palette' })
+      const toggle = getByRole(doc, 'checkbox', { name: 'Framework defaults' })
+      assert.equal(palette.value, query === '?palette=midnight' ? 'midnight' : 'classic')
+      for (const choice of ['midnight', 'classic']) {
+        palette.value = choice
+        palette.dispatchEvent(new window.Event('change'))
+        for (const defaults of [true, false]) {
+          toggle.click()
+          assert.equal(palette.disabled, defaults)
+          assert.equal(palette.value, choice)
+          assert.equal(
+            doc.documentElement.hasAttribute('data-midnight'),
+            !defaults && choice === 'midnight',
+          )
+          assert.equal(Boolean(doc.querySelector('#palette-note').textContent), defaults)
+          assert.equal(window.location.hash, '#overview')
+          for (const link of doc.querySelectorAll('.comparison a')) {
+            const params = new URL(link.href).searchParams
+            assert.equal(params.get('palette'), choice === 'midnight' ? choice : null)
+            assert.equal(params.get('style'), defaults ? 'defaults' : null)
+          }
+        }
+      }
+      window.close()
+    }
+  })
+
+  test(version + ' reload restores Midnight after defaults are cleared', async () => {
+    const { setupMode } = await import('./mode.mjs')
+    const { window } = new JSDOM(source, {
+      url: url + '?style=defaults&palette=midnight#overview',
+    })
+    setupMode(window)
+    const doc = window.document
+    const palette = getByRole(doc, 'combobox', { name: 'Palette' })
+    assert.equal(palette.value, 'midnight')
+    assert.equal(palette.disabled, true)
+    assert.equal(doc.documentElement.hasAttribute('data-midnight'), false)
+
+    getByRole(doc, 'checkbox', { name: 'Framework defaults' }).click()
+    assert.equal(window.location.href, url + '?palette=midnight#overview')
+    assert.equal(doc.documentElement.hasAttribute('data-midnight'), true)
+    window.close()
   })
 
   test(version + ' dashboard', () => {

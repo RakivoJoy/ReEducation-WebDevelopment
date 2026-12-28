@@ -10,17 +10,24 @@
     <script type="module" blocking="render" src="mode.mjs"></script>
   </head>
   <body class="bg-canvas font-sans text-ink wrap-anywhere lg:grid lg:min-h-screen lg:grid-cols-[16rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
-    <header class="bg-ink p-4 font-bold text-white lg:col-span-full">
+    <header class="bg-banner p-4 font-bold text-white lg:col-span-full">
       SmartParking Admin
       <div class="comparison">
         <nav aria-label="Dashboard versions">
           <a href="plain.html">Plain CSS</a>
-          <a href="tailwind.html" aria-current="page">Tailwind CSS</a>
+          <a href="index.html" aria-current="page">Tailwind CSS</a>
         </nav>
         <label hidden><input type="checkbox" id="defaults"> Framework defaults</label>
+        <label hidden>Palette
+          <select id="palette">
+            <option value="classic">Classic</option>
+            <option value="midnight">Midnight</option>
+          </select>
+        </label>
+        <span id="palette-note" role="status"></span>
       </div>
     </header>
-    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 bg-white px-4 py-3 text-muted lg:flex-col lg:flex-nowrap lg:items-stretch" aria-label="Primary">
+    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 bg-panel px-4 py-3 text-muted lg:flex-col lg:flex-nowrap lg:items-stretch" aria-label="Primary">
       <a class="bg-tint p-3 font-semibold text-accent underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700" href="#overview" aria-current="page">Overview</a>
       <span>Camera views (unavailable)</span>
       <span>Pricing settings (unavailable)</span>
@@ -28,23 +35,23 @@
     <main class="p-4" aria-labelledby="overview">
       <h1 class="text-2xl font-bold leading-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700" id="overview" tabindex="-1">Garage level A — Status</h1>
       <dl class="my-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] lg:grid-cols-3 gap-4">
-        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-white">
+        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-panel">
           <dt class="font-semibold text-muted">Revenue today</dt>
           <dd class="flex flex-wrap items-center gap-2 text-[2rem] font-bold">4,500 kr</dd>
         </div>
-        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-white">
+        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-panel">
           <dt class="font-semibold text-muted">Current occupancy</dt>
           <dd class="flex flex-wrap items-center gap-2 text-[2rem] font-bold">87%</dd>
         </div>
-        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-white">
+        <div class="flex flex-col justify-between gap-2 p-4 rounded-xl border border-line bg-panel">
           <dt class="font-semibold text-muted">Spaces with reported faults</dt>
           <dd class="flex flex-wrap items-center gap-2 text-[2rem] font-bold">1 <span class="rounded-lg bg-red-800 px-2.5 py-1 text-sm text-white">Action required</span></dd>
         </div>
       </dl>
       <h2 class="mt-6 mb-3 text-xl font-bold leading-normal" id="sessions">Recent parking sessions</h2>
-      <div class="rounded-xl border border-line bg-white overflow-x-auto focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700" role="region" aria-labelledby="sessions" tabindex="0">
+      <div class="rounded-xl border border-line bg-panel overflow-x-auto focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700" role="region" aria-labelledby="sessions" tabindex="0">
         <table class="w-full text-left whitespace-nowrap" aria-labelledby="sessions">
-          <thead class="bg-slate-200">
+          <thead class="bg-stripe">
             <tr>
               <th class="p-3 text-left" scope="col">Registration</th>
               <th class="p-3 text-left" scope="col">Check-in</th>
@@ -88,7 +95,7 @@
       </div>
       <section aria-labelledby="faults">
         <h2 class="mt-6 mb-3 text-xl font-bold leading-normal" id="faults">Current fault reports</h2>
-        <p class="rounded-xl border border-line bg-white border-l-4 border-l-red-800 p-4"><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
+        <p class="rounded-xl border border-line bg-panel border-l-4 border-l-red-800 p-4"><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
       </section>
     </main>
   </body>

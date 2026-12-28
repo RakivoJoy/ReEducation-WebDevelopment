@@ -1,7 +1,10 @@
 @import "../../practice/node_modules/tailwindcss/index.css" source(none);
-@source "./tailwind.html";
+@source "./index.html";
 
 @theme {
+  --color-panel: white;
+  --color-banner: var(--color-ink);
+  --color-stripe: #e2e8f0;
   --color-ink: #152942;
   --color-muted: #526175;
   --color-line: #d5dfe9;

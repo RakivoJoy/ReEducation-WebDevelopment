@@ -49,3 +49,43 @@
   align-items: center;
   min-height: 3rem;
 }
+
+.comparison select {
+  min-height: 3rem;
+  padding-inline: 0.5rem;
+  border: 1px solid currentColor;
+  background: white;
+  color: #152942;
+  font: inherit;
+}
+
+.comparison select:disabled { opacity: 1; }
+
+[data-midnight] {
+  --color-banner: #080e22;
+  --color-canvas: #10182e;
+  --color-panel: #1b2944;
+  --color-stripe: #304466;
+  --color-line: #516887;
+  --color-ink: #f1f6ff;
+  --color-muted: #c1cfe5;
+  --color-tint: #104345;
+  --color-accent: #70ffe3;
+}
+
+[data-midnight] .comparison {
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+
+[data-midnight] .comparison a { color: var(--color-accent); }
+[data-midnight] .comparison [aria-current] {
+  background: var(--color-accent);
+  color: var(--color-banner);
+}
+
+[data-midnight] :focus-visible,
+[data-midnight] .comparison a:focus-visible,
+[data-midnight] .comparison label:has(:focus-visible) {
+  outline-color: #ffda70;
+}
