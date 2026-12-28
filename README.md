@@ -56,23 +56,6 @@ block-beta
 7. Try the result yourself.
 8. Give feedback.
 
-## Quick start
-
-Open `practice/02-javascript-basic/index.html` directly, or use Node 24 from the repository root. Stop Vite first because `npm ci` replaces installed packages.
-
-```powershell
-npm ci --prefix practice
-npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
-```
-
-Open [the launcher](http://127.0.0.1:5173/) and choose a project. Stop with Ctrl+C. See [Getting started](docs/guides/getting-started.md) for a walkthrough.
-
-## Verification
-
-From `practice/`, run `npm run test:garage` and `npm run build:project -- garage`. Replace `garage` with `html`, `basic`, `javascript` or `react` for another project. Use `npm run test:publishing` for Pages. See [verification scope](docs/guides/development-workflow.md#verification-scope) for folder checks.
-
-Before merging, follow [full verification](docs/guides/development-workflow.md#full-verification).
-
 ## Documentation
 
 Use the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md) for source documentation and editor hints.
