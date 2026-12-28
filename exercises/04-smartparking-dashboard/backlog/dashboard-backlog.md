@@ -1,0 +1,80 @@
+# SmartParking dashboard backlog
+
+Draft awaiting developer approval. [Assignment](../exercise04.md) · [Project overview](../README.md)
+
+Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take priority over scores. Ready means available for selection after approval.
+
+| ID | Item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Ready |
+| SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Blocked |
+| SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Blocked |
+| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Blocked |
+| SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Blocked |
+| SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
+| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
+
+## Working agreement
+
+Each numbered step is a separate review batch. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
+
+Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Obtain explicit permission covering capture content and storage before screenshots or visual Lighthouse runs.
+
+## Acceptance criteria
+
+### SP-01 — Plain CSS shell
+
+Requires plan approval. Suggested first step for the learner with agent review.
+
+1. Create only `plain.html` and basic mobile CSS. At 320 CSS pixels, show a header, top navigation and one main heading without horizontal page scrolling. Verify landmark names and keyboard order.
+2. Introduce a content-driven breakpoint. Verify a left sidebar on desktop and unchanged logical reading order at both widths.
+
+### SP-02 — Plain CSS dashboard data
+
+Requires SP-01.
+
+1. Show all three example figures, stacked on mobile and aligned on desktop. Convey the red warning in text.
+2. Add the five example rows with associated headers and labeled green and gray badges. Verify narrow-screen access to every cell without page overflow.
+3. Display the space 14 fault and its cause. Defer the action until SP-05.
+
+### SP-03 — Tailwind equivalent
+
+Requires SP-02.
+
+1. Agree on the build approach after inspecting Practice 07. Compile a mobile-first `tailwind.html` shell with responsive utilities and document a reproducible build.
+2. Match the cards, table and fault report. Compare values, landmarks and layout at 320 and 1280 CSS pixels with plain CSS disabled on the Tailwind page.
+
+### SP-04 — Page and style controls
+
+Requires SP-03. Use [Practice 07](../../../practice/07-css-framework-comparison/README.md) as a reference.
+
+1. Link both versions in both directions. Identify the current page and test keyboard navigation with JavaScript disabled.
+2. Toggle matched styling and defaults independently of page choice. Preserve mode in links and on reload. Test absent and invalid values, visible focus, contrast and control sizes in both modes.
+
+### SP-05 — Repair confirmation
+
+Requires SP-03. Can precede SP-04.
+
+1. On both pages, open a named confirmation dialog from a red repair button. Test initial focus, contained Tab order, Close, Escape and focus restoration. Cancellation preserves the report.
+2. Confirm once to clear the report and update the count to zero. Announce the result and place focus on a surviving element. Reload restores the sample.
+
+### SP-06 — Quality review and developer checkpoint
+
+Requires SP-04 and SP-05. Learn to distinguish a styling change from a change in keyboard behavior.
+
+1. Predict where focus will land after cancellation and confirmation. Serve the repository root with Live Server on port 5500. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/plain.html` using sample data only.
+2. At 320 and 1280 CSS pixels, switch styles and pages, then reload. Expect the chosen mode and five readable rows. Flag lost state, clipped content or inaccessible controls.
+3. Tab to the repair button, press Enter, cycle Tab and Shift+Tab, then Escape. Expect focus back on the trigger and one fault. Reopen and confirm. Expect zero faults and visible focus. Record any escape into the background or lost focus.
+4. Repeat for both pages in both modes. Check semantics, contrast, zoom, targets and accessibility tree. Audit production HTTP builds under the linked guide. Record routes, modes, browser and Lighthouse versions, Desktop and Mobile scores, applicable SEO targets, failures and retests.
+5. Reload, close the test tabs and stop the server. Record prediction versus observation and developer feedback. Keep this ticket In progress until the developer explicitly accepts the checkpoint.
+
+### SP-07 — Learner guide and evidence
+
+Requires the relevant implementation for each delivery and SP-06 for final handoff.
+
+1. Before each PR handoff, update the exercise README with setup, build and navigation for delivered features. Link a local walkthrough explaining the two layouts, mode persistence and repair reset as they become available.
+2. Reproduce the instructions from the repository root. Check links, record DocFX warnings and verification evidence, and identify any outstanding audit gaps.

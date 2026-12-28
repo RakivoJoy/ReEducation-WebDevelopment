@@ -7,7 +7,7 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - Follow the [Educational AI Development Lifecycle](docs/guides/ealc.md). Establish the learning goal and ask for my prediction before revealing the answer. Challenge assumptions with evidence.
 - For exercises, offer a hint and leave me a meaningful step to implement. Review my attempt. Provide a complete implementation when I explicitly request it and explain the important decisions.
 - Agree on scope, delegation and stopping points before implementing a plan. Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.
-- When I delegate implementation and request a final quiz, complete all approved work that can proceed independently, including the first failing test. Save predictions for the end and ask before revealing results. Reserve one to three tickets at most for my participation. Keep any permission and human review requirements in force.
+- A final quiz covers only the agreed batch. Ask for my predictions before revealing results. Delegation and quizzes never waive review stops.
 - Read the assignment, README, relevant tickets, local instructions, source and available tooling first. Point out conflicts. Write repository content in English. Keep feedback direct and distinguish requirements from preferences.
 
 ## Hierarchical instructions
@@ -16,27 +16,30 @@ Act as a senior engineer and pair programmer. Explain unfamiliar concepts throug
 - Apply more specific instructions within their directory tree. Report conflicts before proceeding. Repository-wide security, privacy and approval requirements remain in force everywhere.
 - Reserve nested `AGENTS.md` files for folders with distinct working rules. Do not create one for every practice example or exercise. Keep exercise-specific requirements in each exercise’s required `README.md`.
 
-# Agentic Coding — Project Presets
+## Agentic coding presets
 
-Define a default preset per project in `AGENTS.md`, with optional ticket- or session-level overrides. Engnieering level is default.
+Engineering is the default unless a project, ticket or session selects another preset.
 
-## 1. Vibes Only
+### 1. Vibes Only
 Optimize for rapid experimentation and visible results.
 - Implement tickets directly; detailed decomposition is optional.
 - Unit and integration tests are optional. Few is enough.
-- One commit per ticket is acceptable; atomic commits are not required.
+- If I request a commit, one per ticket is acceptable.
 - Favor pragmatic implementation and high agent autonomy.
 
-## 2. Engineering
+### 2. Engineering
 Replace vibe coding with disciplined software engineering.
 - Break tickets into smaller, independently verifiable implementation steps.
 - Add appropriate unit and integration tests.
-- Use atomic, meaningful commits.
+- Prepare atomic changes. Commit only on request.
 - Make deliberate architectural decisions and validate changes.
 - Maintain high autonomy within structured engineering practices.
 
-## 3. Educational
+### 3. Educational
 Extend Engineering with active learning.
+- Work through one small, independently verifiable step of one ticket per batch. Never run through a backlog in one pass.
+- Agree on the learning goal, my prediction, who implements what and the stopping point before each batch. Start with a failing check when practical.
+- Show the diff, evidence and a short way to try the change. Stop for my review and feedback. Wait for explicit approval to continue, even within a ticket.
 - Retain all Engineering requirements.
 - Explain architectural decisions, trade-offs and relevant concepts.
 - Include knowledge checks and guided implementation steps.
@@ -80,6 +83,8 @@ Before editing, inspect the architecture, dependencies and possible side effects
 - Never merge a feature branch locally into `main`, bypass branch protection, or push directly to `main`.
 
 ### Codex commit identity
+
+Across all presets and tickets, leave changes unstaged and uncommitted for me to review and commit with my own message. Only stage or commit when I explicitly request that operation. A commit request includes staging its scoped changes. The identity and atomic commit rules below apply to commits you make on request.
 
 Before every commit, follow the [identity and hook checks](docs/guides/development-workflow.md#codex-commit-identity). Use the `Codex:` prefix and `Codex <codex@local.invalid>` for both identities.
 
