@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-The developer accepted SP-03. SP-04 is in progress pending developer review. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-04. Next up are SP-08 and SP-09 together, followed by SP-05, SP-06 and SP-07. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
 
@@ -13,7 +13,9 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Done |
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
 | SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done |
-| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | In progress |
+| SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Done |
+| SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Ready |
+| SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Ready |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Ready |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
@@ -21,6 +23,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 ## Working agreement
 
 Each ticket is one review batch. Numbered steps are implementation and verification tasks. Split tickets during planning if intermediate human review is needed. Agree on a prediction and ownership first. Record the initial failure where practical, the change, check results and remaining gaps. Pause for the developer to try it and approve continuing. Leave each diff uncommitted.
+
+The developer requested one exception for SP-08 and SP-09. Plan them together, implement SP-08 first and verify both before one shared review. Track evidence separately. Keep the usual ticket boundary for subsequent work.
 
 Apply the [web quality requirements](../../../docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and mode as each changes. Record missing evidence. Use the standing permission in the root `AGENTS.md` only for isolated, page-only captures of the local dashboard under its privacy and storage conditions.
 
@@ -125,7 +129,9 @@ No page overflow at either width, at 320px with doubled root text, or at 200% br
 
 P means Performance, A Accessibility and BP Best Practices. These checks cover Chrome. Screen reader speech and other browsers remain unverified.
 
-#### Developer review pending
+#### Developer review
+
+**Accepted.** The developer approved SP-04 and requested a follow-up palette control with a stronger visual contrast between designs.
 
 1. Build as described in the README and serve the repository root on Live Server port 5500. Open `/exercises/04-smartparking-dashboard/plain.html` with the synthetic sample data. Predict what survives a page change.
 2. Press Tab three times, Space, Shift+Tab and Enter. Reload. Expect Tailwind CSS to be current and Framework defaults checked. A missing query or a reset checkbox indicates a failure.
@@ -155,21 +161,22 @@ P means Performance, A Accessibility and BP Best Practices. These checks cover C
 
 The strongest prediction was the keyboard sequence. Prioritize distinguishing current page from selection. Inspect the Dashboard versions group in the accessibility tree before and after following a link and identify which link is current.
 
+
 ### SP-05 — Repair confirmation
 
-Requires SP-03. Can precede SP-04.
+Requires SP-03. Scheduled after the SP-08 and SP-09 review.
 
 1. On both pages, open a named confirmation dialog from a red repair button. Test initial focus, contained Tab order, Close, Escape and focus restoration. Cancellation preserves the report.
 2. Confirm once to clear the report and update the count to zero. Announce the result and place focus on a surviving element. Reload restores the sample.
 
 ### SP-06 — Quality review and developer checkpoint
 
-Requires SP-04 and SP-05. Learn to distinguish a styling change from a change in keyboard behavior.
+Requires SP-04, SP-05, SP-08 and SP-09. Learn to distinguish a styling change from a change in keyboard behavior.
 
 1. Predict where focus will land after cancellation and confirmation. Serve the repository root with Live Server on port 5500. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/plain.html` using sample data only.
 2. At 320 and 1280 CSS pixels, switch styles and pages, then reload. Expect the chosen mode and five readable rows. Flag lost state, clipped content or inaccessible controls.
 3. Tab to the repair button, press Enter, cycle Tab and Shift+Tab, then Escape. Expect focus back on the trigger and one fault. Reopen and confirm. Expect zero faults and visible focus. Record any escape into the background or lost focus.
-4. Repeat for both pages in both modes. Check semantics, contrast, zoom, targets and accessibility tree. Audit production HTTP builds under the linked guide. Record routes, modes, browser and Lighthouse versions, Desktop and Mobile scores, applicable SEO targets, failures and retests.
+4. Repeat for both pages, both modes and both palettes, including the directory entry point. Check semantics, contrast, zoom, targets and accessibility tree. Audit production HTTP builds under the linked guide. Record routes, modes, browser and Lighthouse versions, Desktop and Mobile scores, applicable SEO targets, failures and retests.
 5. Reload, close the test tabs and stop the server. Record prediction versus observation and developer feedback. Keep this ticket In progress until the developer explicitly accepts the checkpoint.
 
 ### SP-07 — Learner guide and evidence
@@ -178,3 +185,26 @@ Requires the relevant implementation for each delivery and SP-06 for final hando
 
 1. Before each PR handoff, update the exercise README with setup, build and navigation for delivered features. Link a local walkthrough explaining the two layouts, mode persistence and repair reset as they become available.
 2. Reproduce the instructions from the repository root. Check links, record DocFX warnings and verification evidence, and identify any outstanding audit gaps.
+
+
+### SP-08 — Classic and Midnight palettes
+
+Requires SP-04. Learn how theme tokens separate color choices from dashboard markup. Predict what should happen when Framework defaults is enabled while Midnight is selected. Agree on that behavior before coding.
+
+1. Add a third keyboard-accessible control for Classic and Midnight on both pages. Keep the existing light design as Classic. Make Midnight visibly distinct with dark surfaces, high-contrast type, bright accents and readable status labels. Keep the stock Tailwind presentation distinct from the custom theme. The PDF palette is optional.
+2. Keep page, framework mode and palette as separate choices. Proposed behavior for review: defaults temporarily override the palette and remember it for later. Specify how the control communicates this. Test absent and invalid palette values, switching pages, toggling defaults, reload and Overview fragments.
+3. Use shared palette tokens where appropriate. Keep authored CSS separate and plain.css off Tailwind. Preserve static links without scripts. Test all eight combinations of page, mode and palette, including remembered choices. Record any visually equivalent states.
+
+### SP-09 — Tailwind directory entry point
+
+Requires SP-04. Complete with SP-08 before SP-06. Learn how a static server resolves a directory URL. Predict whether opening the directory needs a script to load the dashboard.
+
+1. Serve Tailwind immediately at the exercise directory and at `index.html`, including without JavaScript. Keep `plain.html` available for personal comparison. Prefer renaming `tailwind.html` to `index.html` to avoid duplicate dashboard markup, redirects and an extra click for teachers. Confirm whether anyone needs the old URL before removing it.
+2. Update both version links, current-page semantics, Tailwind's explicit `@source`, test fixtures, build references and README instructions. Retain historical evidence. Verify fresh generated CSS, local assets, comparison controls and fragments from both entry URLs.
+3. Check the directory on Live Server and a production-style static server. Inspect publishing assumptions separately. The current exercise publisher copies one HTML file and one stylesheet. Record missing multi-file delivery support in the handoff without changing shared publishing or deploying.
+
+#### SP-08 and SP-09 shared developer review
+
+1. Run the README build and test commands from the repository root. Serve the root on Live Server port 5500 with sample data. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/`. Expect a styled Tailwind dashboard. A file listing, intermediate page or missing styles fails the check.
+2. At 320 and 1280 CSS pixels, use the keyboard to select Midnight, switch to Plain, reload, enable and disable defaults, then return to Tailwind. Compare the result with your prediction. Check visible focus, readable statuses and Overview. Flag lost choices or page overflow.
+3. Disable JavaScript and repeat directory loading and both version links. Restore JavaScript and the viewport, close the tabs and stop the server. Record feedback for both tickets and wait for explicit acceptance before SP-05.
