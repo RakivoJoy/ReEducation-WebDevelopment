@@ -42,26 +42,6 @@ Run an emoji workshop 🚗🚙 and grow your garage. Read the [simulator guide](
 
 Compare CSS frameworks with plain CSS and repair a faulty charger using the keyboard. The [walkthrough](exercises/04-smartparking-dashboard/docs/walkthrough.md) covers focus management and the mobile and desktop audits.
 
-## Catalogue
-
-### [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
-
-- [Workshop dashboard in plain CSS, Bootstrap and Tailwind](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/07-css-framework-comparison/)
-- [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/)
-- [Static course catalogue in HTML and CSS](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/01-html-css/)
-- [Course search with basic JavaScript](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript-basic/)
-- [Course search with JavaScript modules](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript/)
-- [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
-
-Also available as source on GitHub are [Course search with React](https://github.com/RakivoJoy/ReEducation-WebDevelopment/tree/main/practice/03-react), the [Flexbox demo](https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/practice/04-flexbox-grid/Flexbox%20-%20Demo.html) and the [CSS Grid demo](https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/practice/04-flexbox-grid/CSS%20Grid%20-%20Demo.html).
-
-### [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
-
-- [01 — Flexbox Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/01-garage-flexbox/)
-- [02 — CSS Grid Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/02-garage-grid/)
-- [03 — Web Quality Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/03-web-quality/)
-- [04 — SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
-
 ## Learning with AI - EALC
 
 What should happen when you clear a search field? Follow [one change through the cycle](docs/guides/ealc.md) to see how I use a prediction to guide a test, review the result and decide what to try next.
@@ -100,6 +80,18 @@ block-beta
 6. Make atomic commits.
 7. Try the result yourself.
 8. Give feedback (and repeat)
+
+
+## [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
+
+- [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/) - 3D visual look test for an endless drifter.
+-  Example Course Catalouges: [HTML + CSS](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/01-html-css/)
+ | [Basic JavaScript](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript-basic/) | [JavaScript modules](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript/) |  [React](https://github.com/RakivoJoy/ReEducation-WebDevelopment/tree/main/practice/03-react)
+
+
+## [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
+[01 — Flexbox Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/01-garage-flexbox/) | [02 — CSS Grid Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/02-garage-grid/) | [03 — Web Quality Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/03-web-quality/) | [04 — SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
 
 ## Local setup
 
