@@ -13,7 +13,7 @@ Compare the same garage dashboard in plain CSS and Tailwind CSS. Tailwind is the
 
 Serve the repository root with Live Server on port 5500. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/` for the Tailwind submission. The directory and `index.html` serve the same page. Use `plain.html` for personal comparison. Both pages use local styles and static sample data. The repair action belongs to SP-05.
 
-Use **Plain CSS** and **Tailwind CSS** to switch pages, even with JavaScript disabled. The double underline marks the current page. With JavaScript enabled, **Framework defaults** keeps the selected mode across links and reloads using `?style=defaults`. Plain shows browser styles with accessibility safeguards. Tailwind keeps its utility layout and uses its stock palette. Choose **Classic** (light) or **Midnight** (dark) under **Palette**. Midnight adds `palette=midnight` to the URL. Defaults disable the selector and remember its value across page changes and reloads. Clear the checkbox to restore the selected palette.
+Use **Plain CSS** and **Tailwind CSS** to switch pages, even with JavaScript disabled. The double underline marks the current page. With JavaScript enabled, choose **Classic**, **Midnight** or **Framework defaults** from **Appearance**. Classic is the initial light design. Midnight uses `?palette=midnight`. Framework defaults uses `?style=defaults` and shows browser styles with accessibility safeguards on Plain or the stock palette with utility layout on Tailwind. The URL keeps your choice across page switches and reloads. Select either palette directly to leave defaults.
 
 Use Node 24.15 or later in the Node 24 series. From the repository root, install the locked practice tools on a fresh checkout, then build and test.
 

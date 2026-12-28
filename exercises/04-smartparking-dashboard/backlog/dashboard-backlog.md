@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-The developer accepted SP-04. Next up are SP-08 and SP-09 together, followed by SP-05, SP-06 and SP-07. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-04, SP-08 and SP-09. The simplified appearance selector awaits review before SP-05. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
 
@@ -14,8 +14,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Done |
 | SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Done |
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Done |
-| SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | In progress |
-| SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | In progress |
+| SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Done |
+| SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Done |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Ready |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
@@ -232,10 +232,20 @@ Chrome 159.0.8154.113 and Lighthouse 13.9.1 used the production CSS on isolated 
 | /index.html | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | /plain.html | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
-Developer feedback and explicit acceptance are pending for each ticket.
+The developer accepted SP-08 and SP-09 and correctly explained that the URL preserves Midnight across reloads. The original review steps below describe the accepted two-control design.
 
-#### SP-08 and SP-09 shared developer review
+#### SP-08 and SP-09 shared developer review (historical)
 
 1. Run the README build and test commands from the repository root. Serve the root on Live Server port 5500 with sample data. Open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/`. Expect a styled Tailwind dashboard. A file listing, intermediate page or missing styles fails the check.
 2. At 320 and 1280 CSS pixels, use the keyboard to select Midnight, switch to Plain, reload, enable and disable defaults, then return to Tailwind. Compare the result with your prediction. Check visible focus, readable statuses and Overview. Flag lost choices or page overflow.
 3. Disable JavaScript and repeat directory loading and both version links. Restore JavaScript and the viewport, close the tabs and stop the server. Record feedback for both tickets and wait for explicit acceptance before SP-05.
+
+#### Appearance selector follow-up (awaiting review)
+
+The developer found the separate checkbox and palette selector unnecessarily complex. Both versions now offer one native Appearance selector. Classic, Midnight and Framework defaults are mutually exclusive. Choose a palette directly to leave defaults. Older URLs with both settings still display defaults.
+
+Four tests failed first because Appearance was missing. The Node 24.24.0 build, eight updated tests and scoped ESLint checks passed. Chrome 159.0.8154.113 exposed one named combobox with the current value. Keyboard selection, reload, Overview, version links with and without scripts, and reflow passed at 320 and 1280 CSS pixels on Live Server and static HTTP. The table scroll check passed after allowing focus to settle before repeated arrow keys. No page overflow at 200% zoom. Sampled focus contrast reached at least 6.30:1 and selector and status text met 4.5:1. Lighthouse 13.9.1 scored 100 in all four categories on Desktop and Mobile for both direct pages in all three appearances and the legacy combined URL.
+
+1. Serve the repository root on port 5500 and open the exercise directory with the sample data.
+2. Tab past both version links to Appearance. Choose Midnight, switch to Plain and reload. Expect Midnight to remain selected.
+3. Choose Framework defaults, then Classic. Check that the selector stays usable and that Classic clears both appearance parameters. Close the tab and stop the server. Record feedback before proceeding.

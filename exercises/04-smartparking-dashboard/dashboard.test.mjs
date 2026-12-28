@@ -29,84 +29,58 @@ for (const version of ['plain', 'tailwind']) {
     assert.equal(document.querySelector('select').closest('label').hidden, true)
   })
 
-  test(version + ' defaults survive navigation and reload', async () => {
+  test(version + ' exposes one appearance selector and restores URL choices', async () => {
     const { setupMode } = await import('./mode.mjs')
-    for (const query of ['', '?style=unknown', '?style=defaults']) {
-      const { window } = new JSDOM(source, { url: url + query + '#overview' })
+    for (const [query, expected] of [
+      ['', 'classic'],
+      ['?style=unknown&palette=invalid', 'classic'],
+      ['?palette=midnight', 'midnight'],
+      ['?style=defaults', 'defaults'],
+      ['?style=defaults&palette=midnight', 'defaults'],
+    ]) {
+      const { window } = new JSDOM(source, { url: url + query })
       setupMode(window)
       const doc = window.document
-      const toggle = getByRole(doc, 'checkbox', { name: 'Framework defaults' })
-      function check(enabled) {
-        const search = enabled ? '?style=defaults' : ''
-        assert.equal(toggle.checked, enabled)
-        assert.equal(doc.documentElement.hasAttribute('data-defaults'), enabled)
-        assert.equal(
-          Boolean(doc.querySelector('link[rel=stylesheet]').disabled),
-          enabled && version === 'plain',
-        )
-        const nav = getByRole(doc, 'navigation', { name: 'Dashboard versions' })
-        for (const link of getAllByRole(nav, 'link')) assert.equal(link.search, search)
-        assert.equal(doc.querySelector('a[href="#overview"]').href, window.location.href)
-      }
-      const initial = query === '?style=defaults'
-      check(initial)
-      toggle.click()
-      check(!initial)
-      assert.equal(window.location.href, url + (initial ? '' : '?style=defaults') + '#overview')
-      toggle.click()
-      check(initial)
+      const select = getByRole(doc, 'combobox', { name: 'Appearance' })
+      assert.equal(doc.querySelector('input[type=checkbox]'), null)
+      assert.deepEqual(
+        getAllByRole(select, 'option').map((option) => option.textContent),
+        ['Classic', 'Midnight', 'Framework defaults'],
+      )
+      assert.equal(select.value, expected)
+      assert.equal(select.disabled, false)
+      assert.equal(doc.documentElement.hasAttribute('data-midnight'), expected === 'midnight')
+      assert.equal(doc.documentElement.hasAttribute('data-defaults'), expected === 'defaults')
       window.close()
     }
   })
 
-  test(version + ' remembers the palette independently of defaults', async () => {
+  test(version + ' switches appearance without losing Overview or unrelated parameters', async () => {
     const { setupMode } = await import('./mode.mjs')
-    for (const query of ['', '?palette=invalid', '?palette=midnight']) {
-      const { window } = new JSDOM(source, { url: url + query + '#overview' })
-      setupMode(window)
-      const doc = window.document
-      const palette = getByRole(doc, 'combobox', { name: 'Palette' })
-      const toggle = getByRole(doc, 'checkbox', { name: 'Framework defaults' })
-      assert.equal(palette.value, query === '?palette=midnight' ? 'midnight' : 'classic')
-      for (const choice of ['midnight', 'classic']) {
-        palette.value = choice
-        palette.dispatchEvent(new window.Event('change'))
-        for (const defaults of [true, false]) {
-          toggle.click()
-          assert.equal(palette.disabled, defaults)
-          assert.equal(palette.value, choice)
-          assert.equal(
-            doc.documentElement.hasAttribute('data-midnight'),
-            !defaults && choice === 'midnight',
-          )
-          assert.equal(Boolean(doc.querySelector('#palette-note').textContent), defaults)
-          assert.equal(window.location.hash, '#overview')
-          for (const link of doc.querySelectorAll('.comparison a')) {
-            const params = new URL(link.href).searchParams
-            assert.equal(params.get('palette'), choice === 'midnight' ? choice : null)
-            assert.equal(params.get('style'), defaults ? 'defaults' : null)
-          }
-        }
-      }
-      window.close()
-    }
-  })
-
-  test(version + ' reload restores Midnight after defaults are cleared', async () => {
-    const { setupMode } = await import('./mode.mjs')
-    const { window } = new JSDOM(source, {
-      url: url + '?style=defaults&palette=midnight#overview',
-    })
+    const { window } = new JSDOM(source, { url: url + '?level=A#overview' })
     setupMode(window)
     const doc = window.document
-    const palette = getByRole(doc, 'combobox', { name: 'Palette' })
-    assert.equal(palette.value, 'midnight')
-    assert.equal(palette.disabled, true)
-    assert.equal(doc.documentElement.hasAttribute('data-midnight'), false)
+    const select = getByRole(doc, 'combobox', { name: 'Appearance' })
+    for (const [choice, query] of [
+      ['midnight', 'palette=midnight'],
+      ['defaults', 'style=defaults'],
+      ['midnight', 'palette=midnight'],
+      ['classic', ''],
+    ]) {
+      select.value = choice
+      select.dispatchEvent(new window.Event('change'))
 
-    getByRole(doc, 'checkbox', { name: 'Framework defaults' }).click()
-    assert.equal(window.location.href, url + '?palette=midnight#overview')
-    assert.equal(doc.documentElement.hasAttribute('data-midnight'), true)
+      assert.equal(window.location.href, url + '?level=A' + (query ? '&' + query : '') + '#overview')
+      assert.equal(doc.documentElement.hasAttribute('data-midnight'), choice === 'midnight')
+      assert.equal(doc.documentElement.hasAttribute('data-defaults'), choice === 'defaults')
+      assert.equal(
+        Boolean(doc.querySelector('link[rel=stylesheet]').disabled),
+        choice === 'defaults' && version === 'plain',
+      )
+      for (const link of doc.querySelectorAll('.comparison a')) {
+        assert.equal(link.search, query ? '?' + query : '')
+      }
+    }
     window.close()
   })
 
