@@ -20,14 +20,37 @@
     "output": "docs/_site",
     "disableGitFeatures": true,
     "template": ["default", "modern", "docs/theme"],
-    "globalMetadata": { "_appName": "Field notes" },
+    "globalMetadata": { "_appName": "Field notes", "_lang": "en" },
     "fileMetadata": {
-      "_lang": {
-        "docs/guides/root-tooling.md": "en",
-        "docs/guides/change-aware-testing.md": "en",
-        "docs/guides/publishing-pipeline.md": "en"
+      "_appTitle": {
+        "README.md": "Repository README",
+        "docs/templates/ICE-BACKLOG.md": "ICE backlog template"
       },
       "description": {
+        "AGENTS.md": "Read the coursework rules for coaching, testing, Git branches, privacy and approval of changes.",
+        "README.md": "Browse frontend projects, launch demos and set up local development for the coursework.",
+        "docs/guides/MOBILE_DESIGN.md": "Check responsive layouts, touch controls and mobile navigation across viewport sizes.",
+        "docs/guides/agentic-ai-demo.md": "Follow a demonstration of an AI-assisted development workflow.",
+        "docs/guides/agentic-ai-pull-request.md": "Review an AI-assisted pull request and check evidence for proposed changes.",
+        "docs/guides/agentic-ai-session-log.md": "Trace the decisions, checks and outcomes of an AI-assisted coding session.",
+        "docs/guides/development-workflow.md": "Choose a branch, plan a ticket and run the checks that apply to your changes.",
+        "docs/guides/docfx.md": "Build and preview DocFX locally, maintain navigation and verify published links.",
+        "docs/guides/ealc.md": "Follow the eight stages of the Educational AI Development Lifecycle.",
+        "docs/guides/frontend-best-practices.md": "Check accessibility, search visibility and performance with keyboard tests and Lighthouse.",
+        "docs/guides/frontend-comments.md": "Write useful frontend code comments and decide which explanations belong in documentation.",
+        "docs/guides/getting-started.md": "Set up the coursework repository and find commands for running projects locally.",
+        "docs/guides/github-actions.md": "Explore how GitHub Actions checks coursework changes and publishes the site.",
+        "docs/guides/mermaid.md": "Create Mermaid diagrams in DocFX and check their labels in both themes.",
+        "docs/guides/technology-conventions.md": "Check conventions for frontend components, JavaScript, TypeScript, HTTP and testing.",
+        "docs/templates/ICE-BACKLOG.md": "Prioritize backlog items by impact, confidence and ease.",
+        "exercises/03-web-quality/web-quality-checkpoint.md": "Work through the web quality checkpoint and collect accessibility and SEO evidence.",
+        "exercises/04-smartparking-dashboard/docs/walkthrough.md": "Explore the SmartParking dashboard, parking sessions, controls and visual themes.",
+        "practice/04-Idle-Garage-Simulator/docs/ADR/001-idle-garage.md": "Read the context and consequences of the first Idle Garage design decision.",
+        "practice/04-Idle-Garage-Simulator/docs/ADR/002-garage-modules.md": "See how Idle Garage modules organize simulation and interface code.",
+        "practice/04-Idle-Garage-Simulator/docs/garage-case-study.md": "Trace engineering decisions and lessons from the Idle Garage Simulator case study.",
+        "practice/04-Idle-Garage-Simulator/docs/idle-garage-simulator.md": "Explore the Idle Garage simulation, workshop upgrades and game mechanics.",
+        "practice/07-css-framework-comparison/css-framework-comparison.md": "Compare CSS frameworks through implementations of the same interface.",
+        "practice/catalogue-comparison.md": "Compare catalogue projects and the approaches used to present their content.",
         "docs/guides/root-tooling.md": "Follow npm from the repository root to the garage page, see how Vitest finds exercise tests, and choose the right build folder for a local preview.",
         "docs/guides/change-aware-testing.md": "Trace a garage edit from Git to Vitest, see why a lockfile change runs every project, and read the combined check reported by GitHub Actions.",
         "docs/guides/publishing-pipeline.md": "Follow SmartParking from publish.json to GitHub Pages, diagnose a missing stylesheet, and see which files reach the preview, download and live site."

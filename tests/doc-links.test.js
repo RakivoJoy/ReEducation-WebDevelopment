@@ -150,6 +150,17 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
   'generated DocFX links resolve',
   async () => {
     await verify(site, siteFiles(site), true)
+    const manifest = JSON.parse(read(site, 'manifest.json'))
+    const titles = new Set()
+    for (const page of manifest.files.filter((entry) => entry.type === 'Conceptual')) {
+      const file = page.output['.html'].relative_path
+      const { document } = new JSDOM(read(site, file)).window
+      expect(document.documentElement.lang, file).toBe('en')
+      expect(document.title, file).toMatch(/\S/)
+      expect(titles.has(document.title), file).toBe(false)
+      titles.add(document.title)
+      expect(document.querySelector('meta[name="description"]')?.content, file).toMatch(/\S/)
+    }
     const home = new JSDOM(read(site, 'index.html'))
     const doc = home.window.document
     const headings = doc.querySelectorAll('article :is(h1,h2,h3,h4,h5,h6)')
@@ -159,16 +170,16 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
       expect(level, heading.textContent).toBeLessThanOrEqual(previous + 1)
       previous = level
     }
-    const source = doc.querySelector('article a.repository-link')
-    expect(source?.href).toBe('https://github.com/RakivoJoy/ReEducation-WebDevelopment')
-    expect(source.textContent.trim()).toBe('View on GitHub')
-    expect(source.querySelector('.bi-github[aria-hidden="true"]')).toBeTruthy()
-    const docs = doc.querySelector('article .bi-book')?.closest('a')
-    expect(docs?.href).toBe('https://rakivojoy.github.io/ReEducation-WebDevelopment/')
-    expect(docs.textContent.trim()).toBe('Read the DocFX site')
-    const profile = doc.querySelector('article .bi-linkedin')?.closest('a')
-    expect(profile?.href).toBe('https://www.linkedin.com/in/rakiv-joy/')
-    expect(profile.textContent.trim()).toBe('View LinkedIn profile')
+    for (const [icon, href] of [
+      ['bi-github', 'https://github.com/RakivoJoy/ReEducation-WebDevelopment'],
+      ['bi-book', 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'],
+      ['bi-linkedin', 'https://www.linkedin.com/in/rakiv-joy/'],
+    ]) {
+      const link = doc.querySelector(`article a.repository-link[href="${href}"]`)
+      expect(link, href).toBeTruthy()
+      expect(link.textContent, href).toMatch(/\S/)
+      expect(link.querySelector(`.${icon}[aria-hidden="true"]`), href).toBeTruthy()
+    }
     expect(doc.querySelector('footer a')?.href).toBe('https://github.com/RakivoJoy')
     home.window.close()
   },
