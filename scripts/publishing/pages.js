@@ -98,16 +98,19 @@ export async function assemble(docs, workspace, config) {
   const dom = new JSDOM(home)
   const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
   let changed = false
-  for (const [path, enabled] of [
-    ['practice/', names.length],
-    ['exercises/', exerciseNames.length],
-  ]) {
-    const anchors = dom.window.document.querySelectorAll(`article a[href="${deployed}${path}"]`)
-    for (const anchor of anchors) {
-      if (enabled) anchor.setAttribute('href', path)
-      else anchor.replaceWith(...anchor.childNodes)
-      changed = true
-    }
+  const demos = new Map([
+    ['practice', names],
+    ['exercises', exerciseNames],
+  ])
+  for (const anchor of dom.window.document.querySelectorAll(`article a[href^="${deployed}"]`)) {
+    const path = anchor.getAttribute('href').slice(deployed.length)
+    const match = /^(practice|exercises)\/(?:([\w-]+)\/)?$/.exec(path)
+    if (!match) continue
+    const [, section, name] = match
+    const enabled = demos.get(section)
+    if (name ? enabled.includes(name) : enabled.length) anchor.setAttribute('href', path)
+    else anchor.replaceWith(...anchor.childNodes)
+    changed = true
   }
   if (changed) writeFileSync(join(site, 'index.html'), dom.serialize())
   dom.window.close()

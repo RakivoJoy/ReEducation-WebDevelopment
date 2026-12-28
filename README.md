@@ -44,8 +44,23 @@ Compare CSS frameworks with plain CSS and repair a faulty charger using the keyb
 
 ## Catalogue
 
-- **[Practice experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)** — Browse my frontend experiments.
-- **[Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)** — Explore the course assignments.
+### [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
+
+- [Workshop dashboard in plain CSS, Bootstrap and Tailwind](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/07-css-framework-comparison/)
+- [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/)
+- [Static course catalogue in HTML and CSS](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/01-html-css/)
+- [Course search with basic JavaScript](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript-basic/)
+- [Course search with JavaScript modules](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/02-javascript/)
+- [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
+
+Also available as source on GitHub are [Course search with React](https://github.com/RakivoJoy/ReEducation-WebDevelopment/tree/main/practice/03-react), the [Flexbox demo](https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/practice/04-flexbox-grid/Flexbox%20-%20Demo.html) and the [CSS Grid demo](https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/practice/04-flexbox-grid/CSS%20Grid%20-%20Demo.html).
+
+### [Exercises](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/)
+
+- [01 — Flexbox Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/01-garage-flexbox/)
+- [02 — CSS Grid Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/02-garage-grid/)
+- [03 — Web Quality Garage](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/03-web-quality/)
+- [04 — SmartParking dashboard](https://rakivojoy.github.io/ReEducation-WebDevelopment/exercises/04-smartparking-dashboard/)
 
 ## Learning with AI - EALC
 
