@@ -25,15 +25,17 @@ for (const version of ['plain', 'tailwind']) {
       ['/garage/plain.html', '/garage/index.html'],
     )
     assert.equal(getByRole(nav, 'link', { current: 'page' }).href, url)
-    assert.equal(document.querySelector('label').hidden, true)
+    assert.equal(document.documentElement.hasAttribute('data-midnight'), true)
+    assert.equal(document.querySelector('select').value, 'midnight')
     assert.equal(document.querySelector('select').closest('label').hidden, true)
   })
 
   test(version + ' exposes one appearance selector and restores URL choices', async () => {
     const { setupMode } = await import('./mode.mjs')
     for (const [query, expected] of [
-      ['', 'classic'],
-      ['?style=unknown&palette=invalid', 'classic'],
+      ['', 'midnight'],
+      ['?palette=classic', 'classic'],
+      ['?style=unknown&palette=invalid', 'midnight'],
       ['?palette=midnight', 'midnight'],
       ['?style=defaults', 'defaults'],
       ['?style=defaults&palette=midnight', 'defaults'],
@@ -62,10 +64,10 @@ for (const version of ['plain', 'tailwind']) {
     const doc = window.document
     const select = getByRole(doc, 'combobox', { name: 'Appearance' })
     for (const [choice, query] of [
-      ['midnight', 'palette=midnight'],
+      ['classic', 'palette=classic'],
       ['defaults', 'style=defaults'],
-      ['midnight', 'palette=midnight'],
-      ['classic', ''],
+      ['classic', 'palette=classic'],
+      ['midnight', ''],
     ]) {
       select.value = choice
       select.dispatchEvent(new window.Event('change'))

@@ -9,7 +9,7 @@ export function setupMode(win) {
   function render() {
     const params = new URL(win.location.href).searchParams
     const defaults = params.get('style') === 'defaults'
-    const midnight = !defaults && params.get('palette') === 'midnight'
+    const midnight = !defaults && params.get('palette') !== 'classic'
     select.value = defaults ? 'defaults' : midnight ? 'midnight' : 'classic'
     doc.documentElement.toggleAttribute('data-midnight', midnight)
     doc.documentElement.toggleAttribute('data-defaults', defaults)
@@ -31,11 +31,11 @@ export function setupMode(win) {
   win.addEventListener('pageshow', render)
 }
 
-/** Classic needs no query parameter. Other choices keep the existing URL format. */
+/** Omit the default Midnight palette from new links. */
 function queryFor(appearance) {
   const params = new URLSearchParams()
   if (appearance === 'defaults') params.set('style', 'defaults')
-  if (appearance === 'midnight') params.set('palette', 'midnight')
+  if (appearance === 'classic') params.set('palette', 'classic')
   return params
 }
 
