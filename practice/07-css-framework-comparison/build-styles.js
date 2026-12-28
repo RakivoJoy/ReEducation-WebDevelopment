@@ -23,7 +23,7 @@ for (const name of ['bootstrap', 'tailwind']) {
   })
   const packageName = name === 'bootstrap' ? 'bootstrap' : 'tailwindcss'
   copyFileSync(
-    join(root, '../node_modules', packageName, 'LICENSE'),
+    join(root, '../../node_modules', packageName, 'LICENSE'),
     join(outDir, name + '.LICENSE'),
   )
 }

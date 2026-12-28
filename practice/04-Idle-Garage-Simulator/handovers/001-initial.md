@@ -8,7 +8,7 @@
 2. Read [AGENTS.md](../../../AGENTS.md), applicable nested instructions, the [repository README](../../../README.md), [workflow](../../../docs/guides/development-workflow.md), [EALC](../../../docs/guides/ealc.md) and [technology conventions](../../../docs/guides/technology-conventions.md).
 3. Read [design decisions](../docs/Game-Design-Decisions.md), [player experience and references](../docs/Game-Design-Document.md) and [systems and baseline values](../docs/Game-Systems.md). Treat the numerical balance as provisional.
 4. Review the phase files below, especially the current ticket, prerequisites, evidence and manual check. Inspect current source before editing. If the record conflicts with a later user instruction, follow that instruction and update the record.
-5. Read the [practice manifest](../../package.json), [lockfile](../../package-lock.json), [Vite entries](../../vite.config.js), [lint config](../../eslint.config.js), [TypeScript scope](../../tsconfig.json) and [launcher](../../index.html). Review the [web quality assignment](../../../exercises/03-web-quality/exercise03.md) and the three linked garage images in the design document.
+5. Read the [root manifest](../../../package.json), [lockfile](../../../package-lock.json), [Vite entries](../../vite.config.js), [lint config](../../../eslint.config.js), [TypeScript scope](../../tsconfig.json) and [launcher](../../index.html). Review the [web quality assignment](../../../exercises/03-web-quality/exercise03.md) and the three linked garage images in the design document.
 
 ## Where work stopped
 

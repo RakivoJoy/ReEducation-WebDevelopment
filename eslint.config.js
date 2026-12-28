@@ -2,9 +2,9 @@ import ts from 'typescript-eslint'
 import hooks from 'eslint-plugin-react-hooks'
 
 export default [
-  { ignores: ['dist/**', 'coverage/**', '.vite/**'] },
+  { ignores: ['**/dist/**', '**/coverage/**', '**/.vite/**', '**/generated/**', '**/artifacts/**'] },
   {
-    files: ['**/*.{js,jsx,ts,tsx}'],
+    files: ['**/*.{js,mjs,jsx,ts,tsx}'],
     languageOptions: { parser: ts.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
     plugins: { 'react-hooks': hooks, '@typescript-eslint': ts.plugin },
     rules: {

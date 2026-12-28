@@ -19,7 +19,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
 | ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | In progress |
-| ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Blocked |
+| ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | In progress |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Blocked |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Blocked |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | Blocked |
@@ -85,6 +85,8 @@ Depends on ROOT-01. npm executes lifecycle scripts in the directory containing t
 - [ ] Remove the redundant standalone generation step from the DocFX workflow in the same change. Retain tool restore, installation and the check before packaging. Keep ordinary Vitest runs independent of .NET.
 
 ### ROOT-03 Move shared dependencies and commands to the root
+
+**Evidence** — Root npm test initially failed ENOENT. Fixed three broken handover links after relocation. Nine link tests, lint, typecheck and practice build passed. Switched install callers here to keep CI buildable.
 
 Depends on ROOT-02.
 

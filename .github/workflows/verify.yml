@@ -61,12 +61,12 @@ jobs:
         with:
           node-version: '24'
       - if: matrix.project != 'all'
-        run: npm ci --prefix practice
+        run: npm ci
       - if: matrix.project == 'all'
         run: ./scripts/verify.ps1 -Mode Test
         shell: pwsh
       - if: matrix.project != 'all'
-        run: npm test --prefix practice -- --project "${{ matrix.project }}"
+        run: npm test -- --project "${{ matrix.project }}"
 
   aggregate:
     name: Vitest

@@ -5,7 +5,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$manifests = Get-Item -Path "$root/practice/package.json", "$root/apps/*/package.json", "$root/exercises/*/package.json" -ErrorAction SilentlyContinue
+$manifests = Get-Item -Path "$root/package.json", "$root/apps/*/package.json", "$root/exercises/*/package.json" -ErrorAction SilentlyContinue
 $ran = 0
 
 foreach ($manifest in $manifests) {
