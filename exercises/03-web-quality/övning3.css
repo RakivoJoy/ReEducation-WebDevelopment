@@ -1,3 +1,18 @@
+:root {
+    --color-page: #0f172a;
+    --color-text: #f8fafc;
+    --color-surface: #1e293b;
+    --color-surface-raised: #334155;
+    --color-garage-border: #475569;
+    --color-accent: #38bdf8;
+    --color-link: #94a3b8;
+    --color-sidebar-text: #e2e8f0;
+    --color-spot-border: #e3940f;
+    --color-available-background: #14532d;
+    --color-available-border: #86efac;
+    --color-focus: #fde047;
+}
+
 /* ==========================================================================
    1. GLOBAL RESET
    ========================================================================== */
@@ -6,8 +21,8 @@
 }
 
 body {
-    background-color: #0f172a; /* Mörkblå bakgrund */
-    color: #f8fafc;            /* Ljus text */
+    background-color: var(--color-page); /* Mörkblå bakgrund */
+    color: var(--color-text);            /* Ljus text */
     font-family: sans-serif;
     margin: 0;
     padding: 0;
@@ -18,14 +33,14 @@ body {
    2. HEADER & MENY
    ========================================================================== */
 #header-section {
-    background-color: #1e293b;
+    background-color: var(--color-surface);
     padding: 1.5rem;
     text-align: center;
-    border-bottom: 2px solid #334155;
+    border-bottom: 2px solid var(--color-surface-raised);
 }
 
 .logo {
-    color: #38bdf8;
+    color: var(--color-accent);
     font-size: 2rem;
     font-weight: bold;
     margin: 0 0 0.5rem;
@@ -35,13 +50,13 @@ body {
 .menu-links a {
     display: inline-block;
     padding: 0.75rem 1rem;
-    color: #94a3b8;
+    color: var(--color-link);
     text-decoration: none;
     font-weight: bold;
 }
 
 .menu-links a:hover {
-    color: #38bdf8;
+    color: var(--color-accent);
 }
 
 /* ==========================================================================
@@ -62,21 +77,21 @@ body {
 
 .garage-container {
     flex: 2; /* Tar upp mer plats */
-    background-color: #1e293b;
-    border: 4px solid #475569;
+    background-color: var(--color-surface);
+    border: 4px solid var(--color-garage-border);
     border-radius: 8px;
     padding: 2rem;
 }
 
 .info-sidebar {
     flex: 1; /* Tar upp mindre plats */
-    background-color: #1e293b;
+    background-color: var(--color-surface);
     padding: 1.5rem;
     border-radius: 8px;
 
 
-    color: #e2e8f0;
-    border: 1px solid #334155;
+    color: var(--color-sidebar-text);
+    border: 1px solid var(--color-surface-raised);
 }
 
 /* ==========================================================================
@@ -93,12 +108,12 @@ body {
 
 
 .spot {
-    background-color: #334155;
+    background-color: var(--color-surface-raised);
     width: 9.5rem;
     height: 6.5rem;
     cursor: pointer;
 
-    border: 2px dashed #e3940f;
+    border: 2px dashed var(--color-spot-border);
     border-radius: 6px;
 
     display: flex;
@@ -110,12 +125,12 @@ body {
 }
 
 .spot-available {
-    background-color: #14532d;
-    border-color: #86efac;
+    background-color: var(--color-available-background);
+    border-color: var(--color-available-border);
 }
 
 .spot:hover {
-    box-shadow: 0 0 0 2px #38bdf8;
+    box-shadow: 0 0 0 2px var(--color-accent);
 }
 
 /* ==========================================================================
@@ -123,7 +138,7 @@ body {
    ========================================================================== */
 
 :focus-visible {
-    outline: 4px solid #fde047;
+    outline: 4px solid var(--color-focus);
     outline-offset: 4px;
 }
 
