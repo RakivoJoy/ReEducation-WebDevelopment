@@ -8,7 +8,7 @@ Turn on **Framework defaults** on the comparison page or any dashboard. The URL 
 | Bootstrap | Stock cards, badges, buttons and layout utilities           |
 | Tailwind  | Preflight, the base reset, with the utility classes removed |
 
-The comparison controls stay styled in both modes. Turn the switch off to restore the matched design.
+The comparison controls, keyboard focus rings, form boundaries and minimum target sizes stay in both modes. Turn the switch off to restore the matched design.
 
 ## Preview with Live Server
 

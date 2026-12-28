@@ -6,6 +6,19 @@ export function dashboardPlugins() {
   return [
     tailwindcss(),
     {
+      // Vite rewrites module tags in production. Apply the URL's style choice
+      // before first paint so the matched layout never flashes in defaults mode.
+      name: 'dashboard-initial-mode',
+      apply: 'build',
+      transformIndexHtml(html, { filename }) {
+        if (dirname(resolve(filename)) !== import.meta.dirname) return
+        return html.replace(
+          /<script type="module"(?=[^>]+\/mode-)/,
+          '<script type="module" blocking="render"',
+        )
+      },
+    },
+    {
       name: 'dashboard-source-styles',
       transformIndexHtml: {
         order: 'pre',

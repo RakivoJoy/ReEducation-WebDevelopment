@@ -3,12 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>Plain CSS | Workshop overview</title>
-<meta name="description" content="Explore a workshop dashboard built with plain CSS and Flexbox. Compare its cards, availability and email form with the browser’s native HTML styles." />
+    <meta
+      name="description"
+      content="Explore a workshop dashboard built with plain CSS and Flexbox. Compare its cards, availability and email form with the browser’s native HTML styles."
+    />
     <link rel="stylesheet" href="./index.css" />
     <script type="module" src="./validation.js"></script>
     <link rel="stylesheet" href="./mode.css" />
-    <script type="module" src="./mode.js"></script>
+    <script type="module" blocking="render" src="./mode.js"></script>
   </head>
   <body class="dashboard">
     <header class="mast">
@@ -45,7 +49,7 @@
         >Matched design</span
       >
     </aside>
-<main class="shell">
+    <main class="shell">
       <div class="row title">
         <h1 class="heading">Workshop overview</h1>
         <time datetime="2026-10-14" class="small strong">Wednesday, 14 October 2026</time>
@@ -76,7 +80,9 @@
               >18 of 24 seats booked<progress class="meter" max="24" value="18"></progress
             ></label>
             <details class="info">
-              <summary aria-label="Session details for Flexbox essentials" class="strong accent">Session details</summary>
+              <summary aria-label="Session details for Flexbox essentials" class="strong accent">
+                Session details
+              </summary>
               <p>Arrange a responsive toolbar with flex-wrap. Studio 1 · 60 min</p>
             </details>
           </div>
@@ -91,7 +97,12 @@
               >24 of 24 seats booked<progress class="meter" max="24" value="24"></progress
             ></label>
             <details class="info">
-              <summary aria-label="Session details for Accessible navigation patterns" class="strong accent">Session details</summary>
+              <summary
+                aria-label="Session details for Accessible navigation patterns"
+                class="strong accent"
+              >
+                Session details
+              </summary>
               <p>Build a menu that works with a keyboard. Studio 2 · 60 min</p>
             </details>
           </div>
@@ -106,7 +117,9 @@
               >12 of 24 seats booked<progress class="meter" max="24" value="12"></progress
             ></label>
             <details class="info">
-              <summary aria-label="Session details for Design tokens" class="strong accent">Session details</summary>
+              <summary aria-label="Session details for Design tokens" class="strong accent">
+                Session details
+              </summary>
               <p>Create a reusable color palette. Studio 3 · 60 min</p>
             </details>
           </div>
@@ -116,7 +129,8 @@
         <label for="email" class="strong">Email for session updates</label>
         <div class="actions">
           <input
-            id="email" aria-describedby="email-status"
+            id="email"
+            aria-describedby="email-status"
             type="email"
             required
             autocomplete="off"
@@ -125,7 +139,9 @@
           />
           <button class="button">Check email</button>
         </div>
-        <output id="email-status" for="email" class="small">Local check only. Nothing is sent or saved.</output>
+        <output id="email-status" for="email" class="small"
+          >Local check only. Nothing is sent or saved.</output
+        >
       </form>
     </main>
   </body>

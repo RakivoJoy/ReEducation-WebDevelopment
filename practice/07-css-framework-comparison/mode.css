@@ -82,3 +82,47 @@
 [data-preview] body {
   display: flow-root;
 }
+
+/* Preserve focus, target size and recognizable form controls in both modes. */
+html body :is(a, summary, input, button):focus-visible {
+  outline: 3px solid #172554 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white !important;
+}
+html:not([data-defaults]) header a:focus-visible {
+  outline-color: white !important;
+  box-shadow: 0 0 0 3px #172554 !important;
+}
+summary,
+button,
+input[type='email'] {
+  min-height: 24px;
+}
+.return-link {
+  display: inline-block;
+  min-height: 24px;
+}
+form input[type='email'] {
+  border: 1px solid #64748b;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+form input::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+[data-defaults] body[data-tailwind] button {
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+[data-defaults] main {
+  padding-inline: 0.5rem;
+}
+@media (forced-colors: active) {
+  html body :is(a, summary, input, button):focus-visible {
+    outline-color: Highlight !important;
+  }
+  #defaults {
+    appearance: auto;
+  }
+}

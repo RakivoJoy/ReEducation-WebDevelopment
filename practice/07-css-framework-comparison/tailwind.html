@@ -3,12 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <title>Tailwind | Workshop overview</title>
-<meta name="description" content="Explore a Tailwind CSS workshop dashboard. Compare its utility classes with Preflight and see how the base reset affects headings, cards and controls." />
+    <meta
+      name="description"
+      content="Explore a Tailwind CSS workshop dashboard. Compare its utility classes with Preflight and see how the base reset affects headings, cards and controls."
+    />
     <link rel="stylesheet" href="./generated/tailwind.css" />
     <script type="module" src="./validation.js"></script>
     <link rel="stylesheet" href="./mode.css" />
-    <script type="module" src="./mode.js"></script>
+    <script type="module" blocking="render" src="./mode.js"></script>
   </head>
   <body data-tailwind class="bg-mist text-navy">
     <header class="bg-navy text-white py-4">
@@ -59,7 +63,7 @@
         >Matched design</span
       >
     </aside>
-<main class="max-w-[72rem] mx-auto px-5">
+    <main class="max-w-[72rem] mx-auto px-5">
       <div class="flex flex-wrap justify-between items-center gap-4 my-12">
         <h1 class="text-4xl sm:text-5xl font-bold">Workshop overview</h1>
         <time datetime="2026-10-14" class="text-sm font-semibold">Wednesday, 14 October 2026</time>
@@ -97,7 +101,12 @@
               ></progress
             ></label>
             <details class="mt-6">
-              <summary aria-label="Session details for Flexbox essentials" class="font-semibold text-teal">Session details</summary>
+              <summary
+                aria-label="Session details for Flexbox essentials"
+                class="font-semibold text-teal"
+              >
+                Session details
+              </summary>
               <p>Arrange a responsive toolbar with flex-wrap. Studio 1 · 60 min</p>
             </details>
           </div>
@@ -119,7 +128,12 @@
               ></progress
             ></label>
             <details class="mt-6">
-              <summary aria-label="Session details for Accessible navigation patterns" class="font-semibold text-teal">Session details</summary>
+              <summary
+                aria-label="Session details for Accessible navigation patterns"
+                class="font-semibold text-teal"
+              >
+                Session details
+              </summary>
               <p>Build a menu that works with a keyboard. Studio 2 · 60 min</p>
             </details>
           </div>
@@ -141,17 +155,26 @@
               ></progress
             ></label>
             <details class="mt-6">
-              <summary aria-label="Session details for Design tokens" class="font-semibold text-teal">Session details</summary>
+              <summary
+                aria-label="Session details for Design tokens"
+                class="font-semibold text-teal"
+              >
+                Session details
+              </summary>
               <p>Create a reusable color palette. Studio 3 · 60 min</p>
             </details>
           </div>
         </article>
       </div>
-      <form aria-label="Check an email address" class="rounded-2xl bg-white border border-navy/10 p-6 mt-6 mb-12">
+      <form
+        aria-label="Check an email address"
+        class="rounded-2xl bg-white border border-navy/10 p-6 mt-6 mb-12"
+      >
         <label for="email" class="font-semibold">Email for session updates</label>
         <div class="flex flex-wrap gap-4 mt-2">
           <input
-            id="email" aria-describedby="email-status"
+            id="email"
+            aria-describedby="email-status"
             type="email"
             required
             autocomplete="off"
@@ -162,7 +185,9 @@
             Check email
           </button>
         </div>
-        <output id="email-status" for="email" class="text-sm">Local check only. Nothing is sent or saved.</output>
+        <output id="email-status" for="email" class="text-sm"
+          >Local check only. Nothing is sent or saved.</output
+        >
       </form>
     </main>
   </body>

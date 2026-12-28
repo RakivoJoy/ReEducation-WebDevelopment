@@ -96,6 +96,8 @@ img {
 }
 .preview iframe {
   display: block;
+  /* Reserve the first screen while the live preview measures its contents. */
+  height: 48rem;
   border: 0;
   width: 100%;
   background: white;
