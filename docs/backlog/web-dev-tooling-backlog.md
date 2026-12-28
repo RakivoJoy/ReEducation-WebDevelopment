@@ -127,6 +127,8 @@ Depends on ROOT-04.
 
 ### ROOT-06 Switch verification scripts and GitHub Actions
 
+**Evidence** — Both scripts/verify.ps1 modes passed in a clean clone. Windows PowerShell initially treated the redirected Vite warning as an error. Repeating without stderr redirection passed. Ordinary discovery before generation passed 209 and skipped the generated check. Forced DocFX mode without output failed one of nine, then one generation passed all nine. Reviewed the main push full test gate before Pages upload. Hosted events remain unverified.
+
 **Evidence** — SmartParking rebuilt with root Vite and Tailwind. Generated CSS and license have no Git content changes. Hosted checks pending.
 
 **Evidence** — Garage selection passed 97 tests in 1.88 s versus 206 in 5.14 s. Removed duplicate DocFX generation and checked matrix install branches.
