@@ -17,7 +17,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | TOOL-01 | Run affected-project tests locally and in CI | 9 | 8 | 7 | 504 | In progress |
-| ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Blocked |
+| ROOT-01 | Establish the baseline and decide package ownership | 9 | 9 | 8 | 648 | Done |
 | ROOT-02 | Rebuild DocFX before link tests | 9 | 9 | 8 | 648 | Blocked |
 | ROOT-03 | Move shared dependencies and commands to the root | 10 | 8 | 5 | 400 | Blocked |
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Blocked |
@@ -55,6 +55,8 @@ Use the current `practice/` package and named Vitest projects first. Keep select
 ## 2. Root tooling
 
 ### ROOT-01 Establish the baseline and decide package ownership
+
+**Evidence** — [Package decision](../ADR/root-tooling.md). 194 tests, nine link checks passed. Combined build produced six practice and four exercise routes with a large chunk warning.
 
 Depends on TOOL-01. Include its selector and matrix in the migration inventory. The link tests from `09e5388` are already present.
 
