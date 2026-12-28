@@ -10,7 +10,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 
 | ID | Item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Ready |
+| SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | In progress |
 | SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Blocked |
 | SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Blocked |
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Blocked |
@@ -28,10 +28,20 @@ Apply the [web quality requirements](../../../docs/guides/frontend-best-practice
 
 ### SP-01 — Plain CSS shell
 
-Requires plan approval. Suggested first step for the learner with agent review.
+Developer selected SP-01 and delegated the mobile shell. Step 1 awaits hands-on review.
 
 1. Create only `plain.html` and basic mobile CSS. At 320 CSS pixels, show a header, top navigation and one main heading without horizontal page scrolling. Verify landmark names and keyboard order.
 2. Introduce a content-driven breakpoint. Verify a left sidebar on desktop and unchanged logical reading order at both widths.
+
+#### Step 1 checkpoint
+
+Goal: explain mobile reflow and keyboard order. The developer predicted mobile-first CSS, wrapping and cycling through links. Only Overview is interactive because camera and pricing screens are out of scope.
+
+1. Open local `exercises/04-smartparking-dashboard/plain.html` in Chrome at 320 CSS pixels. Expect wrapping without horizontal page scrolling. Report clipping or overflow.
+2. Predict whether the heading receives focus on Tab. Press Tab, Enter and Shift+Tab. Expect Overview, the status heading and Overview again. Report any missing outline or unexpected stop.
+3. Reset the viewport and close the tab. Record feedback here before approving step 2.
+
+Initially the page was absent. Headless Chrome 159.0.8154.113 at 320 × 640 reported a 320px document width with normal and doubled text, a 48px link height and the expected keyboard path after correcting the test's Shift modifier. The accessibility tree exposed a banner, Primary navigation, named main and one matching heading. Minimum calculated text contrast was 6.31:1. Visual focus, browser zoom and Desktop/Mobile Lighthouse remain unverified. No screenshot permission was granted.
 
 ### SP-02 — Plain CSS dashboard data
 
