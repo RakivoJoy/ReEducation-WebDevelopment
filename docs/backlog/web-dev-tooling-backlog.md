@@ -4,9 +4,9 @@ Run affected tests during development, move shared tooling to the repository roo
 
 ## Delivery and approval
 
-**Engineering · Plan awaiting approval · One PR on `dev/tooling-improvments`**
+**Engineering · Plan approved · One PR on `dev/tooling-improvments`**
 
-After plan approval, Codex implements, tests and documents one ticket at a time in table order. Continue between tickets without manual checkpoints. Leave changes unstaged and uncommitted unless requested. Only a human reviews, approves and merges the latest PR revision. Plan approval does not grant GitHub credential access.
+After plan approval, Codex implements, tests and documents one ticket at a time in table order. Continue between tickets without manual checkpoints. Atomic commits authorized. Only a human reviews, approves and merges the latest PR revision. Plan approval does not grant GitHub credential access.
 
 Start behavior changes with a failing check where practical. Follow the [atomic commit rules](../guides/development-workflow.md#atomic-commits-for-backlog-work). Under each ticket record the failure, passing checks, gaps and implementation references when available. Mark **Done** only after verifying the criteria. A blocked ticket becomes **Ready** when its predecessor is verified.
 
@@ -25,6 +25,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | Blocked |
 | ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Blocked |
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | Blocked |
+| TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Blocked |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
 | PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
@@ -133,13 +134,22 @@ Depends on ROOT-07.
 - [ ] Run `npm ci`, `npm test` before generation, lint, formatting, type checking and build. Then run `dotnet tool restore`, `npm run test:links`, `npm run test:publishing` and combined assembly. Confirm project-specific commands still work.
 - [ ] Confirm failures block packaging and no generated files enter Git. Record review evidence separately from human approval. Keep the backlog active through navigation and final verification.
 
+### TOOL-03 Organize SmartParking documentation
+
+Requires ROOT-08. Move the Exercise 04 assignment and quizzes into its existing documentation folder before testing publication.
+
+**Acceptance criteria**
+
+- [ ] Keep README, AGENTS, backlog and browser assets in place. Update incoming and outgoing links and check Markdown and generated links.
+- [ ] Confirm the published file set is unchanged.
+
 ## 3. Exercise publishing
 
 The current [manifest](../../publish.json) enables all four exercises. JavaScript already lists multiple files and nested assets for SmartParking. Move registration into the manifest while preserving existing URLs, practice builds, compiler choices and deployment gates. See the [original publishing work](archive/TODO-publishing.md) and [exercise history](archive/TODO-exercise-publishing.md).
 
 ### PUB-05 — Validate exercise entries in the manifest
 
-Requires ROOT-08. Use the relocated publisher. Record the migration contract in `docs/ADR/` and keep intermediate builds working.
+Requires TOOL-03. Use the relocated publisher. Record the migration contract in `docs/ADR/` and keep intermediate builds working.
 
 **Acceptance criteria**
 
