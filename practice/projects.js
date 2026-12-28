@@ -5,5 +5,6 @@ export const projects = {
   react: '03-react',
   garage: '04-Idle-Garage-Simulator',
   nebula: '06-nebula-look-test',
+  frameworks: '07-css-framework-comparison',
   publishing: 'tests',
 }

@@ -23,6 +23,7 @@
     "garage:demo": "node 04-Idle-Garage-Simulator/tools/demo.js",
     "test": "vitest run",
     "test:html": "vitest run --project html",
+    "test:frameworks": "vitest run --project frameworks",
     "test:basic": "vitest run --project basic",
     "test:javascript": "vitest run --project javascript",
     "test:react": "vitest run --project react",

@@ -1,6 +1,6 @@
 # Practice 07 · One workshop schedule, three ways to style it
 
-Draft awaiting approval. Compare how plain CSS, Bootstrap and Tailwind express the same Flexbox layout. Keep the content, palette and available width constant. Allow small differences in component styling and explain them.
+Approved. Compare how plain CSS, Bootstrap and Tailwind express the same Flexbox layout. Keep the content, palette and available width constant. Allow small differences in component styling and explain them.
 
 ## Prioritization
 
@@ -8,7 +8,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | Blocked |
+| CSS-01 | Build the plain CSS reference | 10 | 9 | 9 | 810 | In progress |
 | CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Blocked |
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Blocked |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Blocked |
@@ -17,7 +17,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 
 ## Backlog items
 
-Proposed ownership applies throughout. After plan approval Codex implements one ticket at a time, records the first failing check and rerun, and separates buildable steps into atomic commits. The learner predicts, tries a change and accepts CSS-04 before CSS-05 begins. Stop after local verification and documentation. Publishing and human PR review remain separate.
+Approved ownership applies throughout. After plan approval Codex implements one ticket at a time, records the first failing check and rerun, and separates buildable steps into atomic commits. The learner predicts, tries a change and accepts CSS-04 before CSS-05 begins. Stop after local verification and documentation. Publishing and human PR review remain separate.
 
 ### CSS-01 Build the plain CSS reference
 
@@ -30,7 +30,7 @@ Requires plan approval. Learning goal for CSS-01 through CSS-04 is to trace wrap
 - [ ] Use wrapping Flexbox for cards and actions. Target one column at 375px and three at 1200px. Keep actions aligned across unequal titles.
 - [ ] Share only palette variables across versions. Use navy #172554, teal #0f766e, mist #f1f5f9 and white #ffffff. Match typography, spacing targets and focus visibility.
 
-**Completion** Pending test evidence and source paths.
+**Completion** Registered the test project. Prediction requested, awaiting learner input.
 
 ### CSS-02 Rebuild with Bootstrap
 
