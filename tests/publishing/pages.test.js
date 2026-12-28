@@ -319,3 +319,35 @@ test('rejects invalid registrations before replacing the site', async () => {
   ).rejects.toThrow(/publish.json/)
   expect(readFileSync(join(site, 'keep'), 'utf8')).toBe('ok')
 })
+
+test('keeps sibling links and nested dependencies under the project prefix', async () => {
+  const { root, docs, site, source } = garageFixture(cleanup)
+  mkdirSync(join(source, 'sub'))
+  const files = {
+    'home.html': '<a href="sub/page.html">Next</a>',
+    'sub/page.html':
+      '<a href="../home.html#top">Home</a><script src="run.js"></script><link href="theme.css">',
+    'sub/theme.css': '/* LICENSE */',
+    'sub/run.js': 'void 0',
+    'sub/LICENSE': 'license',
+  }
+  for (const [file, text] of Object.entries(files)) writeFileSync(join(source, file), text)
+  renameSync(source, join(root, 'exercises', '05-demo'))
+  const entry = { ...example, html: 'home.html', assets: Object.keys(files).slice(1) }
+  await assemble(docs, root, manifest(entry))
+  const base = new URL('https://example.org/course/exercises/05-demo/')
+  const folder = join(site, base.pathname.slice(8))
+  expect(readFileSync(join(folder, 'index.html'), 'utf8')).toBe(files['home.html'])
+  for (const [file, text] of Object.entries(files)) {
+    expect(readFileSync(join(folder, file), 'utf8')).toBe(text)
+    for (const [, href] of text.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const url = new URL(href, new URL(file, base))
+      expect(url.href.startsWith(base.href)).toBe(true)
+      expect(existsSync(join(site, url.pathname.slice(8)))).toBe(true)
+    }
+  }
+  expect(readdirSync(folder).sort()).toEqual(['home.html', 'index.html', 'sub'])
+  await assemble(docs, root, manifest({ ...entry, enabled: false }))
+  expect(existsSync(folder)).toBe(false)
+  expect(existsSync(join(site, 'exercises/index.html'))).toBe(false)
+})

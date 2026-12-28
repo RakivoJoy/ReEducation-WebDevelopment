@@ -7,7 +7,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -79,7 +79,13 @@ export async function assemble(docs, workspace, config) {
     const output = join(site, 'exercises', name)
     mkdirSync(output, { recursive: true })
     copyFileSync(join(source, html), join(output, 'index.html'))
-    for (const asset of assets) cpSync(join(source, asset), join(output, asset))
+    if (html !== 'index.html' && linksToEntry(source, html, assets))
+      copyFileSync(join(source, html), join(output, html))
+    for (const asset of assets) {
+      const destination = join(output, asset)
+      mkdirSync(dirname(destination), { recursive: true })
+      copyFileSync(join(source, asset), destination)
+    }
     const number = name.split('-')[0]
     entries.push(
       `<li><a href="./${name}/">${number} — ${escapeText(title)}</a><p>${escapeText(description)}</p></li>`,
@@ -104,6 +110,23 @@ export async function assemble(docs, workspace, config) {
   }
   if (changed) writeFileSync(join(site, 'index.html'), dom.serialize())
   dom.window.close()
+}
+
+function linksToEntry(source, html, assets) {
+  const base = new URL('https://example.org/course/')
+  const target = new URL(html, base).pathname
+  return assets
+    .filter((file) => file.endsWith('.html'))
+    .some((file) => {
+      const dom = new JSDOM(readFileSync(join(source, file), 'utf8'), {
+        url: new URL(file, base).href,
+      })
+      const linked = [...dom.window.document.links].some(
+        (link) => link.origin === base.origin && link.pathname === target,
+      )
+      dom.window.close()
+      return linked
+    })
 }
 
 /** Build only the selected projects and their catalogue. */

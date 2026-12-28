@@ -27,7 +27,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | In progress |
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Done |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Done |
-| PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | Blocked |
+| PUB-06 | Assemble multiple pages and nested assets | 10 | 8 | 7 | 560 | In progress |
 | PUB-07 | Migrate Exercises 01–04 and prove single-file registration | 9 | 9 | 8 | 648 | Blocked |
 | PUB-08 | Verify SmartParking after migration | 9 | 8 | 8 | 576 | Blocked |
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Blocked |
@@ -188,6 +188,8 @@ Requires TOOL-03. Use the relocated publisher. Record the migration contract in 
 - [x] Preserve the current publishing path until the new assembler is ready. Record the migration decision and consequences.
 
 ### PUB-06 — Assemble multiple pages and nested assets
+
+**Evidence** — Nested fixture first failed with missing home.html. Restored linked entry aliases and switched to explicit file copies.
 
 Requires PUB-05.
 
