@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="plain.css">
     <link rel="stylesheet" href="mode.css">
     <script type="module" blocking="render" src="mode.mjs"></script>
+    <script type="module" src="repair.mjs"></script>
   </head>
   <body>
     <header>
@@ -44,7 +45,7 @@
         </div>
         <div>
           <dt>Spaces with reported faults</dt>
-          <dd>1 <span class="warning">Action required</span></dd>
+          <dd id="fault-count">1 <span class="warning">Action required</span></dd>
         </div>
       </dl>
       <h2 id="sessions">Recent parking sessions</h2>
@@ -93,9 +94,21 @@
         </table>
       </div>
       <section aria-labelledby="faults">
-        <h2 id="faults">Current fault reports</h2>
-        <p><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
+        <h2 id="faults" tabindex="-1">Current fault reports</h2>
+        <div class="report">
+          <p><strong>Space 14</strong> — Charging station out of order (short circuit).</p>
+          <button type="button" class="danger" id="repair" hidden>Mark as fixed</button>
+        </div>
+        <div role="status"></div>
       </section>
+      <dialog aria-labelledby="repair-title" aria-describedby="repair-question">
+        <h2 id="repair-title">Repair space 14</h2>
+        <p id="repair-question">Do you want to mark this space as repaired?</p>
+        <div class="actions">
+          <button type="button" id="cancel" autofocus>Close</button>
+          <button type="button" class="danger" id="confirm">Confirm</button>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>

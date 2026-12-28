@@ -81,7 +81,7 @@ h1 { margin: 0; font-size: 1.5rem; }
 
 h2 { margin: 1.5rem 0 0.75rem; font-size: 1.25rem; }
 
-.sessions, section p {
+.sessions, .report {
   margin: 0;
   background: var(--color-panel, white);
   border: 1px solid var(--color-line, #d5dfe9);
@@ -104,7 +104,7 @@ tbody tr { border-top: 1px solid var(--color-line, #d5dfe9); }
 
 .active { background: #dcfce7; color: #14532d; }
 .completed { background: #e5e7eb; color: #374151; }
-section p { padding: 1rem; border-left: 0.25rem solid #991b1b; }
+.report { padding: 1rem; border-left: 0.25rem solid #991b1b; }
 
 @media (min-width: 64rem) {
   body {

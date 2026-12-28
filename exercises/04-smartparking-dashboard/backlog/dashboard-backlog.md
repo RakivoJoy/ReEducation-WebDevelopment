@@ -1,6 +1,6 @@
 # SmartParking dashboard backlog
 
-The developer accepted SP-04, SP-08 and SP-09. The simplified appearance selector awaits review before SP-05. [Assignment](../exercise04.md) · [Project overview](../README.md)
+The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are ready for the final batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
 Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
 
@@ -16,9 +16,9 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Done |
 | SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Done |
 | SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Done |
-| SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Ready |
-| SP-06 | Quality review | 10 | 9 | 6 | 540 | Blocked |
-| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Blocked |
+| SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Done |
+| SP-06 | Quality review | 10 | 9 | 6 | 540 | Ready |
+| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Ready |
 
 ## Working agreement
 
@@ -164,10 +164,24 @@ The strongest prediction was the keyboard sequence. Prioritize distinguishing cu
 
 ### SP-05 — Repair confirmation
 
-Requires SP-03. Scheduled after the SP-08 and SP-09 review.
+Requires SP-03. The developer delegated both implementations after accepting SP-08 and SP-09.
 
 1. On both pages, open a named confirmation dialog from a red repair button. Test initial focus, contained Tab order, Close, Escape and focus restoration. Cancellation preserves the report.
 2. Confirm once to clear the report and update the count to zero. Announce the result and place focus on a surviving element. Reload restores the sample.
+
+#### SP-05 evidence and developer checkpoint
+
+The learning goal was to predict focus when the opener survives or disappears. The developer predicted both paths would use the last focus in a history stack. A native modal remembers the previously focused element independently of browser navigation. Closing or escaping restored the trigger. Confirmation removes that trigger, so repair.mjs focuses the surviving heading and updates a separate status region.
+
+Both new Node tests failed first with “Expected a repair dialog”. Node 24.24.0 then passed all ten tests, the Vite production build and scoped ESLint. jsdom uses dialog method substitutes. Isolated Chrome 159.0.8154.113 verified the native modal on the directory, index.html and plain.html at 320 and 1280 CSS pixels in Midnight, Classic and Framework defaults. Close received initial focus. Tab and Shift+Tab wrapped, Escape and Close preserved one fault, and Confirm left zero, a status message and visible heading focus. Reload restored one. Without scripts the report remained and the trigger was hidden.
+
+Chrome exposed the dialog name and question in the accessibility tree. No page overflow occurred at either width or 200% zoom. Lighthouse 13.9.1 scored 100/100/100/100 for Performance, Accessibility, Best Practices and SEO on Desktop and Mobile for both direct pages with no query, `?palette=classic` and `?style=defaults`. These navigation audits cover initial page load. Screen reader speech was not verified.
+
+1. Run the README build and tests from the root. Serve the root on Live Server port 5500 and open `http://127.0.0.1:5500/exercises/04-smartparking-dashboard/` with sample data.
+2. Tab to Mark as fixed and press Enter. Cycle both ways with Tab and Shift+Tab. Check Close and Escape separately. Flag background focus or a missing report.
+3. Reopen, confirm and check the heading focus, message and zero count. Reload, repeat on Plain and stop the server. Record feedback and explicit acceptance before SP-06.
+
+**Checkpoint accepted.** The developer explicitly approved SP-05 on 2026-12-28.
 
 ### SP-06 — Quality review and developer checkpoint
 

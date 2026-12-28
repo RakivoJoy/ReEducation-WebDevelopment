@@ -86,6 +86,43 @@ for (const version of ['plain', 'tailwind']) {
     window.close()
   })
 
+  test(version + ' only confirmation clears the fault until reload', async () => {
+    const { window } = new JSDOM(source, { url })
+    const doc = window.document
+    const dialog = doc.querySelector('dialog')
+    assert.ok(dialog, 'Expected a repair dialog')
+    assert.equal(doc.querySelector('#repair').hidden, true)
+    // jsdom lacks the native dialog API. Chrome verifies modality and keyboard focus.
+    dialog.showModal = () => { dialog.open = true }
+    dialog.close = () => { dialog.open = false }
+    const { setupRepair } = await import('./repair.mjs')
+    setupRepair(doc)
+    const trigger = getByRole(doc, 'button', { name: 'Mark as fixed' })
+    trigger.focus()
+    trigger.click()
+    assert.equal(getByRole(doc, 'dialog', { name: 'Repair space 14' }), dialog)
+    assert.match(dialog.textContent, /Do you want to mark this space as repaired\?/)
+    getByRole(dialog, 'button', { name: 'Close' }).click()
+    assert.equal(dialog.open, false)
+    assert.equal(doc.querySelector('#fault-count').textContent.trim(), '1 Action required')
+    assert.equal(getByRole(doc, 'status').textContent, '')
+
+    trigger.click()
+    const confirm = getByRole(dialog, 'button', { name: 'Confirm' })
+    confirm.click()
+    assert.equal(dialog.open, false)
+    assert.equal(doc.querySelector('#fault-count').textContent, '0')
+    assert.equal(trigger.isConnected, false)
+    assert.doesNotMatch(doc.body.textContent, /Charging station out of order/)
+    assert.equal(getByRole(doc, 'status').textContent, 'Space 14 repaired. No current faults.')
+    assert.equal(doc.activeElement, doc.querySelector('#faults'))
+    window.close()
+
+    const reload = new JSDOM(source, { url }).window
+    assert.equal(reload.document.querySelector('#fault-count').textContent.trim(), '1 Action required')
+    reload.close()
+  })
+
   test(version + ' dashboard', () => {
     const { document } = new JSDOM(source).window
     const nav = getByRole(document, 'navigation', { name: 'Primary' })
