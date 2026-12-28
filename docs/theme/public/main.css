@@ -64,6 +64,13 @@ article table :is(th, td) { min-width: 9rem; }
 article th { background: var(--wash); }
 /* Allow horizontal exploration instead of shrinking diagram labels on phones. */
 article .mermaid svg { min-width: 34rem; }
+article :is(table, pre, pre > code):focus-visible { outline-offset: -3px; }
+
+/* Preserve contrast against the syntax highlighter's own backgrounds. */
+[data-bs-theme="light"] article .hljs-attr { color: #aa2020; }
+[data-bs-theme="light"] article .hljs-doctag { color: #606060; }
+[data-bs-theme="dark"] article .hljs-doctag { color: #92be80; }
+[data-bs-theme="dark"] article .mermaid .edgeLabel p { color: #fff; }
 
 /* Markdown headings identify the shared introduction and its project lists. */
 main:has(#frontend-field-notes) #breadcrumb { display: none; }
