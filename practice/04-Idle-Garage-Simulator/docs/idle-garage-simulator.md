@@ -16,7 +16,7 @@ Open `practice/04-Idle-Garage-Simulator/config/` in a text editor. Copy the file
 
 For example, replace `"reservePercent": 25` with `"reservePercent": 30` in `economy.json`. Save and reload a private playtest using the local development server. Turn on Auto-buy and check that the note shows 30%. Restore the original number or backup and reload to undo. If startup fails, check the development console for the file and field or JSON syntax error. Keep your saved garage.
 
-From `practice/`, run `npm run test:garage` and `npm run build:project -- garage` with Node 24. A deployed copy needs a fresh build to include edits. Tests that assert the original balance may need new expectations for intentional changes. The balance CLI shares tuning with play. Its scripted purchase strategies are separate from live auto-buy.
+From the repository root, run `npm run test:garage` and `npm run build:project -- garage` with Node 24. A deployed copy needs a fresh build to include edits. Tests that assert the original balance may need new expectations for intentional changes. The balance CLI shares tuning with play. Its scripted purchase strategies are separate from live auto-buy.
 
 ## Follow one arrival
 
@@ -103,13 +103,13 @@ A minute away with 20 sampled coins yields 20 plus 100 projected. Only the sampl
 
 ## Run experiments
 
-From `practice/`, run the following with Node 24 and installed dependencies.
+From the repository root, run the following with Node 24 and installed dependencies.
 
 ```sh
 npm run test:garage
 npm run garage:demo -- --seed 42 --seconds 120
 npm run garage:demo -- --scenario economy --seed 42 --away 90000
-node 04-Idle-Garage-Simulator/tools/stress.js --stress
+node practice/04-Idle-Garage-Simulator/tools/stress.js --stress
 npm run garage:balance -- --seed 42 --runs 20 --hours 24
 ```
 
@@ -123,13 +123,13 @@ The stress command samples invariants hourly and at completion. Seed 42 took abo
 
 ## Compare demand and performance
 
-From `practice/`, use Node 24.9 or later in the Node 24 line with dependencies installed. The demand command writes one JSON record per scenario to standard output. It tests seeds 42–44 against fixed, linear and adaptive demand, including live expansion. Occupancy weights elapsed time by occupied bays. Check queue time, overflow and expiry alongside income. A full floor can still lose most arrivals.
+From the repository root, use Node 24.9 or later in the Node 24 line with dependencies installed. The demand command writes one JSON record per scenario to standard output. It tests seeds 42–44 against fixed, linear and adaptive demand, including live expansion. Occupancy weights elapsed time by occupied bays. Check queue time, overflow and expiry alongside income. A full floor can still lose most arrivals.
 
 ```sh
-node 04-Idle-Garage-Simulator/tools/demand.js
+node practice/04-Idle-Garage-Simulator/tools/demand.js
 npm run build:project -- garage
-node 04-Idle-Garage-Simulator/tools/benchmark.js
-node 04-Idle-Garage-Simulator/tools/dashboard.js
+node practice/04-Idle-Garage-Simulator/tools/benchmark.js
+node practice/04-Idle-Garage-Simulator/tools/dashboard.js
 ```
 
 The benchmark uses a disposable Chrome profile and the production build on loopback. Obtain applicable browser permission before running. Set `CHROME_PATH` to an installed Chrome executable if the Windows default or Linux command is unavailable. No gameplay save or screenshot is collected. Run the build again after code changes. Use a clean revision so its ID identifies the code.

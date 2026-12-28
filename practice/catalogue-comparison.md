@@ -13,7 +13,7 @@ Follow the [setup commands](../docs/guides/getting-started.md#start-the-launcher
 
 Use Tab and Enter on **Skip to courses**. In the interactive versions type `re`, replace it with `xyz` and clear **Filter courses**. Expect React, an empty message and then three cards. Check focus and wrapping at 360 and 1280 CSS pixels. Stop the server with Ctrl+C.
 
-From `practice/`, run `npm run build` then `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Repeat at [the production preview](http://127.0.0.1:4173/). Stop with Ctrl+C. The build writes to the ignored dist folder.
+From the repository root, run `npm run build` then `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. Repeat at [the production preview](http://127.0.0.1:4173/). Stop with Ctrl+C. The build writes to the ignored dist folder.
 
 ## 1. HTML and CSS
 

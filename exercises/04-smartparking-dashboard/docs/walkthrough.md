@@ -9,7 +9,7 @@ A garage attendant needs to find the faulty charger, check the space number and 
 Use Node 24.15 or newer within 24.x. In a fresh checkout, run these commands from the repository root.
 
 ```powershell
-npm ci --prefix practice
+npm ci
 node exercises/04-smartparking-dashboard/build-styles.mjs
 node --test exercises/04-smartparking-dashboard/dashboard.test.mjs
 node exercises/04-smartparking-dashboard/build-site.mjs
@@ -65,7 +65,7 @@ flowchart TD
 Plain CSS goes straight to the browser. Tailwind 4.3.5 imports Preflight, a base layer that resets defaults such as heading margins and font sizes. That is why the heading specifies utilities such as `text-2xl` and `font-bold`. The browser only receives the generated CSS.
 
 ```css
-@import "../../practice/node_modules/tailwindcss/index.css" source(none);
+@import "../../node_modules/tailwindcss/index.css" source(none);
 @source "./index.html";
 ```
 

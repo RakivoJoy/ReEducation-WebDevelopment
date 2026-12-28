@@ -9,7 +9,7 @@ Fly a plasma entity through five procedural regions. Part A of the [backlog](bac
 
 ## Launch
 
-Use Node 24. From the repository root, install once with `npm ci --prefix practice` while Vite is stopped. Start `npm run dev --prefix practice` and open [Nebula Drifter](http://127.0.0.1:5173/06-nebula-look-test/) on the port Vite reports. Add `?seed=7321` to repeat the default world.
+Use Node 24. From the repository root, install once with `npm ci` while Vite is stopped. Start `npm run dev` and open [Nebula Drifter](http://127.0.0.1:5173/06-nebula-look-test/) on the port Vite reports. Add `?seed=7321` to repeat the default world.
 
 The [Pages route](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/) is enabled in [publish.json](../../publish.json). Deployment requires a reviewed merge to main and the repository variable `PUBLISH_DOCFX=true`.
 
@@ -49,4 +49,4 @@ The target label shows rounded surface clearance in scene units. For example, an
 
 ## Check
 
-From `practice/`, run `npm run test:nebula`, `npm run build:project -- nebula` and `npm run test:publishing`. See [combined Pages verification](../../docs/guides/docfx.md#preview-the-combined-site).
+From the repository root, run `npm run test:nebula`, `npm run build:project -- nebula` and `npm run test:publishing`. See [combined Pages verification](../../docs/guides/docfx.md#preview-the-combined-site).

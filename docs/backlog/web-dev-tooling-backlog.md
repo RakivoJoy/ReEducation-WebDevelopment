@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | ROOT-04 | Separate shared tests from project tests | 9 | 8 | 6 | 432 | Done |
 | ROOT-05 | Move publishing utilities and preserve output paths | 8 | 8 | 5 | 320 | Done |
 | ROOT-06 | Switch verification scripts and GitHub Actions | 10 | 9 | 6 | 540 | In progress |
-| ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | In progress |
+| ROOT-07 | Document commands for learners and maintainers | 8 | 9 | 8 | 576 | Done |
 | ROOT-08 | Verify the migration from a clean checkout | 10 | 9 | 6 | 540 | Blocked |
 | TOOL-03 | Organize SmartParking documentation | 5 | 10 | 9 | 450 | Blocked |
 | PUB-05 | Validate exercise entries in the manifest | 10 | 9 | 7 | 630 | Blocked |
@@ -134,6 +134,8 @@ Depends on ROOT-05.
 - [ ] Update the garage benchmark workflow and retest TOOL-01 selections after the moves. Preserve the revised PR label behavior, branch conditions, artifact paths, deployment gates and offline defaults. Keep live URL checks opt-in.
 
 ### ROOT-07 Document commands for learners and maintainers
+
+**Evidence** — Project examples now use the root install. Nine regenerated link checks passed.
 
 **Evidence** — Rebuilt DocFX and passed nine link checks. Two existing homepage image warnings remain.
 

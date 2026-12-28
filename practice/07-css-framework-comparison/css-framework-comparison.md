@@ -1,12 +1,12 @@
 # One dashboard in plain CSS, Bootstrap and Tailwind
 
-Open [Practice 07 locally](http://127.0.0.1:5173/07-css-framework-comparison/) after starting Vite from the repository root with `npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort`. Choose a dashboard from the comparison page. Switch versions at the top. Each dashboard loads its own styles and the shared comparison controls. Stop Vite with Ctrl+C.
+Open [Practice 07 locally](http://127.0.0.1:5173/07-css-framework-comparison/) after starting Vite from the repository root with `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Choose a dashboard from the comparison page. Switch versions at the top. Each dashboard loads its own styles and the shared comparison controls. Stop Vite with Ctrl+C.
 
 ## What the defaults switch changes
 
 Plain CSS shows native browser styling. Bootstrap keeps its stock components and uses `flex-fill` to share available space. Tailwind keeps its layout utilities and uses colors from its default theme. The example uses slate and indigo. Tailwind leaves the choice of utilities to the author.
 
-Look at the Tailwind button. The base class `bg-indigo-700` works in both modes. The custom variant `matched:bg-teal` overrides it only while the shared design is active. Removing all utilities would leave just the Preflight reset and lose the card layout. Run `npm run styles:frameworks --prefix practice` after editing utilities to regenerate the CSS for Live Server.
+Look at the Tailwind button. The base class `bg-indigo-700` works in both modes. The custom variant `matched:bg-teal` overrides it only while the shared design is active. Removing all utilities would leave just the Preflight reset and lose the card layout. Run `npm run styles:frameworks` after editing utilities to regenerate the CSS for Live Server.
 
 ## Find the rule that wraps the cards
 
@@ -40,7 +40,7 @@ A more revealing edit is changing the preferred width to 20rem. Plain CSS and Bo
 
 These measurements come from one isolated Pages build. They reflect the chosen imports and include framework defaults. A selective Bootstrap build could change the comparison. File size alone cannot tell you how easy a layout is to maintain.
 
-To repeat the measurement, run `npm run build:project --prefix practice -- frameworks`. Add the sizes of both linked stylesheets in each dashboard HTML file under `practice/dist/07-css-framework-comparison/`. Each total includes 2,503 bytes for the shared controls. Older hashed assets may still be present.
+To repeat the measurement, run `npm run build:project -- frameworks`. Add the sizes of both linked stylesheets in each dashboard HTML file under `practice/dist/07-css-framework-comparison/`. Each total includes 2,503 bytes for the shared controls. Older hashed assets may still be present.
 
 ## Web quality results
 
