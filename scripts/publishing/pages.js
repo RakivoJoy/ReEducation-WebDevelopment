@@ -13,7 +13,7 @@ import { build } from 'vite'
 import react from '@vitejs/plugin-react'
 import { dashboardPlugins } from '../../practice/07-css-framework-comparison/dashboard-plugins.js'
 import { projects, dashboardPages } from '../../practice/projects.js'
-import { selectedExercises, selectedPages, titles } from './selection.js'
+import { selectedExercises, selectedPages, practiceEntries } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
 export async function buildPage(name, outDir) {
@@ -85,12 +85,15 @@ export async function assemble(docs, workspace, config) {
       copyFileSync(join(source, asset), destination)
     }
     const number = name.split('-')[0]
-    entries.push(
-      `<li><a href="./${name}/">${number} — ${escapeText(title)}</a><p>${escapeText(description)}</p></li>`,
-    )
+    entries.push(catalogueItem(name, `${number} — ${title}`, description))
   }
   if (entries.length) {
-    writeCatalogue(join(site, 'exercises'), 'Exercises', entries.join(''))
+    writeCatalogue(
+      join(site, 'exercises'),
+      'Exercises',
+      'Explore frontend course assignments through interactive garage layouts, keyboard navigation and a parking dashboard built with different CSS approaches.',
+      entries.join(''),
+    )
   }
   const dom = new JSDOM(home)
   const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
@@ -133,12 +136,24 @@ async function buildPractice(site, names) {
   for (const name of names) {
     await buildPage(name, join(practice, name))
   }
-  const entries = names.map((name) => `<li><a href="./${name}/">${titles[name]}</a></li>`)
-  writeCatalogue(practice, 'Live examples', entries.join(''))
+  const entries = names.map((name) => {
+    const { title, description } = practiceEntries[name]
+    return catalogueItem(name, title, description)
+  })
+  writeCatalogue(
+    practice,
+    'Practice Experiments',
+    'Explore frontend experiments with course filters, responsive dashboards and interactive games. Compare how HTML, CSS and JavaScript shape each demo.',
+    entries.join(''),
+  )
+}
+
+function catalogueItem(name, title, description) {
+  return `<li><a href="./${name}/">${escapeText(title)}</a><p>${escapeText(description)}</p></li>`
 }
 
 /** Keep each catalogue self-contained under its own relative URL. */
-function writeCatalogue(folder, heading, entries) {
+function writeCatalogue(folder, heading, description, entries) {
   copyFileSync(
     join(import.meta.dirname, '../..', 'practice', 'styles.css'),
     join(folder, 'styles.css'),
@@ -151,6 +166,7 @@ function writeCatalogue(folder, heading, entries) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${heading} | Frontend coursework</title>
+  <meta name="description" content="${description}">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body><main>

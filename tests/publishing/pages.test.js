@@ -17,6 +17,10 @@ test('publishes the three dashboard pages together with relative styles', async 
   const name = '07-css-framework-comparison'
   const folder = join(site, 'practice', name)
   await assemble(docs, root, { practice: { [name]: true } })
+  const catalogue = readFileSync(join(site, 'practice/index.html'), 'utf8')
+  expect(catalogue).toContain('<h1>Practice Experiments</h1>')
+  expect(catalogue).toContain('<p>Compare the same workshop layout')
+  expect(catalogue).not.toContain('03-react')
   for (const page of ['index', 'plain', 'bootstrap', 'tailwind']) {
     const html = readFileSync(join(folder, page + '.html'), 'utf8')
     const styles = [...html.matchAll(/href="(\.\/assets\/[^"]+\.css)"/g)]
@@ -25,6 +29,7 @@ test('publishes the three dashboard pages together with relative styles', async 
   }
   await assemble(docs, root, { practice: { [name]: false } })
   expect(existsSync(folder)).toBe(false)
+  expect(existsSync(join(site, 'practice/index.html'))).toBe(false)
 })
 
 /** Create a disposable repository with only the files needed for a garage build. */
