@@ -12,7 +12,7 @@ ICE multiplies impact, confidence and ease, each scored from 1 to 10. Follow dep
 | CSS-02 | Rebuild with Bootstrap | 9 | 9 | 8 | 648 | Done |
 | CSS-03 | Rebuild with Tailwind | 9 | 8 | 7 | 504 | Done |
 | CSS-04 | Compare wrapping and keyboard behavior | 10 | 9 | 9 | 810 | Done |
-| CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | In progress |
+| CSS-05 | Prepare the practice catalogue and Pages build | 8 | 8 | 7 | 448 | Done |
 | CSS-06 | Document the comparison for learners | 9 | 9 | 8 | 648 | Blocked |
 
 ## Backlog items
@@ -72,11 +72,11 @@ Requires CSS-04 checks. Learn how a multi-page example survives deployment under
 
 **Acceptance criteria**
 
-- [ ] Register the catalogue entry, all three Vite inputs, project build selector and publish.json selection. Test inclusion and exclusion before wiring them up.
-- [ ] Run `npm run build:project --prefix practice -- frameworks` and `npm run test:publishing --prefix practice`. Verify direct links and local CSS in the staged Pages output under the repository base path.
-- [ ] Shared dependencies and Vite settings affect other practice projects. Run practice tests, lint, format:check, typecheck and build. Record failures separately. Do not push or deploy.
+- [x] Register the catalogue entry, all three Vite inputs, project build selector and publish.json selection. Test inclusion and exclusion before wiring them up.
+- [x] Run `npm run build:project --prefix practice -- frameworks` and `npm run test:publishing --prefix practice`. Verify direct links and local CSS in the staged Pages output under the repository base path.
+- [x] Shared dependencies and Vite settings affect other practice projects. Run practice tests, lint, format:check, typecheck and build. Record failures separately. Do not push or deploy.
 
-**Completion** Two tests failed on the unknown route. All 31 publishing tests and the isolated frameworks build now pass.
+**Completion** Two tests failed on the unknown route. All 31 publishing tests, the isolated build and 171 practice tests passed. Lint, formatting, types and build passed with the existing chunk warning over 500 kB. Chrome verified each page under /ReEducation-WebDevelopment/practice/07-css-framework-comparison/ in dist/pages.
 
 ### CSS-06 Document the comparison for learners
 
