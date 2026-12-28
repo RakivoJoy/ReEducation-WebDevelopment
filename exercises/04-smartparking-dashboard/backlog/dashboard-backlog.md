@@ -2,7 +2,7 @@
 
 The developer accepted SP-01 through SP-05, SP-08 and SP-09. SP-06 and SP-07 are ready for the final batch. SP-07 handoff requires SP-06 acceptance. [Assignment](../exercise04.md) · [Project overview](../README.md)
 
-Compare the same content and interactions in plain CSS and Tailwind. The comparison controls and in-memory repair update are proposed extensions. Bootstrap, storage and camera or pricing screens are outside this plan.
+Tailwind is the coursework submission and Plain CSS is the personal comparison. After SP-07, four optional tickets explore the same dashboard with other CSS frameworks. Storage, camera views and pricing screens remain outside scope.
 
 ## Prioritization
 
@@ -19,6 +19,10 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Done |
 | SP-06 | Quality review | 10 | 9 | 6 | 540 | Ready |
 | SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Ready |
+| SP-10 | Bootstrap 5 comparison | 9 | 9 | 8 | 648 | Optional |
+| SP-11 | Bulma comparison | 7 | 9 | 8 | 504 | Optional |
+| SP-12 | Pico CSS comparison | 7 | 8 | 8 | 448 | Optional |
+| SP-13 | daisyUI comparison | 7 | 8 | 7 | 392 | Optional |
 
 ## Working agreement
 
@@ -263,3 +267,40 @@ Four tests failed first because Appearance was missing. The Node 24.24.0 build, 
 1. Serve the repository root on port 5500 and open the exercise directory with the sample data.
 2. Tab past both version links to Appearance. Choose Midnight, switch to Plain and reload. Expect Midnight to remain selected.
 3. Choose Framework defaults, then Classic. Check that the selector stays usable and that Classic clears both appearance parameters. Close the tab and stop the server. Record feedback before proceeding.
+
+## Optional CSS framework comparisons
+
+Start only after acceptance of SP-06 and SP-07. Take Bootstrap first, then select any remaining comparison individually. Keep Tailwind at `index.html`. Each ticket has its own prediction, developer review and acceptance.
+
+For each implementation, reuse the sample data, native repair dialog and Appearance behavior. Start with a failing case in `dashboard.test.mjs`. Run the shared assertions across all delivered pages and verify static navigation, keyboard interaction, responsive layout and accessibility in all three appearances. Record deviations from shared behavior.
+
+Use the README build and test commands from the repository root. Serve the root on port 5500 and open the ticket page under `/exercises/04-smartparking-dashboard/`. Compare 320px and 1280px with Tailwind. Flag page overflow, lost choices or inaccessible controls. Record the prediction and result, authored CSS lines, HTML class usage, CSS bytes served and Desktop and Mobile Lighthouse scores in the local walkthrough. Close the test tabs and stop the server before review.
+
+### SP-10 — Bootstrap 5
+
+Requires SP-07. Predict which existing assertions depend on Tailwind rather than dashboard behavior.
+
+1. Parameterize the shared suite with page names, entry files and expected stylesheets. Derive navigation expectations from the supported pages.
+2. Build `bootstrap.html` with Bootstrap's grid, cards, badges and responsive table. Reuse `repair.mjs` so the comparison isolates CSS.
+3. Switch between Bootstrap, Plain and Tailwind with Classic selected. Reload and verify the selection, current link and five sessions on each page.
+
+### SP-11 — Bulma
+
+Requires SP-10. Predict when Bulma columns will stack compared with Bootstrap.
+
+1. Register `bulma.html` in the shared suite and build the dashboard using Bulma columns, cards and tags.
+2. Resize across the chosen column breakpoint. Record where the three figures stack and compare the required layout classes with Bootstrap.
+
+### SP-12 — Pico CSS
+
+Requires SP-10. Predict which elements can rely on semantic HTML alone.
+
+1. Register `pico.html` and start with semantic landmarks, articles, a table and native controls. Add only the classes needed for the dashboard.
+2. Select Framework defaults and inspect the table, dropdown and dialog. Document which elements Pico styles automatically and where custom CSS is still needed.
+
+### SP-13 — daisyUI
+
+Requires SP-10. Predict whether component classes reduce HTML repetition and how that affects CSS size.
+
+1. Register `daisyui.html` and use daisyUI components with a separate Tailwind build. Verify the original Tailwind output stays independent.
+2. Compare cards, badges and buttons with `index.html`. Measure class usage and CSS bytes, then switch appearances and check that theme styles stay isolated.
