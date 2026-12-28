@@ -1,6 +1,6 @@
 # Nebula Drifter
 
-Fly a plasma entity through five procedural regions. Part A of the [backlog](nebula-drifter-backlog.md) is accepted. Gameplay remains on hold.
+Fly a plasma entity through five procedural regions. Part A of the [backlog](backlog/nebula-drifter-backlog.md) is accepted. Gameplay remains on hold.
 
 - [Gameplay proposal for review](nebula-drifter-game-spec.md)
 - [Art direction and region references](nebula-drifter-art-spec.md)

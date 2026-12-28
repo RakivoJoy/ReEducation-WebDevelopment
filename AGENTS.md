@@ -85,6 +85,8 @@ Before every commit, follow the [identity and hook checks](docs/guides/developme
 
 ### Atomic commits for backlog work
 
+Keep practice and exercise backlogs in the owning project's `backlog/` folder. Use `docs/backlog/` for repository-wide and cross-project work. Archive closed files under the same folder's `archive/` and update links in both directions.
+
 Before planning or starting tracked work, read [backlog planning](docs/guides/development-workflow.md#backlog-planning) and [atomic commit rules](docs/guides/development-workflow.md#atomic-commits-for-backlog-work). Work on one ticket at a time and update it in every commit.
 
 ### Interactive work outside the backlog

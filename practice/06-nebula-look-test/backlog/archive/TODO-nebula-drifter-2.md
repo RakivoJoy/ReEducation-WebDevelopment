@@ -1,6 +1,6 @@
 # Nebula Drifter look test, revision 2
 
-**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../../../../practice/06-nebula-look-test/TODOs.md) and the [handover](../../../../practice/06-nebula-look-test/handover.md). Developer accepted [NL-11](../../archive/TODO-nebula-drifter-1.md). The developer also accepted [DR-57](../../../../practice/06-nebula-look-test/nebula-drifter-backlog.md) separately. Exclude gameplay, warp, music and publication.
+**Approved with adjustments.** Developer tested near 4K. Turning bloom off removed blur, while changing outlines did not. Visuals accepted with bloom off. Agent Full HD images do not represent the developer's display. Replace the baseline experiment with a zero factory bloom regression and focus NV-03 on greater cloud coverage. Based on [developer feedback](../TODOs.md) and the [handover](../../handover.md). Developer accepted [NL-11](TODO-nebula-drifter-1.md). The developer also accepted [DR-57](../nebula-drifter-backlog.md) separately. Exclude gameplay, warp, music and publication.
 
 ## Prioritization
 
@@ -94,7 +94,7 @@ Depends on NV-01 through NV-06. Audience is pilots and developers reproducing di
 
 **Acceptance criteria**
 
-- [x] Update the [project README](../../../../practice/06-nebula-look-test/README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
+- [x] Update the [project README](../../README.md), Help and handover for shortcuts, distance units, presets, outline scope, Ultra limits and PNG inspection.
 - [x] Verify links, examples and commands against the running project and scripts. Record evidence before handoff. Build DocFX and record warnings if published pages change.
 
 **Completion** — Updated README, Help and handover. Verified local links and launch commands. DocFX passed with zero warnings and errors. Scoped tests, lint, formatting and build passed. Vite warns about bundle size.

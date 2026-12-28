@@ -4,15 +4,30 @@ This site publishes Markdown, navigation and [Mermaid diagrams](mermaid.md). The
 
 ## Build and preview
 
-Use the .NET 10 SDK for this workflow. Run these commands from the repository root. The local tool manifest in `.config/dotnet-tools.json` pins DocFX.
+Use the .NET 10 SDK and Node 24.15 or later in the Node 24 series. Run these commands from the repository root. The local tool manifest in `.config/dotnet-tools.json` pins DocFX.
 
 ```powershell
 dotnet tool restore
+npm ci --prefix practice
 dotnet docfx docfx.json
+npm run test:links --prefix practice
 dotnet docfx serve docs/_site
 ```
 
 Check the build output for warnings and errors. Open [the local site](http://localhost:8080), open **Learning with AI - EALC** and check the diagrams, links and sidebar. Stop the server with Ctrl+C. A successful build verifies page generation. The browser renders Mermaid separately.
+
+### Verify all links after every build
+
+Run `npm run test:links --prefix practice` from the repository root after generation. The DocFX workflow runs the same Vitest command before packaging and requires a generated manifest. The regular GitHub Vitest job and `npm run test:publishing --prefix practice` run Markdown and fixture checks without requiring .NET. They also check the site when a manifest is present. One integration test checks HTML and navigation from the current manifest so stale HTML cannot satisfy a link. Another checks all tracked and non-ignored untracked Markdown, including backlogs and archived notes. Both check local paths, filename case, images and heading fragments. Failures identify the source and destination.
+
+The default checks work offline after package restore. On a trusted branch, run the following command to also check public HTTP responses, following redirects. Set `CHECK_PREVIEWS` instead to test loopback URLs while preview servers are running. Historical preview ports in archived notes may be unavailable.
+
+```powershell
+$env:CHECK_EXTERNAL = '1'
+try { npm run test:links --prefix practice } finally { Remove-Item Env:CHECK_EXTERNAL }
+```
+
+Record build warnings, test results and any unavailable URLs. Distinguish network failures from confirmed missing pages.
 
 ## One introduction, three reading experiences
 
@@ -84,6 +99,7 @@ Use Node 24 and the .NET 10 SDK. Stop any running Vite server before a clean ins
 dotnet tool restore
 npm ci --prefix practice
 dotnet docfx docfx.json
+npm run test:links --prefix practice
 node practice/publishing/build.js
 dotnet docfx serve dist/pages
 ```

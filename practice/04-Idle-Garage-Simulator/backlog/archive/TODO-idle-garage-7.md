@@ -94,7 +94,7 @@ Mid and Advanced journeys passed twice with the real controls, owner lifecycle, 
 Requires the UI changes in IGS-39–42. Include relevant documentation with each independently delivered PR before handoff.
 
 - [x] Create `practice/04-Idle-Garage-Simulator/docs/UI-Reference.md` for players and maintainers. Map stable names to visible labels, purpose, controls, saved state and source locations. Include the header, About, warnings, return report, metrics, toolbar, pinned area, upgrades, traffic report, floor list, summary, queue, parking layout, inspector and effects.
-- [x] Link from the [player README](../../../../practice/04-Idle-Garage-Simulator/README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
+- [x] Link from the [player README](../../README.md). Check names against markup and live controls. Verify relative links, navigation and examples. Run DocFX for site changes and record warnings.
 
 Linked the area reference from the player README. Compared the names with markup and dynamic controls and verified 49 relative links.
 

@@ -51,6 +51,6 @@ Save startup stores a browser-local override with freeze disabled. A URL seed su
 
 ## Evidence and limits
 
-The [revision 2 record](../../docs/backlog/nebula-drifter/archive/TODO-nebula-drifter-2.md) documents five UHD exports and short Chrome samples of 8.13–8.23 ms per frame. These timings do not establish GPU headroom. The earlier targets of 60 FPS at 1080p on integrated graphics, fewer than 300 draw calls, fewer than 1.5 million triangles and stable memory over 15 minutes remain evaluation goals. Physical phones and cross-browser performance need separate verification.
+The [revision 2 record](backlog/archive/TODO-nebula-drifter-2.md) documents five UHD exports and short Chrome samples of 8.13–8.23 ms per frame. These timings do not establish GPU headroom. The earlier targets of 60 FPS at 1080p on integrated graphics, fewer than 300 draw calls, fewer than 1.5 million triangles and stable memory over 15 minutes remain evaluation goals. Physical phones and cross-browser performance need separate verification.
 
-The [latest requests](TODOs.md) include continuous randomized autoflight, optional 30/60 FPS limits and a timed boost to SL 300 returning to SL 100. The current Sprint ceiling is 99. Resolve that mismatch and agree on behavior before implementation.
+The [latest requests](backlog/TODOs.md) include continuous randomized autoflight, optional 30/60 FPS limits and a timed boost to SL 300 returning to SL 100. The current Sprint ceiling is 99. Resolve that mismatch and agree on behavior before implementation.

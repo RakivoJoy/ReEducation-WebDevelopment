@@ -12,7 +12,9 @@
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "github-slugger": "^2.0.0",
     "jsdom": "^31.3.0",
+    "marked": "^17.0.6",
     "prettier": "3.10.3",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3",
@@ -40,7 +42,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{html,css,js,jsx,ts,tsx}\"",
     "format:check": "prettier --check \"**/*.{html,css,js,jsx,ts,tsx}\"",
-    "test:nebula": "vitest run --project nebula"
+    "test:nebula": "vitest run --project nebula",
+    "test:links": "vitest run --project publishing --mode docfx tests/doc-links.test.js"
   },
   "dependencies": {
     "bootstrap": "5.3.9",
