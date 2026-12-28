@@ -10,8 +10,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 
 | ID | Item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | In progress |
-| SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | Blocked |
+| SP-01 | Plain CSS shell | 10 | 10 | 9 | 900 | Done |
+| SP-02 | Plain CSS dashboard data | 10 | 9 | 8 | 720 | In progress |
 | SP-03 | Tailwind equivalent | 10 | 9 | 7 | 630 | Blocked |
 | SP-04 | Page and style controls | 7 | 8 | 7 | 392 | Blocked |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Blocked |
@@ -50,6 +50,15 @@ Requires SP-01.
 1. Show all three example figures, stacked on mobile and aligned on desktop. Convey the red warning in text.
 2. Add the five example rows with associated headers and labeled green and gray badges. Verify narrow-screen access to every cell without page overflow.
 3. Display the space 14 fault and its cause. Defer the action until SP-05.
+
+#### Step 1 checkpoint
+
+The developer accepted SP-01 and delegated the cards. The existing navigation remains above the content on desktop. The learning goal is to explain how available width determines column count and how visible text conveys urgency.
+
+1. Open `plain.html` with Live Server. Predict how many cards fit across at 320, 768 and 1280 CSS pixels. Check for one, two and three columns respectively at default font size. Flag clipped figures or horizontal page scrolling.
+2. Verify that the fault count and urgency remain clear without color. Reset the viewport, close the tab and record feedback before approving step 2.
+
+The initial check found zero cards. Headless Chrome 159.0.8154.113 on local `plain.html` confirmed the predicted automatic wrapping, all three values and no overflow at those widths or at 320px with doubled root font size. The accessibility tree exposed three term/definition pairs and the warning text. White on dark red measured 8.31:1. Tab, Enter and Shift+Tab reached Overview, the heading and Overview. Visual focus, browser zoom and Desktop/Mobile Lighthouse remain unverified. No screenshot permission was granted.
 
 ### SP-03 — Tailwind equivalent
 
