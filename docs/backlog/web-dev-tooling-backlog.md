@@ -33,6 +33,7 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 | PUB-09 | Document publishing for contributors | 8 | 9 | 9 | 648 | Done |
 | TOOL-02 | Make GitHub links discoverable | 8 | 9 | 10 | 720 | Done |
 | TOOL-04 | One root package | 8 | 10 | 9 | 720 | Ready |
+| TOOL-05 | Change-aware testing | 10 | 10 | 9 | 900 | Ready |
 
 ## 1. Change-aware testing
 
@@ -281,6 +282,15 @@ For learners maintaining the repository. Explain the move from practice to the r
 **Acceptance criteria**
 
 - [ ] Write docs/guides/root-tooling.md with a Mermaid diagram and a reproducible example.
+- [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
+
+### TOOL-05 Change-aware testing
+
+For learners maintaining the repository. Trace a garage edit and a shared edit through local selection, the CI matrix and its aggregate status.
+
+**Acceptance criteria**
+
+- [ ] Write docs/guides/change-aware-testing.md with a Mermaid diagram and a reproducible example.
 - [ ] Add the page to DocFX Engineering, verify the example and generated links, and inspect diagram rendering.
 
 ## Final PR evidence
