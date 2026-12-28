@@ -8,7 +8,7 @@ ICE multiplies impact, confidence and ease on a 1–10 scale.
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| CSS-07 | Make the comparison the project entry point | 10 | 9 | 8 | 720 | In progress |
+| CSS-07 | Make the comparison the project entry point | 10 | 9 | 8 | 720 | Done |
 | CSS-08 | Capture all three dashboards and document them in the README | 10 | 9 | 9 | 810 | Blocked |
 
 ## Backlog items
@@ -19,10 +19,10 @@ Requires CSS-01 through CSS-06. Keep each framework isolated while letting learn
 
 **Acceptance criteria**
 
-- [ ] Start with failing route tests. Move the plain dashboard to plain.html and preserve the switcher. Link each version back to the index.
-- [ ] Build a responsive comparison with three live links. Verify all four routes in the isolated Pages build. CSS-08 adds the approved images before publication.
+- [x] Start with failing route tests. Move the plain dashboard to plain.html and preserve the switcher. Link each version back to the index.
+- [x] Build a responsive comparison with three live links. Verify all four routes in the isolated Pages build. CSS-08 adds the approved images before publication.
 
-**Completion** Pending route tests.
+**Completion** Four dashboard tests and one publishing test failed before routing changed. All 4 dashboard and 31 publishing checks then passed. Keyboard links and return paths work at 375px and 1440px. The Bootstrap summary needed flex-row to override the card direction. DocFX passed without warnings.
 
 ### CSS-08 Capture all three dashboards and document them in the README
 

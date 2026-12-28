@@ -2,11 +2,20 @@ import { readFileSync } from 'node:fs'
 import { JSDOM } from 'jsdom'
 import { expect, test } from 'vitest'
 
-const pages = ['index', 'bootstrap', 'tailwind']
+const pages = ['plain', 'bootstrap', 'tailwind']
+
+test('the project index links to each live dashboard', () => {
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
+  const { document } = new JSDOM(html).window
+  expect(
+    [...document.querySelectorAll('main article h2 a')].map((a) => a.getAttribute('href')),
+  ).toEqual(pages.map((page) => './' + page + '.html'))
+})
 for (const name of pages) {
   test(name + ' presents the workshop dashboard', () => {
     const html = readFileSync(new URL('./' + name + '.html', import.meta.url), 'utf8')
     const { document } = new JSDOM(html).window
+    expect(document.querySelector('header a[href="./index.html"]').textContent).toContain('Compare')
     expect(document.querySelector('nav [aria-current=page]').getAttribute('href')).toBe(
       './' + name + '.html',
     )

@@ -112,3 +112,15 @@ form.card {
 .nav-link:focus-visible {
   outline: 2px solid white;
 }
+
+.return-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+.return-link:hover {
+  text-decoration: underline;
+}
+.return-link:focus-visible {
+  outline-color: white;
+}

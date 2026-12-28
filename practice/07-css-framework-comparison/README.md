@@ -6,13 +6,13 @@ Use Node 24 from the repository root. On a fresh checkout, run `npm ci --prefix 
 npm run dev --prefix practice -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open [the dashboard](http://127.0.0.1:5173/07-css-framework-comparison/) and switch versions in the header. Each link loads a separate page with the same sample data. Switching resets the form and open details. Stop Vite with Ctrl+C.
+Open [the comparison](http://127.0.0.1:5173/07-css-framework-comparison/) and choose a dashboard. Switch versions in its header. Each link loads a separate page with the same sample data. Switching resets the form and open details. Stop Vite with Ctrl+C.
 
-| Version | Markup | Styles |
-| --- | --- | --- |
-| Plain CSS | [index.html](index.html) | [index.css](index.css) |
+| Version   | Markup                           | Styles                         |
+| --------- | -------------------------------- | ------------------------------ |
+| Plain CSS | [plain.html](plain.html)         | [index.css](index.css)         |
 | Bootstrap | [bootstrap.html](bootstrap.html) | [bootstrap.css](bootstrap.css) |
-| Tailwind | [tailwind.html](tailwind.html) | [tailwind.css](tailwind.css) |
+| Tailwind  | [tailwind.html](tailwind.html)   | [tailwind.css](tailwind.css)   |
 
 All three use [the same palette](palette.css) and [local email validation](validation.js). Use Vite to compile the framework imports.
 
@@ -26,4 +26,4 @@ npm run build:project --prefix practice -- frameworks
 npm run test:publishing --prefix practice
 ```
 
-The isolated build writes all three HTML files and their assets to `practice/dist/07-css-framework-comparison/`.
+The isolated build writes the landing page, three dashboards and their assets to `practice/dist/07-css-framework-comparison/`.

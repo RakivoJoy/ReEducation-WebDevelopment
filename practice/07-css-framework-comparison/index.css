@@ -203,3 +203,15 @@ dd {
   font-weight: 600;
   padding-inline: 1.5rem;
 }
+
+.return-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+.return-link:hover {
+  text-decoration: underline;
+}
+.return-link:focus-visible {
+  outline-color: white;
+}

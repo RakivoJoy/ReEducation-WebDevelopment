@@ -1,4 +1,4 @@
-export const dashboardPages = ['index.html', 'bootstrap.html', 'tailwind.html']
+export const dashboardPages = ['index.html', 'plain.html', 'bootstrap.html', 'tailwind.html']
 
 export const projects = {
   html: '01-html-css',

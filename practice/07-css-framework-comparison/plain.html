@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plain CSS | Workshop overview</title>
+    <link rel="stylesheet" href="./index.css" />
+    <script type="module" src="./validation.js"></script>
+  </head>
+  <body class="dashboard">
+    <header class="mast">
+      <div class="shell row">
+        <a href="./index.html" class="return-link brand"
+          ><svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M2 8 13 2 24 8 13 14Z M2 13l11 6 11-6 M2 18l11 6 11-6" />
+          </svg>
+          Compare versions</a
+        >
+        <nav aria-label="CSS implementation" class="switch small strong">
+          <a class="choice" href="./plain.html" aria-current="page">Plain CSS</a
+          ><a class="choice" href="./bootstrap.html">Bootstrap</a
+          ><a class="choice" href="./tailwind.html">Tailwind</a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="row title">
+        <h1 class="heading">Workshop overview</h1>
+        <time datetime="2026-10-14" class="small strong">Wednesday, 14 October 2026</time>
+      </div>
+      <dl class="panel metrics">
+        <div class="metric">
+          <dt class="small strong">Workshops</dt>
+          <dd class="number accent">3</dd>
+        </div>
+        <div class="metric">
+          <dt class="small strong">Seats booked</dt>
+          <dd class="number accent">54</dd>
+        </div>
+        <div class="metric">
+          <dt class="small strong">Seats left</dt>
+          <dd class="number accent">18</dd>
+        </div>
+      </dl>
+      <h2 class="section">Today’s sessions</h2>
+      <div class="sessions">
+        <article class="panel session">
+          <div class="row small strong">
+            <time>09:00</time> <span class="badge open">Open</span>
+          </div>
+          <h3 class="topic">Flexbox essentials</h3>
+          <div class="bottom">
+            <label class="small"
+              >18 of 24 seats booked<progress class="meter" max="24" value="18"></progress
+            ></label>
+            <details class="info">
+              <summary class="strong accent">Session details</summary>
+              <p>Arrange a responsive toolbar with flex-wrap. Studio 1 · 60 min</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel session">
+          <div class="row small strong">
+            <time>11:00</time> <span class="badge full">Full</span>
+          </div>
+          <h3 class="topic">Accessible navigation patterns</h3>
+          <div class="bottom">
+            <label class="small"
+              >24 of 24 seats booked<progress class="meter" max="24" value="24"></progress
+            ></label>
+            <details class="info">
+              <summary class="strong accent">Session details</summary>
+              <p>Build a menu that works with a keyboard. Studio 2 · 60 min</p>
+            </details>
+          </div>
+        </article>
+        <article class="panel session">
+          <div class="row small strong">
+            <time>14:00</time> <span class="badge open">Open</span>
+          </div>
+          <h3 class="topic">Design tokens</h3>
+          <div class="bottom">
+            <label class="small"
+              >12 of 24 seats booked<progress class="meter" max="24" value="12"></progress
+            ></label>
+            <details class="info">
+              <summary class="strong accent">Session details</summary>
+              <p>Create a reusable color palette. Studio 3 · 60 min</p>
+            </details>
+          </div>
+        </article>
+      </div>
+      <form class="panel check">
+        <label for="email" class="strong">Email for session updates</label>
+        <div class="actions">
+          <input
+            id="email"
+            type="email"
+            required
+            autocomplete="off"
+            placeholder="alex@example.test"
+            class="address"
+          />
+          <button class="button">Check email</button>
+        </div>
+        <output class="small">Local check only. Nothing is sent or saved.</output>
+      </form>
+    </main>
+  </body>
+</html>

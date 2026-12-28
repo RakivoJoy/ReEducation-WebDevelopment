@@ -14,7 +14,7 @@ test('publishes the three dashboard pages together with relative styles', async 
   const name = '07-css-framework-comparison'
   const folder = join(site, 'practice', name)
   await assemble(docs, root, { practice: { [name]: true } })
-  for (const page of ['index', 'bootstrap', 'tailwind']) {
+  for (const page of ['index', 'plain', 'bootstrap', 'tailwind']) {
     const html = readFileSync(join(folder, page + '.html'), 'utf8')
     const styles = [...html.matchAll(/href="(\.\/assets\/[^"]+\.css)"/g)]
     expect(styles.length).toBeGreaterThan(0)

@@ -1,0 +1,77 @@
+@import './palette.css';
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--navy);
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(92%, 90rem);
+  margin: auto;
+}
+header {
+  color: white;
+  background: var(--navy);
+  font-weight: 600;
+}
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  margin: 1em 0 0.3em;
+}
+main > p {
+  font-size: 1.125rem;
+  max-width: 62ch;
+}
+section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+article {
+  flex: 1 1 21rem;
+  min-width: 0;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #1725541a;
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--teal);
+}
+h2 a {
+  display: flex;
+  justify-content: space-between;
+}
+code {
+  display: block;
+  margin-top: auto;
+  padding: 1rem;
+  background: var(--mist);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
