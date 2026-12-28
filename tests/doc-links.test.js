@@ -152,10 +152,23 @@ test.runIf(import.meta.env.MODE === 'docfx' || existsSync(join(site, 'manifest.j
     await verify(site, siteFiles(site), true)
     const home = new JSDOM(read(site, 'index.html'))
     const doc = home.window.document
+    const headings = doc.querySelectorAll('article :is(h1,h2,h3,h4,h5,h6)')
+    let previous = 0
+    for (const heading of headings) {
+      const level = Number(heading.tagName.slice(1))
+      expect(level, heading.textContent).toBeLessThanOrEqual(previous + 1)
+      previous = level
+    }
     const source = doc.querySelector('article a.repository-link')
     expect(source?.href).toBe('https://github.com/RakivoJoy/ReEducation-WebDevelopment')
     expect(source.textContent.trim()).toBe('View on GitHub')
     expect(source.querySelector('.bi-github[aria-hidden="true"]')).toBeTruthy()
+    const docs = doc.querySelector('article .bi-book')?.closest('a')
+    expect(docs?.href).toBe('https://rakivojoy.github.io/ReEducation-WebDevelopment/')
+    expect(docs.textContent.trim()).toBe('Read the DocFX site')
+    const profile = doc.querySelector('article .bi-linkedin')?.closest('a')
+    expect(profile?.href).toBe('https://www.linkedin.com/in/rakiv-joy/')
+    expect(profile.textContent.trim()).toBe('View LinkedIn profile')
     expect(doc.querySelector('footer a')?.href).toBe('https://github.com/RakivoJoy')
     home.window.close()
   },

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, expect, onTestFinished as cleanup } from 'vitest'
 import { assemble } from '../../scripts/publishing/pages.js'
+import { practiceEntries } from '../../scripts/publishing/selection.js'
 
 const exercise = (name, enabled = true) => ({ ...settings.exercises[name], enabled })
 
@@ -12,11 +13,47 @@ const deployed = 'https://rakivojoy.github.io/ReEducation-WebDevelopment/'
 const links = `<a href="${deployed}practice/">Practice</a> <a href="${deployed}exercises/">Exercises</a>`
 const originalHome = `<article>${links}</article>`
 
+test('README links use the published catalogue titles', () => {
+  const sections = readFileSync('README.md', 'utf8').split(/^## /m).slice(1)
+  function catalogue(path) {
+    const url = `${deployed}${path}/`
+    const section = sections.find((text) => text.split('\n')[0].trimEnd().endsWith(`](${url})`))
+    expect(section, `Missing README heading linking to ${url}`).toBeDefined()
+    return section
+  }
+  const practice = catalogue('practice')
+  const exercises = catalogue('exercises')
+  for (const [name, enabled] of Object.entries(settings.practice)) {
+    if (enabled)
+      expect(practice).toContain(`[${practiceEntries[name].title}](${deployed}practice/${name}/)`)
+  }
+  for (const [name, { enabled, title }] of Object.entries(settings.exercises)) {
+    if (enabled)
+      expect(exercises).toContain(
+        `[${name.split('-')[0]} — ${title}](${deployed}exercises/${name}/)`,
+      )
+  }
+})
+
+test('the preview links only to demos included in this build', async () => {
+  const { docs, root, site, config } = garageFixture(cleanup)
+  const article = `<article><a href="${deployed}exercises/01-garage-flexbox/">Garage</a><a href="${deployed}practice/02-javascript/">Search</a></article>`
+  writeFileSync(join(docs, 'index.html'), article)
+  await assemble(docs, root, config)
+  expect(readFileSync(join(site, 'index.html'), 'utf8')).toContain(
+    '<article><a href="exercises/01-garage-flexbox/">Garage</a>Search</article>',
+  )
+})
+
 test('publishes the three dashboard pages together with relative styles', async () => {
   const { docs, root, site } = garageFixture(cleanup)
   const name = '07-css-framework-comparison'
   const folder = join(site, 'practice', name)
   await assemble(docs, root, { practice: { [name]: true } })
+  const catalogue = readFileSync(join(site, 'practice/index.html'), 'utf8')
+  expect(catalogue).toContain('<h1>Practice Experiments</h1>')
+  expect(catalogue).toContain('<p>Compare the same workshop layout')
+  expect(catalogue).not.toContain('03-react')
   for (const page of ['index', 'plain', 'bootstrap', 'tailwind']) {
     const html = readFileSync(join(folder, page + '.html'), 'utf8')
     const styles = [...html.matchAll(/href="(\.\/assets\/[^"]+\.css)"/g)]
@@ -25,6 +62,7 @@ test('publishes the three dashboard pages together with relative styles', async 
   }
   await assemble(docs, root, { practice: { [name]: false } })
   expect(existsSync(folder)).toBe(false)
+  expect(existsSync(join(site, 'practice/index.html'))).toBe(false)
 })
 
 /** Create a disposable repository with only the files needed for a garage build. */

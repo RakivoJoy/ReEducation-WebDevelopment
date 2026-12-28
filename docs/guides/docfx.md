@@ -32,7 +32,7 @@ Record build warnings, test results and any unavailable URLs. Distinguish networ
 
 ### GitHub
 
-GitHub renders the root README as Markdown. Open **Practice projects** or **Exercises** to browse the deployed catalogues.
+GitHub renders the root README as Markdown. Open **Practice Experiments** or **Exercises** to browse the deployed catalogues, or follow a project link directly.
 
 ### Standalone DocFX
 
@@ -40,7 +40,7 @@ DocFX expands the README include in `docs/index.md` and applies the modern templ
 
 ### Combined Pages
 
-`scripts/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. It finds the two catalogue links by their destinations. Each enabled link becomes relative to the preview. For an empty catalogue the text stays in place without a link. Individual demos appear only in their catalogue.
+`scripts/publishing/pages.js` copies the DocFX output and edits the copy of `index.html`. Links to enabled catalogues and demos become relative to the preview. Disabled destinations keep their text or image without a link. See [which index files a rebuild replaces](publishing-pipeline.md#which-index-files-does-a-rebuild-replace).
 
 The browser applies CSS, responds to theme changes and renders Mermaid. Changing a publication flag requires a rebuild. Refreshing a running browser alone cannot add a project.
 
@@ -78,7 +78,7 @@ Edit `publish.json` in the repository root. This complete example selects React 
 - For practice, set a flag to `true` to include the example. Use JSON booleans without quotes.
 - Set it to `false` or remove the entry to remove the route, its files and its links on the next successful deployment. The repository and any previously downloaded copies remain public or available to their owners.
 - Empty both `practice` and `exercises` with `{}` for documentation alone. Keep `PUBLISH_DOCFX` enabled so the deployment replaces the previous site.
-- Unknown enabled names and enabled apps stop the build. Register new Vite pages in `titles` in `scripts/publishing/selection.js` and test their relative assets before enabling them.
+- Unknown enabled names and enabled apps stop the build. Register a title and description in `practiceEntries` in `scripts/publishing/selection.js` and test relative assets before enabling a new practice page. Add each published demo to the root README using its catalogue title.
 
 The local launcher is `practice/index.html`. Pages generates its own catalogues from enabled titles. Preserve the exact case of `practice/04-Idle-Garage-Simulator/`. Run `npm run test:publishing` from the root to verify the manifest and generated routes.
 
@@ -110,7 +110,7 @@ node scripts/publishing/build.js
 dotnet docfx serve dist/pages
 ```
 
-Open [the preview](http://localhost:8080/). Compare **Practice projects** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Follow the Exercises link, check the numbered descriptions and follow the link back home. Open `/exercises/04-smartparking-dashboard/`, switch to `plain.html` and back, and check `generated/tailwind.css` under that folder. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled demo should return 404. Restore the original manifest entries and rebuild after experimenting. Disabling the last entry removes the catalogue route and leaves its description unlinked.
+Open [the preview](http://localhost:8080/). Compare **Practice Experiments** and **Exercises** with your actual flags. The example above enables React, but the repository currently leaves React disabled. Follow the Exercises link, check the numbered descriptions and follow the link back home. Open `/exercises/04-smartparking-dashboard/`, switch to `plain.html` and back, and check `generated/tailwind.css` under that folder. Stop with Ctrl+C. After a flag change, rerun the last two commands. A disabled demo should return 404. Restore the original manifest entries and rebuild after experimenting. Disabling the last entry removes the catalogue route and leaves its description unlinked.
 
 ## GitHub Actions
 

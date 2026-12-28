@@ -1,11 +1,38 @@
-export const titles = {
-  '07-css-framework-comparison': 'Workshop dashboard: Plain CSS, Bootstrap and Tailwind',
-  '06-nebula-look-test': 'Nebula Drifter',
-  '01-html-css': 'HTML and CSS',
-  '02-javascript-basic': 'JavaScript Basic',
-  '02-javascript': 'JavaScript modules',
-  '03-react': 'React',
-  '04-Idle-Garage-Simulator': 'Idle Garage Simulator',
+export const practiceEntries = {
+  '07-css-framework-comparison': {
+    title: 'Workshop dashboard in plain CSS, Bootstrap and Tailwind',
+    description:
+      'Compare the same workshop layout across three stylesheets. Resize the window to see how each dashboard adapts.',
+  },
+  '06-nebula-look-test': {
+    title: 'Nebula Drifter plasma flight',
+    description:
+      'Steer a strand of plasma through four regions and watch its trail change as you fly.',
+  },
+  '01-html-css': {
+    title: 'Static course catalogue in HTML and CSS',
+    description:
+      'Explore three course cards and see how the layout adapts to a narrow screen without JavaScript.',
+  },
+  '02-javascript-basic': {
+    title: 'Course search with basic JavaScript',
+    description:
+      'Type a course name to hide unmatched cards, then clear the field to show them all again.',
+  },
+  '02-javascript': {
+    title: 'Course search with JavaScript modules',
+    description:
+      'Filter the same courses and compare how separate modules handle input and render the results.',
+  },
+  '03-react': {
+    title: 'Course search with React',
+    description:
+      'Type in a controlled input and see how React updates the list from component state.',
+  },
+  '04-Idle-Garage-Simulator': {
+    title: 'Idle Garage Simulator',
+    description: 'Earn coins from passing traffic, upgrade parking bays and expand your workshop.',
+  },
 }
 
 const component =
@@ -41,7 +68,7 @@ function validateExercise(name, entry, folders) {
   }
 }
 
-const registry = { practice: titles, exercises: {}, apps: {} }
+const registry = { practice: practiceEntries, exercises: {}, apps: {} }
 
 /** Validate the JSON boundary before using any folder name in a build path. */
 function select(config, category) {

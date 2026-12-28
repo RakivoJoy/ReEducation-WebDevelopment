@@ -72,7 +72,13 @@ main:has(#frontend-field-notes) #breadcrumb { display: none; }
   letter-spacing: -.03em;
   margin-bottom: .2em;
 }
-#frontend-field-notes + p { font-size: 1.15rem; max-width: 64ch; }
+#frontend-field-notes + p:has(.repository-link) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  font-size: 1.15rem;
+  max-width: none;
+}
 #highlights + ul, #catalogue + ul {
   padding: 0;
   list-style: none;
@@ -120,10 +126,10 @@ article a.repository-link:is(:hover, :focus-visible) {
   text-decoration: underline;
 }
 
-body:has(.repository-link) :is(#affix .link-secondary, footer.text-secondary) {
+body :is(#affix .link-secondary, footer.text-secondary) {
   color: var(--teal) !important;
 }
-body:has(.repository-link) .next span { opacity: 1; }
+#nextArticle :is(.prev, .next) > span { opacity: 1; }
 body:has(.repository-link) footer a {
   display: inline-block;
   padding-block: .4rem;
