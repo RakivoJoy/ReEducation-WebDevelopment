@@ -24,12 +24,12 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet tool restore
       - run: dotnet docfx docfx.json
-      - name: Verify generated and Markdown links
-        run: dotnet test scripts/DocLinks
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm ci --prefix practice
+      - name: Verify generated and Markdown links
+        run: npm run test:links --prefix practice
       - run: node practice/publishing/build.js
       - name: Run Vitest before publishing
         if: github.event_name == 'push'
