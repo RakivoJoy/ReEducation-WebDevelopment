@@ -17,8 +17,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. Dependencies take 
 | SP-08 | Classic and Midnight palettes | 9 | 8 | 7 | 504 | Done |
 | SP-09 | Tailwind directory entry point | 9 | 9 | 9 | 729 | Done |
 | SP-05 | Repair confirmation | 10 | 8 | 6 | 480 | Done |
-| SP-06 | Quality review | 10 | 9 | 6 | 540 | In progress |
-| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | In progress |
+| SP-06 | Quality review | 10 | 9 | 6 | 540 | Done |
+| SP-07 | Learner guide and evidence | 8 | 9 | 8 | 576 | Done |
 | SP-10 | Bootstrap 5 comparison | 9 | 9 | 8 | 648 | Optional |
 | SP-11 | Bulma comparison | 7 | 9 | 8 | 504 | Optional |
 | SP-12 | Pico CSS comparison | 7 | 8 | 8 | 448 | Optional |
