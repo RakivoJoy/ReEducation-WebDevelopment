@@ -37,6 +37,8 @@ ICE = Impact × Confidence × Ease, each scored from 1 to 10. The table follows 
 
 ### TOOL-01 Run affected-project tests locally and in CI
 
+**Evidence** — Disposable local clone selected html, react and basic for unstaged, staged and untracked paths. Push and triple-dot PR comparisons selected all for shared changes, HEAD returned empty, missing history and FORCE_FULL selected all. Git Bash ran the workflow aggregate with errexit. Success and empty/skipped passed. Failed matrix, failed detection and unexpected skip failed. The shared homepage change selected all 210 tests in 5.40 s. Hosted event delivery remains unverified.
+
 **Evidence** — Workflow change ran 194 tests in 4.73 s. Hosted matrix, aggregate status and nightly runs pending PR evidence. ROOT-07 covers test:affected, full test, run-tests override and project registration.
 
 **Evidence** — Node 24.24 baseline 190 tests in 59 files (5.46 s). Missing selector failed first. Shared package change selected all 194 tests in 60 files (4.84 s), all passed.
