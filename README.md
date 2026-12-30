@@ -1,12 +1,12 @@
 # Frontend field notes
 by Rakiv ☀️ Joy
 
-After several years in Game Production and Product Management, I’m returning to my roots in software engineering through a full-stack development course and hands-on experiments. This project documents my journey in modern frontend development, exploring technologies, design patterns and engineering practices. Alongside traditional development, I’m experimenting with AI-assisted development and agentic engineering workflows. My goal is to combine my experience in Product, Engineering and AI to build high-quality software.
+After several years in Game Production and Product Management, I’m returning to software engineering through a full-stack development course and hands-on experiments. This project documents my journey in modern frontend development, exploring technologies, design patterns and engineering practices. Alongside traditional development, I’m experimenting with AI-assisted development and agentic engineering workflows. My goal is to combine my experience in Product, Engineering and AI to build high-quality software.
 
 
 ![EALC](docs/guides/images/ealc.svg)
 
- I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. 
+ I developed the **Educational AI Development Lifecycle** to learn with AI while keeping ownership of my decisions. I start with a prediction and test it against what the code actually does. AI quizzes me afterwards and comes with answers and explanations.
  
  [Explore the eight EALC steps](#learning-with-ai---ealc)
 
