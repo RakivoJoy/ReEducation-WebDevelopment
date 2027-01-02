@@ -23,7 +23,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Verified locally |
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Verified locally |
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
-| MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
+| MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | In progress |
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
@@ -176,11 +176,15 @@ Start with baseline before MEM-01; repeat after MEM-01–06.
 Depends on MVP items; update relevant docs with each delivered PR rather than delaying all documentation.
 
 **Acceptance criteria**
-- [ ] Update README, applicable guides (development workflow, EALC, root tooling, change-aware testing), learning index and DocFX navigation. Document scoped commands, skills, handovers, scaffold and selection fallback.
-- [ ] Run affected tests, full verification at required gate, link checks and DocFX build; record warnings and missing hosted/manual evidence.
+- [x] Update README, applicable guides (development workflow, EALC, root tooling, change-aware testing), learning index and DocFX navigation. Document scoped commands, skills, handovers, scaffold and selection fallback.
+- [x] Run affected tests, full verification at required gate, link checks and DocFX build; record warnings and missing hosted/manual evidence.
 - [ ] Show the human a fresh-session handover, a scoped exercise test and a scaffold dry-run. Obtain required explicit acceptance before starting another Educational batch. Only a human approves/merges PRs.
 
-**Completion** — Pending.
+**Local evidence** — `npm run test:affected` selected the full suite for shared changes and passed 217 tests across 62 files. Lint, format check, type check, practice build, DocFX link checks (9/9) and combined Pages assembly passed. DocFX reported the two baseline screenshot link warnings. Vite reported a chunk above 500 kB. Hosted CI and manual browser/visual checks were not run. Static exercises without Vitest suites remain covered by their own manual page checks and the publishing fixtures; exercise-specific lint and build coverage remains follow-up work for [TOOL-01](web-dev-tooling-backlog.md#tool-01-run-affected-project-tests-locally-and-in-ci).
+
+**Demonstration** — From the root, `npm run test:smartparking` ran 12 tests in one file. `node scripts/new-project.mjs --dry-run --test exercise example-demo javascript` prints the planned project paths without creating them. The fresh-session handover demonstration remains pending.
+
+**Commit scope** - Document agent workflow and project adoption.
 
 ### MEM-10 — Split agent presets into on-demand files
 

@@ -110,6 +110,8 @@ block-beta
 
 With Node 24.15 or later in the 24 series, run `npm ci` and `npm run dev` at the repository root. Use `npm run test:affected` for local edits or `npm test` for the full suite. See [verification](docs/guides/development-workflow.md#verification-scope).
 
+See the [development workflow](docs/guides/development-workflow.md) for [scaffolding a project](docs/guides/development-workflow.md#scaffold-a-project) or carrying work into a [fresh agent session](docs/guides/agent-handover.md).
+
 ## Documentation
 
 Use the [React, JavaScript and TypeScript comments guide](docs/guides/frontend-comments.md) for source documentation and editor hints.

@@ -6,7 +6,23 @@ Run `npm ci` at the root. Use `npm run test:affected` to print the local changes
 
 Feature pushes compare the previous tip and PRs use the base merge point. The `run-tests` label requests full coverage. Main pushes, manual Verify runs and nightly checks run everything. The Vitest status combines matrix results.
 
-Register named practice folders in `practice/projects.js`, add a matching root script and test selection in `tests/publishing/affected.test.js`. Keep shared inputs on the full path unless all consumers are mapped. Check discovery with `npm test`.
+Register practice folders and their aliases in `practiceEntries`, and exercises with tests in `testProjects`, in `practice/projects.js`. Add a matching root script when a convenience alias is useful. Vitest and the affected selector share the project map. For SmartParking, use `npm run test:smartparking`. Static exercises without Vitest suites use their README checks and keep the conservative full-test fallback for source changes. Keep shared inputs on the full path unless all consumers are mapped. Check discovery with `npm test`.
+
+## Scaffold a project
+
+From the repository root, preview the paths before creating a folder. Choose `exercise` or `practice`, a lowercase slug, and `static`, `javascript`, or `react`. Add `--test` for a Vitest smoke test.
+
+```powershell
+node scripts/new-project.mjs --dry-run --test exercise example-demo javascript
+node scripts/new-project.mjs --test exercise example-demo javascript
+npm exec -- vite exercises/example-demo
+npm exec -- vite build exercises/example-demo
+npm test -- exercises/example-demo/page.test.mjs
+```
+
+The scaffold uses the root toolchain. It creates a project folder with its own README, page and styles, plus the chosen entry point and optional test. The test runs under Vitest's `other` project until you register a scoped project. A static project without tests still needs its page checks. Use a numbered exercise slug such as `05-example-demo` if you plan to [register it for publication](docfx.md#register-a-static-exercise). Update navigation and publication configuration separately when needed.
+
+To roll back an unused scaffold, first check `git status --short` and inspect the generated folder for work to preserve. Remove only that folder. If you registered or linked the project separately, revert those edits separately.
 
 Limit checks to the affected project. From the repository root with Node 24 and dependencies installed, use these commands for garage-only work.
 
@@ -20,6 +36,12 @@ npm run build:project -- garage
 The test alias is equivalent to `npm test -- --project garage`. Substitute the project name and folder from `practice/projects.js`. Include JSX and TypeScript extensions where used. Type checking currently covers only React. The isolated build writes to the selected folder under `practice/dist/`.
 
 For shared changes, explain which consumers are affected and run their checks. Validate publication settings with `npm run test:publishing` and the [combined Pages build](docfx.md). For documentation alone, check affected links and examples and follow the DocFX guide. Run [full verification](#full-verification) for repository-wide or uncertain impact, before merging or on request. Record scope and any gaps.
+
+CI's frontend build still runs the root practice build. Root lint and formatting scripts cover `practice/`, `scripts/`, and `tests/`. For a static exercise, follow its README and verify the actual page, keyboard interactions, and production publishing output when applicable. A named Vitest project adds test coverage for that project and does not extend the root lint or build scope.
+
+## Agent workflows
+
+Choose a [preset](../../AGENTS.md#agentic-coding-presets) before working. Engineering is the default. Codex clients with repository skill discovery can use `ealc-ticket`, `scoped-verification`, and `pr-review` for their matching tasks. Follow the [EALC](ealc.md), this verification guide, or the [PR review guide](agentic-ai-pull-request.md) when skill discovery is unavailable. Use the [handover template](agent-handover.md) to start a fresh session and the [lessons index](../learnings/INDEX.md) when prior evidence is relevant.
 
 ## Full verification
 

@@ -97,3 +97,5 @@ Follow the [PR walkthrough](agentic-ai-pull-request.md) to inspect the branch, c
 ## Test from the first page
 
 Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix. With an approved final quiz, collect predictions before discussing the results at the end.
+
+If the session changes before the review checkpoint, use the [handover template](agent-handover.md). Record the prediction, implementation ownership, evidence, and whether the developer has accepted the current batch.

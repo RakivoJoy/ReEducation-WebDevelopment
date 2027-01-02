@@ -58,6 +58,12 @@
       href: development-workflow.md#git-branch-policy
     - name: Working agreement
       href: ../../AGENTS.md
+    - name: Agent working procedures
+      href: agent-working-procedures.md
+    - name: Agent handover
+      href: agent-handover.md
+    - name: Scaffold a project
+      href: development-workflow.md#scaffold-a-project
     - name: ICE template
       href: ../templates/ICE-BACKLOG.md
     - name: DocFX
