@@ -9,8 +9,11 @@ test('shows the recorded before-and-after values and explains the result', () =>
       'utf8',
     ),
   )
-  const page = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
+  const page = readFileSync(new URL('./local.html', import.meta.url), 'utf8')
   const { document } = new JSDOM(page).window
+  expect(document.querySelector('nav a[href="./index.html"]')?.textContent).toBe(
+    'Local benchmark comparison',
+  )
 
   for (const metric of ['inputTokens', 'seconds']) {
     const chart = document.getElementById(metric).closest('section')
@@ -27,8 +30,11 @@ test('shows local chart medians, sample counts, ranges and outcomes from the JSO
     JSON.parse(readFileSync(new URL(`../../docs/benchmarks/${name}.json`, import.meta.url), 'utf8'))
   const workflows = readData('monorepo-efficiency-local-workflows')
   const model = readData('monorepo-efficiency-local-model')
-  const page = readFileSync(new URL('./local.html', import.meta.url), 'utf8')
+  const page = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
   const { document } = new JSDOM(page).window
+  expect(document.querySelector('nav a[href="./local.html"]')?.textContent).toBe(
+    'Hosted Codex benchmark',
+  )
   const revisions = ['e283319', 'd9fe702']
   const seconds = (value) => `${value.toFixed(3)} s`
   const range = ([min, max]) => `${min.toFixed(3)}–${max.toFixed(3)} s`

@@ -218,7 +218,7 @@ Repeat the five MEM-08 baseline prompts against `d9fe702`. Preserve the baseline
 
 - [x] Record the five read-only follow-up runs and their answer checks.
 - [x] Store the sanitized [benchmark data](../benchmarks/monorepo-efficiency.json) and describe the limits of the comparison.
-- [x] Add a [Markdown comparison](../benchmarks/monorepo-efficiency.md) and an [HTML visualization](../../practice/08-monorepo-effiency/index.html) with the same measurements.
+- [x] Add a [Markdown comparison](../benchmarks/monorepo-efficiency.md) and an [HTML visualization](../../practice/08-monorepo-effiency/local.html) with the same measurements.
 
 **Evidence** — The five follow-up sessions matched the expected answers. Total wall time went from 76.3 to 84.5 seconds and input tokens went from 327,683 to 348,506. Default instruction files went from 13,450 to 8,363 bytes. One run per task does not establish variance or attribute the changes to the preset split. The follow-up fulfills the five-run comparison in MEM-08. Separate skill and preset invocation checks remain open.
 
@@ -260,11 +260,13 @@ Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue 
 - [x] Give offline workflow measurements and local-model measurements their own charts and tables. Show sample counts, median and range, and answer correctness for the agent runs. Link to the underlying data and explain what each benchmark measures. Display unavailable baselines explicitly.
 - [x] Check the chart and table values against the JSON, include the page in the Vite and combined Pages builds, and verify both directions of navigation in the local built artifact. Record link, responsive, keyboard, and applicable accessibility evidence. Live publication follows the existing Pages workflow and human PR review.
 
-**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/local.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Both reports build with Vite and the combined Pages pipeline. The full affected run passed 219 tests in 63 files. Lint, scoped Prettier, typecheck, and all nine DocFX link checks passed. The builds emitted the existing Vite chunk and two DocFX screenshot-link warnings.
+**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/index.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Both reports build with Vite and the combined Pages pipeline. The full affected run passed 219 tests in 63 files. Lint, scoped Prettier, typecheck, and all nine DocFX link checks passed. The builds emitted the existing Vite chunk and two DocFX screenshot-link warnings.
 
 **Local Pages verification** — The built hosted and local routes and their same-origin styles served HTTP 200 on loopback. Dedicated headless Chrome 159.0.8154.113 verified Tab and Shift+Tab order, visible focus, Enter navigation in both directions, accessible link names, main landmark and table roles, and no document-level horizontal overflow at 320 × 720, 390 × 844, 844 × 390, and 1280 × 900. Lighthouse 13.9.1 reported Accessibility 100 and SEO 100 together on both Desktop and Mobile for each report. These were emulated viewports. Live publication remains subject to human PR review.
 
 **Summary follow-up** — The local report now opens with the main workflow and model results and explains the separate hosted comparison. Both report tests and the local Pages build passed. Headless checks confirmed keyboard navigation and reflow at four viewport sizes. Lighthouse Accessibility and SEO remained at 100 on desktop and mobile.
+
+**Default report follow-up** — The local comparison now opens at `index.html`. The hosted report moved to `local.html` and both pages retain links to each other. The report tests, nine DocFX link checks, and combined Pages build passed. Both built routes passed keyboard and responsive checks and scored 100 Accessibility and 100 SEO on desktop and mobile.
 
 ## Commit history
 
