@@ -29,6 +29,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-12 | Publish the benchmark as a practice project | 7 | 9 | 8 | 504 | Done |
 | MEM-13 | Measure development workflows offline | 9 | 9 | 8 | 648 | Done |
 | MEM-14 | Repeat the five agent prompts with a local model | 8 | 7 | 6 | 336 | Done |
+| MEM-15 | Publish the local benchmark comparison | 8 | 9 | 8 | 576 | In progress |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -250,6 +251,16 @@ Use the five prompts and scoring context from the [existing benchmark data](../b
 - [x] Record wall time, shell calls, observed file reads, and reported token counts where available. Save sanitized run-level JSON under `docs/benchmarks/`. Report answer correctness, medians, ranges, and failures by task. Label unavailable metrics and explain what the results can establish for this model and machine.
 
 **Local evidence** — Completed 50 measured attempts with Qwen4-35B-A3B Q4_K_M and llama-server over loopback. The baseline scored 13/25 and the follow-up scored 24/25. The fixed nine-round limit stopped all five baseline attempts on SmartParking selection and scaffold, plus one follow-up SmartParking attempt. Two baseline handover answers omitted the staging and commit boundary. Failed sessions count in the timing and correctness summaries. Both checkouts remained clean. The [local model JSON](../benchmarks/monorepo-efficiency-local-model.json) records the prompts, pinned settings, tool activity, output and token counts, revision-specific scoring, and per-task summaries. Cached input token counts were unavailable.
+
+### MEM-15 — Publish the local benchmark comparison
+
+Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue who want to compare the original workflow with the revised monorepo setup.
+
+- [ ] Add a comparison page under the [existing benchmark practice project](../../practice/08-monorepo-effiency/index.html). Reuse its stylesheet, static HTML structure, paired charts, and accessible tables. Link the two pages in both directions. Keep the original hosted results available.
+- [x] Give offline workflow measurements and local-model measurements their own charts and tables. Show sample counts, median and range, and answer correctness for the agent runs. Link to the underlying data and explain what each benchmark measures. Display unavailable baselines explicitly.
+- [ ] Check the chart and table values against the JSON, include the page in the Vite and combined Pages builds, and verify both directions of navigation in the local built artifact. Record link, responsive, keyboard, and applicable accessibility evidence. Live publication follows the existing Pages workflow and human PR review.
+
+**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/local.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Build wiring, two-way navigation and browser verification are pending.
 
 ## Commit history
 
