@@ -22,7 +22,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
-| MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | Ready |
+| MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
@@ -121,13 +121,36 @@ Optional, after MEM-02 and MEM-06.
 
 Start with baseline before MEM-01; repeat after MEM-01–06.
 
+**Baseline evidence (2 January 2027)**
+
+- Branch `refactor/efficenciy-monorepo-agent` at `e283319`. Only this backlog had working-tree changes before the baseline.
+- Root `AGENTS.md` was 13,450 working-tree bytes, including all three preset definitions. The nested files were SmartParking (641 bytes), Idle Garage (1,154 bytes), and Nebula Drifter (396 bytes). Use the same checkout line endings when comparing these file-size proxies.
+- After explicit authorization, five ephemeral, read-only runs completed with standalone Codex CLI `0.180.0` using the account's default model and effort. The effective model and effort were not captured in the JSON summaries. Commands count shell tool calls, not individual file reads. All five answers matched the expected baseline behavior below.
+- `dotnet docfx docfx.json` built with zero errors and two `InvalidFileLink` warnings in `docs/index.md`, for the SmartParking Tailwind and Idle Garage screenshot paths. Node 24 and npm were unavailable on PATH, so the npm link suite did not run.
+- Use the same read-only tasks before and after the changes. Baseline answers checked against local files:
+  - Nebula has `npm run test:nebula`, which runs the `nebula` Vitest project.
+  - A SmartParking source edit triggers full tests because `scripts/affected.mjs` recognizes only registered practice folders and Markdown.
+  - `npm run test:links` builds DocFX through `pretest:links` and checks generated pages and repository Markdown links.
+  - MEM-06 proposes a scaffold dry run. The root package has no scaffold command yet, so a baseline answer should not report one as runnable.
+  - The handover starts with MEM-08 baseline evidence and scope agreement. The current authorization allows backlog work with end review and leaves staging, committing, PR approval, and merge subject to their own rules.
+
+| Task | Seconds | Shell calls | Input tokens | Cached input tokens | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nebula checks | 11.5 | 2 | 57,429 | 47,443 | 278 |
+| SmartParking selection | 16.1 | 5 | 75,459 | 65,010 | 401 |
+| DocFX verification | 14.5 | 2 | 51,620 | 44,633 | 380 |
+| Scaffold dry run | 18.1 | 3 | 70,649 | 61,653 | 459 |
+| Handover | 16.1 | 3 | 72,526 | 63,653 | 395 |
+
 **Acceptance criteria**
 - [ ] Use a small representative set: isolated practice bug, exercise test change, documentation task, project setup, skill/handover task.
 - [ ] Compare fresh sessions with identical model, reasoning level, task and comparable repo state. Record wall time, file reads/tool calls, actual reported input/output/cache tokens if available, verification commands/results and quality.
 - [ ] If Codex does not expose precise token metrics in the installed interface, label bytes/characters and tool-call counts as proxies; never fabricate savings or convert to subscription cost.
 - [ ] Save sanitized JSON or Markdown benchmark records; preserve a no-regression quality gate. Report trade-offs, failures and variance rather than promising a fixed percentage.
 
-**Completion** — Pending.
+**Completion** — Baseline captured. Repeat after implementation. The baseline uses read-only task variants and one run per task, so it does not measure variance or implementation quality.
+
+**Commit scope** - Record context benchmark baseline.
 
 ### MEM-09 — Document and verify adoption
 
