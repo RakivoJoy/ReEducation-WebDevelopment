@@ -1,0 +1,145 @@
+# Monorepo efficiency backlog
+
+Repository: RakivoJoy/ReEducation-WebDevelopment
+Destination: docs/backlog/monorepo-efficiency-backlog.md
+Default preset: Engineering
+Baseline: read-only audit of main, 30 December 2026.
+
+## Outcome and boundaries
+
+Reduce recurring Codex context, preserve reusable knowledge, and make new exercises/practices cheap to create, without splitting repositories or changing public portfolio URLs. Preserve root npm tooling, EALC, DocFX, ICE, protected main, explicit Git/commit permissions, screenshot privacy and human review. Read current applicable AGENTS.md and backlog before starting; reconcile changes since the audit. Do not duplicate existing TOOL-01 or ROOT-07 work; extend or link to their unfinished acceptance criteria. No new dependencies unless justified.
+
+## Prioritization
+
+ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not measurements. Dependencies override score order.
+
+| ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Ready |
+| MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Ready |
+| MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Ready |
+| MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | Blocked |
+| MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
+| MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
+| MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
+| MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | Ready |
+| MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
+
+Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
+
+## Backlog items
+
+### MEM-01 — Slim always-loaded agent context
+
+Evidence: root AGENTS.md was 13,315 bytes; three local AGENTS.md files already exist. Root guides cover many procedures.
+
+**Acceptance criteria**
+- [ ] Inventory current root/nested instructions, mandatory policies and overlaps with existing guides. Retain all security, permissions, preset defaults, human approval, scope, verification, branch and commit boundaries in enforceable instructions.
+- [ ] Prefer a compact root agreement (initial target 4–6 KB, not a hard cap if safety or clarity would suffer). Move detailed quiz rubrics, optional walkthroughs and procedural examples to named guides or later skills. Keep concise pointers and explicit reading triggers.
+- [ ] Keep local AGENTS.md only for genuinely distinct behavior; preserve the Nebula, Idle Garage and SmartParking rules. Reconcile any conflicting capture-retention rules with root privacy policy; request human resolution if unclear.
+- [ ] Add scoped navigation: read project README, active ticket, applicable instructions and only relevant guides; avoid scanning other projects or archive unless necessary. Root npm commands still run at root.
+- [ ] Validate that all previous mandatory behavior remains available and links resolve; compare byte counts and report savings without claiming measured token savings.
+
+**Completion** — Pending.
+
+### MEM-02 — Register exercises for affected tests
+
+Evidence: practice/projects.js and scripts/affected.mjs map practice paths only. SmartParking tests currently fall into Vitest's other group; editing exercise source triggers all tests. See docs/guides/change-aware-testing.md and TOOL-01.
+
+**Acceptance criteria**
+- [ ] Extend the existing registry and selection logic to cover exercises without breaking practice aliases, publishing checks or fallback for unknown/shared changes.
+- [ ] Give each exercise with tests an identifiable Vitest project; avoid aliases that claim coverage for nonexistent tests. Report zero-test/static exercises clearly and verify their relevant lint/build/manual checks.
+- [ ] Add selection regressions for a SmartParking edit, one practice edit, Markdown plus source, unrelated shared paths, root lockfile, mixed projects, new paths, deletions and failed Git comparison.
+- [ ] Preserve full verification for shared/uncertain impact, before merge as required, nightly/manual checks and the run-tests override.
+- [ ] Examine CI build/lint/typecheck scope separately: current root lint/format targets omit exercises and CI build is broad. Fix gaps or record a follow-up; do not silently reduce coverage.
+- [ ] Verify a single exercise edit does not run unrelated unit suites; shared changes still select all. Record local and hosted evidence separately.
+
+**Completion** — Pending.
+
+### MEM-03 — Capture reusable lessons and index them
+
+**Acceptance criteria**
+- [ ] Create docs/learnings/INDEX.md as a short routing table: topic, one-line takeaway, applicable technology, link.
+- [ ] Create small topic pages only where verified knowledge exists (e.g. testing, CSS/layout, React state, build tooling). Reuse or link existing guides, ADRs, walkthroughs and quiz results instead of duplicating them.
+- [ ] Use a consistent lesson format: problem, verified observation, reusable rule, limitations, source ticket/test/commit, date.
+- [ ] Add an end-of-ticket decision to every preset: record only meaningful reusable learning; otherwise leave evidence in the owning project. In Educational, preserve predictions, learner participation and approval gates.
+- [ ] Search the index selectively before related work and avoid loading all lesson pages into every session. Update outdated lessons rather than append conflicting advice.
+- [ ] Seed 2–3 grounded lessons from existing repository evidence; check links and DocFX navigation.
+
+**Completion** — Pending.
+
+### MEM-04 — Introduce on-demand agent skills
+
+Depends on MEM-01. Use current Codex documentation and the installed skill-creator where available. Proposed repo scope: .agents/skills/<name>/SKILL.md (verify actual discovery path for installed Codex CLI/IDE version).
+
+**Acceptance criteria**
+- [ ] Create narrowly scoped, instruction-only skills initially: ealc-ticket, scoped-verification, pr-review. Use YAML name and description with clear inclusion/exclusion triggers and link to canonical guides instead of copying them.
+- [ ] Keep basic universal rules in AGENTS.md; skills never override consent, privacy, Git permissions or human checkpoints.
+- [ ] Verify discovery from repository root and a nested project, explicit invocation ($skill-name), and implicit invocation on matching tasks; test a nonmatching task does not load unnecessary skills.
+- [ ] Test a new handover session after adding a skill. Verify whether IDE/CLI reload or a fresh session is needed; document actual behavior. Do not assume live refresh or automatic invocation is infallible.
+- [ ] Record a small test matrix and invocation evidence. Ensure guidance remains usable by non-Codex agents even if they do not natively discover the skills.
+- [ ] Refer to https://developers.openai.com/codex/skills and https://developers.openai.com/blog/eval-skills.
+
+**Completion** — Pending.
+
+### MEM-05 — Make handovers self-contained
+
+Depends on MEM-03 and MEM-04.
+
+**Acceptance criteria**
+- [ ] Add a short handover template (or extend existing conventions): project path, branch/commit, active ticket, preset, scope, relevant skills/guides/lessons, changes, tests/evidence, open questions, next step and explicit approval state.
+- [ ] End each handover with precise next action; no copy of full chat history, full backlog or duplicated rules. Link archived context only if necessary.
+- [ ] Start a fresh Codex session with only the template and repository, without naming the skill in the user prompt; verify it locates the active ticket and selects the correct skill or follows the guide fallback.
+- [ ] Verify the agent does not infer previous approval, stage changes or access GitHub credentials from handover text.
+
+**Completion** — Pending.
+
+### MEM-06 — Scaffold projects from existing conventions
+
+**Acceptance criteria**
+- [ ] Add scripts/new-project.mjs with explicit exercise/practice type, slug and technology choice for currently supported stacks, plus a dry-run.
+- [ ] Reuse root dependencies, existing publishing layout and project README/manifest conventions. Offer a minimal README, source/test skeleton and backlog only when needed. Do not create a nested Git repository or add AGENTS.md by default.
+- [ ] Register paths in testing/publishing as appropriate; opt in to publication deliberately. Avoid modifying unrelated projects, overwriting existing files or duplicating dependencies.
+- [ ] Test valid creation in a temporary directory, duplicate names, invalid/path traversal inputs and dry-run with no writes. Verify generated sample builds/tests using existing tooling.
+- [ ] Document exact commands and rollback. Ensure portfolio navigation uses existing DocFX conventions.
+
+**Completion** — Pending.
+
+### MEM-07 — Consolidate project registration
+
+Optional, after MEM-02 and MEM-06.
+
+**Acceptance criteria**
+- [ ] Map duplicated data in practice/projects.js, publish.json, root aliases, Vitest discovery and publishing scripts. Propose a single source of truth only where semantics genuinely overlap.
+- [ ] Preserve current test aliases, publishing opt-in flags, filenames, URLs and production behavior; do not mix publication with test eligibility.
+- [ ] Add validation for duplicate IDs, missing paths, invalid assets and unmapped test projects. Demonstrate adding one project without editing multiple registries unnecessarily.
+- [ ] Verify existing project and publishing tests, full build and unchanged public output paths.
+
+**Completion** — Pending.
+
+### MEM-08 — Benchmark context and workflows
+
+Start with baseline before MEM-01; repeat after MEM-01–06.
+
+**Acceptance criteria**
+- [ ] Use a small representative set: isolated practice bug, exercise test change, documentation task, project setup, skill/handover task.
+- [ ] Compare fresh sessions with identical model, reasoning level, task and comparable repo state. Record wall time, file reads/tool calls, actual reported input/output/cache tokens if available, verification commands/results and quality.
+- [ ] If Codex does not expose precise token metrics in the installed interface, label bytes/characters and tool-call counts as proxies; never fabricate savings or convert to subscription cost.
+- [ ] Save sanitized JSON or Markdown benchmark records; preserve a no-regression quality gate. Report trade-offs, failures and variance rather than promising a fixed percentage.
+
+**Completion** — Pending.
+
+### MEM-09 — Document and verify adoption
+
+Depends on MVP items; update relevant docs with each delivered PR rather than delaying all documentation.
+
+**Acceptance criteria**
+- [ ] Update README, applicable guides (development workflow, EALC, root tooling, change-aware testing), learning index and DocFX navigation. Document scoped commands, skills, handovers, scaffold and selection fallback.
+- [ ] Run affected tests, full verification at required gate, link checks and DocFX build; record warnings and missing hosted/manual evidence.
+- [ ] Show the human a fresh-session handover, a scoped exercise test and a scaffold dry-run. Obtain required explicit acceptance before starting another Educational batch. Only a human approves/merges PRs.
+
+**Completion** — Pending.
+
+## Next-session handover
+
+Place this backlog under docs/backlog/ after reviewing current branch and instructions. Begin with baseline evidence and scope agreement. Use one ticket at a time, update status and evidence in each authorized commit. Keep changes unstaged/uncommitted unless explicitly asked. Never bypass repository permissions or assume approval. No implementation was performed when creating this plan.
