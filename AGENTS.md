@@ -62,6 +62,8 @@ Read only the project README, active ticket, applicable instructions and guides 
 - At Engineering and above, apply the [web quality requirements](docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and meaningful mode. Follow the privacy rules below.
 - Read the [documentation procedures](docs/guides/agent-working-procedures.md#documentation-guides) before documentation changes and use the relevant DocFX or Mermaid guide.
 
+Before related work, use the [lessons index](docs/learnings/INDEX.md) to find relevant notes. At the end of each ticket in any preset, record a lesson only when verified evidence supports a reusable takeaway. Keep ticket-specific evidence with the owning project.
+
 ## Git and backlog workflow
 
 ### Git branch policy

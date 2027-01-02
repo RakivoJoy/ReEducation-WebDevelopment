@@ -76,6 +76,8 @@ Evidence: practice/projects.js and scripts/affected.mjs map practice paths only.
 
 **Commit scope** - Publish the repository lessons index.
 
+**Commit scope** - Route agents to relevant lessons.
+
 ### MEM-04 — Introduce on-demand agent skills
 
 Depends on MEM-01. Use current Codex documentation and the installed skill-creator where available. Proposed repo scope: .agents/skills/<name>/SKILL.md (verify actual discovery path for installed Codex CLI/IDE version).
