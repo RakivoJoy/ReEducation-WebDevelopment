@@ -34,16 +34,16 @@ A Vitest **project** is a named group of tests. Think of a test filter in a .NET
 | --- | --- |
 | `practice/04-Idle-Garage-Simulator/tools/balance.test.js` | `practice/projects.js` maps the folder to `garage`. |
 | `tests/doc-links.test.js` | The root configuration assigns `tests/` to `publishing`. |
-| `exercises/04-smartparking-dashboard/dashboard.test.mjs` | The file matches Vitest's test patterns outside the named folders, so it belongs to `other`. |
+| `exercises/04-smartparking-dashboard/dashboard.test.mjs` | `testProjects` maps the exercise folder to `smartparking`. |
 
-The fallback group excludes every folder already assigned above. That catches new exercise tests without running garage tests twice. Try both groups from the same terminal.
+The `other` fallback group catches tests in unregistered folders. It excludes the folders assigned above. Try both named groups from the same terminal.
 
 ```powershell
 npm run test:garage
-npm test -- --project other --reporter verbose
+npm run test:smartparking
 ```
 
-The first command expands to `vitest run --project garage`. The second passes everything after the first `--` through npm to Vitest. Look for `dashboard.test.mjs` in the second run. [Change-aware testing](change-aware-testing.md) explains how Git can choose these filters for you.
+The commands expand to `vitest run --project garage` and `vitest run --project smartparking`. Look for `dashboard.test.mjs` in the second run. [Change-aware testing](change-aware-testing.md) explains how Git can choose these filters for you.
 
 ## Three outputs and one important dependency
 

@@ -30,7 +30,7 @@ Follow the [React, JavaScript and TypeScript comments guide](frontend-comments.m
 
 ## Verification
 
-- Follow the [verification scope](development-workflow.md#verification-scope). Register new practice test folders in `practice/projects.js` and add a matching test alias. Root `vitest.config.js` discovers shared tests under `tests/` and assigns unregistered tests, including exercises, to `other`. Keep project tests beside their sources.
+- Follow the [verification scope](development-workflow.md#verification-scope). Register practice and exercise test folders in `practice/projects.js`. Root `vitest.config.js` discovers shared tests under `tests/` and assigns unregistered tests to `other`. Keep project tests beside their sources.
 
 - Use Red-Green-Refactor from the first static markup test. Record the observed failure before implementing the smallest fix.
 - Prefer Vitest for isolated logic and React Testing Library for components when available. Locate controls by accessible role and name, exercise user actions and assert visible results. Cover errors and recovery. Use controlled data for API tests.

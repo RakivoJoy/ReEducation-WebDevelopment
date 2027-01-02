@@ -4,7 +4,7 @@
       { "src": "exercises/04-smartparking-dashboard/docs", "files": ["walkthrough.md"], "dest": "docs/guides/smartparking" },
       { "src": "docs", "files": ["index.md", "toc.yml"] },
       {
-        "files": ["README.md", "AGENTS.md", "docs/guides/*.md", "docs/guides/toc.yml", "docs/templates/ICE-BACKLOG.md"]
+        "files": ["README.md", "AGENTS.md", "docs/guides/*.md", "docs/guides/toc.yml", "docs/learnings/*.md", "docs/templates/ICE-BACKLOG.md"]
       },
       { "src": "practice", "files": ["catalogue-comparison.md"], "dest": "docs/guides" },
       { "src": "practice/07-css-framework-comparison", "files": ["css-framework-comparison.md"], "dest": "docs/guides" },

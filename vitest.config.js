@@ -1,8 +1,8 @@
 import { configDefaults, defineConfig } from 'vitest/config'
-import { projects } from './practice/projects.js'
+import { testProjects } from './practice/projects.js'
 import react from '@vitejs/plugin-react'
 
-const folders = Object.entries(projects).map(([name, dir]) => [name, 'practice/' + dir])
+const folders = Object.entries(testProjects)
 folders.push(['publishing', 'tests'])
 
 export default defineConfig({

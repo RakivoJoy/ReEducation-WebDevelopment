@@ -4,4 +4,4 @@ Use the **Educational** preset from the [repository agreement](../../AGENTS.md).
 
 - Before implementation, agree on one ticket, a learning goal, a prediction and who writes the code.
 - Stop after that ticket for my hands-on review. Show the diff, verification evidence and one question about what changed. Wait for explicit approval before starting another ticket.
-- Leave changes unstaged and uncommitted unless I explicitly request otherwise. I review each batch and write my own commit message.
+- Make atomic Codex commits within the agreed batch. I review the batch and commit my own contributions separately.

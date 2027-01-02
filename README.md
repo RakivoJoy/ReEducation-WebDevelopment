@@ -94,6 +94,7 @@ block-beta
 
 ## [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
 
+- [Monorepo efficiency benchmark](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/08-monorepo-effiency/)
 - [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/) - 3D visual look test for an endless drifter.
 - [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
 - [Workshop dashboard in plain CSS, Bootstrap and Tailwind](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/07-css-framework-comparison/)
@@ -109,6 +110,8 @@ block-beta
 ## Local setup
 
 With Node 24.15 or later in the 24 series, run `npm ci` and `npm run dev` at the repository root. Use `npm run test:affected` for local edits or `npm test` for the full suite. See [verification](docs/guides/development-workflow.md#verification-scope).
+
+See the [development workflow](docs/guides/development-workflow.md) for [scaffolding a project](docs/guides/development-workflow.md#scaffold-a-project) or carrying work into a [fresh agent session](docs/guides/agent-handover.md).
 
 ## Documentation
 
