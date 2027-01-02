@@ -189,6 +189,8 @@ Baseline evidence: [root AGENTS.md](../../AGENTS.md#agentic-coding-presets) cont
 
 **Commit scope** - Add the three preset guidance files.
 
+**Commit scope** - Select Engineering by default from the root agreement.
+
 ## Next-session handover
 
 Place this backlog under docs/backlog/ after reviewing current branch and instructions. Begin with baseline evidence and scope agreement. Use one ticket at a time, update status and evidence in each authorized commit. Keep changes unstaged/uncommitted unless explicitly asked. Never bypass repository permissions or assume approval. No implementation was performed when creating this plan.

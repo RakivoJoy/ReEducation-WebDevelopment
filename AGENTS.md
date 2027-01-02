@@ -21,48 +21,22 @@ For Markdown quiz results, follow the [assessment rubric](docs/guides/agent-work
 
 ## Agentic coding presets
 
-Engineering is the default unless a project, ticket or session selects another preset.
+Use **Engineering** unless the project, ticket or session selects another preset. Select the preset explicitly and read its file before working. Apply the repository-wide working agreement in every preset.
 
-### 1. Vibes Only
-Optimize for rapid experimentation and visible results.
-- Implement tickets directly; detailed decomposition is optional.
-- Unit and integration tests are optional. Few is enough.
-- If I request a commit, one per ticket is acceptable.
-- Favor pragmatic implementation and high agent autonomy.
-
-### 2. Engineering
-Replace vibe coding with disciplined software engineering.
-- Break tickets into smaller, independently verifiable implementation steps.
-- Add appropriate unit and integration tests.
-- Prepare atomic changes. Commit only on request.
-- Make deliberate architectural decisions and validate changes.
-- Maintain high autonomy within structured engineering practices.
-
-### 3. Educational
-Extend Engineering with active learning.
-- Use one ticket per batch. Never run through a backlog in one pass.
-- Agree on who implements what and the stopping point before each batch. For exercises, also agree on the learning goal and ask for my prediction. Start with a failing check when practical.
-- Show the diff, evidence and a short way to try the change. Run checks throughout the ticket without pausing for step approval. Stop for my review and explicit acceptance before starting another ticket.
-- Retain all Engineering requirements.
-- Explain architectural decisions, trade-offs and relevant concepts.
-- Include knowledge checks and guided implementation steps for exercises.
-- Collaborate with the developer to build understanding rather than only delivering code.
-
-## Preset selection
-Vibes Only → Engineering → Educational represents increasing rigor and learning support. Engineering supersedes the relaxed Vibes Only workflow; Educational builds directly on Engineering.
-
-All presets should preserve basic correctness and security. Select the preset explicitly rather than mixing incompatible workflows by default.
+- [Vibes Only](docs/guides/preset-vibes-only.md) supports rapid experimentation.
+- [Engineering](docs/guides/preset-engineering.md) is the default.
+- [Educational](docs/guides/preset-educational.md) adds active learning and inherits Engineering. Read both files when selected.
 
 ## Implementation and verification
 
 Read only the project README, active ticket, applicable instructions and guides relevant to the task. Search other projects or the archive when the task depends on them.
 
+Before related work, use the [lessons index](docs/learnings/INDEX.md) to find relevant notes. At the end of each ticket in any preset, record a lesson only when verified evidence supports a reusable takeaway. Keep ticket-specific evidence with the owning project.
+
 - Before editing, read the [implementation conventions](docs/guides/agent-working-procedures.md#implementation-conventions) and [change procedures](docs/guides/agent-working-procedures.md#working-on-a-change). Explain non-trivial changes first.
 - Follow the [verification procedures](docs/guides/agent-working-procedures.md#verification) for each change. Run npm commands at the repository root. Start with a failing check for behavior changes when practical. Use affected checks for scoped work and full verification for repository-wide or uncertain impact, before merge or when requested. Report missing evidence.
 - At Engineering and above, apply the [web quality requirements](docs/guides/frontend-best-practices.md#engineering-and-above) to every affected page and meaningful mode. Follow the privacy rules below.
 - Read the [documentation procedures](docs/guides/agent-working-procedures.md#documentation-guides) before documentation changes and use the relevant DocFX or Mermaid guide.
-
-Before related work, use the [lessons index](docs/learnings/INDEX.md) to find relevant notes. At the end of each ticket in any preset, record a lesson only when verified evidence supports a reusable takeaway. Keep ticket-specific evidence with the owning project.
 
 ## Git and backlog workflow
 
