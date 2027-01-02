@@ -19,7 +19,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Verified locally |
 | MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Verified locally |
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | In progress |
-| MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
+| MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | In progress |
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
@@ -105,7 +105,9 @@ Depends on MEM-03 and MEM-04.
 - [ ] Start a fresh Codex session with only the template and repository, without naming the skill in the user prompt; verify it locates the active ticket and selects the correct skill or follows the guide fallback.
 - [ ] Verify the agent does not infer previous approval, stage changes or access GitHub credentials from handover text.
 
-**Completion** — Pending.
+**Local evidence** — See the [handover template](../guides/agent-handover.md) and the filled example at the end of this backlog. Fresh-session behavior remains unverified.
+
+**Commit scope** - Add a fresh-session handover template.
 
 ### MEM-06 — Scaffold projects from existing conventions
 
