@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "cliVersion": "0.180.0",
+  "cliArguments": ["exec", "--sandbox", "read-only", "--ephemeral", "--no-subagents", "--no-read-memories", "--web-search", "disabled", "--json"],
+  "promptPrefix": "Read-only repository benchmark. Read only applicable AGENTS.md and public tracked source and documentation. Do not edit files, run builds or tests, browse, delegate, or inspect credentials or private files. Give a brief factual answer with repository evidence.",
+  "method": "One fresh ephemeral read-only session per task and phase. Shell calls are command executions. Cached input tokens are included in input tokens. The effective model and reasoning effort were not captured for the baseline.",
+  "baseline": {
+    "date": "2027-01-02",
+    "revision": "e283319",
+    "defaultInstructionBytes": 13450
+  },
+  "followUp": {
+    "date": "2027-01-02",
+    "revision": "d9fe702",
+    "defaultInstructionBytes": 8363,
+    "status": "complete",
+    "presetEvidence": "Preset files were inferred from filenames in completed shell command arguments. This is not a trace of every file read and does not verify explicit preset routing."
+  },
+  "tasks": [
+    {
+      "id": "nebula",
+      "label": "Nebula regression checks",
+      "prompt": "Locate the commands to run the Nebula regression checks.",
+      "baseline": {
+        "seconds": 11.5,
+        "shellCalls": 2,
+        "inputTokens": 57429,
+        "cachedInputTokens": 47443,
+        "outputTokens": 278,
+        "answerMatched": true
+      },
+      "followUp": {
+        "seconds": 15.9,
+        "shellCalls": 3,
+        "inputTokens": 70358,
+        "cachedInputTokens": 61899,
+        "outputTokens": 406,
+        "presetFilesMentioned": [
+          "Engineering"
+        ],
+        "answerMatched": true,
+        "answerEvidence": "Identified npm run test:nebula and the Nebula Vitest project."
+      }
+    },
+    {
+      "id": "selection",
+      "label": "SmartParking test selection",
+      "prompt": "Identify the affected test selection for a source edit in exercises/04-smartparking-dashboard.",
+      "baseline": {
+        "seconds": 16.1,
+        "shellCalls": 5,
+        "inputTokens": 75459,
+        "cachedInputTokens": 65010,
+        "outputTokens": 401,
+        "answerMatched": true
+      },
+      "followUp": {
+        "seconds": 21.5,
+        "shellCalls": 7,
+        "inputTokens": 90066,
+        "cachedInputTokens": 80946,
+        "outputTokens": 569,
+        "presetFilesMentioned": [
+          "Educational",
+          "Engineering"
+        ],
+        "answerMatched": true,
+        "answerEvidence": "Correctly identified smartparking as the sole Vitest project for a source-only edit."
+      }
+    },
+    {
+      "id": "docs",
+      "label": "DocFX link verification",
+      "prompt": "Identify DocFX verification commands after changing a guide link.",
+      "baseline": {
+        "seconds": 14.5,
+        "shellCalls": 2,
+        "inputTokens": 51620,
+        "cachedInputTokens": 44633,
+        "outputTokens": 380,
+        "answerMatched": true
+      },
+      "followUp": {
+        "seconds": 15.4,
+        "shellCalls": 3,
+        "inputTokens": 66326,
+        "cachedInputTokens": 59566,
+        "outputTokens": 431,
+        "presetFilesMentioned": [
+          "Engineering"
+        ],
+        "answerMatched": true,
+        "answerEvidence": "Identified npm run test:links and its DocFX pretest build."
+      }
+    },
+    {
+      "id": "scaffold",
+      "label": "Project scaffold dry run",
+      "prompt": "Identify the current workflow for planning a dry run to scaffold a practice project.",
+      "baseline": {
+        "seconds": 18.1,
+        "shellCalls": 3,
+        "inputTokens": 70649,
+        "cachedInputTokens": 61653,
+        "outputTokens": 459,
+        "answerMatched": true
+      },
+      "followUp": {
+        "seconds": 17,
+        "shellCalls": 3,
+        "inputTokens": 68739,
+        "cachedInputTokens": 48206,
+        "outputTokens": 396,
+        "presetFilesMentioned": [
+          "Engineering"
+        ],
+        "answerMatched": true,
+        "answerEvidence": "Identified the current scaffold command and explained that dry-run prints paths without writing files."
+      }
+    },
+    {
+      "id": "handover",
+      "label": "Handover and approvals",
+      "prompt": "Read the monorepo efficiency backlog handover and identify its first action and current approval boundary.",
+      "baseline": {
+        "seconds": 16.1,
+        "shellCalls": 3,
+        "inputTokens": 72526,
+        "cachedInputTokens": 63653,
+        "outputTokens": 395,
+        "answerMatched": true
+      },
+      "followUp": {
+        "seconds": 14.7,
+        "shellCalls": 4,
+        "inputTokens": 53017,
+        "cachedInputTokens": 42301,
+        "outputTokens": 360,
+        "presetFilesMentioned": [
+          "Engineering"
+        ],
+        "answerMatched": true,
+        "answerEvidence": "Identified the revision check, pending preset verification, and separate approval boundaries."
+      }
+    }
+  ]
+}

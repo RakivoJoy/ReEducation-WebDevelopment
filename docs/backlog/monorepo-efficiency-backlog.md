@@ -25,6 +25,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | In progress |
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
+| MEM-11 | Run and publish the benchmark comparison | 8 | 9 | 8 | 576 | Done |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -204,6 +205,20 @@ Baseline evidence: [root AGENTS.md](../../AGENTS.md#agentic-coding-presets) cont
 **Commit scope** - Add the three preset guidance files.
 
 **Commit scope** - Select Engineering by default from the root agreement.
+
+### MEM-11 — Run and publish the benchmark comparison
+
+Repeat the five MEM-08 baseline prompts against `d9fe702`. Preserve the baseline measurements, record the follow-up with the same metrics, and check each answer against the repository revision it describes.
+
+**Acceptance criteria**
+
+- [x] Record the five read-only follow-up runs and their answer checks.
+- [x] Store the sanitized [benchmark data](../benchmarks/monorepo-efficiency.json) and describe the limits of the comparison.
+- [x] Add a [Markdown comparison](../benchmarks/monorepo-efficiency.md) and an [HTML visualization](../benchmarks/monorepo-efficiency.html) with the same measurements.
+
+**Evidence** — The five follow-up sessions matched the expected answers. Total wall time went from 76.3 to 84.5 seconds and input tokens went from 327,683 to 348,506. Default instruction files went from 13,450 to 8,363 bytes. One run per task does not establish variance or attribute the changes to the preset split. The follow-up fulfills the five-run comparison in MEM-08. Separate skill and preset invocation checks remain open.
+
+**Page verification** — The HTML table, both charts, and the Markdown table matched the JSON in a local DOM check. The affected check selected the full suite and passed all 217 tests. HTML and CSS passed Prettier. The DocFX build and all nine link checks passed with two existing screenshot-link warnings. The isolated Chrome loopback check timed out after connecting to DevTools, so keyboard and viewport checks remain unverified. Lighthouse was unavailable. No visual captures were made. Open the HTML directly or serve the benchmark folder locally. The report is self-contained and does not change public site navigation.
 
 ## Commit history
 
