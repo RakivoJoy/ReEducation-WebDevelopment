@@ -9,3 +9,10 @@ export const projects = {
   nebula: '06-nebula-look-test',
   frameworks: '07-css-framework-comparison',
 }
+
+export const testProjects = {
+  ...Object.fromEntries(
+    Object.entries(projects).map(([name, folder]) => [name, `practice/${folder}`]),
+  ),
+  smartparking: 'exercises/04-smartparking-dashboard',
+}

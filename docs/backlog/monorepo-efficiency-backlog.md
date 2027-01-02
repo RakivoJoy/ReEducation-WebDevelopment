@@ -16,7 +16,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Verified locally |
-| MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Ready |
+| MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Verified locally |
 | MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Ready |
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | Blocked |
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
@@ -51,14 +51,16 @@ Evidence: root AGENTS.md was 13,315 bytes; three local AGENTS.md files already e
 Evidence: practice/projects.js and scripts/affected.mjs map practice paths only. SmartParking tests currently fall into Vitest's other group; editing exercise source triggers all tests. See docs/guides/change-aware-testing.md and TOOL-01.
 
 **Acceptance criteria**
-- [ ] Extend the existing registry and selection logic to cover exercises without breaking practice aliases, publishing checks or fallback for unknown/shared changes.
+- [x] Extend the existing registry and selection logic to cover exercises without breaking practice aliases, publishing checks or fallback for unknown/shared changes.
 - [ ] Give each exercise with tests an identifiable Vitest project; avoid aliases that claim coverage for nonexistent tests. Report zero-test/static exercises clearly and verify their relevant lint/build/manual checks.
-- [ ] Add selection regressions for a SmartParking edit, one practice edit, Markdown plus source, unrelated shared paths, root lockfile, mixed projects, new paths, deletions and failed Git comparison.
-- [ ] Preserve full verification for shared/uncertain impact, before merge as required, nightly/manual checks and the run-tests override.
-- [ ] Examine CI build/lint/typecheck scope separately: current root lint/format targets omit exercises and CI build is broad. Fix gaps or record a follow-up; do not silently reduce coverage.
+- [x] Add selection regressions for a SmartParking edit, one practice edit, Markdown plus source, unrelated shared paths, root lockfile, mixed projects, new paths, deletions and failed Git comparison.
+- [x] Preserve full verification for shared/uncertain impact, before merge as required, nightly/manual checks and the run-tests override.
+- [x] Examine CI build/lint/typecheck scope separately: current root lint/format targets omit exercises and CI build is broad. Fix gaps or record a follow-up; do not silently reduce coverage.
 - [ ] Verify a single exercise edit does not run unrelated unit suites; shared changes still select all. Record local and hosted evidence separately.
 
-**Completion** — Pending.
+**Local evidence** — The new regression first returned `all` for SmartParking. With the registry change, `npm run test:smartparking` passed 12 tests in one file. `npm run test:affected` selected the full suite for the shared `package.json` edit and passed 213 tests across 61 files. The hosted matrix consumes the same selector; hosted verification is pending. CI build remains broad. Root lint and formatting omit exercises, and static exercises have no package build scripts. MEM-09 should document those gaps and the applicable static checks.
+
+**Commit scope** - Register SmartParking for scoped verification.
 
 ### MEM-03 — Capture reusable lessons and index them
 

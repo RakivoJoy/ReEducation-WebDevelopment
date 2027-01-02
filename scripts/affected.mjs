@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync } from 'node:fs'
-import { projects } from '../practice/projects.js'
+import { testProjects } from '../practice/projects.js'
 
 export function changed(git, base) {
   const diff = git('diff', '--no-renames', '--name-only', '-z', base || 'HEAD', '--')
@@ -16,14 +16,13 @@ export function select(paths, downstream = {}) {
       names.add('publishing')
       continue
     }
-    const matches = Object.entries(projects).filter(([, dir]) =>
-      path.startsWith('practice/' + dir + '/'),
-    )
+    const matches = Object.entries(testProjects).filter(([, dir]) => path.startsWith(dir + '/'))
     if (matches.length !== 1) return full('Shared or unknown: ' + path)
     names.add(matches[0][0])
   }
   for (const name of names) {
-    if (name !== 'publishing' && !Object.hasOwn(projects, name)) return full('Unknown dependency')
+    if (name !== 'publishing' && !Object.hasOwn(testProjects, name))
+      return full('Unknown dependency')
     for (const consumer of downstream[name] || []) names.add(consumer)
   }
   return {
