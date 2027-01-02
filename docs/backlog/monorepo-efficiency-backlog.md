@@ -268,10 +268,3 @@ Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue 
 
 The implementation was reconstructed as ticket-scoped local commits starting from `e283319`. The ticket notes describe their scopes. Pending verification remains in the relevant tickets.
 
-## Next-session handover
-
-- **Workspace and revision** — Repository root on `refactor/efficenciy-monorepo-agent`. The benchmark baseline was captured at `e283319`. Recheck branch, revision and status first.
-- **Preset and scope** — Engineering. Work through the monorepo backlog one ticket at a time. Review points for other presets remain in the working agreement.
-- **Evidence** — MEM-08 has baseline measurements. The ticket sections record implementation, checks and open verification gaps. Use the [lessons index](../learnings/INDEX.md) for related findings.
-- **Approvals** — End review is requested. Local commits follow the selected preset. Authenticated GitHub operations require separate permission, and only a human approves and merges a PR. Verify live-session permission separately before sending repository context through the CLI.
-- **Next action** — Start with the first unfinished verification in MEM-10, or proceed with the next ready independent ticket while a verification approval is pending.
