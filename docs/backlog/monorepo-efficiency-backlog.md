@@ -27,6 +27,9 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
 | MEM-11 | Run and publish the benchmark comparison | 8 | 9 | 8 | 576 | Done |
 | MEM-12 | Publish the benchmark as a practice project | 7 | 9 | 8 | 504 | Done |
+| MEM-13 | Measure development workflows offline | 9 | 9 | 8 | 648 | Done |
+| MEM-14 | Repeat the five agent prompts with a local model | 8 | 7 | 6 | 336 | Done |
+| MEM-15 | Publish the local benchmark comparison | 8 | 9 | 8 | 576 | Done |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -215,7 +218,7 @@ Repeat the five MEM-08 baseline prompts against `d9fe702`. Preserve the baseline
 
 - [x] Record the five read-only follow-up runs and their answer checks.
 - [x] Store the sanitized [benchmark data](../benchmarks/monorepo-efficiency.json) and describe the limits of the comparison.
-- [x] Add a [Markdown comparison](../benchmarks/monorepo-efficiency.md) and an [HTML visualization](../../practice/08-monorepo-effiency/index.html) with the same measurements.
+- [x] Add a [Markdown comparison](../benchmarks/monorepo-efficiency.md) and an [HTML visualization](../../practice/08-monorepo-effiency/local.html) with the same measurements.
 
 **Evidence** — The five follow-up sessions matched the expected answers. Total wall time went from 76.3 to 84.5 seconds and input tokens went from 327,683 to 348,506. Default instruction files went from 13,450 to 8,363 bytes. One run per task does not establish variance or attribute the changes to the preset split. The follow-up fulfills the five-run comparison in MEM-08. Separate skill and preset invocation checks remain open.
 
@@ -229,14 +232,43 @@ Repeat the five MEM-08 baseline prompts against `d9fe702`. Preserve the baseline
 
 **Evidence** — The new chart regression first failed because the practice page did not exist, then passed against the five benchmark pairs. The full affected run passed 218 tests across 63 files. The practice and combined Pages builds passed with the existing Vite chunk warning. DocFX passed all nine link checks with the two existing screenshot-link warnings. Loopback HTTP checks confirmed the homepage and catalogue links, report route, and built stylesheet. Headless Chrome exited before rendering verification, and Lighthouse was unavailable. Keyboard and viewport checks remain unverified. The project is enabled in the Pages manifest for the normal deployment workflow. Hosted deployment was not run.
 
+### MEM-13 — Measure development workflows offline
+
+Measure repository commands directly on one machine. Use isolated checkouts of `e283319` for the baseline and `d9fe702` for the follow-up. Keep the existing hosted benchmark evidence separate.
+
+- [x] Pin Node, npm, dependencies, and the timing procedure. Prepare the environments before timing, keep other load consistent, and record the revisions and versions. Perform five measured runs per comparable workload per revision. Alternate revision order and record any untimed warm-ups separately.
+- [x] Use the same representative input on both revisions. Measure SmartParking source selection separately from the tests it selects, then time the actual selected suites and record test counts and exits. Use the same known practice path as a control. Add a scaffold dry-run check for the follow-up and record the baseline as unavailable because the command did not exist.
+- [x] Record all samples and report median and range by workload. Use sanitized JSON under `docs/benchmarks/`, with the exact commands, fixture paths, expected selections, and any failures or unavailable workloads. Explain where the work performed differs between revisions.
+
+**Local evidence** — All 45 measured runs passed. Five paired SmartParking runs selected the full baseline suite (211 tests across 61 files) and the scoped follow-up suite (12 tests in one file). Median command time fell from 6.0620 s to 1.1469 s. The Nebula control passed seven tests in four files at both revisions, with medians of 1.0321 s and 1.0303 s. Selector medians stayed near 0.09 s in both workloads. The baseline had no scaffold script. Five follow-up dry runs verified the planned files without creating them. The [local workflow JSON](../benchmarks/monorepo-efficiency-local-workflows.json) records commands, warm-ups, samples, ranges, and test counts.
+
+### MEM-14 — Repeat the five agent prompts with a local model
+
+Use the five prompts and scoring context from the [existing benchmark data](../benchmarks/monorepo-efficiency.json). Compare `e283319` with `d9fe702` again on one machine using a local model for both revisions.
+
+- [x] Identify a suitable installed local model and client that can read the repository with useful, inspectable tool calls. Pin the model build, runtime, client version, inference settings, and relevant hardware. Keep prompts, tool access, and settings fixed. If the local setup cannot run the benchmark, record the blocker and keep the result pending.
+- [x] Run five fresh, read-only sessions per task per revision, for 25 baseline and 25 follow-up sessions. Alternate revision order across paired samples. Use the same prompts and score each answer against the behavior at its own revision. Keep agents and inference on the machine.
+- [x] Record wall time, shell calls, observed file reads, and reported token counts where available. Save sanitized run-level JSON under `docs/benchmarks/`. Report answer correctness, medians, ranges, and failures by task. Label unavailable metrics and explain what the results can establish for this model and machine.
+
+**Local evidence** — Completed 50 measured attempts with Qwen4-35B-A3B Q4_K_M and llama-server over loopback. The baseline scored 13/25 and the follow-up scored 24/25. The fixed nine-round limit stopped all five baseline attempts on SmartParking selection and scaffold, plus one follow-up SmartParking attempt. Two baseline handover answers omitted the staging and commit boundary. Failed sessions count in the timing and correctness summaries. Both checkouts remained clean. The [local model JSON](../benchmarks/monorepo-efficiency-local-model.json) records the prompts, pinned settings, tool activity, output and token counts, revision-specific scoring, and per-task summaries. Cached input token counts were unavailable.
+
+### MEM-15 — Publish the local benchmark comparison
+
+Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue who want to compare the original workflow with the revised monorepo setup.
+
+- [x] Add a comparison page under the [existing benchmark practice project](../../practice/08-monorepo-effiency/index.html). Reuse its stylesheet, static HTML structure, paired charts, and accessible tables. Link the two pages in both directions. Keep the original hosted results available.
+- [x] Give offline workflow measurements and local-model measurements their own charts and tables. Show sample counts, median and range, and answer correctness for the agent runs. Link to the underlying data and explain what each benchmark measures. Display unavailable baselines explicitly.
+- [x] Check the chart and table values against the JSON, include the page in the Vite and combined Pages builds, and verify both directions of navigation in the local built artifact. Record link, responsive, keyboard, and applicable accessibility evidence. Live publication follows the existing Pages workflow and human PR review.
+
+**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/index.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Both reports build with Vite and the combined Pages pipeline. The full affected run passed 219 tests in 63 files. Lint, scoped Prettier, typecheck, and all nine DocFX link checks passed. The builds emitted the existing Vite chunk and two DocFX screenshot-link warnings.
+
+**Local Pages verification** — The built hosted and local routes and their same-origin styles served HTTP 200 on loopback. Dedicated headless Chrome 159.0.8154.113 verified Tab and Shift+Tab order, visible focus, Enter navigation in both directions, accessible link names, main landmark and table roles, and no document-level horizontal overflow at 320 × 720, 390 × 844, 844 × 390, and 1280 × 900. Lighthouse 13.9.1 reported Accessibility 100 and SEO 100 together on both Desktop and Mobile for each report. These were emulated viewports. Live publication remains subject to human PR review.
+
+**Summary follow-up** — The local report now opens with the main workflow and model results and explains the separate hosted comparison. Both report tests and the local Pages build passed. Headless checks confirmed keyboard navigation and reflow at four viewport sizes. Lighthouse Accessibility and SEO remained at 100 on desktop and mobile.
+
+**Default report follow-up** — The local comparison now opens at `index.html`. The hosted report moved to `local.html` and both pages retain links to each other. The report tests, nine DocFX link checks, and combined Pages build passed. Both built routes passed keyboard and responsive checks and scored 100 Accessibility and 100 SEO on desktop and mobile.
+
 ## Commit history
 
 The implementation was reconstructed as ticket-scoped local commits starting from `e283319`. The ticket notes describe their scopes. Pending verification remains in the relevant tickets.
 
-## Next-session handover
-
-- **Workspace and revision** — Repository root on `refactor/efficenciy-monorepo-agent`. The benchmark baseline was captured at `e283319`. Recheck branch, revision and status first.
-- **Preset and scope** — Engineering. Work through the monorepo backlog one ticket at a time. Review points for other presets remain in the working agreement.
-- **Evidence** — MEM-08 has baseline measurements. The ticket sections record implementation, checks and open verification gaps. Use the [lessons index](../learnings/INDEX.md) for related findings.
-- **Approvals** — End review is requested. Local commits follow the selected preset. Authenticated GitHub operations require separate permission, and only a human approves and merges a PR. Verify live-session permission separately before sending repository context through the CLI.
-- **Next action** — Start with the first unfinished verification in MEM-10, or proceed with the next ready independent ticket while a verification approval is pending.

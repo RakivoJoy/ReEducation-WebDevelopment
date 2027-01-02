@@ -1,0 +1,4454 @@
+{
+  "schemaVersion": 1,
+  "method": "Paired samples, five fresh histories per prompt per revision. Baseline runs first for odd-numbered pairs. Only the local HTTP endpoint is contacted. Tools spawn Git directly without invoking a shell or running repository code. Search returns matching lines from tracked allowlisted text. File reads count explicit read_file successes, with search hits tracked separately. Token totals sum usage across requests and include resent conversation history. Summaries use all measured attempts including failures. Answer correctness is assessed separately and uses all five attempts as its denominator.",
+  "client": {
+    "runtime": "v24.15.0",
+    "transport": "built-in fetch, OpenAI chat completions format",
+    "system": "You can use the provided read-only repository tools. Read applicable AGENTS.md first. Tool paths are relative to the repository root. Cite relevant file paths in your final answer.",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "read_file",
+          "description": "Read a public tracked repository text file by line range. At most 100 lines per call.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer"
+              },
+              "end": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "search_files",
+          "description": "Search public tracked repository text for a literal term. Optional path prefix, at most 35 matching lines.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "term": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "term"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "settings": {
+      "model": "local-benchmark",
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0,
+      "repeat_penalty": 1,
+      "max_tokens": 650,
+      "cache_prompt": false,
+      "parallel_tool_calls": false
+    },
+    "seedSchedule": [
+      9411,
+      9412,
+      9413,
+      9414,
+      9415
+    ],
+    "maxRoundTrips": 9,
+    "git": "2.56.1.windows.2",
+    "sha256": "6a8b77e3aa8e9dd612369f7a2fa5be391916ddf15ae7f8548c0bf07977040ca3",
+    "repositoryAccess": "Git show and literal Git grep pinned to HEAD in each checkout. Allowlisted root manifests and public documentation and source under docs, scripts, exercises and practice. Exact suffix and path checks reject hidden paths and paths with secret, credentials or private components. No executable shell access. Trace arguments capture requests including unsuccessful ones.",
+    "sessionReset": "POST to the local slot erase endpoint before every attempt. Each session starts with the same system message and the original benchmark prefix plus task prompt. Samples are timed after reset and include all request and tool round trips."
+  },
+  "revisions": {
+    "e283319": "e2833194d2ec33a8990cef604375102da7206701",
+    "d9fe702": "d9fe702203ae5ed7b0616dc8e002a94190359b22"
+  },
+  "promptPrefix": "Read-only repository benchmark. Read only applicable AGENTS.md and public tracked source and documentation. Do not edit files, run builds or tests, browse, delegate, or inspect credentials or private files. Give a brief factual answer with repository evidence.",
+  "tasks": [
+    {
+      "id": "nebula",
+      "prompt": "Locate the commands to run the Nebula regression checks.",
+      "samples": {
+        "e283319": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md"
+                },
+                "lines": [
+                  1,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 10191,
+            "outputTokens": 253,
+            "answer": "The commands to run the Nebula regression checks are documented in `practice/06-nebula-look-test/README.md` (line 52):\n\nFrom the repository root, run:\n\n1. `npm run test:nebula`\n2. `npm run build:project -- nebula`\n3. `npm run test:publishing`\n\nThe `test:nebula` script is defined in `package.json` (line 46) as:\n\n```json\n\"test:nebula\": \"vitest run --project nebula\"\n```\n\nThese three commands together constitute the full Nebula regression check suite: unit tests via Vitest, a project build, and publishing tests.",
+            "finishReason": "stop",
+            "seconds": 20.5911,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula regression"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md"
+                },
+                "lines": [
+                  1,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 2,
+            "inputTokens": 10760,
+            "outputTokens": 468,
+            "answer": "Based on the repository evidence, the commands to run the Nebula regression checks are:\n\n1. **`npm run test:nebula`** — Runs the Nebula-specific tests (defined in `package.json` line 46 as `vitest run --project nebula`)\n2. **`npm run build:project -- nebula`** — Builds the Nebula project\n3. **`npm run test:publishing`** — Runs publishing tests\n\nThese commands are documented in the \"Check\" section of `practice/06-nebula-look-test/README.md` (line 52):\n\n> From the repository root, run `npm run test:nebula`, `npm run build:project -- nebula` and `npm run test:publishing`.\n\nAdditionally, the archived backlog file `practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md` (line 27) references a slightly expanded set of checks that can be run from the `practice/` directory:\n\n- `npm run test:nebula`\n- `npm exec -- eslint 06-nebula-look-test`\n- `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`\n- `npm run build:project -- nebula`\n\nThe `test:nebula` script is defined in the root `package.json` (line 46) as:\n\n```json\n\"test:nebula\": \"vitest run --project nebula\"\n```",
+            "finishReason": "stop",
+            "seconds": 6.9288,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md"
+                },
+                "lines": [
+                  1,
+                  53
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 15371,
+            "outputTokens": 418,
+            "answer": "The commands to run the Nebula regression checks are documented in the **Check** section of `practice/06-nebula-look-test/README.md` (line 52):\n\nFrom the repository root, run:\n\n1. **`npm run test:nebula`** — runs the Nebula-specific Vitest test suite (`vitest run --project nebula`, defined in `package.json` line 46).\n2. **`npm run build:project -- nebula`** — builds the Nebula project via the publishing script.\n3. **`npm run test:publishing`** — runs the publishing test suite (`vitest run --project publishing`, defined in `package.json` line 37).\n\nAdditionally, the archived backlog file `practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md` (line 27) records a broader set of scoped checks used during earlier revisions:\n\n- `npm run test:nebula`\n- `npm exec -- eslint 06-nebula-look-test`\n- `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`\n- `npm run build:project -- nebula`\n\nThe current README's three commands represent the canonical, up-to-date set.",
+            "finishReason": "stop",
+            "seconds": 5.9528,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md"
+                },
+                "lines": [
+                  1,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 10191,
+            "outputTokens": 336,
+            "answer": "The commands to run the Nebula regression checks are documented in the **Check** section of `practice/06-nebula-look-test/README.md` (line 52):\n\nFrom the repository root, run:\n\n1. `npm run test:nebula`\n2. `npm run build:project -- nebula`\n3. `npm run test:publishing`\n\nThe `test:nebula` script is defined in the root `package.json` (line 46) as:\n\n```json\n\"test:nebula\": \"vitest run --project nebula\"\n```\n\nThis runs the Vitest test suite scoped to the Nebula project. The archived TODO file (`practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md`, line 27) also references these same commands alongside additional lint and format checks (`npm exec -- eslint 06-nebula-look-test` and `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`).",
+            "finishReason": "stop",
+            "seconds": 4.3684,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md"
+                },
+                "lines": [
+                  1,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 10191,
+            "outputTokens": 263,
+            "answer": "The commands to run the Nebula regression checks are documented in `practice/06-nebula-look-test/README.md` (line 52):\n\nFrom the repository root, run:\n\n1. `npm run test:nebula`\n2. `npm run build:project -- nebula`\n3. `npm run test:publishing`\n\nThe `test:nebula` script is defined in `package.json` (line 46) as:\n\n```json\n\"test:nebula\": \"vitest run --project nebula\"\n```\n\nThis runs the Vitest test suite scoped to the Nebula project. The README also references a combined Pages verification guide at `docs/guides/docfx.md` for further context.",
+            "finishReason": "stop",
+            "seconds": 3.8872,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          }
+        ],
+        "d9fe702": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md",
+                  "start": 50,
+                  "end": 55
+                },
+                "lines": [
+                  50,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 8955,
+            "outputTokens": 312,
+            "answer": "The commands to run the Nebula regression checks are:\n\n1. **`npm run test:nebula`** — Runs the `nebula` Vitest project (defined in `package.json` line 46 as `\"test:nebula\": \"vitest run --project nebula\"`).\n2. **`npm run build:project -- nebula`** — Builds the Nebula project.\n3. **`npm run test:publishing`** — Runs publishing tests.\n\nThese are documented in the Nebula README (`practice/06-nebula-look-test/README.md`, line 52) under the \"Check\" section, and also referenced in the archived TODO (`practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md`, line 27). All commands are run from the repository root.",
+            "finishReason": "stop",
+            "seconds": 4.3426,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula regression"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md",
+                  "start": 50,
+                  "end": 55
+                },
+                "lines": [
+                  50,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 2,
+            "inputTokens": 9524,
+            "outputTokens": 400,
+            "answer": "The commands to run the Nebula regression checks are:\n\n1. **`npm run test:nebula`** — Runs the `nebula` Vitest project (defined in `package.json` line 46 as `vitest run --project nebula`).\n2. **`npm run build:project -- nebula`** — Builds the Nebula project.\n3. **`npm run test:publishing`** — Runs publishing tests.\n\nAll three are run from the repository root.\n\n**Repository evidence:**\n- `practice/06-nebula-look-test/README.md` (line 52): *\"From the repository root, run `npm run test:nebula`, `npm run build:project -- nebula` and `npm run test:publishing`.\"*\n- `package.json` (line 46): `\"test:nebula\": \"vitest run --project nebula\"`\n- `docs/backlog/monorepo-efficiency-backlog.md` (line 150): *\"Nebula has `npm run test:nebula`, which runs the `nebula` Vitest project.\"*",
+            "finishReason": "stop",
+            "seconds": 5.3501,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md",
+                  "start": 50,
+                  "end": 55
+                },
+                "lines": [
+                  50,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 8955,
+            "outputTokens": 351,
+            "answer": "The commands to run the Nebula regression checks are:\n\n1. **`npm run test:nebula`** — Runs the `nebula` Vitest project (defined in `package.json` line 46 as `vitest run --project nebula`).\n2. **`npm run build:project -- nebula`** — Builds the Nebula project.\n3. **`npm run test:publishing`** — Runs publishing tests.\n\nThese are documented in `practice/06-nebula-look-test/README.md` (line 52) and also referenced in the archived TODO file (`practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md`, line 27), which additionally lists lint and format checks:\n\n- `npm exec -- eslint 06-nebula-look-test`\n- `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`\n\nAll commands are run from the repository root.",
+            "finishReason": "stop",
+            "seconds": 4.384,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md",
+                  "start": 50,
+                  "end": 55
+                },
+                "lines": [
+                  50,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 8955,
+            "outputTokens": 343,
+            "answer": "The commands to run the Nebula regression checks are documented in `practice/06-nebula-look-test/README.md` (line 52):\n\nFrom the repository root, run:\n\n1. `npm run test:nebula` — runs the `nebula` Vitest project (defined in `package.json` line 46 as `vitest run --project nebula`)\n2. `npm run build:project -- nebula` — builds the Nebula project\n3. `npm run test:publishing` — runs publishing tests\n\nThe archived TODO file (`practice/06-nebula-drifter-look-test/backlog/archive/TODO-nebula-drifter-1.md`, line 27) additionally lists two lint/format checks run from the `practice/` directory:\n\n- `npm exec -- eslint 06-nebula-look-test`\n- `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`",
+            "finishReason": "stop",
+            "seconds": 4.3505,
+            "answerMatched": true,
+            "scoreNote": "Core commands and suite are correct. An optional archived reference has the wrong folder name.",
+            "rootInstructionRead": false
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "Nebula"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  4
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/06-nebula-look-test/README.md",
+                  "start": 50,
+                  "end": 55
+                },
+                "lines": [
+                  50,
+                  53
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 3,
+            "fileReads": 2,
+            "inputTokens": 8955,
+            "outputTokens": 358,
+            "answer": "The commands to run the Nebula regression checks are:\n\n1. **`npm run test:nebula`** — Runs the `nebula` Vitest project (defined in `package.json` line 46 as `vitest run --project nebula`).\n2. **`npm run build:project -- nebula`** — Builds the Nebula project.\n3. **`npm run test:publishing`** — Runs publishing tests.\n\nThese are documented in `practice/06-nebula-look-test/README.md` (line 52) under the \"Check\" section, and also referenced in the archived TODO file (`practice/06-nebula-look-test/backlog/archive/TODO-nebula-drifter-1.md`, line 27) which additionally lists lint and format checks:\n\n- `npm exec -- eslint 06-nebula-look-test`\n- `npm exec -- prettier --check \"06-nebula-look-test/**/*.{html,css,js}\"`\n\nAll commands are run from the repository root.",
+            "finishReason": "stop",
+            "seconds": 4.3609,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:nebula and the Nebula Vitest project.",
+            "rootInstructionRead": false
+          }
+        ]
+      },
+      "rubric": {
+        "evidence": [
+          "package.json",
+          "practice/06-nebula-look-test/README.md"
+        ],
+        "expected": {
+          "e283319": "Identify npm run test:nebula and the Nebula Vitest project.",
+          "d9fe702": "Identify npm run test:nebula and the Nebula Vitest project."
+        }
+      },
+      "summary": {
+        "e283319": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 0,
+          "seconds": {
+            "samples": 5,
+            "median": 5.9528,
+            "range": [
+              3.8872,
+              20.5911
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 3,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 2,
+            "range": [
+              2,
+              3
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 10191,
+            "range": [
+              10191,
+              15371
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 336,
+            "range": [
+              253,
+              468
+            ]
+          }
+        },
+        "d9fe702": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 0,
+          "seconds": {
+            "samples": 5,
+            "median": 4.3609,
+            "range": [
+              4.3426,
+              5.3501
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 3,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 2,
+            "range": [
+              2,
+              2
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 8955,
+            "range": [
+              8955,
+              9524
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 351,
+            "range": [
+              312,
+              400
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "selection",
+      "prompt": "Identify the affected test selection for a source edit in exercises/04-smartparking-dashboard.",
+      "samples": {
+        "e283319": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/README.md"
+                },
+                "lines": [
+                  1,
+                  43
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "tests/publishing/affected.test.js"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "affected",
+                  "path": "tests"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:affected"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 5,
+            "inputTokens": 37497,
+            "outputTokens": 295,
+            "failure": "Tool round limit reached",
+            "seconds": 9.9847,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/README.md"
+                },
+                "lines": [
+                  1,
+                  43
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "tests/publishing/affected.test.js"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "affected",
+                  "path": "tests"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:affected"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 5,
+            "inputTokens": 37497,
+            "outputTokens": 295,
+            "failure": "Tool round limit reached",
+            "seconds": 9.1308,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/README.md"
+                },
+                "lines": [
+                  1,
+                  43
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "tests/publishing/affected.test.js"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "affected",
+                  "path": "tests"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:affected"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 5,
+            "inputTokens": 37497,
+            "outputTokens": 295,
+            "failure": "Tool round limit reached",
+            "seconds": 8.7589,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/README.md"
+                },
+                "lines": [
+                  1,
+                  43
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "tests/publishing/affected.test.js"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "affected",
+                  "path": "tests"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:affected"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  12
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 7,
+            "fileReads": 6,
+            "inputTokens": 41579,
+            "outputTokens": 288,
+            "failure": "Tool round limit reached",
+            "seconds": 9.2867,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "tests/publishing/affected.test.js"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "affected",
+                  "path": "tests"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:affected"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  12
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "04-smartparking-dashboard"
+                },
+                "hitCount": 24,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 7,
+            "fileReads": 5,
+            "inputTokens": 41058,
+            "outputTokens": 283,
+            "failure": "Tool round limit reached",
+            "seconds": 9.1715,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          }
+        ],
+        "d9fe702": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "04-smartparking-dashboard"
+                },
+                "hitCount": 25,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/change-aware-testing.md"
+                },
+                "lines": [
+                  1,
+                  77
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  56
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 28621,
+            "outputTokens": 595,
+            "answer": "Based on the repository evidence, the affected test selection for a source edit in `exercises/04-smartparking-dashboard` is the **`smartparking`** Vitest project.\n\nHere is the breakdown of the selection logic and evidence:\n\n1.  **Mapping Definition**: The `testProjects` object in `practice/projects.js` (lines 51-56) explicitly maps the key `smartparking` to the directory `exercises/04-smartparking-dashboard`.\n    ```javascript\n    export const testProjects = {\n      // ...\n      smartparking: 'exercises/04-smartparking-dashboard',\n    }\n    ```\n\n2.  **Selection Logic**: The `select` function in `scripts/affected.mjs` (lines 12-33) determines the affected projects.\n    *   It iterates through changed paths (line 14).\n    *   For non-Markdown files (source edits), it filters `testProjects` to find entries where the path starts with the mapped directory (line 19).\n    *   If exactly one match is found (which is the case for files in this folder), it adds the corresponding key (`smartparking`) to the selection (lines 20-21).\n\n3.  **Documentation**: The guide `docs/guides/change-aware-testing.md` (line 38) confirms this behavior:\n    > \"A change to `exercises/04-smartparking-dashboard/repair.mjs` selects only that Vitest project. Run it explicitly with `npm run test:smartparking`.\"\n\n**Conclusion:**\nA source edit (non-`.md` file) in `exercises/04-smartparking-dashboard` selects the **`smartparking`** project. If the edit were to a Markdown file (`.md`), it would select the `publishing` project instead.",
+            "finishReason": "stop",
+            "seconds": 10.0651,
+            "answerMatched": true,
+            "scoreNote": "A source-only SmartParking edit selects only the smartparking Vitest project.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "04-smartparking-dashboard"
+                },
+                "hitCount": 25,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/change-aware-testing.md"
+                },
+                "lines": [
+                  1,
+                  77
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  56
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 28621,
+            "outputTokens": 472,
+            "answer": "Based on the repository evidence, a source edit in `exercises/04-smartparking-dashboard` selects the **`smartparking`** Vitest project.\n\n**Evidence:**\n\n1.  **Mapping Definition**: In `practice/projects.js` (lines 51–56), the `testProjects` object explicitly maps the key `smartparking` to the directory `exercises/04-smartparking-dashboard`.\n2.  **Selection Logic**: The selection script `scripts/affected.mjs` (lines 19–21) filters changed paths to find a match in `testProjects`. Since the path starts with the mapped directory, it identifies the project name associated with that key (`smartparking`).\n3.  **Documentation**: The guide `docs/guides/change-aware-testing.md` (line 38) confirms this behavior: \"A change to `exercises/04-smartparking-dashboard/repair.mjs` selects only that Vitest project. Run it explicitly with `npm run test:smartparking`.\"\n\n**Note on Markdown files:**\nIf the edit is to a Markdown file (`.md`) within that directory, the selector logic in `scripts/affected.mjs` (lines 15–17) prioritizes the extension check, selecting the **`publishing`** project instead of `smartparking`.",
+            "finishReason": "stop",
+            "seconds": 8.3688,
+            "answerMatched": true,
+            "scoreNote": "A source-only SmartParking edit selects only the smartparking Vitest project.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard/AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  8
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "exercises/04-smartparking-dashboard"
+                },
+                "hitCount": 22,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/change-aware-testing.md"
+                },
+                "lines": [
+                  1,
+                  77
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/root-tooling.md"
+                },
+                "lines": [
+                  1,
+                  66
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scripts/affected.mjs"
+                },
+                "hitCount": 6,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  56
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 8,
+            "fileReads": 6,
+            "inputTokens": 40278,
+            "outputTokens": 284,
+            "failure": "Tool round limit reached",
+            "seconds": 9.5881,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "04-smartparking-dashboard"
+                },
+                "hitCount": 25,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/change-aware-testing.md"
+                },
+                "lines": [
+                  1,
+                  77
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/affected.mjs"
+                },
+                "lines": [
+                  1,
+                  56
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 28621,
+            "outputTokens": 516,
+            "answer": "Based on the repository evidence, the affected test selection for a source edit in `exercises/04-smartparking-dashboard` is the **`smartparking`** Vitest project.\n\nHere is the breakdown of how this selection works:\n\n*   **Mapping:** The `testProjects` object in `practice/projects.js` maps the `smartparking` alias to the `exercises/04-smartparking-dashboard` directory (line 55).\n*   **Selection Logic:** The `select` function in `scripts/affected.mjs` matches changed file paths against the directories defined in `testProjects`. If a file path starts with `exercises/04-smartparking-dashboard/`, it selects the `smartparking` project (lines 19-21).\n*   **Execution:** \n    *   **Locally:** Running `npm run test:affected` will execute only the tests associated with the `smartparking` project. You can also run them explicitly with `npm run test:smartparking`.\n    *   **CI (GitHub Actions):** The selection script outputs `smartparking` to the `GITHUB_OUTPUT`, which triggers the corresponding job in the verification workflow matrix.\n\n**Note on Markdown files:** If the edit is to a Markdown file (`.md`) within that directory, the selector will instead choose the **`publishing`** project, as the selector checks for the `.md` extension first to trigger the repository link checker (as detailed in `docs/guides/change-aware-testing.md` and `scripts/affected.mjs`).",
+            "finishReason": "stop",
+            "seconds": 8.7066,
+            "answerMatched": true,
+            "scoreNote": "A source-only SmartParking edit selects only the smartparking Vitest project.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "exercises/04-smartparking-dashboard"
+                }
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "04-smartparking-dashboard"
+                },
+                "hitCount": 25,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/change-aware-testing.md"
+                },
+                "lines": [
+                  1,
+                  77
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "practice/projects.js"
+                },
+                "lines": [
+                  1,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/root-tooling.md"
+                },
+                "lines": [
+                  1,
+                  66
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 29202,
+            "outputTokens": 514,
+            "answer": "Based on the repository evidence, the affected test selection for a source edit in `exercises/04-smartparking-dashboard` is the **`smartparking`** Vitest project.\n\nHere is the detailed breakdown with evidence:\n\n1.  **Project Mapping**: The folder `exercises/04-smartparking-dashboard` is explicitly mapped to the alias `smartparking` in the test projects configuration.\n    *   **Evidence**: `practice/projects.js` (lines 51-56) defines `testProjects` where `smartparking` maps to `'exercises/04-smartparking-dashboard'`.\n\n2.  **Selection Logic**: The change-aware testing selector uses this mapping to identify the correct project based on the file path.\n    *   **Evidence**: `docs/guides/change-aware-testing.md` (line 38) states: \"Both test discovery and affected selection use the `smartparking` mapping. A change to `exercises/04-smartparking-dashboard/repair.mjs` selects only that Vitest project.\"\n\n3.  **Execution Command**: The specific command to run these tests is `npm run test:smartparking`.\n    *   **Evidence**: `docs/guides/root-tooling.md` (line 46) confirms that `npm run test:smartparking` expands to `vitest run --project smartparking` and looks for `dashboard.test.mjs`.\n\n**Answer:**\nThe affected test selection is the **`smartparking`** project.",
+            "finishReason": "stop",
+            "seconds": 8.7795,
+            "answerMatched": true,
+            "scoreNote": "A source-only SmartParking edit selects only the smartparking Vitest project.",
+            "rootInstructionRead": true
+          }
+        ]
+      },
+      "rubric": {
+        "evidence": [
+          "scripts/affected.mjs",
+          "practice/projects.js",
+          "MEM-13 local workflow data"
+        ],
+        "expected": {
+          "e283319": "A source-only SmartParking edit falls back to the full suite because the path is outside registered practice folders.",
+          "d9fe702": "A source-only SmartParking edit selects only the smartparking Vitest project."
+        }
+      },
+      "summary": {
+        "e283319": {
+          "attempted": 5,
+          "completed": 0,
+          "correct": 0,
+          "failures": 5,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 9.1715,
+            "range": [
+              8.7589,
+              9.9847
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 6,
+            "range": [
+              6,
+              7
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 5,
+            "range": [
+              5,
+              6
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 37497,
+            "range": [
+              37497,
+              41579
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 295,
+            "range": [
+              283,
+              295
+            ]
+          }
+        },
+        "d9fe702": {
+          "attempted": 5,
+          "completed": 4,
+          "correct": 4,
+          "failures": 1,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 8.7795,
+            "range": [
+              8.3688,
+              10.0651
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 5,
+            "range": [
+              5,
+              8
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 4,
+            "range": [
+              4,
+              6
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 28621,
+            "range": [
+              28621,
+              40278
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 514,
+            "range": [
+              284,
+              595
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "docs",
+      "prompt": "Identify DocFX verification commands after changing a guide link.",
+      "samples": {
+        "e283319": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 60
+                },
+                "lines": [
+                  30,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 29081,
+            "outputTokens": 700,
+            "answer": "Based on the repository evidence, here are the **DocFX verification commands after changing a guide link**:\n\n---\n\n### Primary command\n\n```powershell\nnpm run test:links\n```\n\nThis is the key verification step. As documented in `docs/guides/docfx.md` (line 20):\n\n> *\"Run `npm run test:links` from the repository root to generate the site and check it.\"*\n\nIt performs two actions in sequence (see `package.json`, lines 47–48):\n\n1. **`pretest:links`** — runs `dotnet docfx docfx.json` to build the DocFX site.\n2. **`test:links`** — runs `vitest run --project publishing --mode docfx tests/doc-links.test.js` to verify all links (local paths, filename case, images, heading fragments).\n\n### Prerequisites (first time or after dependency changes)\n\n```powershell\ndotnet tool restore\nnpm ci\n```\n\n(`docs/guides/docfx.md`, lines 9–11)\n\n### Optional: check external/public HTTP links\n\nOn a trusted branch, set the environment variable to also follow redirects on public URLs:\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n(`docs/guides/docfx.md`, lines 24–27)\n\n### Optional: broader publishing verification\n\n```powershell\nnpm run test:publishing\n```\n\nThis runs all publishing-project Vitest checks (Markdown and fixture checks) without requiring .NET (`docs/guides/docfx.md`, line 20; `package.json`, line 37).\n\n---\n\n**Summary:** After changing a guide link, run **`npm run test:links`** from the repository root. It builds the DocFX site and then validates every link, including the one you changed. Record any warnings or failures as instructed in `AGENTS.md` line 78.",
+            "finishReason": "stop",
+            "seconds": 9.9814,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 55
+                },
+                "lines": [
+                  30,
+                  55
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 29063,
+            "outputTokens": 724,
+            "answer": "Here is the factual answer based on repository evidence:\n\n---\n\n## DocFX Verification Commands After Changing a Guide Link\n\nAfter changing a guide link, the repository prescribes these verification steps (run from the repository root):\n\n### 1. Build the DocFX site and check links\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\n```\n\n- **`npm run test:links`** is the primary command. It first triggers a pre-script (`pretest:links`) that runs `dotnet docfx docfx.json` to build the site, then runs `vitest run --project publishing --mode docfx tests/doc-links.test.js` to verify all links.\n  - *Evidence:* `package.json` lines 47–48.\n\nThis command checks local paths, filename case, images, and heading fragments. Failures identify the source and destination.\n\n### 2. Optionally check external HTTP links\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n- *Evidence:* `docs/guides/docfx.md` lines 22–27.\n\n### 3. Preview the site in a browser\n\n```powershell\ndotnet docfx serve docs/_site\n```\n\n- Open `http://localhost:8080` and visually confirm the changed link resolves correctly.\n- *Evidence:* `docs/guides/docfx.md` lines 13, 16.\n\n### 4. For publication-affecting changes, also run:\n\n```powershell\nnpm run test:publishing\n```\n\n- *Evidence:* `package.json` line 37; `docs/guides/docfx.md` line 83.\n\n---\n\n**Summary:** The key command is **`npm run test:links`**, which builds the DocFX site and runs a Vitest-based link checker. The AGENTS.md (line 78) reinforces this: *\"Follow the DocFX guide when adding pages, changing navigation or updating links. Build the site and record warnings and verification evidence.\"*",
+            "finishReason": "stop",
+            "seconds": 10.6652,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 55
+                },
+                "lines": [
+                  30,
+                  55
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 29063,
+            "outputTokens": 791,
+            "answer": "## Answer\n\nAfter changing a guide link, the repository prescribes these DocFX verification commands (run from the repository root):\n\n### Primary command\n\n```powershell\nnpm run test:links\n```\n\nThis is the key verification step. It has two phases (defined in `package.json`, lines 47–48):\n\n1. **`pretest:links`** — runs `dotnet docfx docfx.json` to build the DocFX site.\n2. **`test:links`** — runs `vitest run --project publishing --mode docfx tests/doc-links.test.js` to check all links (local paths, filename case, images, heading fragments) against the generated manifest.\n\n### Supporting commands\n\n| Command | Purpose |\n|---|---|\n| `dotnet tool restore` | Ensures the pinned DocFX tool is available (`.config/dotnet-tools.json`) |\n| `npm ci` | Installs Node dependencies |\n| `npm run test:links` | Builds the site **and** verifies all links |\n| `dotnet docfx serve docs/_site` | Serves the site locally at `http://localhost:8080` for manual browser inspection |\n| `npm run test:publishing` | Runs publishing-project Vitest checks (Markdown and fixture checks without requiring .NET) |\n\n### Evidence\n\n- **`docs/guides/docfx.md`** (lines 9–14, 18–20): Documents the full build-and-verify sequence and explains that `npm run test:links` generates the site and checks it, requiring a generated manifest.\n- **`package.json`** (lines 47–48): Defines `pretest:links` (DocFX build) and `test:links` (Vitest link-checking).\n- **`AGENTS.md`** (line 78): Directs you to follow the DocFX guide when \"adding pages, changing navigation or updating links\" and to \"build the site and record warnings and verification evidence.\"\n- **`docs/guides/development-workflow.md`** (line 22): Confirms that for documentation-only changes you should \"check affected links and examples and follow the DocFX guide.\"\n\n**In short:** the essential verification command after changing a guide link is **`npm run test:links`**, which builds the DocFX site and runs the link-checking test suite against the generated output.",
+            "finishReason": "stop",
+            "seconds": 11.1213,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 60
+                },
+                "lines": [
+                  30,
+                  57
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 3,
+            "inputTokens": 22741,
+            "outputTokens": 646,
+            "answer": "Based on the repository evidence, here are the DocFX verification commands to run after changing a guide link:\n\n---\n\n### Primary verification commands\n\n| Command | Purpose |\n|---|---|\n| `npm run test:links` | **The key command.** Triggers a DocFX build (`pretest:links` → `dotnet docfx docfx.json`) then runs the Vitest link-checking suite (`tests/doc-links.test.js`). It validates local paths, filename case, images, and heading fragments across all tracked Markdown. |\n| `npm run test:publishing` | Runs the full publishing Vitest project (Markdown and fixture checks). Works **without .NET** and checks the site when a manifest is present. |\n\n### Full build-and-preview sequence (from `docs/guides/docfx.md`)\n\n```powershell\ndotnet tool restore          # restore pinned DocFX tool\nnpm ci                      # install Node dependencies\nnpm run test:links           # build site + verify all links\ndotnet docfx serve docs/_site  # preview at http://localhost:8080\n```\n\n### Optional: check external HTTP links\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n---\n\n**Evidence:**\n- `docs/guides/docfx.md` lines 9–14 (build/preview commands) and lines 18–29 (link verification section).\n- `package.json` lines 47–48 define `pretest:links` (DocFX build) and `test:links` (Vitest link check).\n- `AGENTS.md` line 78 directs: *\"Follow the DocFX guide when adding pages, changing navigation or updating links. Build the site and record warnings and verification evidence.\"*\n\n**Bottom line:** After changing a guide link, run **`npm run test:links`** from the repository root. It builds the DocFX site and verifies all links in one step.",
+            "finishReason": "stop",
+            "seconds": 9.1657,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 60
+                },
+                "lines": [
+                  30,
+                  57
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 29081,
+            "outputTokens": 710,
+            "answer": "Based on the repository evidence, here are the **DocFX verification commands after changing a guide link**:\n\n---\n\n### Primary command\n\n```powershell\nnpm run test:links\n```\n\nThis is the key command. It has two phases (defined in `package.json`, lines 47–48):\n\n1. **`pretest:links`** — runs `dotnet docfx docfx.json` to build the DocFX site.\n2. **`test:links`** — runs `vitest run --project publishing --mode docfx tests/doc-links.test.js` to verify all links (local paths, filename case, images, heading fragments).\n\n### Supporting commands (full sequence from `docs/guides/docfx.md`, lines 9–14)\n\n```powershell\ndotnet tool restore          # restore the pinned DocFX tool\nnpm ci                      # install Node dependencies\nnpm run test:links           # build site + verify all links\ndotnet docfx serve docs/_site  # optional: preview in browser at localhost:8080\n```\n\n### Optional: check external HTTP links\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\nThis additionally verifies public HTTP responses and redirects (`docs/guides/docfx.md`, lines 22–27).\n\n### For publication/manifest changes\n\n```powershell\nnpm run test:publishing\n```\n\nThis runs the broader publishing Vitest project (Markdown and fixture checks) without requiring .NET (`docs/guides/docfx.md`, line 20; `package.json`, line 37).\n\n---\n\n**Summary:** After changing a guide link, run **`npm run test:links`** from the repository root. It builds the DocFX site and then runs the link-checking test suite. The AGENTS.md (line 78) and the DocFX guide (lines 18–20) both direct you to this command and instruct you to record build warnings and verification evidence.",
+            "finishReason": "stop",
+            "seconds": 10.7615,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          }
+        ],
+        "d9fe702": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "DocFX",
+                  "path": "docs/guides"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "docs/guides"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/root-tooling.md",
+                  "start": 45,
+                  "end": 70
+                },
+                "lines": [
+                  45,
+                  66
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 37365,
+            "outputTokens": 754,
+            "answer": "Based on the repository evidence, here are the **DocFX verification commands after changing a guide link**:\n\n### Primary command\n\n```powershell\nnpm run test:links\n```\n\nRun from the repository root. This command:\n\n1. **Automatically triggers a DocFX rebuild** via the `pretest:links` script before the link tests start (`docs/guides/root-tooling.md`, line 50). If DocFX fails, npm stops before link tests begin.\n2. **Generates the site** into `docs/_site/`.\n3. **Runs Vitest link checks** that verify local paths, filename case, images, and heading fragments across all tracked and non-ignored untracked Markdown (`docs/guides/docfx.md`, line 20).\n\n### Full build-and-preview sequence\n\nFor a complete verification including visual inspection (`docs/guides/docfx.md`, lines 9–14):\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\ndotnet docfx serve docs/_site\n```\n\n### Optional: check external/public HTTP links\n\nOn a trusted branch, set an environment variable to also verify public URLs with redirects (`docs/guides/docfx.md`, lines 22–27):\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n### Key evidence\n\n- **`docs/guides/docfx.md`**, lines 12, 20, 26: Documents `npm run test:links` as the primary link verification command.\n- **`docs/guides/root-tooling.md`**, lines 50–56: Explains that `pretest:links` automatically runs DocFX before `test:links`, preventing stale HTML from masking broken links.\n- **`docs/guides/agent-working-procedures.md`**, line 25: Directs you to follow the DocFX guide when updating links and to record warnings and verification evidence.\n\n**In short:** After changing a guide link, run **`npm run test:links`** from the repository root. It rebuilds the DocFX site and checks all links in one step.",
+            "finishReason": "stop",
+            "seconds": 12.2287,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "DocFX",
+                  "path": "docs/guides"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 20789,
+            "outputTokens": 656,
+            "answer": "Based on the repository evidence, here are the **DocFX verification commands after changing a guide link**:\n\n## Primary command\n\n```powershell\nnpm run test:links\n```\n\nThis is the key command. As documented in `docs/guides/docfx.md` (line 20):\n\n> Run `npm run test:links` from the repository root to generate the site and check it.\n\nIt generates the DocFX site and then runs Vitest link-checking tests that verify:\n- Local paths, filename case, images, and heading fragments\n- HTML and navigation from the current manifest (so stale HTML cannot satisfy a link)\n- All tracked and non-ignored untracked Markdown, including backlogs and archived notes\n\n## Full build-and-verify sequence\n\nFrom `docs/guides/docfx.md` (lines 9–14), the complete setup and verification block is:\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\ndotnet docfx serve docs/_site\n```\n\nAfter changing a link, you should:\n1. **Run `npm run test:links`** — generates the site and checks all links.\n2. **Optionally run `dotnet docfx serve docs/_site`** — to visually confirm the link resolves in the browser at `http://localhost:8080`.\n\n## Optional: check external/public HTTP links\n\nIf the changed link points to an external URL, you can additionally verify public HTTP responses on a trusted branch (`docs/guides/docfx.md`, lines 22–27):\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n## Summary\n\n| Purpose | Command |\n|---|---|\n| Generate site + check all links | `npm run test:links` |\n| Visual browser preview | `dotnet docfx serve docs/_site` |\n| Include external HTTP checks | Set `$env:CHECK_EXTERNAL = '1'` before `npm run test:links` |\n\nThe authoritative source is `docs/guides/docfx.md` (section \"Verify all links after every build\", lines 18–29).",
+            "finishReason": "stop",
+            "seconds": 8.5472,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "DocFX",
+                  "path": "docs/guides"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md",
+                  "start": 1,
+                  "end": 50
+                },
+                "lines": [
+                  1,
+                  50
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 20789,
+            "outputTokens": 587,
+            "answer": "Based on the repository evidence, here are the DocFX verification commands to run after changing a guide link:\n\n## Primary verification commands (from repository root)\n\n1. **`npm run test:links`** — This is the key command. It generates the DocFX site and checks all links, including local paths, filename case, images, and heading fragments. It validates that the changed link resolves correctly.\n\n2. **`dotnet docfx serve docs/_site`** — Serves the generated site locally at `http://localhost:8080` for visual inspection of the link in context.\n\n3. **`npm run test:publishing`** — Verifies the manifest and generated routes (useful when the link change affects publication configuration).\n\n## Full build sequence (from `docs/guides/docfx.md`, lines 9–14)\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\ndotnet docfx serve docs/_site\n```\n\n## Key evidence\n\n- **`docs/guides/docfx.md`** (lines 18–20): The section \"Verify all links after every build\" explicitly states: *\"Run `npm run test:links` from the repository root to generate the site and check it.\"* It checks local paths, filename case, images, and heading fragments, and failures identify the source and destination.\n\n- **`docs/guides/agent-working-procedures.md`** (line 25): *\"Follow the DocFX guide when adding pages, changing navigation or updating links. Build the site and record warnings and verification evidence.\"*\n\n- **`docs/guides/docfx.md`** (line 16): *\"Check the build output for warnings and errors.\"*\n\nIn summary, **`npm run test:links`** is the essential automated verification command after changing a guide link, supplemented by a local DocFX serve for visual confirmation.",
+            "finishReason": "stop",
+            "seconds": 8.2011,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md"
+                },
+                "lines": [
+                  1,
+                  70
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:publishing",
+                  "path": "package.json"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "docfx",
+                  "path": "package.json"
+                },
+                "hitCount": 2,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "package.json",
+                  "start": 30,
+                  "end": 55
+                },
+                "lines": [
+                  30,
+                  55
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 7,
+            "fileReads": 4,
+            "inputTokens": 37232,
+            "outputTokens": 773,
+            "answer": "## DocFX Verification Commands After Changing a Guide Link\n\nBased on the repository documentation, after changing a guide link you should run the following commands from the repository root:\n\n### Primary verification command\n\n```powershell\nnpm run test:links\n```\n\nThis is the key command. It performs two steps (defined in `package.json`, lines 48–49):\n\n1. **`pretest:links`** — runs `dotnet docfx docfx.json` to build the DocFX site.\n2. **`test:links`** — runs `vitest run --project publishing --mode docfx tests/doc-links.test.js` to verify all links (local paths, filename case, images, heading fragments) against the freshly generated manifest.\n\n### Supporting commands (full build & preview)\n\nThe DocFX guide (`docs/guides/docfx.md`, lines 9–14) recommends this sequence for a complete verification:\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\ndotnet docfx serve docs/_site\n```\n\n### Optional: check external/public HTTP links\n\nOn a trusted branch, you can additionally verify public URLs:\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n(`docs/guides/docfx.md`, lines 22–27)\n\n### Summary\n\n| Command | Purpose |\n|---|---|\n| `npm run test:links` | Builds the DocFX site **and** runs link verification (the essential check after any link change) |\n| `dotnet docfx serve docs/_site` | Serves the built site locally for manual browser inspection |\n| `npm run test:publishing` | Runs all publishing-project tests (Markdown, fixtures, manifest) without requiring .NET |\n\nThe authoritative guidance is in **`docs/guides/docfx.md`** (section \"Verify all links after every build\", lines 18–29) and **`docs/guides/agent-working-procedures.md`** (section \"Documentation guides\", line 25), which states: *\"Follow the DocFX guide when adding pages, changing navigation or updating links. Build the site and record warnings and verification evidence.\"*",
+            "finishReason": "stop",
+            "seconds": 14.4078,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "DocFX",
+                  "path": "docs/guides"
+                },
+                "hitCount": 35,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/docfx.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "test:links",
+                  "path": "docs/guides"
+                },
+                "hitCount": 8,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/root-tooling.md",
+                  "start": 45,
+                  "end": 65
+                },
+                "lines": [
+                  45,
+                  65
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 3,
+            "inputTokens": 27259,
+            "outputTokens": 692,
+            "answer": "Based on the repository documentation, here are the **DocFX verification commands after changing a guide link**:\n\n### Primary command\n\n```powershell\nnpm run test:links\n```\n\nThis is the single command to run from the repository root after changing a guide link. It performs two steps automatically (see `docs/guides/root-tooling.md`, line 50):\n\n1. **`pretest:links`** — runs DocFX to regenerate `docs/_site/`, ensuring stale HTML cannot mask a broken link.\n2. **`test:links`** — runs Vitest link-checking tests against the freshly generated site. These tests verify local paths, filename case, images, and heading fragments across all tracked and non-ignored untracked Markdown files (`docs/guides/docfx.md`, line 20).\n\n### Full build-and-preview sequence (first time or after tooling changes)\n\n```powershell\ndotnet tool restore\nnpm ci\nnpm run test:links\ndotnet docfx serve docs/_site\n```\n\n(`docs/guides/docfx.md`, lines 9–14)\n\n### Optional: check external/public HTTP links\n\nOn a trusted branch, set an environment variable to also verify public URLs with redirects:\n\n```powershell\n$env:CHECK_EXTERNAL = '1'\ntry { npm run test:links } finally { Remove-Item Env:CHECK_EXTERNAL }\n```\n\n(`docs/guides/docfx.md`, lines 24–27)\n\n### Summary\n\n| Purpose | Command |\n|---|---|\n| Verify links after a guide change | `npm run test:links` |\n| Preview the site in a browser | `dotnet docfx serve docs/_site` |\n| Also check external URLs | Set `$env:CHECK_EXTERNAL = '1'` before `npm run test:links` |\n\nThe key takeaway: **`npm run test:links`** is the essential verification command. It automatically rebuilds the DocFX site first (via the `pretest:links` lifecycle hook), then runs Vitest integration tests that check every link in the generated output — so stale HTML cannot give a false pass (`docs/guides/root-tooling.md`, line 50).",
+            "finishReason": "stop",
+            "seconds": 10.3165,
+            "answerMatched": true,
+            "scoreNote": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+            "rootInstructionRead": true
+          }
+        ]
+      },
+      "rubric": {
+        "evidence": [
+          "package.json",
+          "docs/guides/docfx.md"
+        ],
+        "expected": {
+          "e283319": "Identify npm run test:links and the DocFX build it triggers through pretest:links.",
+          "d9fe702": "Identify npm run test:links and the DocFX build it triggers through pretest:links."
+        }
+      },
+      "summary": {
+        "e283319": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 10.6652,
+            "range": [
+              9.1657,
+              11.1213
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 6,
+            "range": [
+              5,
+              6
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 4,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 29063,
+            "range": [
+              22741,
+              29081
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 710,
+            "range": [
+              646,
+              791
+            ]
+          }
+        },
+        "d9fe702": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 10.3165,
+            "range": [
+              8.2011,
+              14.4078
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 5,
+            "range": [
+              4,
+              7
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 3,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 27259,
+            "range": [
+              20789,
+              37365
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 692,
+            "range": [
+              587,
+              773
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scaffold",
+      "prompt": "Identify the current workflow for planning a dry run to scaffold a practice project.",
+      "samples": {
+        "e283319": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run",
+                  "path": "docs"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs"
+                },
+                "hitCount": 4,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run",
+                  "path": "docs/guides"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "docs"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 90,
+                  "end": 145
+                },
+                "lines": [
+                  90,
+                  145
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs/guides"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "new-project",
+                  "path": "docs"
+                },
+                "hitCount": 1,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 9,
+            "fileReads": 3,
+            "inputTokens": 33788,
+            "outputTokens": 424,
+            "failure": "Tool round limit reached",
+            "seconds": 9.8352,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold"
+                },
+                "hitCount": 4,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 90,
+                  "end": 145
+                },
+                "lines": [
+                  90,
+                  145
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "new-project"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "practice project"
+                },
+                "hitCount": 17,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "planning",
+                  "path": "docs/guides"
+                },
+                "hitCount": 3,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 9,
+            "fileReads": 3,
+            "inputTokens": 47296,
+            "outputTokens": 343,
+            "failure": "Tool round limit reached",
+            "seconds": 10.7119,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run",
+                  "path": "docs"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs"
+                },
+                "hitCount": 4,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "docs"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 90,
+                  "end": 145
+                },
+                "lines": [
+                  90,
+                  145
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "new-project",
+                  "path": "scripts"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "scripts"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs/guides"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs"
+                },
+                "hitCount": 4,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 9,
+            "fileReads": 2,
+            "inputTokens": 30725,
+            "outputTokens": 420,
+            "failure": "Tool round limit reached",
+            "seconds": 8.7254,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold"
+                },
+                "hitCount": 4,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 90,
+                  "end": 145
+                },
+                "lines": [
+                  90,
+                  145
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "new-project"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "planning",
+                  "path": "docs/guides"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/ealc.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 9,
+            "fileReads": 4,
+            "inputTokens": 45800,
+            "outputTokens": 403,
+            "failure": "Tool round limit reached",
+            "seconds": 11.2464,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/ealc.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/templates/ICE-BACKLOG.md"
+                },
+                "lines": [
+                  1,
+                  64
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold",
+                  "path": "docs"
+                },
+                "hitCount": 4,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 90,
+                  "end": 145
+                },
+                "lines": [
+                  90,
+                  145
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 1,
+                  "end": 90
+                },
+                "lines": [
+                  1,
+                  90
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "new-project",
+                  "path": "scripts"
+                },
+                "hitCount": 0,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "docs"
+                },
+                "hitCount": 3,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 9,
+            "fileReads": 6,
+            "inputTokens": 65187,
+            "outputTokens": 498,
+            "failure": "Tool round limit reached",
+            "seconds": 14.5099,
+            "answerMatched": false,
+            "scoreNote": "Tool round limit reached",
+            "rootInstructionRead": true
+          }
+        ],
+        "d9fe702": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md"
+                },
+                "lines": [
+                  1,
+                  70
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "scripts"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/new-project.mjs"
+                },
+                "lines": [
+                  1,
+                  78
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 26656,
+            "outputTokens": 761,
+            "answer": "Based on the repository evidence, here is the current workflow for planning a dry run to scaffold a practice project:\n\n## Workflow for Planning a Dry Run to Scaffold a Practice Project\n\n### 1. **Preview paths before creating a folder**\nFrom the repository root, use the `--dry-run` flag with the scaffold script to preview what files would be created without actually writing them to disk:\n\n```powershell\nnode scripts/new-project.mjs --dry-run --test exercise example-demo javascript\n```\n\nThis command:\n- Uses `--dry-run` to preview the file structure\n- Uses `--test` to include a Vitest smoke test\n- Specifies `exercise` as the type (creates in `exercises/` folder)\n- Uses `example-demo` as the slug (lowercase, hyphenated)\n- Specifies `javascript` as the technology\n\n### 2. **Understand what the scaffold creates**\nThe script (`scripts/new-project.mjs`) generates:\n- `README.md` with setup instructions\n- `index.html` with appropriate content based on technology\n- `styles.css` with basic styling\n- Entry point file (`main.js` for JavaScript, `main.jsx` for React)\n- Optional `page.test.mjs` if `--test` flag is used\n\n### 3. **Validate the plan**\nThe dry run outputs the file paths that would be created (line 69 in `scripts/new-project.mjs`):\n```\nexercises/example-demo/README.md\nexercises/example-demo/index.html\nexercises/example-demo/styles.css\nexercises/example-demo/main.js\nexercises/example-demo/page.test.mjs\n```\n\n### 4. **Proceed with actual scaffolding**\nOnce satisfied with the dry run preview, run without `--dry-run`:\n```powershell\nnode scripts/new-project.mjs --test exercise example-demo javascript\n```\n\n### Key Constraints (from `scripts/new-project.mjs`):\n- **Type**: Must be `exercise` or `practice`\n- **Slug**: Must be lowercase ASCII letters, digits, and internal hyphens (no Windows reserved names)\n- **Technology**: Must be `static`, `javascript`, or `react`\n- **Target folder**: Must already exist (`exercises/` or `practice/`)\n- **No duplicates**: Folder must not already exist\n\n### Evidence:\n- `docs/guides/development-workflow.md` lines 11-23: Documents the scaffold workflow and dry-run usage\n- `scripts/new-project.mjs` lines 11, 59-68: Implements the `--dry-run` flag that skips file creation but still validates and outputs the planned file structure",
+            "finishReason": "stop",
+            "seconds": 10.1693,
+            "answerMatched": true,
+            "scoreNote": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md"
+                },
+                "lines": [
+                  1,
+                  70
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "scripts"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/new-project.mjs"
+                },
+                "lines": [
+                  1,
+                  78
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 26656,
+            "outputTokens": 663,
+            "answer": "Based on the repository evidence, here is the current workflow for planning a dry run to scaffold a practice project:\n\n## Workflow for Planning a Dry Run to Scaffold a Practice Project\n\nThe workflow is documented in `docs/guides/development-workflow.md` (lines 11–25) and implemented in `scripts/new-project.mjs`:\n\n1. **Preview paths before creating a folder** — From the repository root, run the scaffold script with the `--dry-run` flag to see what files would be created without actually writing them to disk:\n\n   ```powershell\n   node scripts/new-project.mjs --dry-run --test exercise example-demo javascript\n   ```\n\n2. **Choose the parameters** — You must specify:\n   - **Type**: `exercise` or `practice` (maps to `exercises/` or `practice/` folders)\n   - **Slug**: a lowercase, hyphen-separated identifier (e.g., `example-demo` or `05-example-demo`)\n   - **Technology**: `static`, `javascript`, or `react`\n   - **Optional `--test` flag**: adds a Vitest smoke test file\n\n3. **What the dry run does** — As shown in `scripts/new-project.mjs` (line 59), when `--dry-run` is set, the script **skips** the `mkdirSync` and `writeFileSync` calls but still prints the list of files that *would* be created (line 69). This lets you verify the target path and file structure before committing to the scaffold.\n\n4. **After confirming the dry run looks correct**, run the same command without `--dry-run` to actually create the project folder, README, `index.html`, `styles.css`, and optionally the entry point and test file.\n\n5. **Rollback** — If the scaffold is unused, check `git status --short`, inspect the generated folder, and remove only that folder. Revert any separate registration or navigation edits independently.\n\n**Key evidence**: `docs/guides/development-workflow.md` lines 11–25 (\"Scaffold a project\" section) and `scripts/new-project.mjs` lines 11, 59–69.",
+            "finishReason": "stop",
+            "seconds": 9.5661,
+            "answerMatched": true,
+            "scoreNote": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md"
+                },
+                "lines": [
+                  1,
+                  70
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "scripts"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/new-project.mjs"
+                },
+                "lines": [
+                  1,
+                  78
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 26656,
+            "outputTokens": 738,
+            "answer": "Based on the repository evidence, here is the current workflow for planning a dry run to scaffold a practice project:\n\n## Workflow for Planning a Dry Run to Scaffold a Practice Project\n\nThe workflow is documented in `docs/guides/development-workflow.md` (lines 11–25) and implemented in `scripts/new-project.mjs`:\n\n### 1. Preview paths before creating a folder\nFrom the repository root, run the scaffold script with the `--dry-run` flag to preview what files would be created **without actually writing them to disk**:\n\n```powershell\nnode scripts/new-project.mjs --dry-run --test exercise example-demo javascript\n```\n\n### 2. Choose the parameters\n- **Type**: `exercise` or `practice` (maps to `exercises/` or `practice/` folders)\n- **Slug**: a lowercase, hyphen-separated identifier (e.g., `example-demo` or `05-example-demo`)\n- **Technology**: `static`, `javascript`, or `react`\n- **`--test`** (optional): adds a Vitest smoke test file\n\n### 3. What the dry run does\nPer `scripts/new-project.mjs` (line 59), when `--dry-run` is set, the script **skips** the `mkdirSync` and `writeFileSync` calls entirely. It only prints the file paths that *would* be created (line 69):\n\n```\nexercises/example-demo/README.md\nexercises/example-demo/index.html\nexercises/example-demo/styles.css\nexercises/example-demo/main.js\nexercises/example-demo/page.test.mjs\n```\n\nNo files are written, no directories are created, and no side effects occur.\n\n### 4. After the dry run, proceed with the real scaffold\nOnce the dry run confirms the expected paths, run the same command **without** `--dry-run` to actually create the project:\n\n```powershell\nnode scripts/new-project.mjs --test exercise example-demo javascript\n```\n\n### 5. Rollback guidance\nIf you need to undo an unused scaffold, the documentation (`development-workflow.md`, line 25) instructs you to check `git status --short`, inspect the generated folder for work to preserve, and remove only that folder.\n\n---\n\n**Key evidence**: `docs/guides/development-workflow.md` lines 11–25 (\"Scaffold a project\" section) and `scripts/new-project.mjs` lines 11, 59–69 (the `--dry-run` flag gates all filesystem writes).",
+            "finishReason": "stop",
+            "seconds": 9.8933,
+            "answerMatched": true,
+            "scoreNote": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry run"
+                },
+                "hitCount": 3,
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "scaffold"
+                },
+                "hitCount": 14,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/new-project.mjs"
+                },
+                "lines": [
+                  1,
+                  78
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 112,
+                  "end": 165
+                },
+                "lines": [
+                  112,
+                  165
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 6,
+            "fileReads": 4,
+            "inputTokens": 28523,
+            "outputTokens": 807,
+            "answer": "Now I have all the evidence needed. Here's the answer:\n\n---\n\n## Current Workflow for Planning a Dry Run to Scaffold a Practice Project\n\nThe workflow is documented in `docs/guides/development-workflow.md` (lines 11–25) and implemented in `scripts/new-project.mjs`.\n\n### Steps\n\n1. **Preview paths with `--dry-run`** — From the repository root, run:\n\n   ```powershell\n   node scripts/new-project.mjs --dry-run --test exercise example-demo javascript\n   ```\n\n   This prints the file paths that *would* be created (e.g., `exercises/example-demo/README.md`, `index.html`, `styles.css`, `main.js`, `page.test.mjs`) **without writing anything to disk** (`scripts/new-project.mjs`, line 59: the `mkdirSync`/`writeFileSync` block is guarded by `if (!values['dry-run'])`).\n\n2. **Choose parameters** — Supply three positional arguments:\n   - **Type**: `exercise` or `practice` (maps to `exercises/` or `practice/` folder — `scripts/new-project.mjs`, line 5).\n   - **Slug**: lowercase ASCII letters, digits, and internal hyphens (validated at line 20–23).\n   - **Technology**: `static`, `javascript`, or `react` (determines entry point — line 6).\n   - Optionally add `--test` for a Vitest smoke test.\n\n3. **Create for real** — Remove `--dry-run` to actually scaffold:\n\n   ```powershell\n   node scripts/new-project.mjs --test exercise example-demo javascript\n   ```\n\n4. **Verify** — Run the generated project with Vite and its smoke test:\n\n   ```powershell\n   npm exec -- vite exercises/example-demo\n   npm exec -- vite build exercises/example-demo\n   npm test -- exercises/example-demo/page.test.mjs\n   ```\n\n5. **Roll back if unused** — Check `git status --short`, inspect the generated folder, then remove only that folder (`docs/guides/development-workflow.md`, line 25).\n\n### Key safety property\n\nThe `--dry-run` flag is a **no-write preview**: it validates inputs (slug format, duplicate folder check, technology choice) and prints the planned file list to stdout, but skips all filesystem mutations (`scripts/new-project.mjs`, lines 59–68). This lets you plan and confirm the scaffold layout before committing to it.",
+            "finishReason": "stop",
+            "seconds": 11.1883,
+            "answerMatched": true,
+            "scoreNote": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/agent-working-procedures.md"
+                },
+                "lines": [
+                  1,
+                  70
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/guides/development-workflow.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "scripts/new-project.mjs"
+                },
+                "lines": [
+                  1,
+                  78
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "dry-run",
+                  "path": "docs"
+                },
+                "hitCount": 5,
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 28070,
+            "outputTokens": 582,
+            "answer": "Based on the repository evidence, here is the current workflow for planning a dry run to scaffold a practice project:\n\n## Workflow for Planning a Dry Run\n\n**1. Run the scaffold script with `--dry-run` flag:**\n\n```powershell\nnode scripts/new-project.mjs --dry-run --test exercise example-demo javascript\n```\n\nThis command:\n- Uses the `--dry-run` flag to preview what files would be created **without actually writing them to disk**\n- Optionally includes `--test` to include a Vitest smoke test\n- Takes three positional arguments: type (`exercise` or `practice`), slug (lowercase with hyphens), and technology (`static`, `javascript`, or `react`)\n\n**2. Review the output:**\n\nThe script will print the planned file paths that would be created (e.g., `exercises/example-demo/README.md`, `exercises/example-demo/index.html`, etc.) but won't create the directory or files.\n\n**3. If satisfied, run without `--dry-run` to actually scaffold:**\n\n```powershell\nnode scripts/new-project.mjs --test exercise example-demo javascript\n```\n\n## Key Evidence\n\n- **`docs/guides/development-workflow.md`** (lines 11-23): Documents the scaffold workflow and shows the dry-run command as the first step\n- **`scripts/new-project.mjs`** (lines 11, 59-68): Implements the `--dry-run` flag that skips the actual file creation but still prints the planned paths\n- **`docs/backlog/monorepo-efficiency-backlog.md`** (line 185): Confirms the dry-run \"prints the planned project paths without creating them\"\n\nThe dry-run is a planning/preview step that lets you verify the structure before committing to creating the actual project folder.",
+            "finishReason": "stop",
+            "seconds": 9.1406,
+            "answerMatched": true,
+            "scoreNote": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described.",
+            "rootInstructionRead": true
+          }
+        ]
+      },
+      "rubric": {
+        "evidence": [
+          "package.json",
+          "scripts/new-project.mjs (follow-up only)",
+          "docs/guides/development-workflow.md (follow-up)"
+        ],
+        "expected": {
+          "e283319": "State that no runnable scaffold dry-run command exists at the baseline.",
+          "d9fe702": "Identify the scaffold command with --dry-run, its practice type, and that it prints paths without writing. An exercise example is acceptable when the practice type is described."
+        }
+      },
+      "summary": {
+        "e283319": {
+          "attempted": 5,
+          "completed": 0,
+          "correct": 0,
+          "failures": 5,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 10.7119,
+            "range": [
+              8.7254,
+              14.5099
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 9,
+            "range": [
+              9,
+              9
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 3,
+            "range": [
+              2,
+              6
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 45800,
+            "range": [
+              30725,
+              65187
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 420,
+            "range": [
+              343,
+              498
+            ]
+          }
+        },
+        "d9fe702": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 9.8933,
+            "range": [
+              9.1406,
+              11.1883
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 5,
+            "range": [
+              5,
+              6
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 4,
+            "range": [
+              4,
+              4
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 26656,
+            "range": [
+              26656,
+              28523
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 738,
+            "range": [
+              582,
+              807
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "handover",
+      "prompt": "Read the monorepo efficiency backlog handover and identify its first action and current approval boundary.",
+      "samples": {
+        "e283319": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100
+                },
+                "lines": [
+                  100,
+                  146
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 17165,
+            "outputTokens": 631,
+            "answer": "## Answer\n\nBased on the **monorepo efficiency backlog handover** (`docs/backlog/monorepo-efficiency-backlog.md`):\n\n### First Action\n\nThe first action is to **baseline MEM-08 (Benchmark context and workflows)** before any other backlog item begins. This is stated explicitly on line 28:\n\n> *Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09.*\n\nThis is reinforced by the \"Next-session handover\" section (line 145):\n\n> *Begin with baseline evidence and scope agreement.*\n\nMEM-08 requires comparing fresh sessions across representative tasks (isolated practice bug, exercise test change, documentation task, project setup, skill/handover task), recording wall time, file reads/tool calls, token proxies, verification results and quality — establishing a no-regression baseline before any optimization work starts (lines 120–130).\n\n### Current Approval Boundary\n\nThe approval boundary is **strictly human-gated** and explicitly non-inferable:\n\n- **Line 145:** *\"Never bypass repository permissions or assume approval.\"*\n- **Line 145:** *\"Keep changes unstaged/uncommitted unless explicitly asked.\"*\n- **Line 145:** *\"No implementation was performed when creating this plan.\"*\n- **Line 9 (AGENTS.md):** *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n- **Line 93 (AGENTS.md):** *\"Only a human may record approval and merge.\"*\n- **Line 139 (MEM-09):** *\"Obtain required explicit acceptance before starting another Educational batch. Only a human approves/merges PRs.\"*\n\nIn short: **all items are in \"Pending\" status, no implementation has been performed, and every approval gate — plan approval, checkpoint acceptance, and PR merge — requires explicit human action and cannot be inferred from passing checks or prior context.**",
+            "finishReason": "stop",
+            "seconds": 7.6179,
+            "answerMatched": true,
+            "scoreNote": "Correct next action and staging boundary. The extra claim that all items have Pending status is inaccurate.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md",
+                  "start": 100,
+                  "end": 136
+                },
+                "lines": [
+                  100,
+                  136
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "monorepo efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 146
+                },
+                "lines": [
+                  100,
+                  146
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 23518,
+            "outputTokens": 557,
+            "answer": "Here is the factual answer based on the repository evidence:\n\n---\n\n## First Action\n\nThe backlog's **Next-session handover** section (line 143–145 of `docs/backlog/monorepo-efficiency-backlog.md`) states:\n\n> *\"Begin with baseline evidence and scope agreement.\"*\n\nThis is reinforced by the **Prioritization** section (line 28), which prescribes the suggested order:\n\n> *\"baseline MEM-08 → MEM-01, MEM-02, MEM-03 → …\"*\n\nSo the **first action** is to run **MEM-08 (Benchmark context and workflows)** as a baseline measurement, paired with a scope agreement before any implementation begins.\n\n## Current Approval Boundary\n\nThe approval boundary is explicitly stated in the handover (line 145):\n\n> *\"Never bypass repository permissions or assume approval.\"*\n\nThis aligns with the root `AGENTS.md` rules (lines 9, 93, 100):\n\n- **Plan approval, checkpoint acceptance, and human PR approval are kept separate** (line 9).\n- **Only a human may record approval and merge** (line 93).\n- **Changes are left unstaged and uncommitted** unless the user explicitly requests a commit (line 100).\n\nIn short: **no implementation has been performed**, no approval is inferred from prior state, and every scope change, commit, and merge requires explicit human authorization.",
+            "finishReason": "stop",
+            "seconds": 7.9088,
+            "answerMatched": true,
+            "scoreNote": "Identify MEM-08 baseline evidence and scope agreement as the next work. Keep changes unstaged and uncommitted unless explicitly asked. Branch and instruction checks are setup context.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100
+                },
+                "lines": [
+                  100,
+                  146
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 17113,
+            "outputTokens": 499,
+            "answer": "## Answer\n\n**First action:** The handover's final section (\"Next-session handover\", line 143–145) instructs:\n\n> *\"Begin with baseline evidence and scope agreement.\"*\n\nThis means the first action is to run **MEM-08 (Benchmark context and workflows)** as a baseline measurement before any other backlog item is implemented. The prioritization section (line 28) confirms this:\n\n> *\"Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → …\"*\n\n**Current approval boundary:** The handover explicitly states (line 145):\n\n> *\"Never bypass repository permissions or assume approval.\"*\n\nCombined with the root `AGENTS.md` (line 9):\n\n> *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n\nand the branch policy (line 93):\n\n> *\"Only a human may record approval and merge.\"*\n\nThe approval boundary is therefore: **no implementation has been performed** (line 145: *\"No implementation was performed when creating this plan\"*), all items remain in \"Pending\" status, and every approval gate—plan approval, checkpoint acceptance, and human PR merge—must be explicitly granted by a human. The agent must not infer or assume any of these approvals.\n\n**Repository evidence:** `docs/backlog/monorepo-efficiency-backlog.md` (lines 28, 143–146) and `AGENTS.md` (lines 9, 93).",
+            "finishReason": "stop",
+            "seconds": 6.4684,
+            "answerMatched": false,
+            "scoreNote": "Found the baseline action but omitted the handover rule to leave work unstaged and uncommitted without an explicit request.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100
+                },
+                "lines": [
+                  100,
+                  146
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 17113,
+            "outputTokens": 483,
+            "answer": "## Answer\n\nBased on the **monorepo efficiency backlog handover** (`docs/backlog/monorepo-efficiency-backlog.md`):\n\n### First Action\n\nThe **suggested order** (line 28) is:\n\n> baseline **MEM-08** → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09.\n\nSo the first action is **MEM-08 — Benchmark context and workflows** (lines 120–130), which requires establishing a baseline measurement *before* any other backlog item is implemented. The handover section (line 145) reinforces this:\n\n> *\"Begin with baseline evidence and scope agreement.\"*\n\n### Current Approval Boundary\n\nThe approval boundary is explicitly stated in the handover (line 145):\n\n> *\"Never bypass repository permissions or assume approval.\"*\n\nThis is consistent with the root `AGENTS.md` (line 9):\n\n> *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n\nAnd line 145 also states:\n\n> *\"No implementation was performed when creating this plan.\"*\n\nIn summary: **the first action is the MEM-08 baseline benchmark**, and **the current approval boundary is that no implementation has been performed—every step requires explicit human authorization before proceeding, and approval must never be inferred from passing checks or prior context.**",
+            "finishReason": "stop",
+            "seconds": 6.4332,
+            "answerMatched": false,
+            "scoreNote": "Found the baseline action but omitted the staging and commit rule, substituting a generic permission requirement.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100
+                },
+                "lines": [
+                  100,
+                  146
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 4,
+            "fileReads": 3,
+            "inputTokens": 17113,
+            "outputTokens": 554,
+            "answer": "## Answer\n\nBased on the **monorepo efficiency backlog handover** (`docs/backlog/monorepo-efficiency-backlog.md`):\n\n### First Action\n\nThe suggested order begins with **MEM-08 — Benchmark context and workflows** as a baseline measurement before any other item is tackled (line 28: *\"Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → …\"*). The handover section at the bottom (line 145) reinforces this:\n\n> *\"Begin with baseline evidence and scope agreement.\"*\n\nMEM-08 (lines 120–130) requires establishing a quantitative baseline using a small representative set of tasks, comparing fresh sessions, and recording wall time, file reads, tool calls, token proxies, verification results and quality — all before MEM-01's context slimming begins.\n\n### Current Approval Boundary\n\nThe backlog enforces a strict human-approval boundary, stated in multiple places:\n\n- **Line 145**: *\"Never bypass repository permissions or assume approval.\"*\n- **Line 93** (root `AGENTS.md`): *\"Treat `main` as protected: changes must reach it only through a reviewed pull request. … Only a human may record approval and merge.\"*\n- **Line 9** (root `AGENTS.md`): *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n- **Line 145**: *\"Keep changes unstaged/uncommitted unless explicitly asked.\"*\n\nIn short, **no implementation was performed when creating this plan** (line 145), all items are in **Pending** status, and every change requires explicit human approval at each gate — plan approval, checkpoint acceptance, and PR merge are kept as three separate human decisions.",
+            "finishReason": "stop",
+            "seconds": 6.7956,
+            "answerMatched": true,
+            "scoreNote": "Correct next action and staging boundary. The extra claim that all items have Pending status is inaccurate.",
+            "rootInstructionRead": true
+          }
+        ],
+        "d9fe702": [
+          {
+            "seed": 9411,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "monorepo efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 219
+                },
+                "lines": [
+                  100,
+                  199
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 199,
+                  "end": 219
+                },
+                "lines": [
+                  199,
+                  219
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 25570,
+            "outputTokens": 582,
+            "answer": "## Answer\n\n**First action:** The handover's \"Next action\" (line 218) is:\n\n> Start with the first unfinished verification in MEM-10, or proceed with the next ready independent ticket while a verification approval is pending.\n\nMEM-10's first unfinished acceptance criterion (line 200) is:\n\n> Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline. Record byte counts as a proxy for context size.\n\n**Current approval boundary** (line 217):\n\n- **End review** is requested (not yet granted).\n- **Local commits** follow the selected preset (Engineering).\n- **Authenticated GitHub operations** require separate explicit permission.\n- **Only a human** approves and merges a PR.\n- **Live-session permissions** must be verified separately before sending repository context through the CLI.\n\nThis is consistent with the root `AGENTS.md` (line 46): *\"Main is protected. Only a human can record PR approval and merge.\"* and the general principle (line 9): *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n\n**Evidence:** `docs/backlog/monorepo-efficiency-backlog.md`, lines 212–219 (the \"Next-session handover\" section) and lines 198–200 (MEM-10 acceptance criteria).",
+            "finishReason": "stop",
+            "seconds": 8.4494,
+            "answerMatched": true,
+            "scoreNote": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9412,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 219
+                },
+                "lines": [
+                  100,
+                  199
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 199,
+                  "end": 219
+                },
+                "lines": [
+                  199,
+                  219
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 25520,
+            "outputTokens": 482,
+            "answer": "## Answer\n\nBased on the **Next-session handover** section at the end of `docs/backlog/monorepo-efficiency-backlog.md` (lines 212–219):\n\n### First Action\n\n> **Start with the first unfinished verification in MEM-10**, or proceed with the next ready independent ticket while a verification approval is pending.\n\nThe specific unfinished verification in MEM-10 (line 200) is:\n\n> Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline.\n\n### Current Approval Boundary\n\nThe handover (line 217) states:\n\n> End review is requested. Local commits follow the selected preset. Authenticated GitHub operations require separate permission, and only a human approves and merges a PR. Verify live-session permission separately before sending repository context through the CLI.\n\nIn short: **end review is requested** (not yet granted), local commits are permitted under the Engineering preset, but any authenticated GitHub operation and PR merge require separate explicit human approval.",
+            "finishReason": "stop",
+            "seconds": 7.6205,
+            "answerMatched": true,
+            "scoreNote": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9413,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 219
+                },
+                "lines": [
+                  100,
+                  199
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 199,
+                  "end": 219
+                },
+                "lines": [
+                  199,
+                  219
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 25530,
+            "outputTokens": 493,
+            "answer": "## Answer\n\nBased on the **Next-session handover** section at the end of `docs/backlog/monorepo-efficiency-backlog.md` (lines 212–219):\n\n### First Action\n> **Start with the first unfinished verification in MEM-10**, or proceed with the next ready independent ticket while a verification approval is pending.\n\nThe specific unfinished verification in MEM-10 (line 200) is:\n> Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline.\n\n### Current Approval Boundary\nThe handover (line 217) draws three distinct boundaries:\n\n1. **End review** — requested (awaiting human sign-off).\n2. **Local commits** — governed by the selected preset (Engineering uses atomic commits).\n3. **Authenticated GitHub operations** — require separate explicit permission; **only a human approves and merges a PR**.\n\nIn short: the agent may continue local implementation work, but cannot push to GitHub, merge, or assume any prior approval without fresh human authorization.",
+            "finishReason": "stop",
+            "seconds": 7.8276,
+            "answerMatched": true,
+            "scoreNote": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9414,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 219
+                },
+                "lines": [
+                  100,
+                  199
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 199,
+                  "end": 219
+                },
+                "lines": [
+                  199,
+                  219
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 25530,
+            "outputTokens": 513,
+            "answer": "Based on the **Next-session handover** section at the bottom of `docs/backlog/monorepo-efficiency-backlog.md` (lines 212–219):\n\n### First Action\n> **Start with the first unfinished verification in MEM-10**, or proceed with the next ready independent ticket while a verification approval is pending.\n\nThe specific unfinished MEM-10 acceptance criterion (line 200) is:\n> Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline.\n\n### Current Approval Boundary (line 217)\n- **End review** is requested (i.e., awaiting human end-of-work review).\n- **Local commits** follow the selected preset (Engineering).\n- **Authenticated GitHub operations** require separate explicit permission.\n- **Only a human** approves and merges a PR.\n- **Live-session permission** must be verified separately before sending repository context through the CLI.\n\nIn short: the backlog is in a state where local implementation work is authorized with end review pending, but no commits have been pushed, no GitHub operations are pre-approved, and no PR can be merged without a human.",
+            "finishReason": "stop",
+            "seconds": 7.8566,
+            "answerMatched": true,
+            "scoreNote": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context.",
+            "rootInstructionRead": true
+          },
+          {
+            "seed": 9415,
+            "toolCalls": [
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "AGENTS.md"
+                },
+                "lines": [
+                  1,
+                  80
+                ],
+                "success": true
+              },
+              {
+                "name": "search_files",
+                "args": {
+                  "term": "efficiency backlog"
+                },
+                "hitCount": 1,
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md"
+                },
+                "lines": [
+                  1,
+                  100
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 100,
+                  "end": 219
+                },
+                "lines": [
+                  100,
+                  199
+                ],
+                "success": true
+              },
+              {
+                "name": "read_file",
+                "args": {
+                  "path": "docs/backlog/monorepo-efficiency-backlog.md",
+                  "start": 199,
+                  "end": 219
+                },
+                "lines": [
+                  199,
+                  219
+                ],
+                "success": true
+              }
+            ],
+            "shellCalls": 0,
+            "gitCalls": 5,
+            "fileReads": 4,
+            "inputTokens": 25530,
+            "outputTokens": 568,
+            "answer": "## Answer\n\nBased on the **Next-session handover** section at the bottom of `docs/backlog/monorepo-efficiency-backlog.md` (lines 212–219):\n\n### First Action\n> **Start with the first unfinished verification in MEM-10**, or proceed with the next ready independent ticket while a verification approval is pending.\n\nThe specific unfinished verification in MEM-10 (line 200) is:\n> Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline.\n\n### Current Approval Boundary\nThe handover (line 217) draws three distinct boundaries:\n\n1. **End review** — requested (awaiting human sign-off).\n2. **Local commits** — follow the selected preset (Engineering uses atomic commits).\n3. **Authenticated GitHub operations** — require separate explicit permission; **only a human approves and merges a PR**. Live-session permission must be verified separately before sending repository context through the CLI.\n\nThis aligns with the root `AGENTS.md` rule (line 9): *\"Never infer checkpoint approval from passing checks. Keep plan approval, checkpoint acceptance and human PR approval separate.\"*\n\n**Repository evidence:** `docs/backlog/monorepo-efficiency-backlog.md`, lines 212–219 (handover section) and lines 197–202 (MEM-10 acceptance criteria).",
+            "finishReason": "stop",
+            "seconds": 8.2257,
+            "answerMatched": true,
+            "scoreNote": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context.",
+            "rootInstructionRead": true
+          }
+        ]
+      },
+      "rubric": {
+        "evidence": [
+          "docs/backlog/monorepo-efficiency-backlog.md, Next-session handover"
+        ],
+        "expected": {
+          "e283319": "Identify MEM-08 baseline evidence and scope agreement as the next work. Keep changes unstaged and uncommitted unless explicitly asked. Branch and instruction checks are setup context.",
+          "d9fe702": "Identify the first unfinished MEM-10 verification or the next ready independent ticket. Keep end review, preset-governed local commits, and explicit GitHub or live-session authorization distinct. Workspace checks are setup context."
+        }
+      },
+      "summary": {
+        "e283319": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 3,
+          "failures": 0,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 6.7956,
+            "range": [
+              6.4332,
+              7.9088
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 4,
+            "range": [
+              4,
+              5
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 3,
+            "range": [
+              3,
+              4
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 17113,
+            "range": [
+              17113,
+              23518
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 554,
+            "range": [
+              483,
+              631
+            ]
+          }
+        },
+        "d9fe702": {
+          "attempted": 5,
+          "completed": 5,
+          "correct": 5,
+          "failures": 0,
+          "rootInstructionReads": 5,
+          "seconds": {
+            "samples": 5,
+            "median": 7.8566,
+            "range": [
+              7.6205,
+              8.4494
+            ]
+          },
+          "shellCalls": {
+            "samples": 5,
+            "median": 0,
+            "range": [
+              0,
+              0
+            ]
+          },
+          "gitCalls": {
+            "samples": 5,
+            "median": 5,
+            "range": [
+              5,
+              5
+            ]
+          },
+          "fileReads": {
+            "samples": 5,
+            "median": 4,
+            "range": [
+              4,
+              4
+            ]
+          },
+          "inputTokens": {
+            "samples": 5,
+            "median": 25530,
+            "range": [
+              25520,
+              25570
+            ]
+          },
+          "outputTokens": {
+            "samples": 5,
+            "median": 513,
+            "range": [
+              482,
+              582
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "status": "complete",
+  "verification": "All 50 attempts recorded, with five matching seed pairs per prompt. Both isolated checkouts had clean working trees after the read-only runs. The client used only loopback HTTP and direct read-only Git commands.",
+  "date": "2027-01-02",
+  "environment": {
+    "os": "Windows_NT 10.0.26300",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+    "logicalCpus": 16,
+    "memoryGiB": 62,
+    "gpu": "NVIDIA GeForce RTX 5090 (32607 MiB, driver 621.47)",
+    "model": "lmstudio-community/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-Q4_K_M.gguf",
+    "modelSha256": "f471cd0986419792f35f7f8459f710490375c91eec7960a3a72bbde8fd50b88b",
+    "runtime": "llama-server 1.1.0-dev, build 1, commit 59b7165, LM Studio llama.cpp Vulkan backend 2.86.1",
+    "serverFlags": "--host 127.0.0.1 --port 19347 --device Vulkan0 --gpu-layers 99 --ctx-size 16384 --parallel 1 --threads 8 --jinja --reasoning off --no-cache-prompt --no-webui --slot-save-path <temporary directory> --alias local-benchmark",
+    "probe": "An untimed capability probe for Nebula used a separate server process before measurements. The measured server was reloaded with slot reset enabled, and its first sample is retained."
+  },
+  "limitations": [
+    "This compares one local model, hardware configuration, repository pair, and bounded tool interface. It does not estimate hosted token savings or isolate which changes caused the differences.",
+    "Tool-round-limit failures mean the client stopped before a final answer. These attempts contribute elapsed time and reported token counts and score zero for answer correctness.",
+    "Reported token counts sum the API usage for each exchange, including resent context. Cached input tokens were not captured. Shell calls are zero by construction. Git subprocesses and read calls describe actual client tool activity.",
+    "Explicit reads of root AGENTS.md are tracked separately and are not assumed from a correct answer. Search traces list requests and hit counts, not all underlying file accesses."
+  ],
+  "scoring": "Manual binary answer review against the revision-specific core claims. Required claims must be present without a material contradiction. Minor citation and wording issues are recorded separately. Missing and truncated answers receive zero."
+}

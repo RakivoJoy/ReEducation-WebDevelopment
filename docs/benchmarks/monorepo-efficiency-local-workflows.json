@@ -1,0 +1,819 @@
+{
+  "schemaVersion": 1,
+  "execution": "Local, sequential, no network dependency installation",
+  "environment": {
+    "node": "v24.15.0",
+    "npm": "11.12.1",
+    "vitest": "5.1.2",
+    "os": "Windows_NT 10.0.26300",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+    "logicalCpus": 16,
+    "memoryGiB": 62,
+    "dependencyPreparation": "npm ci --offline --no-audit --no-fund --logs-max=0 in each isolated checkout",
+    "env": {
+      "CI": "true",
+      "NO_COLOR": "1",
+      "NODE_DISABLE_COMPILE_CACHE": "1"
+    }
+  },
+  "revisions": {
+    "e283319": {
+      "commit": "e2833194d2ec33a8990cef604375102da7206701",
+      "lockfileSha256": "c52960a1f9b6488346dca7226410282f9d12e14bb5635922db4f2ed6f8780003"
+    },
+    "d9fe702": {
+      "commit": "d9fe702203ae5ed7b0616dc8e002a94190359b22",
+      "lockfileSha256": "c52960a1f9b6488346dca7226410282f9d12e14bb5635922db4f2ed6f8780003"
+    }
+  },
+  "method": "One untimed warm-up per available command per revision, then five paired samples alternating baseline-first and follow-up-first, with workloads run sequentially. Wall time from before spawning Node to process exit and output collection. Each fixture is a tracked source file with one trailing comment appended, verified as the only changed path, and restored byte-for-byte before the next fixture. GITHUB_OUTPUT enables selector-only mode. Tests invoke the same selector with that variable unset, so timings include selection and test execution. Suite sizes differ for SmartParking and across revisions for the full suite. Nebula controls for an unchanged selection. Scaffold runs only where the script exists.",
+  "workloads": [
+    {
+      "id": "smartparking-selection",
+      "fixture": "exercises/04-smartparking-dashboard/repair.mjs",
+      "command": "node scripts/affected.mjs",
+      "commandEnv": {
+        "GITHUB_OUTPUT": "temporary output file, reset outside timing"
+      },
+      "expected": {
+        "e283319": [
+          "all"
+        ],
+        "d9fe702": [
+          "smartparking"
+        ]
+      },
+      "order": [
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ]
+      ],
+      "results": {
+        "e283319": {
+          "samples": [
+            {
+              "seconds": 0.0919,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0904,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0913,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0908,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0912,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "all"
+            ],
+            "verified": true
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 0.0912,
+            "rangeSeconds": [
+              0.0904,
+              0.0919
+            ]
+          }
+        },
+        "d9fe702": {
+          "samples": [
+            {
+              "seconds": 0.093,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0908,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0988,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0958,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0949,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "smartparking"
+            ],
+            "verified": true
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 0.0949,
+            "rangeSeconds": [
+              0.0908,
+              0.0988
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "smartparking-tests",
+      "fixture": "exercises/04-smartparking-dashboard/repair.mjs",
+      "command": "node scripts/affected.mjs",
+      "commandEnv": {},
+      "expected": {
+        "e283319": [
+          "all"
+        ],
+        "d9fe702": [
+          "smartparking"
+        ]
+      },
+      "order": [
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ]
+      ],
+      "results": {
+        "e283319": {
+          "samples": [
+            {
+              "seconds": 6.0926,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true,
+              "testsPassed": 211,
+              "filesPassed": 61
+            },
+            {
+              "seconds": 6.0774,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true,
+              "testsPassed": 211,
+              "filesPassed": 61
+            },
+            {
+              "seconds": 5.8748,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true,
+              "testsPassed": 211,
+              "filesPassed": 61
+            },
+            {
+              "seconds": 5.9842,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true,
+              "testsPassed": 211,
+              "filesPassed": 61
+            },
+            {
+              "seconds": 6.062,
+              "exit": 0,
+              "selection": [
+                "all"
+              ],
+              "verified": true,
+              "testsPassed": 211,
+              "filesPassed": 61
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "all"
+            ],
+            "verified": true,
+            "testsPassed": 211,
+            "filesPassed": 61
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 6.062,
+            "rangeSeconds": [
+              5.8748,
+              6.0926
+            ]
+          }
+        },
+        "d9fe702": {
+          "samples": [
+            {
+              "seconds": 1.1533,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true,
+              "testsPassed": 12,
+              "filesPassed": 1
+            },
+            {
+              "seconds": 1.1027,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true,
+              "testsPassed": 12,
+              "filesPassed": 1
+            },
+            {
+              "seconds": 1.1469,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true,
+              "testsPassed": 12,
+              "filesPassed": 1
+            },
+            {
+              "seconds": 1.1876,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true,
+              "testsPassed": 12,
+              "filesPassed": 1
+            },
+            {
+              "seconds": 1.1326,
+              "exit": 0,
+              "selection": [
+                "smartparking"
+              ],
+              "verified": true,
+              "testsPassed": 12,
+              "filesPassed": 1
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "smartparking"
+            ],
+            "verified": true,
+            "testsPassed": 12,
+            "filesPassed": 1
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 1.1469,
+            "rangeSeconds": [
+              1.1027,
+              1.1876
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "nebula-selection",
+      "fixture": "practice/06-nebula-look-test/flight.js",
+      "command": "node scripts/affected.mjs",
+      "commandEnv": {
+        "GITHUB_OUTPUT": "temporary output file, reset outside timing"
+      },
+      "expected": {
+        "e283319": [
+          "nebula"
+        ],
+        "d9fe702": [
+          "nebula"
+        ]
+      },
+      "order": [
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ]
+      ],
+      "results": {
+        "e283319": {
+          "samples": [
+            {
+              "seconds": 0.0892,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0953,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.099,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0902,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.091,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "nebula"
+            ],
+            "verified": true
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 0.091,
+            "rangeSeconds": [
+              0.0892,
+              0.099
+            ]
+          }
+        },
+        "d9fe702": {
+          "samples": [
+            {
+              "seconds": 0.0909,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0894,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.092,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0899,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0916,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "nebula"
+            ],
+            "verified": true
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 0.0909,
+            "rangeSeconds": [
+              0.0894,
+              0.092
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "nebula-tests",
+      "fixture": "practice/06-nebula-look-test/flight.js",
+      "command": "node scripts/affected.mjs",
+      "commandEnv": {},
+      "expected": {
+        "e283319": [
+          "nebula"
+        ],
+        "d9fe702": [
+          "nebula"
+        ]
+      },
+      "order": [
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ],
+        [
+          "d9fe702",
+          "e283319"
+        ],
+        [
+          "e283319",
+          "d9fe702"
+        ]
+      ],
+      "results": {
+        "e283319": {
+          "samples": [
+            {
+              "seconds": 1.088,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0491,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0121,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0143,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0321,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "nebula"
+            ],
+            "verified": true,
+            "testsPassed": 7,
+            "filesPassed": 4
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 1.0321,
+            "rangeSeconds": [
+              1.0121,
+              1.088
+            ]
+          }
+        },
+        "d9fe702": {
+          "samples": [
+            {
+              "seconds": 1.037,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0303,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.017,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.1043,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            },
+            {
+              "seconds": 1.0263,
+              "exit": 0,
+              "selection": [
+                "nebula"
+              ],
+              "verified": true,
+              "testsPassed": 7,
+              "filesPassed": 4
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "selection": [
+              "nebula"
+            ],
+            "verified": true,
+            "testsPassed": 7,
+            "filesPassed": 4
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 1.0303,
+            "rangeSeconds": [
+              1.017,
+              1.1043
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scaffold-dry-run",
+      "command": "node scripts/new-project.mjs --dry-run --test exercise example-demo javascript",
+      "commandEnv": {},
+      "order": [
+        [
+          "d9fe702"
+        ],
+        [
+          "d9fe702"
+        ],
+        [
+          "d9fe702"
+        ],
+        [
+          "d9fe702"
+        ],
+        [
+          "d9fe702"
+        ]
+      ],
+      "results": {
+        "e283319": {
+          "unavailable": "Scaffold script absent at this revision"
+        },
+        "d9fe702": {
+          "samples": [
+            {
+              "seconds": 0.0352,
+              "exit": 0,
+              "plannedPaths": [
+                "exercises/example-demo/README.md",
+                "exercises/example-demo/index.html",
+                "exercises/example-demo/styles.css",
+                "exercises/example-demo/main.js",
+                "exercises/example-demo/page.test.mjs"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0342,
+              "exit": 0,
+              "plannedPaths": [
+                "exercises/example-demo/README.md",
+                "exercises/example-demo/index.html",
+                "exercises/example-demo/styles.css",
+                "exercises/example-demo/main.js",
+                "exercises/example-demo/page.test.mjs"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.033,
+              "exit": 0,
+              "plannedPaths": [
+                "exercises/example-demo/README.md",
+                "exercises/example-demo/index.html",
+                "exercises/example-demo/styles.css",
+                "exercises/example-demo/main.js",
+                "exercises/example-demo/page.test.mjs"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0338,
+              "exit": 0,
+              "plannedPaths": [
+                "exercises/example-demo/README.md",
+                "exercises/example-demo/index.html",
+                "exercises/example-demo/styles.css",
+                "exercises/example-demo/main.js",
+                "exercises/example-demo/page.test.mjs"
+              ],
+              "verified": true
+            },
+            {
+              "seconds": 0.0329,
+              "exit": 0,
+              "plannedPaths": [
+                "exercises/example-demo/README.md",
+                "exercises/example-demo/index.html",
+                "exercises/example-demo/styles.css",
+                "exercises/example-demo/main.js",
+                "exercises/example-demo/page.test.mjs"
+              ],
+              "verified": true
+            }
+          ],
+          "warmUp": {
+            "exit": 0,
+            "plannedPaths": [
+              "exercises/example-demo/README.md",
+              "exercises/example-demo/index.html",
+              "exercises/example-demo/styles.css",
+              "exercises/example-demo/main.js",
+              "exercises/example-demo/page.test.mjs"
+            ],
+            "verified": true
+          },
+          "summary": {
+            "verifiedSamples": 5,
+            "medianSeconds": 0.0338,
+            "rangeSeconds": [
+              0.0329,
+              0.0352
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

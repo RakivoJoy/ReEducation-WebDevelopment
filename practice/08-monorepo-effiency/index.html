@@ -5,282 +5,422 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Compare five fresh Codex sessions before and after the monorepo workflow changes, including wall time, token use, and correctness of the answers."
+      content="Compare local test selection, test runs, scaffold previews, and local-model answers across two monorepo revisions using five samples per workload."
     />
-    <title>Monorepo efficiency benchmark</title>
+    <title>Local monorepo efficiency comparison</title>
     <link rel="stylesheet" href="monorepo-efficiency.css" />
   </head>
   <body>
     <main>
       <header>
-        <h1>Monorepo efficiency benchmark</h1>
+        <h1>Local monorepo efficiency comparison</h1>
         <p>
-          Baseline revision e283319 and follow-up revision d9fe702. Both phases used Codex CLI
-          0.180.0 with the account defaults and the same five prompts.
+          Baseline <code>e283319</code> and follow-up <code>d9fe702</code> ran on one Windows
+          machine. The two comparisons measure development commands and a local model’s answers to
+          repository questions.
         </p>
-        <nav aria-label="Benchmark files">
+        <nav aria-label="Benchmark reports and data">
+          <a href="./local.html">Hosted Codex benchmark</a>
           <a
-            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency.md"
-            >Markdown comparison</a
+            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency-local-workflows.json"
+            >Workflow run data (JSON)</a
           >
           <a
-            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency.json"
-            >Benchmark data (JSON)</a
+            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency-local-model.json"
+            >Local model run data (JSON)</a
           >
         </nav>
-        <dl class="summary">
-          <div>
-            <dt>Total wall time</dt>
-            <dd>76.3 s / 84.5 s</dd>
-          </div>
-          <div>
-            <dt>Total input tokens</dt>
-            <dd>327,683 / 348,506</dd>
-          </div>
-          <div>
-            <dt>Default instruction bytes</dt>
-            <dd>13,450 / 8,363</dd>
-          </div>
-        </dl>
-        <p class="note">Summary values show baseline / follow-up.</p>
       </header>
-      <section aria-labelledby="inputTokens">
-        <h2 id="inputTokens">Input tokens by task</h2>
-        <p class="note">Common scale from 0 to 100,000 tokens.</p>
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Benchmark summary</h2>
+        <ul>
+          <li>
+            <strong>SmartParking was the clearest workflow gain.</strong> The median time to select
+            and run tests fell from 6.062 s to 1.147 s because the follow-up ran 12 tests instead of
+            211. The selector alone stayed near 0.09 s.
+          </li>
+          <li>
+            <strong>The control stayed steady.</strong> Nebula ran seven tests in about 1.03 s at
+            both revisions. The scaffold preview took 0.034 s at the follow-up median. The baseline
+            had no scaffold command.
+          </li>
+          <li>
+            <strong>The local model answered more prompts correctly.</strong> Qwen scored 13 of 25
+            at the baseline and 24 of 25 at the follow-up. Ten baseline sessions and one follow-up
+            session hit the tool-round limit. Those attempts count in both the timing and
+            correctness summaries.
+          </li>
+          <li>
+            <strong>The hosted Codex runs took longer in the follow-up.</strong> Total wall time
+            rose from 76.3 s to 84.5 s across five prompts, with all five answers correct at each
+            revision. The hosted report has one sample per prompt at each revision.
+          </li>
+        </ul>
+        <p class="note">
+          The local results describe one machine and one model setup. The SmartParking result
+          measures the benefit of running a smaller relevant suite. The model scores depend on the
+          prompts and tool budget used here.
+        </p>
+      </section>
+      <section id="workflows" aria-labelledby="workflows-heading">
+        <h2 id="workflows-heading">Offline development workflows</h2>
+        <p>
+          Each available command had one untimed warm-up and five measured runs. Selection timings
+          cover the selector alone. Test timings cover selection and execution of the selected
+          suites.
+        </p>
+        <p class="note">Median wall time in seconds. Scale from 0 to 7 s.</p>
         <ul class="chart" role="list">
           <li>
-            <h3>Nebula regression checks</h3>
+            <h3>SmartParking selection</h3>
             <div class="series">
-              <span>Baseline</span
-              ><meter aria-hidden="true" min="0" max="100000" value="57429"></meter
-              ><strong>57,429</strong>
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="7" value="0.0912"></meter
+              ><strong>0.091</strong>
             </div>
             <div class="series after">
-              <span>Follow-up</span
-              ><meter aria-hidden="true" min="0" max="100000" value="70358"></meter
-              ><strong>70,358</strong>
+              <span>Follow-up</span><meter aria-hidden="true" min="0" max="7" value="0.0949"></meter
+              ><strong>0.095</strong>
             </div>
           </li>
           <li>
-            <h3>SmartParking test selection</h3>
+            <h3>SmartParking selected tests</h3>
             <div class="series">
-              <span>Baseline</span
-              ><meter aria-hidden="true" min="0" max="100000" value="75459"></meter
-              ><strong>75,459</strong>
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="7" value="6.062"></meter
+              ><strong>6.062</strong>
             </div>
             <div class="series after">
-              <span>Follow-up</span
-              ><meter aria-hidden="true" min="0" max="100000" value="90066"></meter
-              ><strong>90,066</strong>
+              <span>Follow-up</span><meter aria-hidden="true" min="0" max="7" value="1.1469"></meter
+              ><strong>1.147</strong>
             </div>
           </li>
           <li>
-            <h3>DocFX link verification</h3>
+            <h3>Nebula selection</h3>
             <div class="series">
-              <span>Baseline</span
-              ><meter aria-hidden="true" min="0" max="100000" value="51620"></meter
-              ><strong>51,620</strong>
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="7" value="0.091"></meter
+              ><strong>0.091</strong>
             </div>
             <div class="series after">
-              <span>Follow-up</span
-              ><meter aria-hidden="true" min="0" max="100000" value="66326"></meter
-              ><strong>66,326</strong>
+              <span>Follow-up</span><meter aria-hidden="true" min="0" max="7" value="0.0909"></meter
+              ><strong>0.091</strong>
             </div>
           </li>
           <li>
-            <h3>Project scaffold dry run</h3>
+            <h3>Nebula selected tests</h3>
             <div class="series">
-              <span>Baseline</span
-              ><meter aria-hidden="true" min="0" max="100000" value="70649"></meter
-              ><strong>70,649</strong>
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="7" value="1.0321"></meter
+              ><strong>1.032</strong>
             </div>
             <div class="series after">
-              <span>Follow-up</span
-              ><meter aria-hidden="true" min="0" max="100000" value="68739"></meter
-              ><strong>68,739</strong>
+              <span>Follow-up</span><meter aria-hidden="true" min="0" max="7" value="1.0303"></meter
+              ><strong>1.030</strong>
             </div>
           </li>
           <li>
-            <h3>Handover and approvals</h3>
-            <div class="series">
-              <span>Baseline</span
-              ><meter aria-hidden="true" min="0" max="100000" value="72526"></meter
-              ><strong>72,526</strong>
-            </div>
+            <h3>Scaffold dry run</h3>
+            <div class="series"><span>Baseline</span><span></span><strong>Unavailable</strong></div>
             <div class="series after">
-              <span>Follow-up</span
-              ><meter aria-hidden="true" min="0" max="100000" value="53017"></meter
-              ><strong>53,017</strong>
+              <span>Follow-up</span><meter aria-hidden="true" min="0" max="7" value="0.0338"></meter
+              ><strong>0.034</strong>
             </div>
           </li>
         </ul>
-      </section>
-      <section aria-labelledby="seconds">
-        <h2 id="seconds">Wall time by task</h2>
-        <p class="note">Common scale from 0 to 25 seconds.</p>
-        <ul class="chart" role="list">
-          <li>
-            <h3>Nebula regression checks</h3>
-            <div class="series">
-              <span>Baseline</span><meter aria-hidden="true" min="0" max="25" value="11.5"></meter
-              ><strong>11.5</strong>
-            </div>
-            <div class="series after">
-              <span>Follow-up</span><meter aria-hidden="true" min="0" max="25" value="15.9"></meter
-              ><strong>15.9</strong>
-            </div>
-          </li>
-          <li>
-            <h3>SmartParking test selection</h3>
-            <div class="series">
-              <span>Baseline</span><meter aria-hidden="true" min="0" max="25" value="16.1"></meter
-              ><strong>16.1</strong>
-            </div>
-            <div class="series after">
-              <span>Follow-up</span><meter aria-hidden="true" min="0" max="25" value="21.5"></meter
-              ><strong>21.5</strong>
-            </div>
-          </li>
-          <li>
-            <h3>DocFX link verification</h3>
-            <div class="series">
-              <span>Baseline</span><meter aria-hidden="true" min="0" max="25" value="14.5"></meter
-              ><strong>14.5</strong>
-            </div>
-            <div class="series after">
-              <span>Follow-up</span><meter aria-hidden="true" min="0" max="25" value="15.4"></meter
-              ><strong>15.4</strong>
-            </div>
-          </li>
-          <li>
-            <h3>Project scaffold dry run</h3>
-            <div class="series">
-              <span>Baseline</span><meter aria-hidden="true" min="0" max="25" value="18.1"></meter
-              ><strong>18.1</strong>
-            </div>
-            <div class="series after">
-              <span>Follow-up</span><meter aria-hidden="true" min="0" max="25" value="17"></meter
-              ><strong>17</strong>
-            </div>
-          </li>
-          <li>
-            <h3>Handover and approvals</h3>
-            <div class="series">
-              <span>Baseline</span><meter aria-hidden="true" min="0" max="25" value="16.1"></meter
-              ><strong>16.1</strong>
-            </div>
-            <div class="series after">
-              <span>Follow-up</span><meter aria-hidden="true" min="0" max="25" value="14.7"></meter
-              ><strong>14.7</strong>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section aria-labelledby="measurements">
-        <h2 id="measurements">All measurements</h2>
-        <div class="table-wrap" role="region" aria-label="Benchmark measurement table" tabindex="0">
+        <div
+          class="table-wrap"
+          role="region"
+          aria-label="Workflow timings and outcomes"
+          tabindex="0"
+        >
           <table>
             <caption>
-              Baseline / follow-up for each task
+              Workflow timings and outcomes
             </caption>
             <thead>
               <tr>
-                <th scope="col">Task</th>
-                <th scope="col">Wall time (s)</th>
-                <th scope="col">Shell calls</th>
-                <th scope="col">Input tokens</th>
-                <th scope="col">Cached input tokens</th>
-                <th scope="col">Output tokens</th>
+                <th scope="col">Workload</th>
+                <th scope="col">Revision</th>
+                <th scope="col">Samples</th>
+                <th scope="col">Median</th>
+                <th scope="col">Range</th>
+                <th scope="col">Outcome</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Nebula regression checks</th>
-                <td>11.5 / 15.9</td>
-                <td>2 / 3</td>
-                <td>57,429 / 70,358</td>
-                <td>47,443 / 61,899</td>
-                <td>278 / 406</td>
+                <th scope="row">SmartParking selection</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>0.091 s</td>
+                <td>0.090–0.092 s</td>
+                <td>all</td>
               </tr>
               <tr>
-                <th scope="row">SmartParking test selection</th>
-                <td>16.1 / 21.5</td>
-                <td>5 / 7</td>
-                <td>75,459 / 90,066</td>
-                <td>65,010 / 80,946</td>
-                <td>401 / 569</td>
+                <th scope="row">SmartParking selection</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>0.095 s</td>
+                <td>0.091–0.099 s</td>
+                <td>smartparking</td>
               </tr>
               <tr>
-                <th scope="row">DocFX link verification</th>
-                <td>14.5 / 15.4</td>
-                <td>2 / 3</td>
-                <td>51,620 / 66,326</td>
-                <td>44,633 / 59,566</td>
-                <td>380 / 431</td>
+                <th scope="row">SmartParking selected tests</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>6.062 s</td>
+                <td>5.875–6.093 s</td>
+                <td>211 tests</td>
               </tr>
               <tr>
-                <th scope="row">Project scaffold dry run</th>
-                <td>18.1 / 17</td>
-                <td>3 / 3</td>
-                <td>70,649 / 68,739</td>
-                <td>61,653 / 48,206</td>
-                <td>459 / 396</td>
+                <th scope="row">SmartParking selected tests</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>1.147 s</td>
+                <td>1.103–1.188 s</td>
+                <td>12 tests</td>
               </tr>
               <tr>
-                <th scope="row">Handover and approvals</th>
-                <td>16.1 / 14.7</td>
-                <td>3 / 4</td>
-                <td>72,526 / 53,017</td>
-                <td>63,653 / 42,301</td>
-                <td>395 / 360</td>
+                <th scope="row">Nebula selection</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>0.091 s</td>
+                <td>0.089–0.099 s</td>
+                <td>nebula</td>
+              </tr>
+              <tr>
+                <th scope="row">Nebula selection</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>0.091 s</td>
+                <td>0.089–0.092 s</td>
+                <td>nebula</td>
+              </tr>
+              <tr>
+                <th scope="row">Nebula selected tests</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>1.032 s</td>
+                <td>1.012–1.088 s</td>
+                <td>7 tests</td>
+              </tr>
+              <tr>
+                <th scope="row">Nebula selected tests</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>1.030 s</td>
+                <td>1.017–1.104 s</td>
+                <td>7 tests</td>
+              </tr>
+              <tr>
+                <th scope="row">Scaffold dry run</th>
+                <td>e283319</td>
+                <td>0</td>
+                <td>Unavailable</td>
+                <td>Unavailable</td>
+                <td>Scaffold script absent</td>
+              </tr>
+              <tr>
+                <th scope="row">Scaffold dry run</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>0.034 s</td>
+                <td>0.033–0.035 s</td>
+                <td>No files written</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
-      <section aria-labelledby="interpretation">
-        <h2 id="interpretation">Why the runs got slower</h2>
+      <section id="model" aria-labelledby="model-heading">
+        <h2 id="model-heading">Local model prompts</h2>
         <p>
-          The follow-up really was slower in this sample. It made 20 shell calls instead of 15 and
-          processed more input tokens. SmartParking accounted for two extra calls, and its session
-          referenced both Engineering and the project's Educational preset. The handover task moved
-          in the other direction, using fewer input tokens and taking less time.
+          Qwen4-35B-A3B Q4_K_M ran through llama-server on an RTX 5090. Each prompt had five fresh,
+          read-only sessions at each revision. Answers were scored against the revision they
+          described.
         </p>
-        <p>
-          A smaller instruction file only reduces one source of context. Looking up separate guides,
-          reading tool results, and following different branches of the workflow can add context
-          back. Those are plausible contributors. The benchmark did not break tokens down by file or
-          separate model time from startup, caching, and service latency. Five single-run
-          comparisons cannot identify a cause or establish a typical slowdown.
-        </p>
-      </section>
-      <section aria-labelledby="purpose">
-        <h2 id="purpose">Why we did this work</h2>
-        <p>
-          The goal was to make the repository easier to work in as it grows. Agents can select the
-          applicable preset, find prior lessons and handovers, and start new projects with the same
-          scaffold. Scoped verification also changes what happens after an edit. A SmartParking
-          source change can now run its own test project instead of selecting the entire suite.
-        </p>
-        <p>
-          The benchmark measured how a fresh session finds answers. It did not time an
-          implementation, a test run, or a full handover. The smaller default instructions and the
-          narrower test selection are concrete changes. End-to-end time savings remain an open
-          measurement question.
-        </p>
-      </section>
-      <section aria-labelledby="method">
-        <h2 id="method">Method and limitations</h2>
-        <p>
-          Across the five tasks, wall time changed by +10.7% and input tokens changed by +6.4%.
-          Expected answers matched in 5 of 5 baseline runs and 5 of 5 follow-up runs.
-        </p>
-        <p>
-          Each task ran once per phase. Wall time includes CLI startup and service latency. Cached
-          input tokens are included in total input tokens. Shell calls count command executions,
-          which can read several files. The effective model and reasoning effort were not recorded
-          for the baseline, so the results are descriptive. The instruction byte count is a
-          file-size proxy and excludes task-specific reads.
+        <p class="note">Median wall time in seconds. Scale from 0 to 12 s.</p>
+        <ul class="chart" role="list">
+          <li>
+            <h3>Nebula regression checks</h3>
+            <div class="series">
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="12" value="5.9528"></meter
+              ><strong>5.953</strong>
+            </div>
+            <div class="series after">
+              <span>Follow-up</span
+              ><meter aria-hidden="true" min="0" max="12" value="4.3609"></meter
+              ><strong>4.361</strong>
+            </div>
+          </li>
+          <li>
+            <h3>SmartParking test selection</h3>
+            <div class="series">
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="12" value="9.1715"></meter
+              ><strong>9.171</strong>
+            </div>
+            <div class="series after">
+              <span>Follow-up</span
+              ><meter aria-hidden="true" min="0" max="12" value="8.7795"></meter
+              ><strong>8.780</strong>
+            </div>
+          </li>
+          <li>
+            <h3>DocFX link verification</h3>
+            <div class="series">
+              <span>Baseline</span
+              ><meter aria-hidden="true" min="0" max="12" value="10.6652"></meter
+              ><strong>10.665</strong>
+            </div>
+            <div class="series after">
+              <span>Follow-up</span
+              ><meter aria-hidden="true" min="0" max="12" value="10.3165"></meter
+              ><strong>10.316</strong>
+            </div>
+          </li>
+          <li>
+            <h3>Project scaffold dry run</h3>
+            <div class="series">
+              <span>Baseline</span
+              ><meter aria-hidden="true" min="0" max="12" value="10.7119"></meter
+              ><strong>10.712</strong>
+            </div>
+            <div class="series after">
+              <span>Follow-up</span
+              ><meter aria-hidden="true" min="0" max="12" value="9.8933"></meter
+              ><strong>9.893</strong>
+            </div>
+          </li>
+          <li>
+            <h3>Handover and approvals</h3>
+            <div class="series">
+              <span>Baseline</span><meter aria-hidden="true" min="0" max="12" value="6.7956"></meter
+              ><strong>6.796</strong>
+            </div>
+            <div class="series after">
+              <span>Follow-up</span
+              ><meter aria-hidden="true" min="0" max="12" value="7.8566"></meter
+              ><strong>7.857</strong>
+            </div>
+          </li>
+        </ul>
+        <div
+          class="table-wrap"
+          role="region"
+          aria-label="Local model timings and correctness"
+          tabindex="0"
+        >
+          <table>
+            <caption>
+              Local model timings and correctness
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Prompt</th>
+                <th scope="col">Revision</th>
+                <th scope="col">Attempts</th>
+                <th scope="col">Median</th>
+                <th scope="col">Range</th>
+                <th scope="col">Correct</th>
+                <th scope="col">Unfinished</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Nebula regression checks</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>5.953 s</td>
+                <td>3.887–20.591 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Nebula regression checks</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>4.361 s</td>
+                <td>4.343–5.350 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">SmartParking test selection</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>9.171 s</td>
+                <td>8.759–9.985 s</td>
+                <td>0/5</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <th scope="row">SmartParking test selection</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>8.780 s</td>
+                <td>8.369–10.065 s</td>
+                <td>4/5</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <th scope="row">DocFX link verification</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>10.665 s</td>
+                <td>9.166–11.121 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">DocFX link verification</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>10.316 s</td>
+                <td>8.201–14.408 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Project scaffold dry run</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>10.712 s</td>
+                <td>8.725–14.510 s</td>
+                <td>0/5</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <th scope="row">Project scaffold dry run</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>9.893 s</td>
+                <td>9.141–11.188 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Handover and approvals</th>
+                <td>e283319</td>
+                <td>5</td>
+                <td>6.796 s</td>
+                <td>6.433–7.909 s</td>
+                <td>3/5</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <th scope="row">Handover and approvals</th>
+                <td>d9fe702</td>
+                <td>5</td>
+                <td>7.857 s</td>
+                <td>7.620–8.449 s</td>
+                <td>5/5</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Two completed baseline handover answers omitted the staging and commit boundary.</p>
+        <p class="note">
+          These results describe one model, machine, and tool setup. The timing includes repository
+          reads and inference. Cached input token counts were unavailable. The JSON includes the raw
+          samples, tool activity, available token counts, and scoring notes.
         </p>
       </section>
     </main>
