@@ -21,7 +21,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | In progress |
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | In progress |
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Verified locally |
-| MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
+| MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Verified locally |
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
@@ -132,7 +132,9 @@ Optional, after MEM-02 and MEM-06.
 - [ ] Add validation for duplicate IDs, missing paths, invalid assets and unmapped test projects. Demonstrate adding one project without editing multiple registries unnecessarily.
 - [ ] Verify existing project and publishing tests, full build and unchanged public output paths.
 
-**Completion** — Pending.
+**Local evidence** — A practice entry in `practice/projects.js` now supplies the alias, folder and catalogue metadata to consumers. The exercise test map shares discovery and selection. Existing publishing asset validation stays at the manifest boundary. `npm run test:publishing` passed 56 tests including registry uniqueness, paths with tests, and publishing fixtures; `npm run build` retained the practice output routes. Publication still needs an explicit manifest flag. Convenience scripts and special Vite entry points remain explicit.
+
+**Commit scope** - Consolidate practice catalogue and project registration.
 
 ### MEM-08 — Benchmark context and workflows
 

@@ -1,39 +1,6 @@
-export const practiceEntries = {
-  '07-css-framework-comparison': {
-    title: 'Workshop dashboard in plain CSS, Bootstrap and Tailwind',
-    description:
-      'Compare the same workshop layout across three stylesheets. Resize the window to see how each dashboard adapts.',
-  },
-  '06-nebula-look-test': {
-    title: 'Nebula Drifter plasma flight',
-    description:
-      'Steer a strand of plasma through four regions and watch its trail change as you fly.',
-  },
-  '01-html-css': {
-    title: 'Static course catalogue in HTML and CSS',
-    description:
-      'Explore three course cards and see how the layout adapts to a narrow screen without JavaScript.',
-  },
-  '02-javascript-basic': {
-    title: 'Course search with basic JavaScript',
-    description:
-      'Type a course name to hide unmatched cards, then clear the field to show them all again.',
-  },
-  '02-javascript': {
-    title: 'Course search with JavaScript modules',
-    description:
-      'Filter the same courses and compare how separate modules handle input and render the results.',
-  },
-  '03-react': {
-    title: 'Course search with React',
-    description:
-      'Type in a controlled input and see how React updates the list from component state.',
-  },
-  '04-Idle-Garage-Simulator': {
-    title: 'Idle Garage Simulator',
-    description: 'Earn coins from passing traffic, upgrade parking bays and expand your workshop.',
-  },
-}
+import { practiceEntries } from '../../practice/projects.js'
+
+export { practiceEntries }
 
 const component =
   /^(?!con(?:\.|$)|prn(?:\.|$)|aux(?:\.|$)|nul(?:\.|$)|(?:com|lpt)\d(?:\.|$))[\p{L}\d_-][\p{L}\d_.-]*(?<!\.)$/iu
