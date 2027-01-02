@@ -44,7 +44,7 @@ Before editing, inspect the architecture, dependencies and possible side effects
 
 ### Codex commit identity
 
-Across all presets and tickets, leave changes unstaged and uncommitted for me to review and commit with my own message. Only stage or commit when I explicitly request that operation. A commit request includes staging its scoped changes. The identity and atomic commit rules below apply to commits you make on request.
+Stage and commit scoped implementation work on the current work branch under the selected preset. Follow explicit requests to leave work uncommitted. Keep the developer's unrelated changes out of the index. Local commits, educational checkpoint acceptance, and human PR approval are separate decisions.
 
 Before every commit, follow the [identity and hook checks](development-workflow.md#codex-commit-identity). Use the `Codex:` prefix and `Codex <codex@local.invalid>` for both identities.
 
@@ -58,8 +58,7 @@ Before planning or starting tracked work, read [backlog planning](development-wo
 
 ### Interactive work outside the backlog
 
-- Leave changes uncommitted unless the user asks for a commit. This applies to ad hoc fixes, experiments, examples, and documentation edits outside a tracked ticket.
-- If the user asks for commits, use the same atomic approach. For example, a requested behavior fix and its regression test belong in one commit. An independent documentation improvement can be committed separately.
+- Commit scoped implementation work by coherent change. A behavior fix and its regression test belong together. An independent documentation improvement belongs in its own commit.
 
 ## Quiz assessment in Markdown
 

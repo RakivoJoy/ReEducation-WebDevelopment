@@ -41,7 +41,7 @@ Evidence: root AGENTS.md was 13,315 bytes; three local AGENTS.md files already e
 - [x] Add scoped navigation: read project README, active ticket, applicable instructions and only relevant guides; avoid scanning other projects or archive unless necessary. Root npm commands still run at root.
 - [x] Validate that all previous mandatory behavior remains available and links resolve; compare byte counts and report savings without claiming measured token savings.
 
-**Completion** — Root instructions decreased from 13,450 to 8,807 working-tree bytes (35%). Detailed procedures now load when relevant. The root keeps the safety and approval boundaries, and all three local instruction files remain. Nebula now defers to the existing repository-wide capture-retention policy. The first link run caught moved heading anchors, and the next caught missing page metadata. After restoring the anchors and adding metadata, `npm run test:links` passed 9/9 with the two baseline screenshot warnings. Changes await review and an authorized commit.
+**Completion** — Root instructions decreased from 13,450 to 8,807 working-tree bytes (35%). Detailed procedures now load when relevant. The root keeps the safety and approval boundaries, and all three local instruction files remain. Nebula now defers to the existing repository-wide capture-retention policy. The first link run caught moved heading anchors, and the next caught missing page metadata. After restoring the anchors and adding metadata, `npm run test:links` passed 9/9 with the two baseline screenshot warnings. Changes await end review.
 
 **Commit scope** - Move detailed procedures behind the root agreement.
 
@@ -151,7 +151,7 @@ Start with baseline before MEM-01; repeat after MEM-01–06.
   - A SmartParking source edit triggers full tests because `scripts/affected.mjs` recognizes only registered practice folders and Markdown.
   - `npm run test:links` builds DocFX through `pretest:links` and checks generated pages and repository Markdown links.
   - MEM-06 proposes a scaffold dry run. The root package has no scaffold command yet, so a baseline answer should not report one as runnable.
-  - The handover starts with MEM-08 baseline evidence and scope agreement. The current authorization allows backlog work with end review and leaves staging, committing, PR approval, and merge subject to their own rules.
+  - The handover starts with MEM-08 baseline evidence and scope agreement. At baseline, implementation was authorized with end review, while commits and GitHub actions were governed by the approval rules then in effect.
 
 | Task | Seconds | Shell calls | Input tokens | Cached input tokens | Output tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -205,38 +205,14 @@ Baseline evidence: [root AGENTS.md](../../AGENTS.md#agentic-coding-presets) cont
 
 **Commit scope** - Select Engineering by default from the root agreement.
 
-## Reconstructed atomic commit sequence
+## Commit history
 
-This is the planning map reconstructed from the working tree at `e283319`. Consult Git history for the commit boundaries used during replay. Each proposed commit includes only its named ticket's backlog evidence. Shared files such as `AGENTS.md`, the development workflow, and this backlog need hunk-level selection. Keep the ticket open in the final commit if any required checks are pending.
-
-| Proposed subject | Scope to select | Check at that revision |
-| --- | --- | --- |
-| `Codex: MEM-08 Record context benchmark baseline` | Baseline task definitions, results, and measurement limits. | Review the five completed read-only runs and their expected answers. |
-| `Codex: MEM-01 Move quiz assessment into the procedures guide` | Introduce the guide with its DocFX metadata and move the rubric behind a root link. | `npm run test:links` |
-| `Codex: MEM-01 Route repository procedures on demand` | Move implementation, verification, and Git procedures into the guide. Keep repository-wide protections and existing linked headings in the root. | `npm run test:links` |
-| `Codex: MEM-01 Align Nebula capture retention with root policy` | Update the Nebula instruction and record the root byte count. | Verify the retention link and policy. |
-| `Codex: MEM-02 Register SmartParking for scoped tests` | Add the test map, use it in selection and discovery, and include the SmartParking selection regression. Keep the practice aliases as they were before MEM-07. | Selector regression, `npm test -- --project smartparking`, and full affected run for shared changes. |
-| `Codex: MEM-02 Document scoped exercise verification` | Add the npm alias and the initial workflow registration text. Record static and CI coverage gaps. | `npm run test:smartparking` and `npm run test:links` |
-| `Codex: MEM-03 Publish the lessons index and verification notes` | Add the two lessons, DocFX content mapping, and the lessons navigation entry. | `npm run test:links` |
-| `Codex: MEM-03 Route agents to relevant lessons` | Add the root lookup and end-of-ticket lesson decision. | `npm run test:links` |
-| `Codex: MEM-10 Add separate preset guidance files` | Add the three preset files with metadata and the Educational inheritance link. | `npm run test:links` |
-| `Codex: MEM-10 Route preset selection through the root agreement` | Replace inline definitions with the selector, keep Engineering as default, and record byte counts. | Link checks and three fresh-session routing checks, with fresh-session evidence still pending. |
-| `Codex: MEM-04 Add scoped verification and PR review skills` | Add the two skills and record discovery evidence for them. | Codex skill listing from the root and a nested practice. |
-| `Codex: MEM-04 Add the Educational ticket skill` | Add the EALC skill and record discovery evidence. | Skill discovery and invocation matrix, with live invocation still pending. |
-| `Codex: MEM-05 Add a fresh-session handover template` | Add the guide and then use it in this backlog's handover. | Link checks and fresh-session handover, with the latter still pending. |
-| `Codex: MEM-06 Scaffold projects with a safe dry run` | Add the CLI and its regression tests together. | Scaffold tests and a temporary generated sample build and smoke test. |
-| `Codex: MEM-06 Document scaffold verification and rollback` | Add the development workflow's scaffold commands and publication instructions. | Run the dry-run example and link checks. |
-| `Codex: MEM-07 Move practice publishing metadata into the project registry` | Move catalogue metadata while retaining the selection module's existing export and catalogue order. | `npm run test:publishing` |
-| `Codex: MEM-07 Derive practice aliases from registry entries` | Add entry aliases, derive the map, update build usage and registration docs, and add registry validation. | Publishing tests and the practice build. |
-| `Codex: MEM-09 Update course and agent workflow navigation` | Update README, EALC, workflow navigation, and the adoption links. | `npm run test:links` |
-| `Codex: MEM-09 Document test selection and verification evidence` | Update root tooling, change-aware testing, and technology conventions. Record full checks and pending hosted or fresh-session evidence. | Full affected run, lint, formatting, types, and both production builds. |
-
-Add the post-change MEM-08 comparison and outstanding verification updates as separate ticket-specific commits when the evidence is available and committing is authorized.
+The implementation was reconstructed as ticket-scoped local commits starting from `e283319`. The ticket notes describe their scopes. Pending verification remains in the relevant tickets.
 
 ## Next-session handover
 
-- **Workspace and revision** — Repository root on `refactor/efficenciy-monorepo-agent` at `e283319`, with unstaged backlog changes. Recheck branch, revision and status first.
+- **Workspace and revision** — Repository root on `refactor/efficenciy-monorepo-agent`. The benchmark baseline was captured at `e283319`. Recheck branch, revision and status first.
 - **Preset and scope** — Engineering. Work through the monorepo backlog one ticket at a time. Review points for other presets remain in the working agreement.
 - **Evidence** — MEM-08 has baseline measurements. The ticket sections record implementation, checks and open verification gaps. Use the [lessons index](../learnings/INDEX.md) for related findings.
-- **Approvals** — End review is requested. There is no recorded approval to stage, commit, authenticate to GitHub, or merge. Verify live-session permission separately before sending repository context through the CLI.
+- **Approvals** — End review is requested. Local commits follow the selected preset. Authenticated GitHub operations require separate permission, and only a human approves and merges a PR. Verify live-session permission separately before sending repository context through the CLI.
 - **Next action** — Start with the first unfinished verification in MEM-10, or proceed with the next ready independent ticket while a verification approval is pending.

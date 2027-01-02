@@ -68,7 +68,7 @@ Choose the [backlog folder](development-workflow.md#backlog-planning) by scope. 
 
 ## Keep personal and agent commits separate
 
-Commit your own changes with your personal Git identity. Codex follows the [identity checks](../../AGENTS.md#codex-commit-identity). When you both edit the same file, select your changes with `git add -p` and inspect `git diff --cached` before committing. For [interactive work](../../AGENTS.md#interactive-work-outside-the-backlog), Codex leaves edits uncommitted unless asked.
+Commit your own changes with your personal Git identity. Codex follows the [identity checks](../../AGENTS.md#codex-commit-identity) and makes atomic commits within the agreed batch. When you both edit the same file, select the scoped changes with `git add -p` and inspect `git diff --cached` before committing. Review and accept the batch before starting another ticket.
 
 ## Take the change through pull request review
 

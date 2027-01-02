@@ -48,15 +48,15 @@ Before related work, use the [lessons index](docs/learnings/INDEX.md) to find re
 
 ### Codex commit identity
 
-Leave changes unstaged and uncommitted unless explicitly asked. Before any authorized commit, follow the [Codex commit identity checks](docs/guides/agent-working-procedures.md#codex-commit-identity).
+Stage and commit scoped implementation work on the work branch as part of the selected preset. Follow any explicit instruction to leave work uncommitted. Before committing, follow the [Codex commit identity checks](docs/guides/agent-working-procedures.md#codex-commit-identity).
 
 ### Atomic commits for backlog work
 
-Before planning or starting backlog work, read the [atomic backlog procedures](docs/guides/agent-working-procedures.md#atomic-commits-for-backlog-work). Work on one ticket at a time and update it in each authorized commit.
+Before planning or starting backlog work, read the [backlog commit procedures](docs/guides/agent-working-procedures.md#atomic-commits-for-backlog-work). Engineering and Educational use atomic commits. Vibes Only uses one buildable commit per ticket. Work on one ticket at a time and update it in each commit.
 
 ### Interactive work outside the backlog
 
-Follow the [interactive work procedures](docs/guides/agent-working-procedures.md#interactive-work-outside-the-backlog) for authorized commits outside a ticket.
+Follow the [interactive work procedures](docs/guides/agent-working-procedures.md#interactive-work-outside-the-backlog) for commits outside a ticket.
 
 ## Safety and privacy
 
