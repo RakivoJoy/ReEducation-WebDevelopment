@@ -29,7 +29,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-12 | Publish the benchmark as a practice project | 7 | 9 | 8 | 504 | Done |
 | MEM-13 | Measure development workflows offline | 9 | 9 | 8 | 648 | Done |
 | MEM-14 | Repeat the five agent prompts with a local model | 8 | 7 | 6 | 336 | Done |
-| MEM-15 | Publish the local benchmark comparison | 8 | 9 | 8 | 576 | In progress |
+| MEM-15 | Publish the local benchmark comparison | 8 | 9 | 8 | 576 | Done |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -256,11 +256,13 @@ Use the five prompts and scoring context from the [existing benchmark data](../b
 
 Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue who want to compare the original workflow with the revised monorepo setup.
 
-- [ ] Add a comparison page under the [existing benchmark practice project](../../practice/08-monorepo-effiency/index.html). Reuse its stylesheet, static HTML structure, paired charts, and accessible tables. Link the two pages in both directions. Keep the original hosted results available.
+- [x] Add a comparison page under the [existing benchmark practice project](../../practice/08-monorepo-effiency/index.html). Reuse its stylesheet, static HTML structure, paired charts, and accessible tables. Link the two pages in both directions. Keep the original hosted results available.
 - [x] Give offline workflow measurements and local-model measurements their own charts and tables. Show sample counts, median and range, and answer correctness for the agent runs. Link to the underlying data and explain what each benchmark measures. Display unavailable baselines explicitly.
-- [ ] Check the chart and table values against the JSON, include the page in the Vite and combined Pages builds, and verify both directions of navigation in the local built artifact. Record link, responsive, keyboard, and applicable accessibility evidence. Live publication follows the existing Pages workflow and human PR review.
+- [x] Check the chart and table values against the JSON, include the page in the Vite and combined Pages builds, and verify both directions of navigation in the local built artifact. Record link, responsive, keyboard, and applicable accessibility evidence. Live publication follows the existing Pages workflow and human PR review.
 
-**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/local.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Build wiring, two-way navigation and browser verification are pending.
+**Local evidence** — Added the [local comparison page](../../practice/08-monorepo-effiency/local.html) using the existing report styles. Its new data regression first failed on the missing page, then passed against both datasets alongside the hosted report regression. Both reports build with Vite and the combined Pages pipeline. The full affected run passed 219 tests in 63 files. Lint, scoped Prettier, typecheck, and all nine DocFX link checks passed. The builds emitted the existing Vite chunk and two DocFX screenshot-link warnings.
+
+**Local Pages verification** — The built hosted and local routes and their same-origin styles served HTTP 200 on loopback. Dedicated headless Chrome 159.0.8154.113 verified Tab and Shift+Tab order, visible focus, Enter navigation in both directions, accessible link names, main landmark and table roles, and no document-level horizontal overflow at 320 × 720, 390 × 844, 844 × 390, and 1280 × 900. Lighthouse 13.9.1 reported Accessibility 100 and SEO 100 together on both Desktop and Mobile for each report. These were emulated viewports. Live publication remains subject to human PR review.
 
 ## Commit history
 

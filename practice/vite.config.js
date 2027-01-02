@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { dashboardPlugins } from './07-css-framework-comparison/dashboard-plugins.js'
-import { projects, dashboardPages } from './projects.js'
+import { projects, dashboardPages, benchmarkPages } from './projects.js'
 
 // The garage uses native DOM updates and needs only Vite's normal hot reload.
 const reactPlugins = react()
@@ -41,7 +41,7 @@ export default defineConfig({
         '02-javascript/index.html',
         '03-react/index.html',
         '04-Idle-Garage-Simulator/index.html',
-        `${projects['monorepo-efficiency']}/index.html`,
+        ...benchmarkPages.map((file) => projects['monorepo-efficiency'] + '/' + file),
       ],
     },
   },

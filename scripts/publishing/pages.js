@@ -12,7 +12,7 @@ import { JSDOM } from 'jsdom'
 import { build } from 'vite'
 import react from '@vitejs/plugin-react'
 import { dashboardPlugins } from '../../practice/07-css-framework-comparison/dashboard-plugins.js'
-import { projects, dashboardPages } from '../../practice/projects.js'
+import { projects, dashboardPages, benchmarkPages } from '../../practice/projects.js'
 import { selectedExercises, selectedPages, practiceEntries } from './selection.js'
 
 /** Build each page in isolation so disabled pages cannot leave shared bundles behind. */
@@ -27,6 +27,10 @@ export async function buildPage(name, outDir) {
     return
   }
   const dashboard = name === projects.frameworks
+  const pages = {
+    [projects.frameworks]: dashboardPages,
+    [projects['monorepo-efficiency']]: benchmarkPages,
+  }[name]
   await build({
     root,
     configFile: false,
@@ -37,7 +41,7 @@ export async function buildPage(name, outDir) {
     build: {
       outDir,
       emptyOutDir: false,
-      rolldownOptions: dashboard ? { input: dashboardPages.map((file) => join(root, file)) } : {},
+      rolldownOptions: pages ? { input: pages.map((file) => join(root, file)) } : {},
     },
   })
 }

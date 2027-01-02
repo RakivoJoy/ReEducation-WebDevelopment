@@ -1,4 +1,5 @@
 export const dashboardPages = ['index.html', 'plain.html', 'bootstrap.html', 'tailwind.html']
+export const benchmarkPages = ['index.html', 'local.html']
 
 export const practiceEntries = {
   '08-monorepo-effiency': {
