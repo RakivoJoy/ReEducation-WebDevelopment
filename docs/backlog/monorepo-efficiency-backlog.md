@@ -15,7 +15,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 
 | ID | Backlog item | Impact | Confidence | Ease | ICE | Status |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Ready |
+| MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Verified locally |
 | MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Ready |
 | MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Ready |
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | Blocked |
@@ -34,13 +34,15 @@ Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-0
 Evidence: root AGENTS.md was 13,315 bytes; three local AGENTS.md files already exist. Root guides cover many procedures.
 
 **Acceptance criteria**
-- [ ] Inventory current root/nested instructions, mandatory policies and overlaps with existing guides. Retain all security, permissions, preset defaults, human approval, scope, verification, branch and commit boundaries in enforceable instructions.
-- [ ] Prefer a compact root agreement (initial target 4–6 KB, not a hard cap if safety or clarity would suffer). Move detailed quiz rubrics, optional walkthroughs and procedural examples to named guides or later skills. Keep concise pointers and explicit reading triggers.
-- [ ] Keep local AGENTS.md only for genuinely distinct behavior; preserve the Nebula, Idle Garage and SmartParking rules. Reconcile any conflicting capture-retention rules with root privacy policy; request human resolution if unclear.
-- [ ] Add scoped navigation: read project README, active ticket, applicable instructions and only relevant guides; avoid scanning other projects or archive unless necessary. Root npm commands still run at root.
-- [ ] Validate that all previous mandatory behavior remains available and links resolve; compare byte counts and report savings without claiming measured token savings.
+- [x] Inventory current root/nested instructions, mandatory policies and overlaps with existing guides. Retain all security, permissions, preset defaults, human approval, scope, verification, branch and commit boundaries in enforceable instructions.
+- [x] Prefer a compact root agreement (initial target 4–6 KB, not a hard cap if safety or clarity would suffer). Move detailed quiz rubrics, optional walkthroughs and procedural examples to named guides or later skills. Keep concise pointers and explicit reading triggers.
+- [x] Keep local AGENTS.md only for genuinely distinct behavior; preserve the Nebula, Idle Garage and SmartParking rules. Reconcile any conflicting capture-retention rules with root privacy policy; request human resolution if unclear.
+- [x] Add scoped navigation: read project README, active ticket, applicable instructions and only relevant guides; avoid scanning other projects or archive unless necessary. Root npm commands still run at root.
+- [x] Validate that all previous mandatory behavior remains available and links resolve; compare byte counts and report savings without claiming measured token savings.
 
-**Completion** — Pending.
+**Completion** — Root instructions decreased from 13,450 to 8,807 working-tree bytes (35%). Detailed procedures now load when relevant. The root keeps the safety and approval boundaries, and all three local instruction files remain. Nebula now defers to the existing repository-wide capture-retention policy. The first link run caught moved heading anchors, and the next caught missing page metadata. After restoring the anchors and adding metadata, `npm run test:links` passed 9/9 with the two baseline screenshot warnings. Changes await review and an authorized commit.
+
+**Commit scope** - Move detailed procedures behind the root agreement.
 
 ### MEM-02 — Register exercises for affected tests
 
