@@ -31,6 +31,37 @@
           >
         </nav>
       </header>
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Benchmark summary</h2>
+        <ul>
+          <li>
+            <strong>SmartParking was the clearest workflow gain.</strong> The median time to select
+            and run tests fell from 6.062 s to 1.147 s because the follow-up ran 12 tests instead of
+            211. The selector alone stayed near 0.09 s.
+          </li>
+          <li>
+            <strong>The control stayed steady.</strong> Nebula ran seven tests in about 1.03 s at
+            both revisions. The scaffold preview took 0.034 s at the follow-up median. The baseline
+            had no scaffold command.
+          </li>
+          <li>
+            <strong>The local model answered more prompts correctly.</strong> Qwen scored 13 of 25
+            at the baseline and 24 of 25 at the follow-up. Ten baseline sessions and one follow-up
+            session hit the tool-round limit. Those attempts count in both the timing and
+            correctness summaries.
+          </li>
+          <li>
+            <strong>The hosted Codex runs took longer in the follow-up.</strong> Total wall time
+            rose from 76.3 s to 84.5 s across five prompts, with all five answers correct at each
+            revision. The hosted report has one sample per prompt at each revision.
+          </li>
+        </ul>
+        <p class="note">
+          The local results describe one machine and one model setup. The SmartParking result
+          measures the benefit of running a smaller relevant suite. The model scores depend on the
+          prompts and tool budget used here.
+        </p>
+      </section>
       <section id="workflows" aria-labelledby="workflows-heading">
         <h2 id="workflows-heading">Offline development workflows</h2>
         <p>
@@ -197,11 +228,6 @@
             </tbody>
           </table>
         </div>
-        <p>
-          The SmartParking edit selected 211 tests in the baseline and 12 in the follow-up.
-          Selection itself stayed near 0.09 seconds. The Nebula control ran seven tests at both
-          revisions. The scaffold preview exists only in the follow-up.
-        </p>
       </section>
       <section id="model" aria-labelledby="model-heading">
         <h2 id="model-heading">Local model prompts</h2>
@@ -390,11 +416,7 @@
             </tbody>
           </table>
         </div>
-        <p>
-          The baseline scored 13 of 25 and the follow-up scored 24 of 25. Eleven sessions exhausted
-          the tool-round budget. They count in the timing and correctness summaries. Two completed
-          baseline handover answers omitted the staging and commit boundary.
-        </p>
+        <p>Two completed baseline handover answers omitted the staging and commit boundary.</p>
         <p class="note">
           These results describe one model, machine, and tool setup. The timing includes repository
           reads and inference. Cached input token counts were unavailable. The JSON includes the raw

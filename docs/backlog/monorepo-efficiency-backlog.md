@@ -264,6 +264,8 @@ Depends on MEM-13 and MEM-14. The audience is readers of the practice catalogue 
 
 **Local Pages verification** — The built hosted and local routes and their same-origin styles served HTTP 200 on loopback. Dedicated headless Chrome 159.0.8154.113 verified Tab and Shift+Tab order, visible focus, Enter navigation in both directions, accessible link names, main landmark and table roles, and no document-level horizontal overflow at 320 × 720, 390 × 844, 844 × 390, and 1280 × 900. Lighthouse 13.9.1 reported Accessibility 100 and SEO 100 together on both Desktop and Mobile for each report. These were emulated viewports. Live publication remains subject to human PR review.
 
+**Summary follow-up** — The local report now opens with the main workflow and model results and explains the separate hosted comparison. Both report tests and the local Pages build passed. Headless checks confirmed keyboard navigation and reflow at four viewport sizes. Lighthouse Accessibility and SEO remained at 100 on desktop and mobile.
+
 ## Commit history
 
 The implementation was reconstructed as ticket-scoped local commits starting from `e283319`. The ticket notes describe their scopes. Pending verification remains in the relevant tickets.
