@@ -20,7 +20,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Verified locally |
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | In progress |
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | In progress |
-| MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
+| MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Verified locally |
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
@@ -118,7 +118,9 @@ Depends on MEM-03 and MEM-04.
 - [ ] Test valid creation in a temporary directory, duplicate names, invalid/path traversal inputs and dry-run with no writes. Verify generated sample builds/tests using existing tooling.
 - [ ] Document exact commands and rollback. Ensure portfolio navigation uses existing DocFX conventions.
 
-**Completion** — Pending.
+**Local evidence** — The CLI tests initially failed because the script did not exist, then passed all three cases. A temporary React practice generated with `--test` built with Vite and passed its smoke test. Scaffolds reuse the root toolchain. Test registration and publication remain deliberate follow-up edits, documented in the development workflow.
+
+**Commit scope** - Scaffold projects with a safe dry run.
 
 ### MEM-07 — Consolidate project registration
 
