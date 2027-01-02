@@ -29,13 +29,13 @@ flowchart TD
     E --> F["One local Vitest run with two filters"]
 ```
 
-The selector checks the `.md` extension first because the repository link checker reads Markdown in every folder. For other files it looks for exactly one practice folder in `practice/projects.js`. Adding a second garage script to the example still selects `garage` only once.
+The selector checks the `.md` extension first because the repository link checker reads Markdown in every folder. For other files it looks for exactly one matching test project in `practice/projects.js`. Adding a second garage script to the example still selects `garage` only once.
 
 The second call returns `full: true` and `projects: ['all']`. The lockfile can change the tools available to every project. As soon as one path falls outside the known folders, the selector discards the narrower selection. Locally it launches Vitest without filters. There is no Vitest project named `all`.
 
-### Why SmartParking runs more tests than you might expect
+### Follow a SmartParking change
 
-[Test discovery](root-tooling.md#how-vitest-finds-the-right-files) answers “Which group owns this test?” Vitest puts `dashboard.test.mjs` in `other`. Change selection answers “Which groups could this edit affect?” The selector has no practice folder mapping for `exercises/04-smartparking-dashboard/repair.mjs`, so it chooses the full suite. It never follows JavaScript imports to narrow that decision.
+Both [test discovery](root-tooling.md#how-vitest-finds-the-right-files) and affected selection use the `smartparking` mapping. A change to `exercises/04-smartparking-dashboard/repair.mjs` selects only that Vitest project. Run it explicitly with `npm run test:smartparking`. Unregistered source paths still select the full suite. The selector matches paths and does not follow JavaScript imports.
 
 ## Where the list of files comes from
 

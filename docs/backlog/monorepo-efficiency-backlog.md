@@ -26,7 +26,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | In progress |
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
 
-Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
+Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
 ## Backlog items
 
@@ -186,6 +186,8 @@ Depends on MVP items; update relevant docs with each delivered PR rather than de
 
 **Commit scope** - Document agent workflow and project adoption.
 
+**Commit scope** - Document scoped testing and verification evidence.
+
 ### MEM-10 — Split agent presets into on-demand files
 
 Depends on the MEM-08 baseline and MEM-01. MEM-10 owns extracting the preset definitions.
@@ -203,6 +205,38 @@ Baseline evidence: [root AGENTS.md](../../AGENTS.md#agentic-coding-presets) cont
 
 **Commit scope** - Select Engineering by default from the root agreement.
 
+## Reconstructed atomic commit sequence
+
+This is the planning map reconstructed from the working tree at `e283319`. Consult Git history for the commit boundaries used during replay. Each proposed commit includes only its named ticket's backlog evidence. Shared files such as `AGENTS.md`, the development workflow, and this backlog need hunk-level selection. Keep the ticket open in the final commit if any required checks are pending.
+
+| Proposed subject | Scope to select | Check at that revision |
+| --- | --- | --- |
+| `Codex: MEM-08 Record context benchmark baseline` | Baseline task definitions, results, and measurement limits. | Review the five completed read-only runs and their expected answers. |
+| `Codex: MEM-01 Move quiz assessment into the procedures guide` | Introduce the guide with its DocFX metadata and move the rubric behind a root link. | `npm run test:links` |
+| `Codex: MEM-01 Route repository procedures on demand` | Move implementation, verification, and Git procedures into the guide. Keep repository-wide protections and existing linked headings in the root. | `npm run test:links` |
+| `Codex: MEM-01 Align Nebula capture retention with root policy` | Update the Nebula instruction and record the root byte count. | Verify the retention link and policy. |
+| `Codex: MEM-02 Register SmartParking for scoped tests` | Add the test map, use it in selection and discovery, and include the SmartParking selection regression. Keep the practice aliases as they were before MEM-07. | Selector regression, `npm test -- --project smartparking`, and full affected run for shared changes. |
+| `Codex: MEM-02 Document scoped exercise verification` | Add the npm alias and the initial workflow registration text. Record static and CI coverage gaps. | `npm run test:smartparking` and `npm run test:links` |
+| `Codex: MEM-03 Publish the lessons index and verification notes` | Add the two lessons, DocFX content mapping, and the lessons navigation entry. | `npm run test:links` |
+| `Codex: MEM-03 Route agents to relevant lessons` | Add the root lookup and end-of-ticket lesson decision. | `npm run test:links` |
+| `Codex: MEM-10 Add separate preset guidance files` | Add the three preset files with metadata and the Educational inheritance link. | `npm run test:links` |
+| `Codex: MEM-10 Route preset selection through the root agreement` | Replace inline definitions with the selector, keep Engineering as default, and record byte counts. | Link checks and three fresh-session routing checks, with fresh-session evidence still pending. |
+| `Codex: MEM-04 Add scoped verification and PR review skills` | Add the two skills and record discovery evidence for them. | Codex skill listing from the root and a nested practice. |
+| `Codex: MEM-04 Add the Educational ticket skill` | Add the EALC skill and record discovery evidence. | Skill discovery and invocation matrix, with live invocation still pending. |
+| `Codex: MEM-05 Add a fresh-session handover template` | Add the guide and then use it in this backlog's handover. | Link checks and fresh-session handover, with the latter still pending. |
+| `Codex: MEM-06 Scaffold projects with a safe dry run` | Add the CLI and its regression tests together. | Scaffold tests and a temporary generated sample build and smoke test. |
+| `Codex: MEM-06 Document scaffold verification and rollback` | Add the development workflow's scaffold commands and publication instructions. | Run the dry-run example and link checks. |
+| `Codex: MEM-07 Move practice publishing metadata into the project registry` | Move catalogue metadata while retaining the selection module's existing export and catalogue order. | `npm run test:publishing` |
+| `Codex: MEM-07 Derive practice aliases from registry entries` | Add entry aliases, derive the map, update build usage and registration docs, and add registry validation. | Publishing tests and the practice build. |
+| `Codex: MEM-09 Update course and agent workflow navigation` | Update README, EALC, workflow navigation, and the adoption links. | `npm run test:links` |
+| `Codex: MEM-09 Document test selection and verification evidence` | Update root tooling, change-aware testing, and technology conventions. Record full checks and pending hosted or fresh-session evidence. | Full affected run, lint, formatting, types, and both production builds. |
+
+Add the post-change MEM-08 comparison and outstanding verification updates as separate ticket-specific commits when the evidence is available and committing is authorized.
+
 ## Next-session handover
 
-Place this backlog under docs/backlog/ after reviewing current branch and instructions. Begin with baseline evidence and scope agreement. Use one ticket at a time, update status and evidence in each authorized commit. Keep changes unstaged/uncommitted unless explicitly asked. Never bypass repository permissions or assume approval. No implementation was performed when creating this plan.
+- **Workspace and revision** — Repository root on `refactor/efficenciy-monorepo-agent` at `e283319`, with unstaged backlog changes. Recheck branch, revision and status first.
+- **Preset and scope** — Engineering. Work through the monorepo backlog one ticket at a time. Review points for other presets remain in the working agreement.
+- **Evidence** — MEM-08 has baseline measurements. The ticket sections record implementation, checks and open verification gaps. Use the [lessons index](../learnings/INDEX.md) for related findings.
+- **Approvals** — End review is requested. There is no recorded approval to stage, commit, authenticate to GitHub, or merge. Verify live-session permission separately before sending repository context through the CLI.
+- **Next action** — Start with the first unfinished verification in MEM-10, or proceed with the next ready independent ticket while a verification approval is pending.
