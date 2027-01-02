@@ -28,6 +28,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-11 | Run and publish the benchmark comparison | 8 | 9 | 8 | 576 | Done |
 | MEM-12 | Publish the benchmark as a practice project | 7 | 9 | 8 | 504 | Done |
 | MEM-13 | Measure development workflows offline | 9 | 9 | 8 | 648 | Done |
+| MEM-14 | Repeat the five agent prompts with a local model | 8 | 7 | 6 | 336 | Done |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -239,6 +240,16 @@ Measure repository commands directly on one machine. Use isolated checkouts of `
 - [x] Record all samples and report median and range by workload. Use sanitized JSON under `docs/benchmarks/`, with the exact commands, fixture paths, expected selections, and any failures or unavailable workloads. Explain where the work performed differs between revisions.
 
 **Local evidence** — All 45 measured runs passed. Five paired SmartParking runs selected the full baseline suite (211 tests across 61 files) and the scoped follow-up suite (12 tests in one file). Median command time fell from 6.0620 s to 1.1469 s. The Nebula control passed seven tests in four files at both revisions, with medians of 1.0321 s and 1.0303 s. Selector medians stayed near 0.09 s in both workloads. The baseline had no scaffold script. Five follow-up dry runs verified the planned files without creating them. The [local workflow JSON](../benchmarks/monorepo-efficiency-local-workflows.json) records commands, warm-ups, samples, ranges, and test counts.
+
+### MEM-14 — Repeat the five agent prompts with a local model
+
+Use the five prompts and scoring context from the [existing benchmark data](../benchmarks/monorepo-efficiency.json). Compare `e283319` with `d9fe702` again on one machine using a local model for both revisions.
+
+- [x] Identify a suitable installed local model and client that can read the repository with useful, inspectable tool calls. Pin the model build, runtime, client version, inference settings, and relevant hardware. Keep prompts, tool access, and settings fixed. If the local setup cannot run the benchmark, record the blocker and keep the result pending.
+- [x] Run five fresh, read-only sessions per task per revision, for 25 baseline and 25 follow-up sessions. Alternate revision order across paired samples. Use the same prompts and score each answer against the behavior at its own revision. Keep agents and inference on the machine.
+- [x] Record wall time, shell calls, observed file reads, and reported token counts where available. Save sanitized run-level JSON under `docs/benchmarks/`. Report answer correctness, medians, ranges, and failures by task. Label unavailable metrics and explain what the results can establish for this model and machine.
+
+**Local evidence** — Completed 50 measured attempts with Qwen4-35B-A3B Q4_K_M and llama-server over loopback. The baseline scored 13/25 and the follow-up scored 24/25. The fixed nine-round limit stopped all five baseline attempts on SmartParking selection and scaffold, plus one follow-up SmartParking attempt. Two baseline handover answers omitted the staging and commit boundary. Failed sessions count in the timing and correctness summaries. Both checkouts remained clean. The [local model JSON](../benchmarks/monorepo-efficiency-local-model.json) records the prompts, pinned settings, tool activity, output and token counts, revision-specific scoring, and per-task summaries. Cached input token counts were unavailable.
 
 ## Commit history
 
