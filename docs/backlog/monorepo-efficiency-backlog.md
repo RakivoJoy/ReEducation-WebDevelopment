@@ -44,6 +44,8 @@ Evidence: root AGENTS.md was 13,315 bytes; three local AGENTS.md files already e
 
 **Commit scope** - Move detailed procedures behind the root agreement.
 
+**Commit scope** - Align Nebula capture retention with repository policy.
+
 ### MEM-02 — Register exercises for affected tests
 
 Evidence: practice/projects.js and scripts/affected.mjs map practice paths only. SmartParking tests currently fall into Vitest's other group; editing exercise source triggers all tests. See docs/guides/change-aware-testing.md and TOOL-01.
