@@ -24,6 +24,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
 | MEM-08 | Benchmark context and workflows | 9 | 8 | 7 | 504 | In progress |
 | MEM-09 | Document and verify adoption | 8 | 9 | 8 | 576 | Blocked |
+| MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -172,6 +173,21 @@ Depends on MVP items; update relevant docs with each delivered PR rather than de
 - [ ] Show the human a fresh-session handover, a scoped exercise test and a scaffold dry-run. Obtain required explicit acceptance before starting another Educational batch. Only a human approves/merges PRs.
 
 **Completion** — Pending.
+
+### MEM-10 — Split agent presets into on-demand files
+
+Depends on the MEM-08 baseline and MEM-01. MEM-10 owns extracting the preset definitions.
+
+Baseline evidence: [root AGENTS.md](../../AGENTS.md#agentic-coding-presets) contained all three preset definitions and selected Engineering when a project, ticket or session did not select another preset.
+
+**Acceptance criteria**
+- [x] Move Vibes Only, Engineering and Educational into three separate Markdown files. Keep the preset selector and repository-wide requirements in root `AGENTS.md`.
+- [x] Link each file from the selector and tell agents to read the selected preset. Engineering remains the default. Make any required inheritance explicit, including Educational’s Engineering requirements.
+- [ ] Verify in fresh sessions that default work reads Engineering without loading Vibes Only or Educational, and that explicit selections load their required guidance. Check links and compare default-path instruction bytes against the baseline. Record byte counts as a proxy for context size.
+
+**Local evidence** — `npm run test:links` passed 9/9 with the two baseline warnings. The root file is 7,621 bytes and the Engineering file is 490 bytes. Their combined 8,111 bytes are 40% below the original root baseline, before any task-specific guide reads. This is a byte comparison. Fresh-session routing checks remain pending.
+
+**Commit scope** - Add the three preset guidance files.
 
 ## Next-session handover
 
