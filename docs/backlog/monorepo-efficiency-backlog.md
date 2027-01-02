@@ -18,7 +18,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Verified locally |
 | MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Verified locally |
 | MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Verified locally |
-| MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | Blocked |
+| MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | In progress |
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
 | MEM-07 | Consolidate project registration | 7 | 8 | 6 | 336 | Later |
@@ -91,7 +91,9 @@ Depends on MEM-01. Use current Codex documentation and the installed skill-creat
 - [ ] Record a small test matrix and invocation evidence. Ensure guidance remains usable by non-Codex agents even if they do not natively discover the skills.
 - [ ] Refer to https://developers.openai.com/codex/skills and https://developers.openai.com/blog/eval-skills.
 
-**Completion** — Pending.
+**Local evidence** — A fresh standalone Codex `0.180.0` app-server `skills/list` request discovered all three instruction-only skills from the repository root and from the Nebula folder. This was an offline discovery check. Explicit and automatic invocation, nonmatching task behavior and live reload remain unverified.
+
+**Commit scope** - Add the repository workflow skills.
 
 ### MEM-05 — Make handovers self-contained
 
