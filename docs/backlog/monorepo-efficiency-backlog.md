@@ -27,6 +27,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | MEM-10 | Split agent presets into on-demand files | 9 | 9 | 8 | 648 | In progress |
 | MEM-11 | Run and publish the benchmark comparison | 8 | 9 | 8 | 576 | Done |
 | MEM-12 | Publish the benchmark as a practice project | 7 | 9 | 8 | 504 | Done |
+| MEM-13 | Measure development workflows offline | 9 | 9 | 8 | 648 | Done |
 
 Suggested order: baseline MEM-08 → MEM-01, MEM-02, MEM-03 → MEM-10 and MEM-04 → MEM-05 → MEM-06 → final MEM-08 and MEM-09. MEM-07 is optional after the MVP and should not block it.
 
@@ -228,6 +229,16 @@ Repeat the five MEM-08 baseline prompts against `d9fe702`. Preserve the baseline
 - [x] Explain the slower sample, the limits on causal conclusions, and the workflow improvements the backlog was intended to deliver.
 
 **Evidence** — The new chart regression first failed because the practice page did not exist, then passed against the five benchmark pairs. The full affected run passed 218 tests across 63 files. The practice and combined Pages builds passed with the existing Vite chunk warning. DocFX passed all nine link checks with the two existing screenshot-link warnings. Loopback HTTP checks confirmed the homepage and catalogue links, report route, and built stylesheet. Headless Chrome exited before rendering verification, and Lighthouse was unavailable. Keyboard and viewport checks remain unverified. The project is enabled in the Pages manifest for the normal deployment workflow. Hosted deployment was not run.
+
+### MEM-13 — Measure development workflows offline
+
+Measure repository commands directly on one machine. Use isolated checkouts of `e283319` for the baseline and `d9fe702` for the follow-up. Keep the existing hosted benchmark evidence separate.
+
+- [x] Pin Node, npm, dependencies, and the timing procedure. Prepare the environments before timing, keep other load consistent, and record the revisions and versions. Perform five measured runs per comparable workload per revision. Alternate revision order and record any untimed warm-ups separately.
+- [x] Use the same representative input on both revisions. Measure SmartParking source selection separately from the tests it selects, then time the actual selected suites and record test counts and exits. Use the same known practice path as a control. Add a scaffold dry-run check for the follow-up and record the baseline as unavailable because the command did not exist.
+- [x] Record all samples and report median and range by workload. Use sanitized JSON under `docs/benchmarks/`, with the exact commands, fixture paths, expected selections, and any failures or unavailable workloads. Explain where the work performed differs between revisions.
+
+**Local evidence** — All 45 measured runs passed. Five paired SmartParking runs selected the full baseline suite (211 tests across 61 files) and the scoped follow-up suite (12 tests in one file). Median command time fell from 6.0620 s to 1.1469 s. The Nebula control passed seven tests in four files at both revisions, with medians of 1.0321 s and 1.0303 s. Selector medians stayed near 0.09 s in both workloads. The baseline had no scaffold script. Five follow-up dry runs verified the planned files without creating them. The [local workflow JSON](../benchmarks/monorepo-efficiency-local-workflows.json) records commands, warm-ups, samples, ranges, and test counts.
 
 ## Commit history
 
