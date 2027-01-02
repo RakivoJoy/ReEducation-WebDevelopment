@@ -17,7 +17,7 @@ ICE = Impact × Confidence × Ease (1–10 each). Estimates are initial, not mea
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | MEM-01 | Slim always-loaded agent context | 10 | 9 | 8 | 720 | Verified locally |
 | MEM-02 | Register exercises for affected tests | 9 | 10 | 7 | 630 | Verified locally |
-| MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Ready |
+| MEM-03 | Capture reusable lessons and index them | 9 | 9 | 8 | 648 | Verified locally |
 | MEM-04 | Introduce on-demand agent skills | 9 | 8 | 7 | 504 | Blocked |
 | MEM-05 | Make handovers self-contained | 9 | 9 | 9 | 729 | Blocked |
 | MEM-06 | Scaffold projects from existing conventions | 8 | 8 | 7 | 448 | Ready |
@@ -65,14 +65,16 @@ Evidence: practice/projects.js and scripts/affected.mjs map practice paths only.
 ### MEM-03 — Capture reusable lessons and index them
 
 **Acceptance criteria**
-- [ ] Create docs/learnings/INDEX.md as a short routing table: topic, one-line takeaway, applicable technology, link.
-- [ ] Create small topic pages only where verified knowledge exists (e.g. testing, CSS/layout, React state, build tooling). Reuse or link existing guides, ADRs, walkthroughs and quiz results instead of duplicating them.
-- [ ] Use a consistent lesson format: problem, verified observation, reusable rule, limitations, source ticket/test/commit, date.
-- [ ] Add an end-of-ticket decision to every preset: record only meaningful reusable learning; otherwise leave evidence in the owning project. In Educational, preserve predictions, learner participation and approval gates.
-- [ ] Search the index selectively before related work and avoid loading all lesson pages into every session. Update outdated lessons rather than append conflicting advice.
-- [ ] Seed 2–3 grounded lessons from existing repository evidence; check links and DocFX navigation.
+- [x] Create docs/learnings/INDEX.md as a short routing table: topic, one-line takeaway, applicable technology, link.
+- [x] Create small topic pages only where verified knowledge exists (e.g. testing, CSS/layout, React state, build tooling). Reuse or link existing guides, ADRs, walkthroughs and quiz results instead of duplicating them.
+- [x] Use a consistent lesson format: problem, verified observation, reusable rule, limitations, source ticket/test/commit, date.
+- [x] Add an end-of-ticket decision to every preset: record only meaningful reusable learning; otherwise leave evidence in the owning project. In Educational, preserve predictions, learner participation and approval gates.
+- [x] Search the index selectively before related work and avoid loading all lesson pages into every session. Update outdated lessons rather than append conflicting advice.
+- [x] Seed 2–3 grounded lessons from existing repository evidence; check links and DocFX navigation.
 
-**Completion** — Pending.
+**Local evidence** — The index routes to two verified lessons from MEM-01 and MEM-02. The root agreement now includes the end-of-ticket lesson decision for every preset. DocFX navigation and links passed `npm run test:links` (9/9) with the two baseline warnings.
+
+**Commit scope** - Publish the repository lessons index.
 
 ### MEM-04 — Introduce on-demand agent skills
 
