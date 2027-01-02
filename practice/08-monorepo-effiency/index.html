@@ -19,8 +19,14 @@
           0.180.0 with the account defaults and the same five prompts.
         </p>
         <nav aria-label="Benchmark files">
-          <a href="monorepo-efficiency.md">Markdown comparison</a
-          ><a href="monorepo-efficiency.json">Benchmark data (JSON)</a>
+          <a
+            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency.md"
+            >Markdown comparison</a
+          >
+          <a
+            href="https://github.com/RakivoJoy/ReEducation-WebDevelopment/blob/main/docs/benchmarks/monorepo-efficiency.json"
+            >Benchmark data (JSON)</a
+          >
         </nav>
         <dl class="summary">
           <div>
@@ -231,6 +237,37 @@
             </tbody>
           </table>
         </div>
+      </section>
+      <section aria-labelledby="interpretation">
+        <h2 id="interpretation">Why the runs got slower</h2>
+        <p>
+          The follow-up really was slower in this sample. It made 20 shell calls instead of 15 and
+          processed more input tokens. SmartParking accounted for two extra calls, and its session
+          referenced both Engineering and the project's Educational preset. The handover task moved
+          in the other direction, using fewer input tokens and taking less time.
+        </p>
+        <p>
+          A smaller instruction file only reduces one source of context. Looking up separate guides,
+          reading tool results, and following different branches of the workflow can add context
+          back. Those are plausible contributors. The benchmark did not break tokens down by file or
+          separate model time from startup, caching, and service latency. Five single-run
+          comparisons cannot identify a cause or establish a typical slowdown.
+        </p>
+      </section>
+      <section aria-labelledby="purpose">
+        <h2 id="purpose">Why we did this work</h2>
+        <p>
+          The goal was to make the repository easier to work in as it grows. Agents can select the
+          applicable preset, find prior lessons and handovers, and start new projects with the same
+          scaffold. Scoped verification also changes what happens after an edit. A SmartParking
+          source change can now run its own test project instead of selecting the entire suite.
+        </p>
+        <p>
+          The benchmark measured how a fresh session finds answers. It did not time an
+          implementation, a test run, or a full handover. The smaller default instructions and the
+          narrower test selection are concrete changes. End-to-end time savings remain an open
+          measurement question.
+        </p>
       </section>
       <section aria-labelledby="method">
         <h2 id="method">Method and limitations</h2>

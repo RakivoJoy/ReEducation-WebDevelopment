@@ -33,4 +33,4 @@ Each task ran once per phase. Wall time includes CLI startup and service latency
 
 Engineering appeared in command arguments in all five follow-up sessions. The SmartParking session also referenced Educational, which the project explicitly selects. These observations do not verify preset routing for all selections.
 
-[Machine-readable benchmark data](monorepo-efficiency.json) · [HTML visualization](monorepo-efficiency.html) · [Backlog record](../backlog/monorepo-efficiency-backlog.md#mem-11--run-and-publish-the-benchmark-comparison)
+[Machine-readable benchmark data](monorepo-efficiency.json) · [HTML visualization](../../practice/08-monorepo-effiency/index.html) · [Backlog record](../backlog/monorepo-efficiency-backlog.md#mem-11--run-and-publish-the-benchmark-comparison)

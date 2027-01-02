@@ -94,6 +94,7 @@ block-beta
 
 ## [Practice Experiments](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/)
 
+- [Monorepo efficiency benchmark](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/08-monorepo-effiency/)
 - [Nebula Drifter plasma flight](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/06-nebula-look-test/) - 3D visual look test for an endless drifter.
 - [Idle Garage Simulator](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/04-Idle-Garage-Simulator/)
 - [Workshop dashboard in plain CSS, Bootstrap and Tailwind](https://rakivojoy.github.io/ReEducation-WebDevelopment/practice/07-css-framework-comparison/)

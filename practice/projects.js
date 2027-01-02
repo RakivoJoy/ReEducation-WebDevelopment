@@ -1,6 +1,11 @@
 export const dashboardPages = ['index.html', 'plain.html', 'bootstrap.html', 'tailwind.html']
 
 export const practiceEntries = {
+  '08-monorepo-effiency': {
+    alias: 'monorepo-efficiency',
+    title: 'Monorepo efficiency benchmark',
+    description: 'Compare Codex workflow measurements before and after the repository changes.',
+  },
   '07-css-framework-comparison': {
     alias: 'frameworks',
     title: 'Workshop dashboard in plain CSS, Bootstrap and Tailwind',
